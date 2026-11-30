@@ -434,10 +434,20 @@ Esta reordenación no cierra Fase 0 ni autoriza el MVP.
 - [x] Aprobar evaluación independiente de derechos de datos, textos, fotografías y diseños monetarios; D-008 prevalece.
 - [x] Aprobar métricas multidimensionales y prohibición de porcentajes mundiales sin denominador fiable.
 - [x] Aprobar crecimiento progresivo por unidades independientes, sin exigir cobertura mundial antes del MVP.
-- [ ] Definir criterios verificables para los estados `reviewed` y `high_coverage`.
-- [ ] Definir cómo registrar alcance conocido, universo evaluado y lagunas no cuantificables.
-- [ ] Mapear los siete niveles de cobertura a las entidades del modelo sin crear entidades redundantes.
-- [ ] Definir plantilla de auditoría de fuente/licencia y periodicidad proporcional al tipo de fuente.
+- [x] Definir criterios verificables para `reviewed` y `high_coverage` (P10–P11; D-025; `CATALOG_OPERATIONS.md` §14.1).
+- [x] Definir el registro documental del alcance conocido, marco de referencia, inventario y lagunas no cuantificables, sin entidades nuevas (P12; D-025; §14.2).
+- [x] Mapear los siete niveles a entidades y agrupaciones conceptuales existentes, sin entidades redundantes (P13; D-025; §14.3).
+- [x] Definir plantilla de auditoría y periodicidad orientativa según volatilidad, con revisiones extraordinarias (P14; D-025; §§4.1 y 14.4).
 - [ ] Priorizar las siguientes tareas de Fase 0; no iniciar importadores, staging físico ni MVP hasta autorización expresa.
 
 **Límites:** la aprobación D-024 es conceptual. No se han descargado ni importado datasets, no se han descargado imágenes ni implementado automatizaciones. Fase 0 permanece abierta.
+
+### Concreción operativa de cobertura y auditoría — D-025 (30/11/2026)
+
+- [x] Aprobar criterios acumulativos y verificables para `reviewed`, sin equipararlo a verificación individual de todos los datos.
+- [x] Aprobar criterios adicionales para `high_coverage`, condicionados a un marco de referencia defendible y lagunas materiales explicadas; sin porcentaje universal ni exhaustividad absoluta.
+- [x] Aprobar el registro documental de alcance, marco de referencia, inventario conocido, lagunas, exclusiones y fecha de corte; sin entidades nuevas.
+- [x] Aprobar la correspondencia de los siete niveles con entidades/agrupaciones existentes, manteniendo explícitas las limitaciones de granularidad de familias, piezas y variantes.
+- [x] Aprobar plantilla de auditoría y periodicidad inicial orientativa (trimestral/semestral/anual según volatilidad), más revisiones extraordinarias ante cambios relevantes.
+
+**Resultado:** P10–P14 aprobadas sin observaciones ni modificaciones. D-025 desarrolla D-024; no reabre sus nueve propuestas. No se ha modificado el modelo de datos ni las reglas de validación. Fase 0 permanece abierta; no se ha descargado/importado contenido ni implementado automatización o MVP.
