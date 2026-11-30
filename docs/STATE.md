@@ -2,7 +2,7 @@
 
 **Fase:** 0 — descubrimiento, sin código de producto.
 **Criterio de reutilización:** solo fuentes con derechos de uso claros y compatibles; no se solicitarán permisos particulares.
-**Actualizado:** 2026-11-27
+**Actualizado:** 2026-11-30
 **Rama de trabajo:** `research/source-automation-2026-11`
 **Rama base:** `research/catalog-coverage-2026-11`
 **Pull request #1:** [abierto y en borrador](https://github.com/anonymit-project/album-numismatico/pull/1), sin fusionar ni modificar.
@@ -10,9 +10,10 @@
 
 ## Estado vigente — estrategia operativa aprobada (27/11/2026)
 
-**Objetivo activo:** aplicar la estrategia operativa D-024 para construir progresivamente un catálogo numismático mundial propio. P1–P9 están aprobadas y desarrolladas en `docs/CATALOG_OPERATIONS.md`. D-023 establece la dirección estratégica y D-024 concreta su operación conceptual; ninguna autoriza ingesta, implementación física ni MVP.
+**Objetivo activo:** aplicar la estrategia operativa D-024 para construir progresivamente un catálogo numismático mundial propio. P1–P9 de D-024 y P10–P14 están aprobadas y desarrolladas en `docs/CATALOG_OPERATIONS.md`. D-023 establece la dirección estratégica y D-024 concreta su operación conceptual; ninguna autoriza ingesta, implementación física ni MVP.
 
 ### Criterios aprobados
+- P10–P14 (2026-11-30): criterios verificables para `reviewed`/`high_coverage`, registro documental del alcance y lagunas, correspondencia de los siete niveles con el modelo sin entidades redundantes, y plantilla/frecuencia orientativa de auditoría.
 - Ambición mundial progresiva: emisores actuales e históricos, monedas, billetes, familias/series, diseños, piezas y emisiones.
 - El catálogo será propio y consolidado; ninguna fuente externa tendrá autoridad única ni podrá sobrescribir automáticamente datos verificados.
 - Toda incorporación externa pasará por staging conceptual: normalización, deduplicación, procedencia, evaluación de conflictos y revisión antes de consolidarse.
@@ -26,7 +27,7 @@
 - Rama activa de esta iteración: `research/source-automation-2026-11`. No modificar ni fusionar `main` sin autorización expresa.
 
 ### Siguiente tarea
-Resolver los pendientes conceptuales de D-024: criterios verificables para `reviewed` y `high_coverage`, representación del alcance conocido y sus lagunas, correspondencia de los siete niveles con el modelo y plantilla/frecuencia de auditoría de fuentes. Después priorizar los restantes bloques de Fase 0. No implementar ingesta ni iniciar el MVP.
+D-024 y su concreción operativa P10–P14 están documentadas. El siguiente trabajo será priorizar los restantes bloques de Fase 0, sin reabrir estas decisiones ni iniciar implementación. No implementar ingesta ni iniciar el MVP.
 
 ## Objetivo de la iteración
 
