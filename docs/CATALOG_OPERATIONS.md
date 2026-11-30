@@ -1,6 +1,6 @@
 # Estrategia operativa del catálogo numismático mundial
 
-**Fecha:** 2026-11-27  
+**Fecha:** 2026-11-30  
 **Rama:** `research/source-automation-2026-11`  
 **Estado:** estrategia conceptual aprobada; Fase 0 abierta.  
 **Decisiones relacionadas:** D-008, D-021, D-023 y D-024.
@@ -48,7 +48,7 @@ Los estados se aplican de forma independiente a cada nivel y ámbito; no se here
 
 No equivalen a `verification_status` de las afirmaciones. Una familia puede tener cobertura parcial y contener algunas afirmaciones verificadas; una ficha identificada puede seguir sin verificación suficiente.
 
-Los umbrales objetivos para `reviewed` y `high_coverage` quedan pendientes de definir con casos reales. No asignar porcentajes arbitrarios.
+Los criterios operativos aprobados para ambos estados se detallan en la sección 14. No se utilizan porcentajes universales ni se confunde cobertura con verificación de afirmaciones.
 
 ## 3. Arquitectura lógica de fuentes
 
@@ -70,6 +70,8 @@ La aceptación se realiza en tres planos independientes:
 
 ### 4.1 Fuente
 Registrar identidad del responsable, alcance, tipo, licencia y derechos conocidos, procedencia, localizadores, idioma, fecha de consulta, mantenimiento, disponibilidad y limitaciones. La evaluación de licencia debe cubrir el contenido que se pretende reutilizar, no solo el repositorio o su software.
+
+La ficha operativa de auditoría incluirá como mínimo: identificación y responsable; URL/identificador; clase y alcance (emisores, monedas, periodos y materiales); licencia y derechos por tipo de contenido; fecha de consulta y versión/estado observado; mantenimiento conocido; disponibilidad y dependencias; calidad, granularidad y limitaciones; decisión (aceptada, condicionada o rechazada) y justificación; incidencias; responsable de revisión y próxima fecha prevista. La aceptación de una fuente no implica aceptar todas sus afirmaciones ni todos sus contenidos.
 
 ### 4.2 Afirmación
 Comprobar que la fuente respalda exactamente el atributo y el ámbito indicados; conservar literal original y normalización; registrar precisión temporal, localizador y estado de verificación. Aplicar las reglas de `VALIDATION_RULES.md`, incluidas V-01–V-09.
@@ -165,7 +167,12 @@ Se mantiene el presupuesto objetivo de 0 €. Priorizar fuentes públicas con co
 
 El coste económico cero no significa coste operativo cero: la investigación, revisión, auditoría, almacenamiento y mantenimiento consumen tiempo y pueden depender de cuotas gratuitas o condiciones cambiantes. Antes de cualquier implementación se deberán verificar límites, almacenamiento, frecuencia permitida, disponibilidad, cambios de licencia y posibles costes indirectos.
 
-La revisión se priorizará por volatilidad y valor: fuentes con emisiones recientes o cambios frecuentes primero; fuentes históricas estables con menor frecuencia. No se establece una periodicidad universal hasta conocer el comportamiento de cada fuente.
+La revisión se priorizará por volatilidad y valor. Como calendario inicial orientativo, sujeto a ajuste tras observar cada fuente:
+- **Alta volatilidad:** trimestral (por ejemplo, fuentes de emisiones recientes y avisos institucionales).
+- **Volatilidad media:** semestral (catálogos institucionales con actualizaciones periódicas).
+- **Baja volatilidad:** anual (catálogos históricos y bibliografía estable).
+
+No son garantías de actualización ni automatizaciones. Se adelanta la revisión ante cambios de licencia/condiciones, estructura o API, incidencias de disponibilidad, conflictos relevantes o cambios de alcance. La desaparición de una fuente no invalida automáticamente los hechos históricos que documentó; se registra la incidencia y se conserva la referencia/procedencia disponible.
 
 ## 11. Riesgos y mitigaciones
 
@@ -184,10 +191,7 @@ La revisión se priorizará por volatilidad y valor: fuentes con emisiones recie
 ## 12. Pendientes explícitos de Fase 0
 
 Antes de diseñar una implementación física quedan por decidir o validar:
-- Umbrales y evidencia mínima para declarar un ámbito `reviewed` o `high_coverage`.
-- Cómo expresar el alcance conocido y las lagunas cuando no existe inventario externo fiable.
-- Mapeo definitivo de los siete niveles de cobertura a las entidades del modelo.
-- Criterios y frecuencia de auditoría por clase/fuente.
+- Priorizar las siguientes tareas de Fase 0 y, cuando proceda, contrastar estos criterios con ámbitos numismáticos reales. Los criterios de cobertura, el registro documental y la correspondencia conceptual se han concretado en la sección 14.
 - Plantilla operativa de evaluación de licencia y derechos por contenido.
 - Política de priorización y capacidad de revisión humana.
 - Verificación de costes/cuotas de cualquier servicio concreto cuando se evalúe infraestructura.
@@ -197,3 +201,75 @@ Estos pendientes no invalidan la estrategia aprobada ni autorizan a saltar a imp
 ## 13. Resolución
 
 El usuario aprobó P1–P9 íntegramente el 2026-11-27, sin modificaciones ni observaciones. Se consolidan como estrategia operativa conceptual del catálogo mundial progresivo. D-008, D-021 y D-023 permanecen vigentes; D-001–D-023 no se alteran. Fase 0 continúa abierta.
+
+
+## 14. Criterios operativos de cobertura y auditoría — aprobados el 2026-11-30 (P10–P14)
+
+### 14.1 Estados `reviewed` y `high_coverage`
+
+Los estados se asignan explícitamente a un ámbito y nivel de cobertura. No se heredan de un emisor a sus monedas, emisiones u otros ámbitos y no sustituyen el estado de verificación de las afirmaciones.
+
+**`reviewed`** requiere que se cumplan todos estos criterios:
+1. Alcance delimitado: nivel, entidades/ámbito, periodos y clases de elementos incluidos y excluidos.
+2. Inventario conocido: elementos identificados dentro del alcance, distinguiendo registros confirmados, candidatos y desconocidos.
+3. Fuentes pertinentes examinadas: fuentes consultadas, fecha y alcance efectivo de cada consulta documentados.
+4. Procedencia trazable: las afirmaciones relevantes cuentan con fuente y localizador identificables, según la evidencia disponible.
+5. Lagunas y límites documentados: ausencias, periodos sin documentación, cobertura desigual y limitaciones de las fuentes descritos expresamente.
+6. Conflictos tratados: discrepancias resueltas con justificación o conservadas explícitamente como disputadas; no se exige que toda discrepancia quede resuelta para revisar el ámbito.
+7. Auditoría registrada: fecha, responsable/actividad, alcance, resultado y cuestiones pendientes.
+
+`reviewed` acredita que el alcance conocido ha sido revisado con método documentado; no afirma que todos los datos estén verificados ni que se conozca todo el universo existente.
+
+**`high_coverage`** exige todos los criterios de `reviewed` y, además:
+1. Un inventario de referencia adecuado al alcance, respaldado por fuentes cuya autoridad, granularidad y periodo sean pertinentes. Si no existe un inventario externo completo, debe explicitarse cómo se construyó el marco de referencia y por qué es suficientemente sólido.
+2. Contraste con fuentes institucionales primarias cuando existan y sean pertinentes para los hechos evaluados; no se impone una segunda fuente para cada afirmación si una fuente primaria resulta adecuada para ese atributo.
+3. Correspondencia amplia y documentada entre los elementos del inventario de referencia y los registros del catálogo; los elementos no incorporados deben estar explicados.
+4. Ausencia de lagunas materiales sin explicación. La materialidad se juzga respecto del objetivo y alcance declarado, y debe justificarse en la auditoría; no se aplica un porcentaje universal.
+5. Identificación de periodos, clases de elementos o atributos cuya documentación siga siendo insuficiente.
+6. Revisión vigente respecto de los cambios conocidos en las fuentes y ausencia de incidencias críticas pendientes que invaliden la declaración.
+
+`high_coverage` significa cobertura amplia y respaldada respecto de un alcance conocido. No significa exhaustividad absoluta, ni cobertura mundial, ni que cada afirmación individual tenga el estado `verified`. Si no puede defenderse el marco de referencia, el ámbito no debe recibir `high_coverage`, aunque contenga muchos registros.
+
+### 14.2 Registro del alcance conocido y las lagunas
+
+La representación inicial será documental y asociada a la auditoría del ámbito; no se crean entidades nuevas ni un segundo catálogo. Cada evaluación debe describir:
+
+- **Alcance declarado:** nivel de cobertura, emisor/moneda/ámbito geográfico o institucional, periodo, clases de piezas y profundidad pretendida.
+- **Marco de referencia:** inventarios, fuentes o método usados para estimar qué elementos deberían considerarse; indicar si es completo, parcial o solo una aproximación.
+- **Inventario conocido:** elementos identificados y su correspondencia con el catálogo, distinguiendo confirmados, candidatos y pendientes.
+- **Lagunas:** elementos o periodos no documentados, atributos sin evidencia, fuentes ausentes y áreas no investigadas.
+- **Exclusiones y límites:** qué queda fuera y por qué; incertidumbres que impiden cuantificar el universo.
+- **Fecha y revisión:** fecha de corte, fuentes examinadas y condiciones que obligarían a reevaluar.
+
+No se presentará el número de registros identificados como porcentaje del universo existente. Cualquier tasa debe declarar numerador, denominador, ámbito, fecha y si el denominador es un inventario externo o solo el conjunto conocido. Cuando el universo no sea cuantificable, se describirán las lagunas cualitativamente.
+
+### 14.3 Correspondencia de los siete niveles con el modelo
+
+Los siete niveles siguen siendo una taxonomía de planificación y medición, no siete entidades nuevas:
+
+| Nivel de cobertura | Correspondencia conceptual |
+|---|---|
+| Emisores | Entidad `issuer`. |
+| Monedas | Entidad `currency`. |
+| Familias y series | Agrupaciones conceptuales de diseños y emisiones (`catalog_design` / `catalog_issue`); no requieren entidad propia para medir cobertura. |
+| Diseños | Entidad `catalog_design`, cuya identidad visual base se rige por D-002 y D-003 y la combinación de caras descrita en el modelo. |
+| Emisiones | Entidad `catalog_issue`. |
+| Piezas | Unidad de catálogo descrita mediante diseño, emisión y denominación/atributos pertinentes; no se añade una entidad universal `piece`. |
+| Variantes | Diferencias documentadas en diseño o emisión según su naturaleza y las reglas de identidad existentes; no se añade una entidad universal `variant`. |
+
+Esta correspondencia no resuelve la granularidad pendiente de familias/series ni todos los casos de variantes. Cuando un caso real requiera mayor precisión, se revisará primero la representación conceptual existente; no se añadirá una entidad solo para facilitar métricas de cobertura. La falta de granularidad se documentará como limitación, sin forzar una equivalencia falsa.
+
+### 14.4 Plantilla y periodicidad de auditoría
+
+La ficha de auditoría de fuente descrita en 4.1 es la plantilla mínima común. Debe conservar la separación entre auditoría de fuente, verificación de afirmaciones y validación del registro consolidado.
+
+Frecuencia inicial orientativa:
+- Alta volatilidad: trimestral.
+- Volatilidad media: semestral.
+- Baja volatilidad: anual.
+
+La categoría se asigna según el comportamiento observado y el impacto de los cambios, no solo por el tipo nominal de fuente. Las frecuencias se revisarán si generan trabajo desproporcionado o no detectan cambios relevantes. Cambios de licencia, condiciones de uso o incidencias críticas requieren revisión extraordinaria sin esperar al ciclo ordinario.
+
+### 14.5 Límites
+
+Estos criterios son operativos y documentales. No definen SQL, tablas, campos físicos, automatizaciones, importadores ni herramientas de seguimiento. El registro documental no autoriza descargar o importar datasets o imágenes. D-008 y los límites de D-024 permanecen íntegramente vigentes. Fase 0 continúa abierta.
