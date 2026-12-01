@@ -480,3 +480,16 @@ Trabajar en este orden, cerrando un bloque antes de pasar al siguiente. Las esti
 - La aprobación de este plan no autoriza descargas/importaciones, implementación, cierre de Fase 0 ni inicio de V1.
 
 **Siguiente tarea:** F0-01. No iniciar los demás bloques en paralelo.
+
+
+## Alcance del catálogo semilla aprobado — 2026-12-01 (D-027)
+
+- [x] Aprobar seis contextos iniciales: España (peseta y euro), Andorra (euro), Cuba (CUP/CUC), Ecuador (sucre/USD), África occidental (XOF) y África central (XAF).
+- [x] Confirmar que el alcance es ampliable y mantiene la ambición de catálogo mundial progresivo; no implica exhaustividad ni límite futuro.
+- [ ] Auditar muestras de Open Coin Data y Banknote Dimensions: exactitud, granularidad, procedencia por atributo y correspondencia con los seis contextos.
+- [ ] Completar auditoría de NumisLib: licencia efectiva de los datos, trazabilidad y muestra de registros.
+- [ ] Clasificar por separado derechos de datos, textos, fotografías y diseños monetarios; identificar qué puede reutilizarse y qué solo puede citarse/enlazarse.
+- [ ] Registrar inventario conocido, lagunas, exclusiones y fecha de corte del alcance semilla, conforme a D-025.
+- [ ] Presentar conclusión de F0-01 y bloqueos críticos antes de pasar a F0-02.
+
+**Límites:** no descargar ni importar datasets/imágenes, no contactar con proveedores, no iniciar automatizaciones ni implementación. D-008 permanece vigente. La aprobación del alcance no aprueba fuentes ni registros concretos.
