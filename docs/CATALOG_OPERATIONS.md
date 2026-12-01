@@ -193,7 +193,7 @@ No son garantías de actualización ni automatizaciones. Se adelanta la revisió
 Antes de diseñar una implementación física quedan por decidir o validar:
 - Priorizar las siguientes tareas de Fase 0 y, cuando proceda, contrastar estos criterios con ámbitos numismáticos reales. Los criterios de cobertura, el registro documental y la correspondencia conceptual se han concretado en la sección 14.
 - Plantilla operativa de evaluación de licencia y derechos por contenido.
-- Política de priorización y capacidad de revisión humana.
+- La política de priorización, revisión humana y escalabilidad se concreta en la sección 15 (F0-04; D-030).
 - Verificación de costes/cuotas de cualquier servicio concreto cuando se evalúe infraestructura.
 
 Estos pendientes no invalidan la estrategia aprobada ni autorizan a saltar a implementación.
@@ -273,3 +273,94 @@ La categoría se asigna según el comportamiento observado y el impacto de los c
 ### 14.5 Límites
 
 Estos criterios son operativos y documentales. No definen SQL, tablas, campos físicos, automatizaciones, importadores ni herramientas de seguimiento. El registro documental no autoriza descargar o importar datasets o imágenes. D-008 y los límites de D-024 permanecen íntegramente vigentes. Fase 0 continúa abierta.
+
+
+## 15. Mantenimiento del catálogo y revisión humana — aprobados el 2026-12-01 (P30–P37)
+
+### 15.1 Responsabilidad y autoridad de aceptación
+
+La responsabilidad editorial del catálogo maestro corresponde a un administrador-curador autorizado. La automatización puede detectar, comparar, normalizar y preparar propuestas, pero no tiene autoridad para alterar por sí sola el contenido consolidado.
+
+La aceptación humana es obligatoria para altas, modificaciones, fusiones, retiradas y eliminaciones lógicas. La decisión debe quedar asociada a una persona responsable o actividad administrativa identificable, fecha y justificación. Esta regla se refiere a la curación del catálogo maestro; no habilita contribuciones comunitarias ni modifica la exclusión de contribuciones de usuarios en V1 establecida por D-029.
+
+### 15.2 Detección de cambios
+
+Los cambios pueden detectarse mediante:
+1. Revisiones periódicas de las fuentes y comprobaciones de disponibilidad.
+2. Comparación de versiones, fechas de modificación, identificadores y contenido, cuando la fuente lo permita.
+3. Incidencias extraordinarias: cambios de licencia o condiciones, correcciones oficiales, retirada de publicaciones, cambios estructurales o de API y conflictos relevantes.
+
+La detección genera una propuesta de revisión, no una modificación directa. Si una fuente no ofrece versiones ni mecanismos fiables de comparación, se registra esa limitación y se recurre a consulta manual. No se presupone que todas las fuentes permitan seguimiento automatizado.
+
+### 15.3 Periodicidad y priorización
+
+Se mantienen las periodicidades orientativas aprobadas en D-025:
+- Alta volatilidad: trimestral.
+- Volatilidad media: semestral.
+- Baja volatilidad: anual.
+- Incidencias críticas: revisión extraordinaria sin esperar al ciclo ordinario.
+
+La frecuencia se asigna según el comportamiento observado y el impacto potencial del cambio, no solo por la clase nominal de fuente. No se revisará cada registro de forma indiscriminada: se priorizarán cambios detectados, fuentes relevantes, atributos sensibles, lagunas importantes y registros afectados. Las frecuencias podrán ajustarse si generan trabajo desproporcionado o no detectan cambios relevantes.
+
+### 15.4 Flujo de revisión y aceptación
+
+Cada propuesta seguirá, según corresponda, este flujo:
+1. Detectar y registrar el cambio, con fuente, fecha, versión/estado observado y localizador.
+2. Comparar el dato anterior con el nuevo y conservar ambas representaciones.
+3. Identificar afirmaciones, registros y relaciones potencialmente afectados.
+4. Comprobar evidencia, procedencia, alcance temporal/jurisdiccional, derechos y reglas de validación.
+5. Proponer una acción: aceptar, rechazar, aplazar o mantener como disputada.
+6. Obtener la decisión del administrador-curador y registrar responsable, fecha y justificación.
+7. Aplicar el cambio aceptado preservando historial, identificadores y relaciones necesarias.
+
+Las propuestas rechazadas o aplazadas no se eliminan silenciosamente: se conserva su motivo y estado para evitar repetir investigaciones y permitir su reevaluación si aparece nueva evidencia. La aceptación de una fuente no supone aceptar automáticamente sus afirmaciones ni todos sus contenidos.
+
+### 15.5 Resolución de conflictos entre fuentes
+
+No se establece una jerarquía universal ni se decide por mayoría de fuentes o puntuaciones automáticas de confianza. La evidencia se pondera según el atributo, el hecho, la jurisdicción, el periodo y la granularidad que se está comprobando.
+
+Una fuente institucional puede ser determinante para un hecho jurídico y no ser la mejor evidencia para dimensiones físicas; un catálogo técnico puede respaldar dimensiones sin acreditar curso legal o competencia emisora. Se conservan las evidencias incompatibles y, si no hay resolución defendible, se mantiene el estado `disputed`. Toda resolución debe documentar la evidencia considerada, el razonamiento, la persona/actividad responsable y la fecha. Deben distinguirse errores, datos antiguos, diferencias de alcance y datos incompletos.
+
+### 15.6 Obsolescencia, correcciones y retirada
+
+Se distinguen expresamente:
+- **Corregido:** el valor o afirmación anterior era erróneo; se registra la corrección y su evidencia.
+- **Sustituido:** existe un registro sucesor; se conserva el vínculo entre ambos.
+- **Histórico:** el registro sigue siendo válido para un periodo pasado, aunque ya no esté vigente.
+- **Retirado:** deja de presentarse como activo por una razón documentada, pero se conserva su historial y procedencia.
+
+La desaparición de una fuente no invalida automáticamente los hechos históricos que documentó. No se borran físicamente registros consolidados por simples cambios de fuentes. Las fusiones, alias o sustituciones deben preservar identificadores y referencias desde datos dependientes; cualquier caso ambiguo requiere revisión humana. La retirada no debe convertir monedas o emisiones históricas válidas en datos incorrectos.
+
+### 15.7 Automatización e intervención humana
+
+| Operación | Automatización permitida | Control humano |
+|---|---|---|
+| Detectar cambios y disponibilidad | Sí, cuando la fuente lo permita | Revisar incidencias relevantes |
+| Comparar versiones y preparar diferencias | Sí | Validar interpretación |
+| Proponer duplicados o correspondencias | Sí | Obligatorio antes de fusionar |
+| Normalizar datos | Proponer | Validar excepciones y aceptar |
+| Detectar inconsistencias | Sí | Resolver o documentar |
+| Recopilar información sobre derechos | Ayuda documental | Evaluación y decisión obligatorias |
+| Aceptar cambios del catálogo | No | Obligatorio |
+| Retirar o eliminar lógicamente registros | No | Obligatorio |
+
+La automatización no debe eludir derechos, validación, trazabilidad ni revisión humana. En V1 el proceso puede ser manual; la ausencia de automatización no bloquea el mantenimiento inicial.
+
+### 15.8 Escalabilidad, capacidad y costes
+
+Se definen tres niveles evolutivos, no compromisos de implementación:
+- **Inicial (V1):** catálogo semilla, revisión manual selectiva y registro documental de decisiones.
+- **Intermedio:** detección automatizada de cambios y bandeja de propuestas pendientes de revisión.
+- **Avanzado:** procesamiento por lotes, comparación de fuentes y priorización asistida, siempre con aceptación humana.
+
+Estimaciones orientativas de esfuerzo humano para planificación: inicial, 1–3 horas mensuales; intermedio, 3–6 horas mensuales; avanzado, 4–10 horas mensuales. Son hipótesis no verificadas, dependientes del volumen, volatilidad, calidad de las fuentes y número de incidencias; no garantizan que un catálogo mundial pueda mantenerse dentro de esos rangos. El crecimiento puede exigir revisar la capacidad y priorización.
+
+La prioridad debe equilibrar relevancia numismática, volatilidad, calidad y disponibilidad de evidencia, impacto de los cambios y coste de investigación/revisión. Se mantiene el objetivo económico de 0 €: cualquier servicio, cuota o coste nuevo requiere evaluación y aprobación previa. El coste monetario cero no elimina el coste de tiempo.
+
+### 15.9 Límites
+
+P30–P37 definen política operativa y documental. No autorizan código, importadores, automatizaciones, descargas/importaciones, creación de infraestructura ni inicio de V1. No alteran el modelo de datos, D-008, D-024, D-025, D-026, D-028 ni D-029. La revisión humana del catálogo maestro no equivale a habilitar contribuciones de usuarios. Fase 0 continúa abierta y V1 bloqueada.
+
+## 16. Resolución de F0-04
+
+El usuario aprobó expresamente P30–P37 el 2026-12-01, sin modificaciones ni observaciones. Se consolidan como política de mantenimiento del catálogo y revisión humana, registrada en D-030. No se modifica `DATA_MODEL.md` ni se implementan mecanismos técnicos. Fase 0 permanece abierta.
