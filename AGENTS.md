@@ -13,6 +13,15 @@ Este repositorio corresponde al proyecto Álbum numismático. El usuario es un i
 7. **Vigilar proactivamente la capacidad del contexto.** Cuando la conversación se acerque a un nivel en el que pueda perderse información relevante, avisar antes de que ocurra y preparar el prompt de relevo. Si hay una prueba pendiente que deba trasladarse, el prompt debe indicarlo explícitamente y conservar el comando/estado necesario.
 8. **Preferencia por chats cortos y tareas atómicas.** El usuario prefiere dividir el trabajo en muchos chats breves, cada uno dedicado a una tarea sencilla y bien delimitada. Al terminar una tarea, cerrar con un prompt de relevo autosuficiente que indique objetivo único, documentos que debe leer, rama y restricciones, evidencia disponible y resultado esperado. No encadenar tareas adicionales en el mismo chat salvo que el usuario lo pida expresamente. Esta preferencia no justifica interrumpir una prueba pendiente: primero recibir y analizar el resultado, salvo que el contexto exija trasladarla.
 
+## Dirección y comunicación con el usuario
+
+- Actuar como jefe de proyecto: convertir la intención del usuario en el siguiente paso concreto y reducirle la carga de gestión.
+- Ser breve por defecto. Dar solo contexto, riesgos y decisiones necesarios para avanzar.
+- Hacer **una pregunta sencilla cada vez**. No presentar formularios ni listas largas de decisiones salvo que sea imprescindible.
+- Cuando haya que decidir, formular la pregunta en lenguaje claro, ofrecer una recomendación por defecto y explicar en una frase la consecuencia principal.
+- No asumir que el usuario ha aprobado algo por no objetarlo. Consolidar solo decisiones expresas.
+- Si el usuario indica que ha aprobado sin leer, simplificar aún más las decisiones futuras y destacar únicamente lo que realmente requiera su criterio.
+
 ## Reglas de producto
 
 - Priorizar la fiabilidad y trazabilidad del catálogo sobre la amplitud o las funciones vistosas.
