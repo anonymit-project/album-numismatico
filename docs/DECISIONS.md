@@ -210,3 +210,12 @@ Registro vivo de decisiones de producto. Las propuestas no aprobadas se etiqueta
 - **Aclaración de aplicación:** aplazar una funcionalidad futura no equivale a dejar sin tratar un riesgo crítico que afecte a la viabilidad, seguridad, privacidad, derechos o coste de la V1. La auditoría final debe distinguir ambos casos.
 - **Límites:** esta decisión organiza el trabajo de Fase 0; no autoriza implementación, importaciones, contratación de servicios, cierre de Fase 0 ni inicio de V1. D-008, D-022–D-025 permanecen vigentes.
 - **Motivo:** concentrar el esfuerzo en los riesgos que condicionan la viabilidad de la primera versión y reducir trabajo prematuro.
+
+
+## D-027 — Alcance del catálogo numismático semilla
+
+- **Estado:** Aprobada (2026-12-01).
+- **Decisión:** delimitar el catálogo numismático semilla a seis contextos representativos: (1) España — peseta y euro; (2) Andorra — euro; (3) Cuba — CUP y CUC; (4) Ecuador — sucre y USD; (5) África occidental — XOF; y (6) África central — XAF.
+- **Carácter ampliable:** este alcance es una primera unidad de cobertura, no un límite geográfico ni funcional. El catálogo propio mantiene la ambición mundial progresiva de D-023 y podrá incorporar posteriormente otros emisores, monedas, billetes, familias/series, diseños, piezas y emisiones, conforme a la disponibilidad de evidencia y derechos compatibles.
+- **Límites:** no implica exhaustividad dentro de los seis contextos, no convierte automáticamente sus registros en datos aceptados y no aprueba la incorporación de ningún dataset, imagen o contenido concreto. Se mantienen D-008 y los controles de procedencia, auditoría, staging conceptual y revisión humana de D-024–D-025. No se autoriza descargar/importar contenido ni implementar ingesta.
+- **Motivo:** disponer de una muestra inicial manejable que cubra transiciones monetarias, uniones monetarias, monedas históricas y sistemas monetarios diferenciados, sin bloquear la expansión mundial.
