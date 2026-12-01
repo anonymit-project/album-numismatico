@@ -2,11 +2,11 @@
 
 **Alcance semilla aprobado:** seis contextos: España (peseta y euro), Andorra (euro), Cuba (CUP/CUC), Ecuador (sucre/USD), África occidental (XOF) y África central (XAF). Es un punto de partida ampliable; se mantiene la ambición de catálogo mundial progresivo de D-023. No se promete exhaustividad ni siquiera dentro de estos contextos.
 
-**Pendiente para completar F0-01:** auditoría documental de muestras y procedencia por atributo de los candidatos de datos; clasificación de derechos por separado para datos, textos, fotografías y diseños monetarios; separar recursos reutilizables de fuentes que solo pueden utilizarse como referencia/enlace. No descargar ni importar datasets o imágenes. No iniciar automatizaciones.
+**F0-01 completado documentalmente:** alcance D-027 aprobado y candidatos auditados a nivel de licencia declarada, estructura y muestras. No existe dataset maestro apto para importar todo el catálogo. Open Coin Data y Banknote Dimensions quedan como complementos condicionados a validación individual; NumisLib no se acepta para reutilización de datos por trazabilidad/licencia insuficiente. Wikidata y fuentes institucionales quedan como apoyos, con D-008 plenamente vigente. No se descargó ni importó contenido, no se aprobaron imágenes ni se implementó automatización.
 
 **Candidatos y criterio:** Wikidata CC0 como fuente auxiliar para entidades/códigos/relaciones, no catálogo numismático único; fuentes institucionales primarias para contraste; Open Coin Data y Banknote Dimensions siguen siendo candidatos condicionados a auditoría de muestras/procedencia/derechos; NumisLib permanece pendiente de trazabilidad y alcance efectivo de licencia; Numista continúa excluida conforme a D-008. Ninguna licencia de repositorio se presume extensible a fotografías o diseños monetarios.
 
-**Siguiente tarea única:** terminar la auditoría documental de F0-01 y presentar únicamente los bloqueos o decisiones que requieran aprobación. F0-02 no comienza hasta cerrar F0-01.
+**Siguiente tarea única:** F0-02 — comparar hasta dos alternativas serias de backend, hosting y almacenamiento. No iniciar otros bloques en paralelo.
 
 ---
 
