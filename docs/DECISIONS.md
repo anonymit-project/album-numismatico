@@ -232,3 +232,16 @@ Registro vivo de decisiones de producto. Las propuestas no aprobadas se etiqueta
 - **Alta de cuentas:** no es necesaria durante F0-02. El usuario deberá registrarse en Supabase y Cloudflare cuando comience la preparación autorizada de V1/despliegue; antes de crear proyectos o introducir datos reales se facilitarán instrucciones paso a paso y se verificará la configuración de región, seguridad y facturación. No se autoriza contratar servicios ni habilitar planes de pago.
 - **Límites de aprobación:** decisión de arquitectura candidata, no autorización para crear cuentas/proyectos, implementar, desplegar, cargar datos, iniciar V1 ni cerrar Fase 0. La arquitectura podrá revisarse si cambian las cuotas, requisitos de privacidad o resultados de F0-03/F0-06.
 - **Motivo:** equilibrio entre adecuación al modelo de datos, coste inicial, privacidad, portabilidad y simplicidad operativa para 2–3 usuarios.
+
+
+## D-029 — Privacidad, seguridad y moderación para V1
+
+- **Estado:** Aprobada (2026-12-01; aceptación expresa de P22–P29).
+- **Decisión:** aprobar los requisitos de privacidad y seguridad: minimización de datos; privacidad por defecto; autenticación restringida a usuarios autorizados; RLS obligatoria y aislamiento de Storage; medidas mínimas de seguridad; fotografías privadas sin EXIF/GPS y sin envío/entrenamiento externo en V1; exportación y eliminación; backups cifrados independientes en dos ubicaciones y restauración probada; moderación mínima sin contribuciones sociales; y revisión de obligaciones RGPD/LOPDGDD antes del despliegue.
+- **Visibilidad:** perfil, colección, posesiones, cantidades, notas, adquisiciones, ubicación física y fotografías serán privados. El catálogo maestro será de lectura general para usuarios ordinarios. No habrá perfiles públicos, compartición ni búsqueda de colecciones en V1.
+- **Autenticación:** acceso solo por invitación/autorización, sin registro público. Enlace mágico por correo como opción inicial recomendada, sujeto a validación técnica.
+- **Conservación:** exportación JSON/CSV y descarga de fotografías; eliminación de cuenta y datos asociados. Retención máxima propuesta de 90 días para copias históricas, con explicación de la demora de purga y sin reintroducir datos borrados en restauraciones.
+- **Moderación:** sin contribuciones, comentarios, mensajería, fotos públicas ni intercambio en V1; capacidad administrativa de bloqueo y canal privado de incidencias. Las contribuciones futuras requerirán revisión humana y política específica.
+- **Límites:** requisitos documentales, no implementación ni certificación. RLS, Storage, restauración, eliminación y cumplimiento deberán probarse antes de producción. La compartición voluntaria prevista genéricamente en D-004 queda aplazada para V1 y exige decisión posterior. No se presume aplicabilidad automática de la excepción doméstica; verificar responsable, encargados, región y transferencias antes de desplegar.
+- **Dependencias:** D-028 permanece vigente; presupuesto objetivo 0 € y cualquier coste requiere aprobación previa. Fase 0 sigue abierta y V1 bloqueada.
+- **Motivo:** proteger inventarios y fotografías privadas con controles proporcionales al tamaño inicial, sin cerrar la evolución futura.
