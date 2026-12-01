@@ -84,7 +84,7 @@ Conservar la denominación original. Cuando se pueda normalizar con evidencia su
 Asociadas a `design_side` o, cuando corresponda, a emisión. Incluyen URL/almacenamiento, autor, fuente, licencia, atribución, restricciones de uso y fecha de verificación. No reutilizar imágenes sin permiso compatible. Eliminar EXIF/GPS de fotos de usuario. D-008 se mantiene íntegramente.
 
 ### Posesión (`user_collection_entry`)
-Usuario, diseño/emisión, cantidad, año concreto si aplica, conservación, adquisición, notas, ubicación física, foto propia y valor estimado opcional. Duplicados pueden derivarse de cantidad > 1, con posibilidad de marcar unidades disponibles para intercambio más adelante.
+Usuario, diseño/emisión, cantidad, año concreto si aplica, conservación, adquisición, notas, ubicación física, foto propia y valor estimado manual opcional. La conservación usa la escala orientativa de D-031, con «sin evaluar» como ausencia de clasificación; no acredita autenticidad ni certificación profesional. La valoración manual es privada, corresponde a la posesión concreta y no al catálogo maestro. Duplicados pueden derivarse de cantidad > 1, con posibilidad de marcar unidades disponibles para intercambio más adelante.
 
 ### Wishlist (`wishlist_entry`)
 Usuario, pieza, prioridad y nota.
@@ -121,6 +121,6 @@ La especificación inicial de valores controlados, precisión temporal, proceden
 - Representar variantes que el usuario quiera separar aunque sean visualmente casi iguales.
 - Traducir los vocabularios y reglas conceptuales de VALIDATION_RULES.md a constraints/tests únicamente tras aprobar el cierre de Fase 0 y autorizar esa implementación.
 - Ordenar denominaciones históricas no decimales o no normalizadas.
-- Escala de conservación y tratamiento de monedas sin cotización.
+- Diseño físico de la conservación/valoración y tratamiento de monedas sin cotización conforme a D-031, sin ampliar el modelo conceptual.
 - Modelo de almacenamiento/licencia de imágenes.
 - Revisar constraints tras contrastar fuentes y preparar casos de prueba.
