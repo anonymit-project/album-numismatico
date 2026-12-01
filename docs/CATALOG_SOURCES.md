@@ -418,3 +418,39 @@ No existe un dataset maestro que combine cobertura mundial moderna, monedas y bi
 5. No importar ni sincronizar datos en esta iteración. La eventual incorporación requerirá una decisión posterior y un mapeo explícito al modelo consolidado.
 
 **Límites de la evaluación:** no se ha realizado una auditoría exhaustiva de todos los registros, ficheros, contribuciones o licencias de terceros. La compatibilidad indicada es una evaluación preliminar de las licencias declaradas y no un dictamen jurídico. No se ha contactado con ningún proveedor o titular.
+
+
+## Alcance inicial del catálogo semilla — aprobado el 2026-12-01 (D-027)
+
+El catálogo numismático semilla cubre seis contextos representativos:
+
+1. España: peseta y euro.
+2. Andorra: euro.
+3. Cuba: CUP y CUC.
+4. Ecuador: sucre y USD.
+5. África occidental: XOF.
+6. África central: XAF.
+
+Este alcance es **ampliable** y no limita la ambición de catálogo mundial progresivo de D-023. Es una primera unidad de cobertura para organizar la curación y validar el modelo; no promete exhaustividad de países, periodos, denominaciones, variantes ni emisiones dentro de los contextos seleccionados.
+
+### Estado de aceptación de fuentes
+
+La inclusión de un contexto en el alcance no equivale a disponer de un dataset reutilizable. Las fuentes se evaluarán por separado para cada afirmación/atributo y según su finalidad:
+
+- Wikidata CC0: fuente auxiliar potencial para entidades, identificadores y relaciones; no autoridad numismática única.
+- Fuentes institucionales: referencia primaria para contrastar hechos y emisiones; el acceso público no implica licencia abierta de datos, textos o imágenes.
+- Open Coin Data y Banknote Dimensions: candidatos condicionados; antes de aceptar registros se requiere auditar muestras, granularidad, procedencia por atributo, exactitud y licencia aplicable.
+- NumisLib: pendiente de verificar el alcance real de la licencia sobre los datos y la trazabilidad de los registros.
+- Numista: excluida conforme a D-008.
+
+No se ha aprobado la reutilización de ninguna fotografía ni diseño monetario por el mero hecho de que un dataset o repositorio tenga licencia abierta. Los derechos de datos, textos, fotografías y diseños se mantienen separados. Los recursos sin autorización clara solo podrán conservarse como referencia/enlace, cuando proceda.
+
+### Trabajo pendiente de F0-01
+
+- Auditar muestras documentales de los candidatos sin descargar ni importar contenido.
+- Registrar procedencia por atributo y limitaciones de calidad.
+- Clasificar derechos y restricciones por tipo de material.
+- Documentar el inventario conocido, las lagunas, exclusiones y fecha de corte.
+- Distinguir fuentes aptas para reutilización, fuentes aptas solo para verificación/referencia y fuentes excluidas.
+
+La aprobación de D-027 delimita el alcance semilla, pero no aprueba la incorporación de datasets, registros, textos, fotografías o diseños concretos. D-008 prevalece.
