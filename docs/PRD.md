@@ -372,8 +372,7 @@ Comparación de duplicados/buscadas entre usuarios, intercambios, gamificación 
 
 1. Confirmar el **stack** y servicios gratuitos concretos (backend, hosting, función serverless para la foto, FX) tras la verificación de la Fase 0.
 2. **Estados desaparecidos en el mapa** (URSS, RDA...): ¿sección propia, marcador, o ambas?
-3. Reglas de **valoración** de monedas extintas o sin cotización (propuesta de la sección 8).
-4. **Escala de estados de conservación simple** (propón 4-5 niveles).
+3. Verificar en F0-06 la fuente FX y sus costes, cuotas, cobertura, licencia y condiciones; no hay proveedor aprobado.
 5. **Imágenes del catálogo:** qué se puede usar legalmente y qué se queda en solo-enlaces o solo-usuarios.
 6. **Moderación** de contribuciones: ¿quién aprueba? (¿solo yo?).
 7. **Nivel de detalle numismático** por país (casos concretos con ejemplo, empezando por España/pesetas y euros conmemorativos).
