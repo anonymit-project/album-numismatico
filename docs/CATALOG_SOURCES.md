@@ -454,3 +454,30 @@ No se ha aprobado la reutilización de ninguna fotografía ni diseño monetario 
 - Distinguir fuentes aptas para reutilización, fuentes aptas solo para verificación/referencia y fuentes excluidas.
 
 La aprobación de D-027 delimita el alcance semilla, pero no aprueba la incorporación de datasets, registros, textos, fotografías o diseños concretos. D-008 prevalece.
+
+
+## Auditoría documental de candidatos para el catálogo semilla — 2026-12-01
+
+Se revisaron las licencias declaradas y muestras representativas de los repositorios, sin clonar, descargar ni importar datasets o imágenes.
+
+### Resultados por candidato
+
+| Candidato | Evidencia revisada | Evaluación para el proyecto |
+|---|---|---|
+| Open Coin Data — Coinection | LICENSE declara CC BY 4.0. README describe un catálogo de monedas euro. Muestra: España, moneda conmemorativa de 2 € de 2024 (ID ES-2024-200-C), con país, valor, moneda, fecha, diseñador, descripción y tirada. | **Referencia auxiliar condicionada, no importación directa.** La licencia del repositorio es explícita, pero la muestra no aporta procedencia por atributo. Contrastar cada afirmación con DOUE/autoridad emisora antes de incorporarla. No reutilizar imágenes ni descripciones sin auditoría específica de sus derechos/procedencia. Cobertura limitada al euro; no cubre billetes, peseta, CUP/CUC, sucre ni XOF/XAF. |
+| Banknote Dimensions — Rising-Throne | LICENSE declara CC BY 4.0 para `data/` y `datapackage.json`. README y muestra CSV/JSON revisados. Incluye fuentes, URL, fecha, confianza y referencia para cada grupo de atributos. | **Candidato reutilizable para atributos físicos auxiliares, sujeto a revisión por atributo.** La muestra EUR/USD es pertinente para parte del semilla; no cubre peseta, CUP/CUC, sucre como moneda propia, XOF ni XAF. Los valores `assumption` (grosor/peso modelados) no son mediciones y no deben presentarse como hechos. Los valores `community` requieren contraste independiente; conservar confianza, URL y fecha. No es un catálogo de diseños/emisiones. |
+| NumisLib — World Currencies Database | README describe esquema y ficheros de base de datos/semillas; LICENSE contiene MIT, pero su texto se refiere a “Software” y documentación. La muestra/documentación no ofrece procedencia por registro/atributo ni una delimitación inequívoca de licencia de todos los datos. | **No aceptar para reutilización de datos.** Puede consultarse como referencia de modelado, pero no importar contenido mientras no se pueda acreditar licencia aplicable a los datos y trazabilidad suficiente. No contactar al proveedor conforme a D-008. |
+| Wikidata | Datos estructurados CC0; las referencias y calidad varían por afirmación. | **Fuente auxiliar aceptable** para entidades, identificadores y relaciones, seleccionando afirmaciones con referencias adecuadas y conservando procedencia. No usar como catálogo numismático único ni asumir que medios/imágenes enlazados son CC0. |
+| Fuentes institucionales | BCE/DOUE, AFA, Banco de España, Museo Numismático/BCE Ecuador, BCEAO/BEAC y fuentes oficiales nacionales. | **Fuentes de verificación primaria**, no autorización general de reutilización. Registrar hechos y enlaces; no copiar textos ni imágenes si no hay licencia explícita compatible. |
+
+### Decisión operativa resultante
+
+- No existe un dataset maestro aceptable para importar el catálogo semilla completo.
+- Open Coin Data puede orientar la búsqueda de monedas euro; la aceptación de cada dato requiere contraste y procedencia por afirmación.
+- Banknote Dimensions puede complementar especificaciones físicas puntuales, preservando atribución, fuente, fecha y confianza; excluir valores modelados si se pretende registrar medidas reales.
+- NumisLib no supera el umbral de licencia/trazabilidad para reutilización de sus datos.
+- Wikidata y las fuentes institucionales cumplen funciones auxiliares y de verificación, no sustituyen la curación numismática.
+- No se aprueba ninguna imagen de terceros. Los derechos de fotografía y de diseño monetario se evalúan separadamente y D-008 prevalece.
+- Para Cuba CUP/CUC, peseta histórica y monedas/billetes XOF/XAF persisten lagunas de catálogo estructurado abierto. Se documentan como cobertura pendiente; no se rellenarán con fuentes secundarias sin trazabilidad suficiente.
+
+**Conclusión F0-01:** el alcance semilla está delimitado y los candidatos principales han sido auditados documentalmente a nivel de licencia declarada, estructura y muestras. La salida viable es un catálogo curado con fuentes institucionales y Wikidata como apoyo, más complementos muy acotados de Open Coin Data y Banknote Dimensions tras validación individual. No se descargó ni importó contenido, no se aprobaron imágenes, no se contactó con proveedores y no se implementó automatización.
