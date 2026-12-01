@@ -245,3 +245,15 @@ Registro vivo de decisiones de producto. Las propuestas no aprobadas se etiqueta
 - **Límites:** requisitos documentales, no implementación ni certificación. RLS, Storage, restauración, eliminación y cumplimiento deberán probarse antes de producción. La compartición voluntaria prevista genéricamente en D-004 queda aplazada para V1 y exige decisión posterior. No se presume aplicabilidad automática de la excepción doméstica; verificar responsable, encargados, región y transferencias antes de desplegar.
 - **Dependencias:** D-028 permanece vigente; presupuesto objetivo 0 € y cualquier coste requiere aprobación previa. Fase 0 sigue abierta y V1 bloqueada.
 - **Motivo:** proteger inventarios y fotografías privadas con controles proporcionales al tamaño inicial, sin cerrar la evolución futura.
+
+
+## D-030 — Mantenimiento del catálogo y revisión humana
+
+- **Estado:** Aprobada (2026-12-01; aceptación expresa de P30–P37).
+- **Decisión:** establecer un administrador-curador como responsable de aceptar cambios del catálogo maestro; automatización únicamente para detectar, comparar, normalizar y preparar propuestas, nunca para modificar directamente registros consolidados. Exigir aprobación humana y trazabilidad para altas, modificaciones, fusiones y retiradas/eliminaciones lógicas.
+- **Operación:** mantener las periodicidades orientativas de D-025 (trimestral/semestral/anual según volatilidad) y revisiones extraordinarias ante incidencias críticas. Priorizar cambios detectados y fuentes/registros relevantes. Registrar propuestas aceptadas, rechazadas y aplazadas con evidencia, responsable, fecha y justificación.
+- **Conflictos:** no establecer jerarquía universal, mayoría de fuentes ni puntuación automática. Resolver según atributo, hecho, jurisdicción, periodo y alcance; conservar evidencias incompatibles y mantener `disputed` cuando no exista resolución defendible.
+- **Obsolescencia:** distinguir registros corregidos, sustituidos, históricos y retirados. Preservar identificadores, procedencia, historial y relaciones; no borrar físicamente registros consolidados por simples cambios de fuente.
+- **Escalabilidad:** comenzar en V1 con mantenimiento manual selectivo; automatización futura progresiva solo como apoyo a la revisión humana. Estimaciones orientativas de 1–3 h/mes para nivel inicial, 3–6 h/mes intermedio y 4–10 h/mes avanzado, expresamente no verificadas ni garantizadas.
+- **Límites:** D-030 es una política conceptual/documental. No autoriza automatizaciones, importaciones, código, infraestructura, contribuciones comunitarias en V1 ni gasto adicional. La política de curación del catálogo maestro no modifica D-029 ni la exclusión de contribuciones de usuarios en V1. No cambia el modelo de datos ni reabre D-008, D-024–D-029. Fase 0 sigue abierta y V1 bloqueada.
+- **Motivo:** mantener la integridad y trazabilidad de un catálogo mundial progresivo, evitando sobrescrituras automáticas, pérdida de historia y una carga operativa insostenible.
