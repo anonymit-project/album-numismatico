@@ -211,18 +211,33 @@ Idioma, tema (claro/oscuro/sistema), vista de mapa por defecto, exportar datos, 
 
 ---
 
-## 8. Valoración en euros (propuesta a validar conmigo)
+## 8. Conservación y valoración
 
-El total en euros = suma de **valor facial × cantidad × tipo de cambio**, con estas reglas por moneda:
+### Conservación
 
-1. **Moneda vigente con cotización** → conversión al tipo de cambio de la última actualización (fecha visible).
-2. **Moneda sustituida por otra con factor fijo oficial** (p. ej. peseta → euro) → "**equivalencia nominal**" con el factor fijo, marcada como *valor facial histórico, no implica que sea canjeable* (`VERIFICAR` la situación de canje cuando lo muestres).
-3. **Moneda extinta o sin cotización** (URSS, monedas retiradas sin equivalencia, etc.) → **valor manual** introducido por el usuario; **por defecto 0** (mi idea). Mi propuesta: mostrarlas con insignia "sin valoración" y **no mezclar** con el total principal.
+La colección utilizará una escala orientativa común de cinco niveles para monedas y billetes: 1 Excelente, 2 Muy bueno, 3 Bueno, 4 Circulado y 5 Muy desgastado. «Sin evaluar» significa que no existe clasificación. Los criterios observables se adaptan al tipo de pieza (relieve, leyendas, detalles y golpes en monedas; pliegues, esquinas, roturas, manchas, integridad y legibilidad en billetes). La escala no es una certificación profesional ni se convierte automáticamente a Sheldon/ANA, escala europea, UNC, VF, XF u otras. Conservación no acredita autenticidad.
 
-**KPI propuesto:** dos totales, "Valor facial vigente (€)" y "Valor facial histórico/manual (€)", más el total combinado.
+### Conceptos e indicadores de valor
 
-**FX:** buscar una fuente **gratuita, sin clave si es posible, con cobertura amplia de divisas** (las de los bancos centrales suelen cubrir pocas). Cachear la tasa (p. ej. con fecha) y refrescar **al abrir la app** con tolerancia a fallos (usar la última tasa conocida si falla). `VERIFICAR` cobertura de divisas poco comunes y licencias de uso.
+Mantener separados:
+1. **Valor facial:** denominación original de la pieza, sin presentarlo como precio o patrimonio.
+2. **Equivalencia nominal histórica:** conversión mediante factor oficial documentado; no implica que la pieza sea canjeable hoy.
+3. **Valoración manual:** estimación privada y opcional introducida por el usuario para una pieza de su colección.
+4. **Valor de mercado:** no se calculará automáticamente en V1.
 
+No sumar estas categorías en un total combinado. Mostrar indicadores independientes: valor facial vigente convertido, equivalencia nominal histórica, valoración manual y valor de mercado solo si existe un dato fiable.
+
+### Conversión a EUR
+
+- **Moneda vigente con cotización utilizable:** convertir valor facial × cantidad con la última tasa disponible y mostrar moneda/importe original, resultado, fecha y fuente de la tasa.
+- **Moneda sustituida:** calcular equivalencia nominal únicamente con un factor oficial documentado, exacto y con orientación explícita (unidades destino por unidad origen). La equivalencia no implica canje actual.
+- **Moneda retirada, extinta o sin cotización fiable:** conservar el valor facial histórico sin conversión arbitraria. La valoración manual es opcional; si no existe, mostrar «Sin valoración», nunca asignar cero por defecto.
+- **Fallo de actualización FX:** puede utilizarse la última tasa conocida, pero su fecha/antigüedad debe quedar visible y no presentarse como actual.
+- No usar tipos informales ni tasas históricas arbitrarias.
+
+### Alcance y dependencias
+
+El valor de mercado automático queda fuera de V1: precios anunciados no equivalen a precios vendidos y no existe aún cobertura verificada, fuente/licencia ni mantenimiento adecuados. La valoración manual por ejemplar sí podrá ser privada. No se amplía el modelo conceptual: se reutilizan user_collection_entry, los racionales exactos de valor facial y currency_transition. El histórico completo de cotizaciones se aplaza; V1 contempla conservar última tasa y fecha mediante caché, sujeto a F0-06 y diseño posterior. No hay proveedor FX aprobado ni autorización para contratar o implementar.
 ---
 
 ## 9. Identificación por foto
