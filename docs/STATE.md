@@ -1,8 +1,27 @@
+
+## Plan vigente — Fase 0 (2026-12-01; D-026)
+
+P15–P21 aprobadas. Orden de trabajo:
+1. F0-01 Catálogo semilla, alcance, fuentes y derechos.
+2. F0-02 Backend, hosting y almacenamiento.
+3. F0-03 Privacidad, seguridad y moderación.
+4. F0-04 Mantenimiento y revisión humana.
+5. F0-05 Conservación y valoración.
+6. F0-06 Costes, cuotas y proveedores externos.
+7. F0-07 Revisión UX y alcance V1.
+8. F0-08 Auditoría final y propuesta de cierre.
+
+CELLAR y BEAC/BCEAO siguen aparcados. V1 no requiere catálogo mundial completo; identificación por foto y funciones sociales quedan fuera de V1. La comparación de infraestructura se limitará a dos alternativas. Se podrán aplazar tareas no esenciales con justificación, pero Fase 0 no se cerrará con riesgos críticos pendientes.
+
+**Siguiente tarea única:** F0-01 — definir el alcance del catálogo semilla y auditar documentalmente los candidatos de datos/derechos. No descargar ni importar datasets o imágenes.
+
+**Forma de trabajo acordada:** respuestas breves, una pregunta sencilla cada vez y recomendación por defecto. El asistente gestiona la planificación y solo eleva al usuario las decisiones que realmente requieren su criterio.
+
 # Estado del proyecto
 
 **Fase:** 0 — descubrimiento, sin código de producto.
 **Criterio de reutilización:** solo fuentes con derechos de uso claros y compatibles; no se solicitarán permisos particulares.
-**Actualizado:** 2026-11-30
+**Actualizado:** 2026-12-01
 **Rama de trabajo:** `research/source-automation-2026-11`
 **Rama base:** `research/catalog-coverage-2026-11`
 **Pull request #1:** [abierto y en borrador](https://github.com/anonymit-project/album-numismatico/pull/1), sin fusionar ni modificar.
@@ -27,7 +46,7 @@
 - Rama activa de esta iteración: `research/source-automation-2026-11`. No modificar ni fusionar `main` sin autorización expresa.
 
 ### Siguiente tarea
-D-024 y su concreción operativa P10–P14 están documentadas. El siguiente trabajo será priorizar los restantes bloques de Fase 0, sin reabrir estas decisiones ni iniciar implementación. No implementar ingesta ni iniciar el MVP.
+D-024 y su concreción operativa P10–P14 están documentadas. La planificación de los bloques restantes quedó aprobada en D-026; el siguiente trabajo es F0-01, según el plan vigente al inicio de este documento. No implementar ingesta ni iniciar el MVP.
 
 ## Objetivo de la iteración
 
