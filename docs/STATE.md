@@ -1,3 +1,17 @@
+## Estado vigente — F0-03 aprobado documentalmente (2026-12-01; D-029)
+
+**Resultado:** P22–P29 aprobadas. Requisitos registrados en D-029 y PRD alineado.
+
+**Requisitos esenciales V1:** datos mínimos; privacidad por defecto; acceso solo a usuarios autorizados; RLS en todas las tablas privadas; Storage privado y aislado; fotografías sin EXIF/GPS y sin uso externo/entrenamiento; exportación y eliminación; backups cifrados externos en dos ubicaciones y restauración probada; procedimiento de incidentes; revisión RGPD/LOPDGDD y de proveedores antes del despliegue.
+
+**Fuera de V1:** compartición, perfiles públicos, contribuciones, comentarios, mensajería, intercambio e identificación por foto. La compartición general de D-004 queda aplazada y requiere decisión posterior.
+
+**Límites:** F0-03 queda cerrado solo documentalmente. No se ha implementado ni probado seguridad, RLS, Storage, autenticación, exportación, eliminación o recuperación. No se han creado cuentas/proyectos ni introducido datos reales. Fase 0 sigue abierta y V1 bloqueada.
+
+**Siguiente tarea única:** F0-04 — definir mantenimiento del catálogo y revisión humana.
+
+---
+
 ## Estado vigente — F0-02 aprobado documentalmente (2026-12-01; D-028)
 
 **Resultado:** recomendación aprobada: Supabase (PostgreSQL, Auth y Storage) + Cloudflare Pages para hosting estático de la PWA, dentro de los planes gratuitos. Firebase Spark no se selecciona como alternativa principal.
