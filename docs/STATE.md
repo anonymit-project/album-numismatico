@@ -1,3 +1,17 @@
+## Estado vigente — F0-05 aprobado documentalmente (2026-12-01; D-031)
+
+**Resultado:** P38–P48 aprobadas. Se ha definido una escala orientativa de conservación, la separación entre valor facial, equivalencia nominal histórica, valoración manual y valor de mercado, y los límites de conversión a EUR. El PRD y las reglas conceptuales quedan alineados.
+
+**Criterios esenciales:** escala común de cinco grados (1 Excelente a 5 Muy desgastado) más «Sin evaluar»; criterios observables adaptados a monedas/billetes; no equivalencia automática con escalas profesionales ni inferencia de autenticidad. Conversión FX solo con tasa identificable, fecha y fuente. Factores históricos oficiales, exactos y orientados. Sin cotización/factor fiable se conserva el facial histórico y se muestra «Sin valoración» si no hay estimación manual; nunca cero automático. Indicadores separados, sin total combinado. Valor de mercado automático fuera de V1.
+
+**Modelo:** no se amplía DATA_MODEL.md; valoración manual privada ligada a posesión. El histórico completo de cotizaciones se aplaza; V1 contempla última tasa y fecha mediante caché, pendiente de diseño y F0-06.
+
+**Límites:** F0-05 cerrado solo documentalmente. No hay proveedor FX aprobado, tasas verificadas para el catálogo, implementación, cambios de esquema físico, contratación ni inicio de V1. Fase 0 sigue abierta y V1 bloqueada.
+
+**Siguiente tarea única:** F0-06 — verificar costes, cuotas gratuitas, límites, licencias y condiciones actuales de proveedores externos, incluida la fuente FX.
+
+---
+
 ## Estado vigente — F0-03 aprobado documentalmente (2026-12-01; D-029)
 
 **Resultado:** P22–P29 aprobadas. Requisitos registrados en D-029 y PRD alineado.
