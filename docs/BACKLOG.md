@@ -25,12 +25,13 @@ Prioridad orientativa. No implica autorización para saltarse el cierre de Fase 
 - [x] Confirmar que las páginas institucionales de BEAC/BCEAO/Cuba no aportan licencia abierta general para sus imágenes; mantener placeholders. La brochure oficial BEAC incluye prohibición expresa de reproducción.
 - [x] Validar conceptualmente el modelo con Andorra, Cuba CUP/CUC, Ecuador, euro, XOF/XAF, peseta y estados históricos (resultado en MODEL_VALIDATION.md y VALIDATION_RULES.md).
 - [ ] Definir tratamiento cartográfico de microestados, territorios y estados desaparecidos.
-- [ ] Resolver valoración de monedas sin cotización y equivalencias históricas.
-- [ ] Proponer escala sencilla de conservación.
+- [x] Definir tratamiento de monedas sin cotización y equivalencias históricas (F0-05; D-031).
+- [x] Aprobar escala orientativa de conservación y criterios diferenciados para monedas/billetes (F0-05; D-031).
 - [x] Definir moderación para V1: sin contribuciones ni imágenes públicas; revisión humana y política específica aplazadas hasta que se autoricen contribuciones.
 - [ ] Validar mockups con el usuario y su amigo (DIFERIDO; no bloquea otras tareas de Fase 0. Recoger feedback cuando esté disponible y revisar entonces también la prueba propia en Android/escritorio).
 - [ ] Verificar cuotas gratuitas y condiciones actuales de backend, hosting, almacenamiento y servicios de identificación.
-- [ ] Validar proveedor FX. El BCE ofrece SDMX y tipos de referencia diarios para una selección de divisas; no cubre necesariamente todas las monedas históricas o exóticas y sus tipos son informativos.
+- [ ] Evaluar y validar fuente FX: cobertura real, licencia/condiciones, frecuencia, tasas disponibles, antigüedad, cuotas y alternativa manual (F0-06).
+- [ ] F0-06: verificar costes, cuotas gratuitas, límites, licencias y condiciones actuales de backend, hosting, almacenamiento y proveedores externos (incluida FX).
 - [ ] Obtener aprobación expresa para cerrar Fase 0.
 
 ## Fase 1 — MVP (bloqueada hasta aprobar Fase 0)
