@@ -455,3 +455,34 @@ Toda ampliación de vocabulario cerrado debe registrar: término, definición, c
 ### Resolución
 
 El usuario aprobó expresamente V-01–V-09 en conjunto el 2026-11-27. Se consolidan como reglas conceptuales aprobadas. La aprobación no autoriza implementación SQL/código ni cierra Fase 0. D-001–D-020 permanecen intactas.
+
+## 11. Conservación y valoración — D-031 (2026-12-01)
+
+### 11.1 Conservación
+
+La escala orientativa común es cerrada en cinco niveles: 1 Excelente, 2 Muy bueno, 3 Bueno, 4 Circulado y 5 Muy desgastado. «Sin evaluar» es ausencia de evaluación y no un sexto grado.
+
+- La clasificación debe basarse en criterios observables adaptados al objeto: desgaste del relieve, leyendas, detalles y golpes en monedas; pliegues, esquinas, roturas, manchas, integridad y legibilidad en billetes.
+- No inferir un grado profesional ni convertir automáticamente a Sheldon/ANA, escala europea, UNC, VF, XF u otros sistemas.
+- La conservación no prueba ni sustituye la autenticidad.
+- La ausencia de evaluación no equivale a conservación desconocida por defecto en un grado concreto ni debe convertirse en un nivel numérico.
+
+### 11.2 Valor facial y equivalencia
+
+- Conservar siempre la denominación original y, cuando proceda, el racional exacto definido en el modelo.
+- La conversión de una moneda vigente requiere una tasa identificable, fecha y fuente; cualquier tasa almacenada debe conservar su fecha de observación.
+- Una tasa obsoleta puede mostrarse como última tasa conocida solo si se indica claramente su antigüedad.
+- La equivalencia histórica entre monedas requiere factor oficial documentado, exacto, con unidades de origen/destino y orientación explícitas, evidencia y procedencia. No inferir factor fijo de una mera relación de sustitución.
+- La equivalencia nominal no acredita canjeabilidad ni valor de mercado.
+- Si no existe cotización fiable o factor oficial aplicable, conservar el facial histórico sin conversión arbitraria. «Sin valoración» es ausencia de valoración, no cero.
+
+### 11.3 Valoración manual y valor de mercado
+
+- La valoración manual opcional pertenece a la posesión (user_collection_entry), no al catálogo maestro; debe identificarse como estimación introducida por el usuario.
+- El valor de mercado es distinto del facial, de la equivalencia nominal y de la valoración manual. Los precios anunciados no acreditan precios de transacción.
+- No sumar conceptos heterogéneos en un total patrimonial combinado.
+- No se aprueba valoración de mercado automática ni proveedor FX en esta fase. Las fuentes, licencias, cobertura, cuotas y condiciones deben evaluarse en F0-06.
+
+### 11.4 Límites
+
+Estas reglas son conceptuales. No definen columnas, SQL, redondeo de presentación, API, caché física ni automatización. No amplían el modelo de datos ni autorizan contratación, ingesta, implementación o inicio de V1.
