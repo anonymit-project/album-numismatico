@@ -284,14 +284,16 @@ Emisor/país, continente, moneda, tipo (moneda/billete), año/década, conmemora
 
 ## 12. Cuentas, privacidad y RGPD
 
-- Registro con **correo (enlace mágico) y/o Google** (propón la opción más simple con la herramienta elegida). Aunque la autenticación esté activa, mi colección es **privada por defecto**.
-- **Seguridad:** reglas de acceso por fila (RLS) para que cada usuario solo vea/edite lo suyo; el catálogo es de lectura general; contribuciones moderadas.
-- **RGPD (en español, explicado para no expertos):** guardar solo lo mínimo (correo, colección, ajustes, fotos aportadas), política de privacidad clara, **exportación y borrado de cuenta**, consentimiento explícito para el uso de fotos con servicios externos y para usarlas en mejorar el sistema.
-- Aviso legal mínimo y atribución de fuentes/imágenes con sus licencias.
-- Cada imagen de usuario: no almacenar metadatos personales innecesarios (limpiar EXIF/GPS al subir).
-
----
-
+Requisitos aprobados mediante D-029:
+- Acceso solo para usuarios autorizados, sin registro público; enlace mágico por correo como opción inicial.
+- Perfil, colección, posesiones, notas, adquisiciones, ubicación física y fotografías privadas por defecto. Catálogo maestro de lectura general.
+- RLS obligatoria en todas las tablas privadas y aislamiento equivalente en Storage; bucket de fotografías privado. La clave privilegiada nunca se expone al frontend.
+- Recoger solo identificador interno, correo, preferencias y datos necesarios para la colección; evitar datos personales innecesarios.
+- Eliminar EXIF/GPS. No enviar fotos a servicios externos ni usarlas para identificación/entrenamiento en V1.
+- Exportación JSON/CSV y descarga de fotografías; eliminación de cuenta y datos asociados.
+- Backups cifrados externos, dos ubicaciones y pruebas de restauración; retención histórica propuesta máxima de 90 días, con purga documentada.
+- Sin perfiles públicos, compartición, contribuciones, comentarios, mensajería ni intercambio en V1. La compartición genérica de D-004 queda aplazada y requerirá decisión posterior.
+- Revisar RGPD/LOPDGDD, responsable del tratamiento, proveedores, encargados, región y transferencias antes del despliegue. No se presume aplicabilidad automática de la excepción doméstica.
 ## 13. Arquitectura, repositorio y documentación
 
 ### Stack propuesto (a validar; justifica y verifica límites gratuitos)
