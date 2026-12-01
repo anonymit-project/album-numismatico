@@ -464,7 +464,7 @@ Trabajar en este orden, cerrando un bloque antes de pasar al siguiente. Las esti
 | F0-02 | Backend, hosting y almacenamiento | Comparar hasta dos alternativas; revisar límites, autenticación, backups y recuperación. | Crítica |
 | F0-03 | Privacidad, seguridad y moderación | Definir requisitos mínimos para colecciones privadas y el alcance V1. | Alta |
 | F0-04 | Mantenimiento y revisión humana | Definir cómo revisar, resolver conflictos y mantener el catálogo progresivo con esfuerzo asumible. | Alta |
-| F0-05 | Conservación y valoración | Definir escala sencilla de conservación y tratamiento de monedas sin cotización/equivalencias históricas. | Alta |
+| F0-05 | Conservación y valoración | Definir escala orientativa, conceptos de valor y reglas de conversión sin confundir facial, equivalencia y patrimonio. | Alta — completado documentalmente (D-031) |
 | F0-06 | Costes, cuotas y proveedores | Verificar costes y límites de servicios que se planteen para V1. | Crítica |
 | F0-07 | UX y alcance V1 | Revisar prototipo en Android/escritorio y congelar alcance funcional. | Media |
 | F0-08 | Auditoría y propuesta de cierre | Comprobar requisitos, riesgos, aplazamientos y preparar propuesta de cierre para aprobación expresa. | Crítica |
@@ -553,4 +553,18 @@ Trabajar en este orden, cerrando un bloque antes de pasar al siguiente. Las esti
 
 **Resultado:** F0-04 completado documentalmente tras aprobación expresa de P30–P37. La V1 puede comenzar con mantenimiento manual selectivo; no se ha implementado automatización, bandeja de revisión, importador ni infraestructura. No se ha descargado ni importado contenido. D-029 sigue excluyendo contribuciones de usuarios y funciones sociales en V1. No se ha modificado el modelo de datos. Fase 0 permanece abierta; V1 continúa bloqueada.
 
-**Siguiente bloque:** F0-05 — conservación y valoración. No iniciar otros bloques en paralelo ni implementar código de producto.
+**Siguiente bloque:** F0-06 — costes, cuotas y proveedores. F0-05 queda completado documentalmente mediante D-031; no iniciar otros bloques en paralelo ni implementar código de producto.
+
+
+## Cierre de F0-05 — 2026-12-01 (D-031)
+
+- [x] Aprobar escala orientativa de cinco niveles y «Sin evaluar», con criterios adaptados a monedas y billetes.
+- [x] Separar valor facial, equivalencia nominal histórica, valoración manual y valor de mercado.
+- [x] Definir conversión solo con tasas/factores trazables; mostrar antigüedad de tasas y evitar conversiones arbitrarias.
+- [x] Descartar cero automático para piezas sin valoración y total combinado de conceptos heterogéneos.
+- [x] Excluir valoración de mercado automática de V1 y aplazar el histórico completo de cotizaciones.
+- [x] Confirmar que no se amplía el modelo conceptual ni se aprueba proveedor FX.
+
+**Resultado:** F0-05 completado documentalmente tras aprobación expresa de P38–P48. D-031 registrada; PRD, modelo conceptual y reglas de validación alineados. No se ha implementado conversión, caché, valoración ni esquema físico. Fase 0 permanece abierta y V1 bloqueada.
+
+**Siguiente bloque:** F0-06 — verificar costes, cuotas, licencias y condiciones actuales de infraestructura y proveedores externos, incluida FX.
