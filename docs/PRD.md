@@ -294,6 +294,7 @@ Requisitos aprobados mediante D-029:
 - Backups cifrados externos, dos ubicaciones y pruebas de restauración; retención histórica propuesta máxima de 90 días, con purga documentada.
 - Sin perfiles públicos, compartición, contribuciones, comentarios, mensajería ni intercambio en V1. La compartición genérica de D-004 queda aplazada y requerirá decisión posterior.
 - Revisar RGPD/LOPDGDD, responsable del tratamiento, proveedores, encargados, región y transferencias antes del despliegue. No se presume aplicabilidad automática de la excepción doméstica.
+
 ## 13. Arquitectura, repositorio y documentación
 
 ### Stack propuesto (a validar; justifica y verifica límites gratuitos)
