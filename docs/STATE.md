@@ -1,3 +1,17 @@
+## Estado vigente — F0-02 aprobado documentalmente (2026-12-01; D-028)
+
+**Resultado:** recomendación aprobada: Supabase (PostgreSQL, Auth y Storage) + Cloudflare Pages para hosting estático de la PWA, dentro de los planes gratuitos. Firebase Spark no se selecciona como alternativa principal.
+
+**Condiciones obligatorias:** colecciones privadas mediante RLS; fotografías en almacenamiento privado; exportación periódica cifrada de PostgreSQL; copias independientes de fotografías en dos ubicaciones; y prueba de restauración. Los planes gratuitos no ofrecen backups gestionados suficientes ni garantías de disponibilidad. Los límites de almacenamiento/cuotas y la posible pausa por inactividad son riesgos aceptados provisionalmente, sujetos a F0-03 y F0-06.
+
+**Altas de usuario:** no registrarse todavía. Cuando se autorice preparar V1/despliegue, guiaré paso a paso el alta en Supabase y Cloudflare, la selección de región europea y la comprobación de que no se activa facturación ni un plan de pago. No se han creado cuentas ni proyectos.
+
+**Límites:** F0-02 queda cerrado documentalmente; no se ha contratado, configurado ni implementado nada. Fase 0 sigue abierta y V1 bloqueada.
+
+**Siguiente tarea única:** F0-03 — definir privacidad, seguridad y moderación para el alcance V1.
+
+---
+
 ## Estado vigente — F0-01 (2026-12-01; D-027)
 
 **Alcance semilla aprobado:** seis contextos: España (peseta y euro), Andorra (euro), Cuba (CUP/CUC), Ecuador (sucre/USD), África occidental (XOF) y África central (XAF). Es un punto de partida ampliable; se mantiene la ambición de catálogo mundial progresivo de D-023. No se promete exhaustividad ni siquiera dentro de estos contextos.
