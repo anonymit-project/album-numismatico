@@ -536,3 +536,20 @@ Trabajar en este orden, cerrando un bloque antes de pasar al siguiente. Las esti
 **Resultado:** F0-03 completado documentalmente tras aprobación expresa de P22–P29. No se ha implementado ni probado RLS, Storage, autenticación, exportación, eliminación o backups; no se han creado cuentas/proyectos ni introducido datos reales. La verificación técnica y jurídica previa al despliegue sigue siendo obligatoria. Fase 0 permanece abierta; V1 continúa bloqueada.
 
 **Siguiente bloque:** F0-04 — mantenimiento del catálogo y revisión humana. No iniciar automatizaciones, importaciones ni implementación.
+
+
+## Cierre documental de F0-04 — 2026-12-01 (D-030)
+
+- [x] Definir responsabilidad editorial y aceptación humana obligatoria de cambios del catálogo maestro.
+- [x] Definir detección periódica y extraordinaria de cambios, sin modificación automática del catálogo.
+- [x] Concretar periodicidades y priorización conforme a D-025.
+- [x] Definir flujo de propuesta, revisión, aceptación, rechazo y aplazamiento con trazabilidad.
+- [x] Concretar resolución de conflictos según atributo y alcance, sin jerarquía universal ni votación por mayoría.
+- [x] Distinguir registros corregidos, sustituidos, históricos y retirados, preservando historial e identificadores.
+- [x] Separar tareas automatizables de decisiones reservadas a revisión humana.
+- [x] Definir niveles evolutivos y estimaciones orientativas de esfuerzo, con sus límites e incertidumbre.
+- [x] Registrar D-030 y actualizar la estrategia operativa.
+
+**Resultado:** F0-04 completado documentalmente tras aprobación expresa de P30–P37. La V1 puede comenzar con mantenimiento manual selectivo; no se ha implementado automatización, bandeja de revisión, importador ni infraestructura. No se ha descargado ni importado contenido. D-029 sigue excluyendo contribuciones de usuarios y funciones sociales en V1. No se ha modificado el modelo de datos. Fase 0 permanece abierta; V1 continúa bloqueada.
+
+**Siguiente bloque:** F0-05 — conservación y valoración. No iniciar otros bloques en paralelo ni implementar código de producto.
