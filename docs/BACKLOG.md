@@ -519,3 +519,20 @@ Trabajar en este orden, cerrando un bloque antes de pasar al siguiente. Las esti
 **Resultado:** F0-02 completado documentalmente. No se han creado cuentas/proyectos, contratado servicios, habilitado facturación, implementado ni desplegado infraestructura. Firebase no se selecciona por el desajuste relacional y las restricciones del almacenamiento de archivos en el nivel gratuito. Véase D-028.
 
 **Siguiente bloque:** F0-03 — privacidad, seguridad y moderación. Fase 0 sigue abierta; V1 continúa bloqueada.
+
+
+## Cierre documental de F0-03 — 2026-12-01 (D-029)
+
+- [x] Definir datos personales mínimos y datos que deben evitarse.
+- [x] Establecer privacidad por defecto y visibilidad de perfil, catálogo, colección, piezas y fotografías.
+- [x] Definir autenticación restringida, RLS obligatoria y aislamiento de Storage.
+- [x] Identificar amenazas y medidas mínimas de seguridad V1.
+- [x] Definir exportación, eliminación y conservación; proponer retención máxima de 90 días para copias históricas.
+- [x] Delimitar moderación: sin contribuciones ni funciones sociales en V1; bloqueo administrativo e incidencias.
+- [x] Identificar obligaciones RGPD/LOPDGDD a verificar, sin emitir dictamen jurídico.
+- [x] Separar requisitos imprescindibles de mejoras aplazadas.
+- [x] Registrar D-029 y alinear PRD.
+
+**Resultado:** F0-03 completado documentalmente tras aprobación expresa de P22–P29. No se ha implementado ni probado RLS, Storage, autenticación, exportación, eliminación o backups; no se han creado cuentas/proyectos ni introducido datos reales. La verificación técnica y jurídica previa al despliegue sigue siendo obligatoria. Fase 0 permanece abierta; V1 continúa bloqueada.
+
+**Siguiente bloque:** F0-04 — mantenimiento del catálogo y revisión humana. No iniciar automatizaciones, importaciones ni implementación.
