@@ -493,3 +493,16 @@ Trabajar en este orden, cerrando un bloque antes de pasar al siguiente. Las esti
 - [ ] Presentar conclusión de F0-01 y bloqueos críticos antes de pasar a F0-02.
 
 **Límites:** no descargar ni importar datasets/imágenes, no contactar con proveedores, no iniciar automatizaciones ni implementación. D-008 permanece vigente. La aprobación del alcance no aprueba fuentes ni registros concretos.
+
+
+## Cierre documental de F0-01 — 2026-12-01
+
+- [x] Delimitar y aprobar el catálogo semilla (D-027).
+- [x] Auditar licencias declaradas, estructura y muestras de Open Coin Data, Banknote Dimensions y NumisLib.
+- [x] Clasificar Wikidata como fuente auxiliar CC0 y fuentes institucionales como verificación primaria, sin presumir derechos de reutilización.
+- [x] Separar derechos de datos, textos, fotografías y diseños monetarios; no aprobar imágenes de terceros.
+- [x] Documentar candidatos condicionados, fuentes no aceptadas y lagunas por contexto en `docs/CATALOG_SOURCES.md`.
+
+**Resultado:** F0-01 completado en su alcance documental. No existe un dataset maestro apto para importar el catálogo completo. Open Coin Data y Banknote Dimensions quedan como complementos condicionados a validación individual; NumisLib no se acepta para reutilización de datos por falta de trazabilidad/licencia inequívoca del contenido. Wikidata y fuentes institucionales se usarán como apoyo conforme a D-008 y D-024–D-025. No se ha descargado ni importado contenido, ni se ha iniciado automatización.
+
+**Siguiente bloque:** F0-02 — comparar hasta dos alternativas serias de backend, hosting y almacenamiento. No iniciar otros bloques en paralelo.
