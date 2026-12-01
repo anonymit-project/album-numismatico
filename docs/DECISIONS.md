@@ -194,3 +194,19 @@ Registro vivo de decisiones de producto. Las propuestas no aprobadas se etiqueta
 - **Decisión:** aprobar P10–P14 para concretar la operación de D-024: (P10) criterios verificables y acumulativos para `reviewed`; (P11) criterios adicionales para `high_coverage`, siempre respecto de un alcance conocido y un marco de referencia defendible, sin porcentajes universales ni promesa de exhaustividad; (P12) registro documental del alcance, inventario conocido, lagunas, exclusiones y fecha de corte, sin crear entidades nuevas; (P13) correspondencia de los siete niveles de cobertura con las entidades/agrupaciones conceptuales de `DATA_MODEL.md`, sin introducir entidades redundantes; y (P14) plantilla común de auditoría de fuentes y periodicidades iniciales orientativas trimestral/semestral/anual según volatilidad, con revisiones extraordinarias ante cambios relevantes.
 - **Límites:** D-025 desarrolla operativamente D-024, no reabre ni modifica sus nueve propuestas. La cobertura se mantiene independiente de `verification_status`; los estados no se heredan automáticamente. La taxonomía de siete niveles no implica siete entidades. Las periodicidades son orientativas y no autorizan automatización. No se define SQL, esquema físico, importadores ni código; no se autoriza descargar/importar datasets o imágenes. D-008 permanece íntegramente vigente. Fase 0 sigue abierta.
 - **Motivo:** hacer reproducibles las declaraciones de cobertura y las auditorías sin inventar denominadores, duplicar el modelo ni imponer una carga de mantenimiento desproporcionada.
+
+
+## D-026 — Priorización y criterios de cierre de Fase 0
+
+- **Estado:** Aprobada (2026-12-01; P15–P21).
+- **Decisión:**
+  1. Ejecutar los bloques de Fase 0 en este orden: catálogo semilla, fuentes y derechos; backend/hosting/almacenamiento; privacidad, seguridad y moderación; mantenimiento y revisión humana; conservación y valoración; costes/cuotas/proveedores; revisión UX y alcance V1; auditoría final y propuesta de cierre.
+  2. Mantener aparcadas las investigaciones operativas de CELLAR y BEAC/BCEAO, salvo petición expresa.
+  3. No exigir un catálogo mundial completo para V1; el catálogo será progresivo y su alcance inicial debe declararse.
+  4. Excluir de V1 la identificación por fotografía y las funciones sociales/intercambio. La moderación y privacidad se definirán solo en la medida necesaria para el alcance aprobado.
+  5. Comparar como máximo dos alternativas serias al evaluar infraestructura.
+  6. No cerrar Fase 0 mientras existan riesgos críticos sin resolver.
+  7. Se pueden aplazar tareas no imprescindibles, siempre que queden documentadas con motivo y efecto.
+- **Aclaración de aplicación:** aplazar una funcionalidad futura no equivale a dejar sin tratar un riesgo crítico que afecte a la viabilidad, seguridad, privacidad, derechos o coste de la V1. La auditoría final debe distinguir ambos casos.
+- **Límites:** esta decisión organiza el trabajo de Fase 0; no autoriza implementación, importaciones, contratación de servicios, cierre de Fase 0 ni inicio de V1. D-008, D-022–D-025 permanecen vigentes.
+- **Motivo:** concentrar el esfuerzo en los riesgos que condicionan la viabilidad de la primera versión y reducir trabajo prematuro.
