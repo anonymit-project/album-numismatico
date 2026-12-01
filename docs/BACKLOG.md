@@ -451,3 +451,32 @@ Esta reordenación no cierra Fase 0 ni autoriza el MVP.
 - [x] Aprobar plantilla de auditoría y periodicidad inicial orientativa (trimestral/semestral/anual según volatilidad), más revisiones extraordinarias ante cambios relevantes.
 
 **Resultado:** P10–P14 aprobadas sin observaciones ni modificaciones. D-025 desarrolla D-024; no reabre sus nueve propuestas. No se ha modificado el modelo de datos ni las reglas de validación. Fase 0 permanece abierta; no se ha descargado/importado contenido ni implementado automatización o MVP.
+
+
+## Plan de ejecución aprobado de Fase 0 — 2026-12-01 (D-026)
+
+Trabajar en este orden, cerrando un bloque antes de pasar al siguiente. Las estimaciones son orientativas, no compromisos:
+
+| Orden | Bloque | Objetivo | Prioridad |
+|---|---|---|---|
+| F0-01 | Catálogo semilla, fuentes y derechos | Delimitar alcance inicial; auditar muestras, procedencia y derechos de candidatos; separar datos reutilizables de referencias enlazables. Sin descargas ni importaciones. | Crítica |
+| F0-02 | Backend, hosting y almacenamiento | Comparar hasta dos alternativas; revisar límites, autenticación, backups y recuperación. | Crítica |
+| F0-03 | Privacidad, seguridad y moderación | Definir requisitos mínimos para colecciones privadas y el alcance V1. | Alta |
+| F0-04 | Mantenimiento y revisión humana | Definir cómo revisar, resolver conflictos y mantener el catálogo progresivo con esfuerzo asumible. | Alta |
+| F0-05 | Conservación y valoración | Definir escala sencilla de conservación y tratamiento de monedas sin cotización/equivalencias históricas. | Alta |
+| F0-06 | Costes, cuotas y proveedores | Verificar costes y límites de servicios que se planteen para V1. | Crítica |
+| F0-07 | UX y alcance V1 | Revisar prototipo en Android/escritorio y congelar alcance funcional. | Media |
+| F0-08 | Auditoría y propuesta de cierre | Comprobar requisitos, riesgos, aplazamientos y preparar propuesta de cierre para aprobación expresa. | Crítica |
+
+### Reglas de planificación aprobadas
+
+- CELLAR y BEAC/BCEAO permanecen aparcados salvo petición expresa.
+- No se exige catálogo mundial completo para V1; declarar el alcance real y sus lagunas.
+- Identificación por foto y funciones sociales/intercambio quedan fuera de V1.
+- La evaluación de infraestructura no comparará más de dos alternativas serias.
+- No cerrar Fase 0 con riesgos críticos sin resolver.
+- Las tareas no imprescindibles pueden aplazarse si se documentan el motivo y el efecto.
+- Aplazar funciones futuras no permite ignorar riesgos críticos de derechos, privacidad, seguridad, viabilidad o coste.
+- La aprobación de este plan no autoriza descargas/importaciones, implementación, cierre de Fase 0 ni inicio de V1.
+
+**Siguiente tarea:** F0-01. No iniciar los demás bloques en paralelo.
