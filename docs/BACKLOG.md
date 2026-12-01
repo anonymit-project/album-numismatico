@@ -15,7 +15,7 @@ Prioridad orientativa. No implica autorización para saltarse el cierre de Fase 
 - [x] Revisar ejemplos individuales de imágenes Commons y separar licencia de la fotografía de derechos/reglas del diseño monetario; no aprobar assets en esta iteración.
 - [x] Evaluar Nomisma, Syllogeum y CANOA; confirmar que su cobertura es principalmente de moneda antigua y no satisface el catálogo moderno.
 - [x] Identificar NumisLib como candidato auxiliar, pendiente de verificar licencia exacta y trazabilidad de la base.
-- [ ] Identificar dataset especializado de monedas y billetes modernos con licencia explícita compatible y mantenimiento suficiente.
+- [x] Evaluar datasets especializados modernos; no se encontró un dataset maestro mundial apto. Open Coin Data y Banknote Dimensions son complementos limitados y condicionados, documentados en CATALOG_SOURCES.md.
 - [x] Buscar fuentes primarias y estructuradas para Cuba CUP/CUC: se localizaron normas de emisión y retirada, pero no catálogo abierto ni API. Se mantiene el bloqueo de ingesta automatizada.
 - [x] Verificar las interfaces oficiales de EUR-Lex/CELLAR (SOAP/XML, REST, SPARQL, RSS/Atom y Formex) y localizar avisos reales de monedas euro.
 - [x] Ejecutar manualmente consulta SPARQL para C/2026/406 y recuperar los recursos WEMI en español y lituano; se obtuvieron seis bindings.
