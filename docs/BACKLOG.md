@@ -506,3 +506,16 @@ Trabajar en este orden, cerrando un bloque antes de pasar al siguiente. Las esti
 **Resultado:** F0-01 completado en su alcance documental. No existe un dataset maestro apto para importar el catálogo completo. Open Coin Data y Banknote Dimensions quedan como complementos condicionados a validación individual; NumisLib no se acepta para reutilización de datos por falta de trazabilidad/licencia inequívoca del contenido. Wikidata y fuentes institucionales se usarán como apoyo conforme a D-008 y D-024–D-025. No se ha descargado ni importado contenido, ni se ha iniciado automatización.
 
 **Siguiente bloque:** F0-02 — comparar hasta dos alternativas serias de backend, hosting y almacenamiento. No iniciar otros bloques en paralelo.
+
+
+## Cierre documental de F0-02 — 2026-12-01 (D-028)
+
+- [x] Comparar un máximo de dos alternativas serias: Supabase + Cloudflare Pages frente a Firebase.
+- [x] Evaluar autenticación, privacidad, modelo de datos, almacenamiento, backups, recuperación, cuotas gratuitas, costes y dependencia de proveedor.
+- [x] Aprobar Supabase + Cloudflare Pages como arquitectura candidata para V1, sujeta a revisión de riesgos en F0-03 y F0-06.
+- [x] Establecer como requisitos backups externos cifrados, copia separada de fotografías y prueba de restauración.
+- [x] Acordar que las altas de cuentas/proyectos se harán solo cuando comience la preparación autorizada de V1, con instrucciones paso a paso; no crear cuentas ahora.
+
+**Resultado:** F0-02 completado documentalmente. No se han creado cuentas/proyectos, contratado servicios, habilitado facturación, implementado ni desplegado infraestructura. Firebase no se selecciona por el desajuste relacional y las restricciones del almacenamiento de archivos en el nivel gratuito. Véase D-028.
+
+**Siguiente bloque:** F0-03 — privacidad, seguridad y moderación. Fase 0 sigue abierta; V1 continúa bloqueada.
