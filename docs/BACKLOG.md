@@ -27,7 +27,7 @@ Prioridad orientativa. No implica autorización para saltarse el cierre de Fase 
 - [ ] Definir tratamiento cartográfico de microestados, territorios y estados desaparecidos.
 - [ ] Resolver valoración de monedas sin cotización y equivalencias históricas.
 - [ ] Proponer escala sencilla de conservación.
-- [ ] Definir moderación de contribuciones e imágenes aportadas por usuarios.
+- [x] Definir moderación para V1: sin contribuciones ni imágenes públicas; revisión humana y política específica aplazadas hasta que se autoricen contribuciones.
 - [ ] Validar mockups con el usuario y su amigo (DIFERIDO; no bloquea otras tareas de Fase 0. Recoger feedback cuando esté disponible y revisar entonces también la prueba propia en Android/escritorio).
 - [ ] Verificar cuotas gratuitas y condiciones actuales de backend, hosting, almacenamiento y servicios de identificación.
 - [ ] Validar proveedor FX. El BCE ofrece SDMX y tipos de referencia diarios para una selección de divisas; no cubre necesariamente todas las monedas históricas o exóticas y sus tipos son informativos.
