@@ -708,3 +708,29 @@ Solicitar revisión del usuario sobre [VALIDATION_RULES.md](VALIDATION_RULES.md)
 **Estado de fase y rama:** Fase 0 permanece abierta. Trabajo limitado a `research/source-automation-2026-11`; no modificar ni fusionar `main`.
 
 **Siguiente tarea recomendada:** cerrar las cuestiones conceptuales pendientes de D-024 (criterios para `reviewed`/`high_coverage`, alcance conocido y correspondencia de niveles con el modelo) o seleccionar el siguiente bloque pendiente de Fase 0. No implementar ingesta todavía.
+
+
+## Cierre documental de F0-04 — mantenimiento y revisión humana (2026-12-01; D-030)
+
+**Objetivo:** definir el mantenimiento del catálogo numismático y los mecanismos de revisión humana, sin implementación.
+
+### Hecho
+- Leídos los documentos obligatorios: `AGENTS.md`, `docs/STATE.md`, `docs/PRD.md`, `docs/DECISIONS.md`, `docs/BACKLOG.md`, `docs/DATA_MODEL.md`, `docs/CATALOG_OPERATIONS.md`, `docs/CATALOG_SOURCES.md` y `docs/VALIDATION_RULES.md`.
+- Analizadas y aprobadas expresamente P30–P37, sin modificaciones ni observaciones.
+- Consolidada D-030 en `docs/DECISIONS.md` y desarrollada la política en `docs/CATALOG_OPERATIONS.md` §§15–16.
+- Definida la responsabilidad del administrador-curador y la aceptación humana obligatoria de cambios del catálogo maestro.
+- Concretados detección de cambios, periodicidades trimestral/semestral/anual y revisiones extraordinarias, flujo de revisión, resolución de conflictos, obsolescencia y preservación histórica.
+- Separadas las tareas automatizables de las decisiones que requieren revisión humana.
+- Definidos tres niveles de madurez operativa y estimaciones de esfuerzo no garantizadas.
+- Actualizado `docs/BACKLOG.md` con el cierre de F0-04.
+
+### Resultado y límites
+- F0-04 queda completado documentalmente.
+- La V1 puede operar con mantenimiento manual selectivo; la automatización queda para una evolución posterior y siempre como apoyo.
+- Las estimaciones de 1–3 h/mes (inicial), 3–6 h/mes (intermedio) y 4–10 h/mes (avanzado) son hipótesis de planificación, no compromisos ni garantía de escalabilidad mundial.
+- La curación del catálogo maestro no habilita contribuciones de usuarios: D-029 sigue excluyéndolas de V1.
+- No se ha modificado `DATA_MODEL.md`; no se ha implementado código, automatización, importador ni infraestructura; no se han descargado ni importado datos.
+- D-008 y D-024–D-029 permanecen vigentes. Fase 0 sigue abierta y V1 bloqueada.
+
+### Pendiente / siguiente paso exacto
+Iniciar únicamente F0-05: definir escala de conservación y tratamiento de monedas sin cotización o equivalencia histórica, leyendo los documentos obligatorios indicados en el prompt de relevo. No iniciar F0-06 ni tareas posteriores en paralelo.
