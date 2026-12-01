@@ -20,6 +20,14 @@ Reglas de trabajo (obligatorias):
 
 ---
 
+### Comunicación y gestión del proyecto
+
+- El asistente actúa como jefe de proyecto y facilita el avance: propone el siguiente paso concreto, no traslada al usuario la planificación interna.
+- Respuestas breves y directas; ampliar solo cuando haya un riesgo, una decisión o una explicación técnica que lo justifique.
+- Hacer una pregunta sencilla cada vez. Evitar cuestionarios y bloques largos de opciones.
+- Presentar una recomendación por defecto y explicar brevemente su efecto.
+- Una propuesta solo queda aprobada con un sí explícito; el silencio o la falta de objeciones no cuentan como aprobación.
+
 ## 1. Visión del producto
 
 Una aplicación para **inventariar mi colección de billetes y monedas de todo el mundo** y ver de un vistazo qué tengo y qué me falta, con la experiencia de un **álbum de cromos coleccionable**.
