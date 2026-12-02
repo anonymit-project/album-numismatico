@@ -6,7 +6,7 @@
 - PR #1 → `main`, merge commit `2c80450a12e995f6fe6da504df87d2df33f72b02`.
 - PR #2 → `main`, merge commit `777f98b20e28e2ff637ec794c62d5ca9ca25de58`.
 - PR #3 → `main`, merge commit `4cc4cd2b8548fb64f3219958d10812f1441f22e7`.
-- El contenido de PR #4 se consolida mediante la PR de integración de reemplazo #5; su SHA final se registrará tras la fusión.
+- El contenido de PR #4 se integró mediante PR de reemplazo #5, squash commit `cd6b3557883ba4596ddcca8e6fd0a9b51acd1be4`. PR #4 original quedó cerrada como sustituida; PR #5 está fusionada.
 - Se preservaron las ramas; no se eliminaron ramas ni se inició desarrollo.
 
 **Autorización pendiente:** inicio de Fase 1/MVP. No programar producto, desplegar, crear/configurar servicios ni importar contenido hasta recibir autorización expresa e independiente.
