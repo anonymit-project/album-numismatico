@@ -583,3 +583,19 @@ Trabajar en este orden, cerrando un bloque antes de pasar al siguiente. Las esti
 **Resultado:** F0-06 completado documentalmente tras aprobación expresa de P49–P54. D-032 registrada; PRD, estado y backlog alineados. No se han creado cuentas, contratado servicios, configurado proveedores, implementado keep-alive ni modificado el modelo/esquema. Fase 0 permanece abierta y V1 bloqueada.
 
 **Siguiente bloque:** F0-07 — revisión UX y alcance funcional V1. Revisar el prototipo en Android/escritorio, detectar cambios necesarios y delimitar un alcance realista; las decisiones previas pueden revisarse si el feedback o la evolución del proyecto lo justifican.
+
+
+## Cierre documental de F0-07 — UX y alcance funcional V1 (2026-12-02; D-033)
+
+- [x] Inspeccionar el prototipo index.html y la documentación UX existente.
+- [x] Revisar flujos representados y carencias: inicio/resumen, selección de emisor/moneda/serie, álbum, ficha, posesión/cantidad, búsqueda/filtros y mapa esquemático; faltan autenticación, persistencia, búsqueda global real, gestión completa, privacidad, exportación, ajustes y operaciones de colección.
+- [x] Revisar reglas responsive del prototipo para móvil/escritorio; documentar que no se han realizado pruebas físicas en Android ni matriz real de navegadores.
+- [x] Aprobar alcance funcional V1 mediante P55–P63: colección privada, catálogo progresivo, álbum, búsqueda, gestión manual de posesiones, progreso acotado, conservación opcional, seguridad/exportación/backups, ajustes y mantenimiento humano.
+- [x] Mantener expresamente el globo mundi en V1 con funcionalidad inicial limitada; aplazar mapa plano y cartografía avanzada. Esta modificación del usuario prevalece sobre la propuesta original de retirar el mapa de navegación principal.
+- [x] Aplazar importación masiva, FX/valoración manual, fotos propias, wishlist/intercambio, escáner, contribuciones, funciones sociales, gamificación y offline.
+- [x] Registrar D-033 y alinear PRD y MOCKUPS.
+- [x] Revisar que F0-07 no requiere modificar DATA_MODEL.md, VALIDATION_RULES.md ni el esquema conceptual.
+
+**Resultado:** F0-07 completado documentalmente tras aprobación expresa del usuario. No se ha programado el MVP, ejecutado pruebas en dispositivos físicos, creado cuentas, contratado servicios, desplegado infraestructura ni modificado el modelo de datos. El prototipo sigue siendo una demo ficticia y no persistente; requiere correcciones antes de reutilizarlo. Fase 0 permanece abierta y V1 bloqueada.
+
+**Siguiente tarea única:** F0-08 — auditoría final de requisitos, decisiones, riesgos críticos, dependencias, derechos, privacidad, costes y tareas aplazadas; presentar propuesta razonada de cierre de Fase 0. No iniciar programación ni despliegue.
