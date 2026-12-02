@@ -1,60 +1,71 @@
 # Backlog
 
-Prioridad orientativa. No implica autorización para saltarse el cierre de Fase 0.
+Prioridad orientativa. Este bloque es la única planificación activa; las secciones posteriores se conservan como registro histórico y no prevalecen sobre D-033/D-034.
 
-## Fase 0 — Descubrimiento (actual)
+## Fase 0 — auditoría final
 
-**Criterio obligatorio:** solo incorporar datos e imágenes con derechos de reutilización claros y compatibles. No contactar con proveedores para pedir permisos o aclaraciones. Ante ambigüedad, excluir el material o conservar únicamente un enlace de referencia.
+- [x] F0-01 a F0-07 completados documentalmente.
+- [x] F0-08: auditoría final, coherencia, derechos, privacidad, seguridad, backups, costes, mantenimiento, globo y viabilidad.
+- [x] Aprobar P64–P72 y registrar D-034.
+- [ ] Obtener autorización expresa e independiente para declarar cerrada Fase 0.
+- [ ] Tras esa autorización, revisar e integrar la cadena documental de PR/ramas con aprobación separada; no fusionar por defecto ni tocar main antes de revisar dependencias y diferencias.
 
-- [x] Comparar Numista, Wikidata/Wikimedia Commons, fuentes oficiales y datasets abiertos a nivel documental.
-- [x] Verificar licencias generales de Wikidata, Commons, Natural Earth e ISO; documentar restricciones de imágenes oficiales euro/peseta.
-- [x] Verificar cuota/precio y condiciones de Numista; documentar riesgo contractual para una PWA privada multiusuario.
-- [x] Documentar límites operativos actuales de Wikimedia API y Wikidata SPARQL.
-- [x] Excluir Numista de la ingesta y de la aplicación: sus condiciones no garantizan el uso previsto y no se solicitarán excepciones.
-- [x] Realizar prueba documental de cobertura con ejemplos concretos de pesetas, euros regulares y conmemorativos, billetes españoles, Andorra, Cuba CUP/CUC, Ecuador sucre/USD y monedas XOF/XAF.
-- [x] Revisar ejemplos individuales de imágenes Commons y separar licencia de la fotografía de derechos/reglas del diseño monetario; no aprobar assets en esta iteración.
-- [x] Evaluar Nomisma, Syllogeum y CANOA; confirmar que su cobertura es principalmente de moneda antigua y no satisface el catálogo moderno.
-- [x] Identificar NumisLib como candidato auxiliar, pendiente de verificar licencia exacta y trazabilidad de la base.
-- [x] Evaluar datasets especializados modernos; no se encontró un dataset maestro mundial apto. Open Coin Data y Banknote Dimensions son complementos limitados y condicionados, documentados en CATALOG_SOURCES.md.
-- [x] Buscar fuentes primarias y estructuradas para Cuba CUP/CUC: se localizaron normas de emisión y retirada, pero no catálogo abierto ni API. Se mantiene el bloqueo de ingesta automatizada.
-- [x] Verificar las interfaces oficiales de EUR-Lex/CELLAR (SOAP/XML, REST, SPARQL, RSS/Atom y Formex) y localizar avisos reales de monedas euro.
-- [x] Ejecutar manualmente consulta SPARQL para C/2026/406 y recuperar los recursos WEMI en español y lituano; se obtuvieron seis bindings.
-- [x] Recuperar y examinar XHTML español y Formex/XML en español y lituano para C/2026/406; validar manualmente la presencia de campos numismáticos.
-- [ ] Implementar y probar un parser/mapeo Formex/XML → staging con tests; no es código de producto.
-- [x] Documentar estructura HTML, enlaces y categorías históricas de BEAC/BCEAO, con propuesta de extracción controlada de metadatos. No se ha localizado API/feed específico.
-- [x] Confirmar que las páginas institucionales de BEAC/BCEAO/Cuba no aportan licencia abierta general para sus imágenes; mantener placeholders. La brochure oficial BEAC incluye prohibición expresa de reproducción.
-- [x] Validar conceptualmente el modelo con Andorra, Cuba CUP/CUC, Ecuador, euro, XOF/XAF, peseta y estados históricos (resultado en MODEL_VALIDATION.md y VALIDATION_RULES.md).
-- [ ] Definir tratamiento cartográfico de microestados, territorios y estados desaparecidos.
-- [x] Definir tratamiento de monedas sin cotización y equivalencias históricas (F0-05; D-031).
-- [x] Aprobar escala orientativa de conservación y criterios diferenciados para monedas/billetes (F0-05; D-031).
-- [x] Definir moderación para V1: sin contribuciones ni imágenes públicas; revisión humana y política específica aplazadas hasta que se autoricen contribuciones.
-- [ ] Validar mockups con el usuario y su amigo (DIFERIDO; no bloquea otras tareas de Fase 0. Recoger feedback cuando esté disponible y revisar entonces también la prueba propia en Android/escritorio).
-- [ ] Verificar cuotas gratuitas y condiciones actuales de backend, hosting, almacenamiento y servicios de identificación.
-- [ ] Evaluar y validar fuente FX: cobertura real, licencia/condiciones, frecuencia, tasas disponibles, antigüedad, cuotas y alternativa manual (F0-06).
-- [ ] F0-06: verificar costes, cuotas gratuitas, límites, licencias y condiciones actuales de backend, hosting, almacenamiento y proveedores externos (incluida FX).
-- [ ] Obtener aprobación expresa para cerrar Fase 0.
+## Antes de iniciar desarrollo de Fase 1
 
-## Fase 1 — MVP (bloqueada hasta aprobar Fase 0)
+- [ ] Obtener autorización expresa e independiente para iniciar Fase 1/MVP.
+- [ ] Resolver autenticación: Google OAuth solo si todos los usuarios previstos tienen cuenta Google y la configuración es viable; en caso contrario, decidir enlace mágico u otra alternativa antes de implementar.
+- [ ] Definir un lote inicial pequeño y curado de registros representativos de España, Andorra, Cuba, Ecuador, XOF y XAF. No exigir cobertura exhaustiva de los seis contextos; cada afirmación deberá tener procedencia y estado de revisión. No incorporar imágenes sin derechos compatibles.
+- [ ] Convertir D-033 en criterios de aceptación y plan técnico por incrementos; mantener el modelo sin cambios salvo propuesta y aprobación separadas.
+- [ ] Validar en una prueba técnica temprana la proyección ortográfica del globo, el renderizado SVG/Canvas, rendimiento y fallback. Mantener el álbum utilizable si el globo falla.
+- [ ] Guiar al usuario, cuando corresponda y con autorización, en el alta de Supabase/Cloudflare y selección de región europea; comprobar que no se activa facturación ni un plan de pago.
+- [ ] Antes de implementar keep-alive, comprobar rama predeterminada, cron y condiciones vigentes de GitHub Actions; no usar service_role ni relajar RLS. Si no es seguro/viable, aceptar la pausa de Supabase y documentar reactivación.
 
-- [ ] Crear PWA móvil primero y despliegue gratuito.
-- [ ] Autenticación y colecciones privadas con control de acceso.
-- [ ] Catálogo semilla acotado y trazable, basado solo en datos con derechos compatibles.
-- [ ] Álbum por emisor/país, moneda, serie y pieza.
-- [ ] Selector visible de país/emisor.
-- [ ] Orden por denominación y filtros de monedas/billetes.
-- [ ] Persistencia de filtros y preferencias por usuario, sincronizada entre dispositivos.
-- [ ] Marcar posesión/cantidad; faltantes atenuados.
-- [ ] Importación CSV/XLSX básica.
-- [ ] KPIs básicos, modo oscuro, tests y CI.
+## Durante el desarrollo de Fase 1
 
-## Fases posteriores
+- [ ] Implementar y probar RLS en todas las tablas privadas y aislamiento equivalente de Storage.
+- [ ] Mantener secretos fuera del frontend y del repositorio; aplicar controles de sesión, autorización y recuperación.
+- [ ] Implementar exportación y eliminación de cuenta/datos; diseñar retención y purga sin reintroducir datos borrados en restauraciones.
+- [ ] Automatizar tests de reglas de dominio, acceso cruzado, operaciones de colección y regresión responsive.
+- [ ] Mantener procedencia, licencias y revisión humana en cada incorporación al catálogo.
+- [ ] Documentar incidencias, operación, límites gratuitos y procedimiento de reactivación/recuperación.
+- [ ] Probar Android físico y navegadores de escritorio; accesibilidad, teclado, foco, contraste, orientación y rendimiento.
 
-- Mapa plano/globo, estadísticas avanzadas y asistente por lotes.
-- Wishlist, duplicados, exportación y backups automatizados.
-- Identificación asistida por foto, solo si se mantiene gratuita y privacidad aceptable.
-- Catálogo ampliado, importadores y contribuciones moderadas.
-- Compartición voluntaria de solo lectura e intercambio asistido.
+## Antes de producción — bloqueantes
 
+- [ ] Revisión jurídica RGPD/LOPDGDD y contractual de proveedores: responsable/encargados, región, transferencias, base jurídica, conservación, textos informativos y derechos de los interesados. La documentación del proyecto no es dictamen jurídico.
+- [ ] Pruebas de seguridad: RLS por usuario/rol, Storage privado, autorización backend, gestión de sesiones, secretos, dependencias y configuración.
+- [ ] Exportación y eliminación verificadas de extremo a extremo.
+- [ ] Backups cifrados de base de datos y archivos en dos ubicaciones independientes; restauración real probada y procedimiento documentado. No almacenar backups en Git ni en el repositorio público.
+- [ ] Procedimiento de incidentes y control de acceso administrativo.
+- [ ] Verificar derechos y procedencia de todos los datos, textos y recursos visuales publicados.
+- [ ] Revalidar precios, cuotas, límites, región, privacidad y términos de Supabase, Cloudflare y proveedores auxiliares; confirmar que el uso cabe en el presupuesto autorizado.
+- [ ] Aceptación funcional, UX y rendimiento en Android/escritorio; verificar que el fallo del globo no impide usar el álbum.
+
+## Aplazado / fuera de V1
+
+- Importación masiva CSV/XLSX y asistentes por lotes.
+- Conversión FX en interfaz y valoración manual.
+- Fotografías propias, adquisición y ubicación física.
+- Mapa plano, capas históricas, métricas cartográficas avanzadas y terreno 3D.
+- Offline, idiomas adicionales, escáner/identificación por foto.
+- Wishlist, intercambio, funciones sociales, compartición, contribuciones y gamificación.
+- Importadores automáticos del catálogo y valoración de mercado automática.
+- Automatización avanzada del mantenimiento y ampliación mundial acelerada.
+
+## Situación de Git pendiente de autorización
+
+- PR #1: docs/phase-0-project-context → main (borrador).
+- PR #2: research/catalog-coverage-2026-11 → docs/phase-0-project-context (borrador).
+- PR #3: docs/chat-handoff-rule-2026-11 → research/catalog-coverage-2026-11 (borrador).
+- PR #4: research/source-automation-2026-11 → research/catalog-coverage-2026-11 (borrador).
+
+No fusionar, cerrar ni retargetear estas PR por esta actualización. Antes de integrar, revisar commits, diferencias y dependencias de la cadena completa.
+
+---
+
+## Registro histórico — planificación y evidencias anteriores
+
+Las secciones siguientes documentan el trabajo histórico de investigación. Las tareas antiguas, siguientes pasos y hojas de ruta que contradigan el bloque activo superior quedan supersedidos por D-033 y D-034.
 
 ## Investigación operativa — siguiente bloque técnico (sin código de producto)
 
