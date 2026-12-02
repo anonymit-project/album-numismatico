@@ -98,7 +98,8 @@ La licencia API tampoco equivale a una licencia general de las fotografías. Dad
 - [ECB — banknote images and reproduction rules](https://www.ecb.europa.eu/euro/banknotes/images/html/index.en.html)
 - [Banco de España — Gabinete Numismático](https://www.bde.es/wbe/es/punto-informacion/contenidos/servicios/archivo-historico/colecciones-numismaticas/)
 - [Banco de España — autorización de reproducción](https://sedeelectronica.bde.es/sede/es/tramites/autorizacion-reproduccion-billetes-p55.html)
-- [Banknotes.com — catálogo secundario de billetes de Cuba (solo referencia, no reutilización)](https://www.banknotes.com/cu.htm)\n- [ISO 4217 currency codes](https://www.iso.org/iso-4217-currency-codes.html)
+- [Banknotes.com — catálogo secundario de billetes de Cuba (solo referencia, no reutilización)](https://www.banknotes.com/cu.htm)
+- [ISO 4217 currency codes](https://www.iso.org/iso-4217-currency-codes.html)
 - [ISO 3166 country codes](https://www.iso.org/iso-3166-country-codes.html)
 - [Natural Earth terms of use](https://www.naturalearthdata.com/about/terms-of-use/)
 - [ECB SDMX web services](https://data.ecb.europa.eu/help/getting-data-web-services-sdmx-0)
@@ -213,3 +214,271 @@ Se han localizado ejemplos concretos en Commons, entre ellos una fotografía de 
 - [NumisLib](https://numislib.com/)
 
 **Alcance jurídico:** evaluación conservadora de fuentes públicas, no dictamen legal. No se han solicitado permisos ni aclaraciones a titulares, de acuerdo con D-008.
+
+
+## Investigación operativa de fuentes y automatización (25/11/2026)
+
+### 1. Euro: Diario Oficial, EUR-Lex y CELLAR
+
+**Hallazgo:** existe una vía oficial estructurada y reutilizable para detectar y recuperar publicaciones sobre nuevas caras nacionales y emisiones conmemorativas. No hace falta depender de scraping visual del sitio del BCE.
+
+- EUR-Lex ofrece un servicio web SOAP para usuarios registrados, con resultados XML. Es gratuito tras registro y tiene límites diarios de llamadas; sirve para buscar, pero no descarga directamente los documentos.
+- El repositorio CELLAR de la Oficina de Publicaciones expone metadatos mediante SPARQL y REST, además de documentos en varios formatos. Para actos del Diario Oficial hay contenido en XML Formex; también se ofrecen HTML/XHTML y PDF cuando están disponibles.
+- CELLAR ofrece feeds RSS y Atom de ingesta que notifican nuevas publicaciones y modificaciones de documentos/metadatos, incluso por idioma. El feed general puede ser voluminoso y no es, por sí solo, un feed filtrado de monedas.
+- EUR-Lex dispone de RSS predefinidos para categorías del Diario Oficial L y C, y permite crear alertas RSS personalizadas para búsquedas/documentos cuando se inicia sesión. La serie C es relevante porque los avisos «New national side of euro coins intended for circulation» se publican ahí.
+- La Comisión declara que publica descripciones de los nuevos diseños de monedas. Los avisos encontrados incluyen país emisor, tema de conmemoración, descripción del diseño, tirada estimada y fecha prevista de emisión. También se publican cambios de caras nacionales de monedas regulares (ejemplo: Mónaco, C/2026/419), por lo que el flujo no debe limitarse a 2 € conmemorativas.
+
+**Ejemplos verificables de 2026:**
+- [C/2026/406 — Lituania, moneda conmemorativa de 2 €](https://eur-lex.europa.eu/eli/C/2026/406/oj/eng)
+- [C/2026/412 — Andorra, moneda conmemorativa de 2 €](https://eur-lex.europa.eu/eli/C/2026/412/oj)
+- [C/2026/419 — nuevas caras nacionales regulares de Mónaco](https://eur-lex.europa.eu/eli/C/2026/419/oj/eng)
+
+**Diseño de ingesta recomendado (propuesta, no implementada):**
+1. Consultar publicaciones de la serie C mediante CELLAR SPARQL/REST o una alerta RSS de búsqueda EUR-Lex; no consumir sin filtrar el feed global de CELLAR.
+2. Filtrar por el título estable «New national side of euro coins intended for circulation» y por el identificador/serie del Diario Oficial. Mantener también una búsqueda secundaria por términos multilingües para detectar cambios de redacción.
+3. Obtener el registro/notice y el documento Formex/XML; conservar ELI, CELEX/PUB si existe, número del DOUE, fecha, idioma y URL estable.
+4. Extraer campos en una tabla de staging: emisor, tipo (regular/conmemorativa), denominación si se indica, tema, descripción, diseñador, tirada estimada, fecha de emisión y fuente.
+5. Generar propuesta de cambio para revisión humana. No crear una pieza definitiva ni sustituir una cara nacional de forma automática.
+6. Reconciliar avisos repetidos o correcciones por ELI/identificador de publicación, no por título.
+
+**Limitación pendiente:** se ha verificado la existencia de interfaces y formatos oficiales, y se han identificado ejemplos reales, pero no se ha ejecutado una consulta SPARQL ni configurado una alerta personalizada. La sintaxis final de consulta, los campos CDM más robustos y el comportamiento de paginación deben probarse antes de escribir el importador.
+
+**Reutilización:** la Decisión 2011/833/UE establece reutilización general gratuita de documentos de la Comisión, sujeta a condiciones como citar la fuente y no alterar el sentido, pero excluye materiales que la Comisión no pueda reutilizar por derechos de terceros. Esto permite tratar los metadatos y textos oficiales como candidatos reutilizables con atribución; **no convierte automáticamente las imágenes de diseños monetarios en assets libres**. Las caras nacionales y los derechos de diseños/imágenes deben seguir verificándose por emisor y recurso. No copiar imágenes del DOUE en esta fase.
+
+Fuentes:
+- [EUR-Lex — servicio web SOAP/XML y registro](https://eur-lex.europa.eu/content/help/data-reuse/webservice.html?locale=es)
+- [EUR-Lex — reutilización de contenido, CELLAR, REST, SPARQL y Formex](https://eur-lex.europa.eu/content/help/data-reuse/reuse-contents-eurlex-details.html?locale=es)
+- [CELLAR — datos y servicios](https://op.europa.eu/en/web/cellar/cellar-data)
+- [CELLAR — RSS y Atom](https://op.europa.eu/en/web/cellar/cellar-data/rss-and-atom-feeds)
+- [EUR-Lex — alertas RSS predefinidas](https://eur-lex.europa.eu/content/help/search/predefined-rss.html)
+- [Decisión 2011/833/UE sobre reutilización de documentos de la Comisión](https://eur-lex.europa.eu/eli/dec/2011/833/oj/spa)
+
+### 2. BEAC (XAF): estructura y extracción controlada
+
+**Hallazgo:** la BEAC mantiene una sección oficial organizada por familias y estados, con páginas HTML y documentos PDF descargables. No se ha identificado API pública, feed específico de emisiones ni dataset estructurado descargable.
+
+- La página [Signes monétaires](https://www.beac.int/billets-pieces/signes-monetaires/) enlaza páginas diferenciadas para billetes 2020, billetes 2002, tipos antiguos, billetes demonetizados 1992/1982/1972, monedas 2006, nueva gama de monedas «Type 2024» y monedas demonetizadas.
+- La ficha HTML de la gama 2020 describe cinco denominaciones (500, 1.000, 2.000, 5.000 y 10.000 XAF) y sus temas/iconografía. La información está en texto HTML, acompañada de imágenes.
+- La sección de billetes demonetizados declara que las gamas 1972, 1982 y los tipos antiguos dejaron de tener curso legal el 1/4/2004; el canje en BEAC terminó el 30/9/2006. La ficha enlaza documentos de las familias.
+- La sección de monedas demonetizadas publica una tabla con título, tamaño, ámbito y año; en la consulta aparece una nota de 2026 relativa a la demonetización de la antigua gama.
+- Hay PDFs institucionales asociados a las familias y a la historia. Una brochure oficial de la BEAC contiene una prohibición expresa de reproducción o representación, total o parcial, del texto y/o billetes contenidos en esa publicación. Sus imágenes quedan descartadas; no se debe interpretar que la presencia de archivos descargables concede derechos.
+
+**Extracción controlada recomendada:**
+- Mantener un manifiesto pequeño de URLs oficiales por familia, con idioma, fecha de revisión, hash/contenido observado y enlace de origen.
+- Extraer solo texto HTML visible: denominación, tipo/gama, fechas, estado legal, descripciones y enlaces documentales.
+- Tratar los PDF como documentos de referencia; extraer metadatos textuales solo cuando el contenido y sus condiciones lo permitan. No guardar ni redistribuir imágenes.
+- Registrar por separado la fecha de emisión, entrada en circulación, retirada de curso legal y fin del canje: no son el mismo evento.
+- Toda modificación detectada genera una propuesta revisable. No inferir el estado actual solo por la existencia de una página bajo «signes monétaires».
+- Revalidar con las decisiones y notas oficiales de demonetización, especialmente la nota de 2026 de monedas antiguas.
+
+Fuentes:
+- [BEAC — Signes monétaires](https://www.beac.int/billets-pieces/signes-monetaires/)
+- [BEAC — Billets de la gamme 2020](https://www.beac.int/billets-pieces/signes-monetaires/billets-de-gamme-2020/)
+- [BEAC — Billets démonétisés](https://www.beac.int/billets-pieces/signes-monetaires/billets-demonetises/)
+- [BEAC — Pièces démonétisées](https://www.beac.int/billets-pieces/signes-monetaires/pieces-demonetisees/)
+- [BEAC — brochure du 30ème anniversaire (incluye prohibición expresa de reproducción)](https://www.beac.int/wp-content/uploads/2016/11/billets-et-pieces-brochure-du-30eme-anniversaire.pdf)
+- [Estatutos BEAC revisados en 2021, art. 74](https://www.beac.int/wp-content/uploads/2021/11/Statuts-de-la-BEAC-modifi%C3%A9s-2021.pdf)
+
+### 3. BCEAO (XOF): estructura y extracción controlada
+
+**Hallazgo:** la BCEAO también mantiene páginas HTML oficiales separadas por estado y tipo de pieza. No se ha identificado API pública, feed específico de emisiones ni dataset estructurado descargable.
+
+- El índice [Billets et pièces](https://www.bceao.int/fr/content/billets-et-pieces) enlaza billetes con curso legal, billetes demonetizados, billetes anteriores a la BCEAO y monedas en circulación.
+- La sección de billetes retirados organiza el material por cada uno de los ocho estados miembros; la sección de billetes anteriores a BCEAO es una categoría histórica separada.
+- La página de monedas en circulación publica para las piezas de 500 y 200 FCFA fecha de puesta en circulación (24/12/2003), diámetro, grosor, peso, composición bicolor y temas de anverso/reverso. No es un inventario exhaustivo de todas las denominaciones.
+- La página de historia del franco CFA distingue la zona UMOA/BCEAO (ocho miembros) de la zona CEMAC/BEAC (seis miembros); no se deben fusionar XOF y XAF en una moneda o autoridad única.
+
+**Extracción controlada recomendada:**
+- Mantener URLs de índice y páginas hijas por estado/serie; detectar altas o cambios en el HTML y en sus enlaces.
+- Extraer texto técnico y cronológico, enlazando cada dato con su página concreta.
+- Para galerías históricas, tratar cada imagen como referencia no reutilizable salvo licencia expresa del archivo; no descargar en lote.
+- No asumir que la página «en circulation» enumera toda la familia: usarla como muestra parcial y mantener los huecos explícitos.
+- Revisar la sección de billetes anteriores a BCEAO por país/territorio y periodo antes de modelar esos ejemplares.
+
+Fuentes:
+- [BCEAO — Billets et pièces](https://www.bceao.int/fr/content/billets-et-pieces)
+- [BCEAO — Billets ayant cours légal](https://www.bceao.int/fr/content/billets-et-pieces)
+- [BCEAO — Anciens billets retirés](https://www.bceao.int/album-photo/anciens-billets-de-la-bceao-retires-de-la-circulation)
+- [BCEAO — Billets antérieurs à la BCEAO](https://www.bceao.int/album-photo/billets-anterieurs-la-bceao)
+- [BCEAO — Pièces en circulation](https://www.bceao.int/fr/content/pieces-en-circulation)
+- [BCEAO — Histoire du franc CFA et estados miembros](https://www.bceao.int/fr/content/histoire-du-franc-cfa)
+
+### 4. Cuba (CUP/CUC): fuentes primarias y límite de cobertura
+
+**Hallazgo:** se han encontrado instrumentos normativos primarios que permiten verificar hechos de emisión y algunos atributos, pero no un catálogo oficial abierto, estructurado y con licencia reutilizable para cubrir las series CUP/CUC.
+
+- El [Decreto-Ley 361/2018 del Banco Central de Cuba](https://233773342789-lic.s3.eu-central-1.amazonaws.com/attachments/legislation/cuba/Decreto%20No.361%20-%20Banco%20central%20de%20Cuba_14.09.2018.pdf), publicado en la Gaceta Oficial, establece que el Banco Central tiene el derecho exclusivo de emitir moneda nacional y responsabilidad sobre billetes y monedas (art. 61). El art. 65 exige autorización previa del Banco Central para publicidad que utilice total o parcialmente billetes o monedas que tengan o hayan tenido curso legal o sus reproducciones. La tercera disposición especial también confirma que el Banco Central aprueba y supervisa emisiones numismáticas conmemorativas.
+- Se localizó el texto de la [Resolución 357/1994 del Banco Nacional de Cuba sobre la emisión del peso convertible](https://www.oncubanews.com/wmag/wp-content/uploads/2013/12/5.01-Resoluci%C3%B3n-No.-357-de-de-20-de-diciembre-de-1994.-Sobre-la-emisi%C3%B3n-del-peso-convertible.pdf). Es una norma primaria reproducida en un servidor no institucional, no un repositorio oficial. El texto describe la emisión inicial de billetes CUC y enumera denominaciones de 1, 3, 5, 10, 20, 50 y 100 pesos convertibles, con rasgos de diseño y dimensiones. Sirve como pista documental para contrastar, no como dataset ni como permiso de reutilización.
+- La [Resolución 50/2003](https://www.cibercuba.com/s/gacetaoficial/resolucion-50-de-2003-de-banco-central-de-cuba) documenta la desmonetización de billetes CUP impresos por el Banco Nacional hasta 1990. El texto se ha localizado en una reproducción secundaria de la Gaceta; conviene localizar el ejemplar oficial antes de utilizarlo como base de datos.
+- Se encontró una referencia bibliográfica a un catálogo impreso del Museo Numismático del Banco Nacional de Cuba, «Cuba: Emisiones de Monedas y Billetes 1915–1980», con descripción de campos (fechas, impresor, colores, medidas, aleación, peso y diámetro). No se ha localizado un ejemplar digital oficial abierto ni licencia de reutilización; la referencia comercial no valida el contenido del libro.
+- Las búsquedas en los dominios institucionales consultados no localizaron API, CSV, catálogo descargable ni política abierta de reutilización para diseños/imagenes CUP/CUC.
+
+**Conclusión:** para Cuba se puede mantener un esqueleto cronológico apoyado en legislación y fuentes secundarias claramente etiquetadas, pero no generar una carga automática ni declarar completa ninguna serie. Las denominaciones de la Resolución 357/1994 corresponden a la emisión inicial descrita por ese texto, no prueban por sí solas todas las variantes, fechas o emisiones CUC posteriores.
+
+**Restricción de imágenes:** no reutilizar billetes/monedas cubanos ni reproducciones de ellos. El art. 65 del Decreto-Ley 361/2018 exige autorización previa para usos publicitarios; D-008 prohíbe contactar para pedir excepciones. Mantener placeholders y enlaces de referencia. No se ha localizado licencia abierta que permita salvar esta restricción.
+
+Fuentes:
+- [Gaceta Oficial — Decreto-Ley 361/2018 (copia digital del texto oficial)](https://233773342789-lic.s3.eu-central-1.amazonaws.com/attachments/legislation/cuba/Decreto%20No.361%20-%20Banco%20central%20de%20Cuba_14.09.2018.pdf)
+- [Resolución 357/1994 — texto reproducido, alojamiento no institucional](https://www.oncubanews.com/wmag/wp-content/uploads/2013/12/5.01-Resoluci%C3%B3n-No.-357-de-de-20-de-diciembre-de-1994.-Sobre-la-emisi%C3%B3n-del-peso-convertible.pdf)
+- [Resolución 50/2003 — reproducción secundaria de la Gaceta Oficial](https://www.cibercuba.com/s/gacetaoficial/resolucion-50-de-2003-de-banco-central-de-cuba)
+- [Referencia bibliográfica del catálogo del Museo Numismático 1915–1980](https://www.cubacollectibles.com/cuba-book-numismatic-museum-cat.html)
+- [Bundesbank — metadatos sobre Cuba y unificación monetaria](https://www.bundesbank.de/resource/blob/710190/bdb65d76a0d2f93425fdb54224dc87ef/472B63F073F071307366337C94F8C870/metadaten-en-data.pdf)
+
+### 5. Resultado operativo
+
+| Fuente | Estructura encontrada | Automatización realista | Reutilización |
+|---|---|---|---|
+| EUR-Lex/CELLAR | SPARQL, REST, RSS/Atom, XML Formex, HTML/PDF | **Alta para detección y descarga de metadatos/textos**; falta probar consulta filtrada de monedas | Metadatos/textos sujetos a política de reutilización y derechos de terceros; imágenes monetarias excluidas por defecto |
+| BEAC | HTML por familias/estado + PDFs | **Media**: extracción controlada por URLs conocidas y revisión de cambios; sin API localizada | No usar imágenes; brochure oficial prohíbe expresamente reproducción |
+| BCEAO | HTML por categorías y país + galerías | **Media**: extracción controlada de textos y metadatos; sin API localizada | No se localizó licencia abierta de imágenes |
+| Cuba CUP/CUC | Legislación y normas dispersas; catálogo impreso referenciado | **Baja**: investigación y curación manual; sin dataset ni API identificados | No usar imágenes; restricción legal y D-008 |
+
+**Decisión de ingeniería recomendada, aún no implementada:** usar un pipeline de ingesta por lotes con manifiestos de fuentes, extracción de metadatos y staging de propuestas; no hacer scraping general ni cargar imágenes. EUR-Lex/CELLAR sería el primer adaptador automatizable. BEAC/BCEAO tendrían adaptadores de páginas específicas con revisión humana. Cuba seguiría como carga manual/documental hasta encontrar un catálogo primario reutilizable.
+
+**Alcance jurídico:** revisión conservadora de documentación pública, no dictamen legal. No se ha contactado con proveedores, autoridades ni titulares; se mantiene D-008.
+
+
+**Detalle técnico adicional verificado en la documentación de desarrollo CELLAR:** la Oficina de Publicaciones publica una guía para desarrolladores con ejemplo de consulta SPARQL y recuperación de ficheros. El grafo organiza cada publicación en jerarquía WEMI (Work, Expression, Manifestation, Item); el identificador/URL del fichero está en Item. La guía muestra el endpoint `https://publications.europa.eu/webapi/rdf/sparql` y descarga mediante URL de recurso CELLAR con negociación HTTP (por ejemplo, `Accept: application/zip;mtype=fmx4` y `Accept-Language`). Esto concreta el camino técnico y confirma que el adaptador no dependería de automatizar el HTML de EUR-Lex. La guía es un ejemplo de integración, no una consulta específica de monedas ya ejecutada. [Guía oficial de desarrolladores CELLAR](https://op.europa.eu/documents/d/cellar/cellar_ml_dataset_guide) · [Colección Postman oficial CELLAR](https://op.europa.eu/documents/d/cellar/cellartraining-postman_collection_january2025).
+
+
+### 6. Prueba de concepto CELLAR: consulta preparada y límites de ejecución (25/11/2026)
+
+**Verificado con un documento concreto:** el aviso oficial [C/2026/406 — Lituania](https://eur-lex.europa.eu/eli/C/2026/406/oj/eng) aparece en la serie C y contiene emisor, tema, descripción, diseñador, tirada estimada y fecha de emisión. El motor de búsqueda web recupera el texto completo del aviso. Esto confirma que la fuente primaria tiene los campos necesarios para una ficha de staging.
+
+**Prueba de endpoint:** se intentó abrir el endpoint SPARQL con una consulta GET y acceder al feed de notificaciones desde el entorno de investigación. El endpoint y el feed están documentados oficialmente, pero el entorno de consulta rechazó las peticiones directas a esas URLs; el entorno de ejecución local tampoco dispone de salida DNS/red. Por tanto, **no se considera ejecutada una consulta SPARQL ni una descarga Formex**. No se afirma que CELLAR esté caído: el bloqueo es de acceso desde esta sesión.
+
+**Consulta SPARQL preparada para ejecutar en el editor oficial** ([Advanced SPARQL Query Editor](https://op.europa.eu/en/advanced-sparql-query-editor)); utiliza el ELI de un aviso real y devuelve la jerarquía WEMI, idioma, formato e identificador del fichero:
+
+~~~sparql
+PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
+PREFIX purl: <http://purl.org/dc/elements/1.1/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+SELECT DISTINCT ?work ?expr ?languageCode ?title ?manifestation ?format ?item
+WHERE {
+  ?work owl:sameAs <http://data.europa.eu/eli/C/2026/406/oj> .
+
+  ?expr cdm:expression_belongs_to_work ?work ;
+        cdm:expression_uses_language ?language ;
+        cdm:expression_title ?title .
+  ?language purl:identifier ?languageCode .
+  FILTER(STR(?languageCode) = "ENG")
+
+  OPTIONAL {
+    ?manifestation cdm:manifestation_manifests_expression ?expr ;
+                   cdm:manifestation_type ?format .
+    ?item cdm:item_belongs_to_manifestation ?manifestation .
+  }
+}
+LIMIT 100
+~~~
+
+La consulta se ha construido a partir de las propiedades y relaciones que la documentación oficial utiliza para extraer WEMI y filtrar idioma. **Debe ejecutarse y validarse** en el editor: en particular, confirmar que el ELI aparece como owl:sameAs y que devuelve un Item Formex. Si CELLAR no expone ese ELI en esa relación, la alternativa es localizar el Work por el identificador de producción OJ/PUB y repetir la extracción desde su URI.
+
+**RSS/Atom:** el feed de ingesta de CELLAR no es una alerta filtrada por monedas. Permite filtrar por fecha, tipo de evento (CREATE/UPDATE/DELETE) y clase WEMI, pero puede contener publicaciones de muchas colecciones. El patrón viable es consumirlo incrementalmente, deduplicar por cellarId/rootCellarId, recuperar el notice de cada Work y filtrar por título/clase/identificadores. EUR-Lex también permite crear alertas RSS personalizadas a partir de búsquedas guardadas, pero requiere sesión registrada. No se ha creado ninguna alerta ni se ha medido latencia.
+
+**Conclusión de la prueba:** la fuente primaria y los campos de negocio están comprobados; la ruta de datos WEMI y el mecanismo de notificación están documentados; la ejecución de SPARQL, la recuperación del Item y la descarga/parseo de Formex quedan **pendientes de ejecución fuera de este entorno**. No escribir todavía un importador ni marcar la automatización como operativa.
+
+Fuentes adicionales:
+- [CELLAR Knowledge Graph: consultas y relaciones WEMI](https://op.europa.eu/en/web/cellar/cellar-data/metadata/knowledge-graph)
+- [CELLAR RSS/Atom: parámetros de notificación y paginación](https://op.europa.eu/en/web/cellar/cellar-data/rss-and-atom-feeds)
+- [EUR-Lex: alertas RSS personalizadas desde búsquedas guardadas](https://eur-lex.europa.eu/content/help/my-eurlex/my-searches.html?locale=en)
+## 7. Evaluación de datasets especializados modernos — 27/11/2026
+
+**Alcance:** localizar datasets especializados de monedas y billetes modernos con licencia explícita compatible. Evaluación documental; no se han descargado ni incorporado datos, no se ha contactado con proveedores y no se ha iniciado código de producto.
+
+### Criterio de admisión
+
+La disponibilidad pública no equivale a permiso de reutilización. Se considera candidato reutilizable únicamente cuando existe una licencia explícita compatible, sin perjuicio de comprobar derechos de terceros sobre los datos y especialmente sobre diseños e imágenes. La licencia del software o del esquema no se presume aplicable a todo el contenido.
+
+### Candidatos recomendados para evaluación adicional
+
+| Fuente | Cobertura y contenido observado | Licencia declarada | Mantenimiento / trazabilidad | Evaluación |
+|---|---|---|---|---|
+| [Open Coin Data — Coinection](https://github.com/Coinection/Open-Coin-Data) | Catálogo de monedas euro por 23 países emisores; monedas regulares y conmemorativas, organización por país/año e información de emisiones y tiradas. No cubre billetes ni monedas no euro. | CC BY 4.0 explícita en el repositorio; permite reutilización comercial y adaptación con atribución. | Actividad reciente comprobada: commit «Update 2026 week 47» del 19/11/2026. La procedencia granular de cada atributo y la cobertura completa por país/año requieren auditoría adicional. | **Recomendado como complemento euro**, no como fuente primaria única ni como sustituto de DOUE/CELLAR. |
+| [Banknote Dimensions — Rising-Throne](https://github.com/Rising-Throne/banknote-dimensions) | Dataset especializado en características físicas de monedas y billetes; cobertura observada limitada a seis monedas (CHF, CNY, EUR, GBP, JPY y USD), 34 billetes y 38 monedas. Incluye dimensiones y otros atributos físicos. | CC BY 4.0 declarada en el proyecto. | Se documentan fuentes y confianza para atributos, pero parte de los valores son estimaciones. Mantenimiento y frecuencia de actualización no quedan suficientemente acreditados. La cobertura anunciada/planificada no debe confundirse con datos ya publicados. | **Recomendado como complemento técnico experimental**, con validación atributo por atributo. |
+| [NumisLib — World Currencies Database](https://github.com/NumisLib/world-currencies-database) | Esquema y base relacional para países, monedas, denominaciones, monedas/billetes, especificaciones físicas, diseños, cecas e emisiones. Declara una base SQLite y exportaciones SQL/CSV. Cobertura real y exhaustividad por país no verificadas. | MIT explícita en README y archivo LICENSE del repositorio. La licencia del repositorio debe contrastarse con la procedencia/derechos de cada conjunto de datos y contribución antes de reutilizar el contenido. | Commits observados hasta 23/04/2026, incluidos cambios de restricciones únicas y corrección de duplicados. Trazabilidad de los datos a fuentes primarias insuficiente en la revisión realizada. | **Mantener en observación**. No importar hasta auditar muestras, cobertura y procedencia de registros. |
+
+### Candidatos no admitidos
+
+| Fuente | Motivo |
+|---|---|
+| [Numista](https://en.numista.com/) | Se mantiene excluida conforme a la evaluación contractual ya documentada: sus condiciones no garantizan la reutilización y redistribución prevista. No reabrir sin evidencia nueva. |
+| [DataVault](https://datavault.coins/) | Las condiciones revisadas no permiten incorporar datos sustanciales a una base de datos/producto destinado a terceros; además, es un servicio de suscripción. No utilizar. |
+| [Banknotes Online](https://www.banknotesonline.com/) y [TheBanknoteDB](https://www.thebanknotedb.com/) | No se ha acreditado licencia explícita compatible para reutilización del catálogo. La accesibilidad pública no basta. Excluir de ingesta; conservar como referencia solo si resulta útil. |
+| [Syllogeum](https://www.syllogeum.org/) y [CANOA](https://www.canoa.org/) | Corpus orientados principalmente a moneda antigua; no satisfacen el alcance de moneda y billete moderno. Las condiciones pueden variar por colección/procedencia. No incorporarlos a este bloque. |
+
+### Recomendación
+
+No existe un dataset maestro que combine cobertura mundial moderna, monedas y billetes, licencia compatible, mantenimiento y trazabilidad suficiente.
+
+1. Priorizar Open Coin Data para estudiar una posible complementación del catálogo euro, manteniendo DOUE/CELLAR y las autoridades emisoras como referencias primarias.
+2. Evaluar Banknote Dimensions únicamente para enriquecer atributos físicos, conservando el nivel de confianza y la fuente de cada valor.
+3. Mantener NumisLib en observación hasta auditar una muestra representativa de registros y confirmar la licencia aplicable al contenido, no solo al repositorio.
+4. No incorporar imágenes de ninguno de estos datasets por el mero hecho de que el dataset tenga licencia abierta. Los derechos del diseño monetario y de cada imagen deben verificarse por separado, conforme a D-008.
+5. No importar ni sincronizar datos en esta iteración. La eventual incorporación requerirá una decisión posterior y un mapeo explícito al modelo consolidado.
+
+**Límites de la evaluación:** no se ha realizado una auditoría exhaustiva de todos los registros, ficheros, contribuciones o licencias de terceros. La compatibilidad indicada es una evaluación preliminar de las licencias declaradas y no un dictamen jurídico. No se ha contactado con ningún proveedor o titular.
+
+
+## Alcance inicial del catálogo semilla — aprobado el 2026-12-01 (D-027)
+
+El catálogo numismático semilla cubre seis contextos representativos:
+
+1. España: peseta y euro.
+2. Andorra: euro.
+3. Cuba: CUP y CUC.
+4. Ecuador: sucre y USD.
+5. África occidental: XOF.
+6. África central: XAF.
+
+Este alcance es **ampliable** y no limita la ambición de catálogo mundial progresivo de D-023. Es una primera unidad de cobertura para organizar la curación y validar el modelo; no promete exhaustividad de países, periodos, denominaciones, variantes ni emisiones dentro de los contextos seleccionados.
+
+### Estado de aceptación de fuentes
+
+La inclusión de un contexto en el alcance no equivale a disponer de un dataset reutilizable. Las fuentes se evaluarán por separado para cada afirmación/atributo y según su finalidad:
+
+- Wikidata CC0: fuente auxiliar potencial para entidades, identificadores y relaciones; no autoridad numismática única.
+- Fuentes institucionales: referencia primaria para contrastar hechos y emisiones; el acceso público no implica licencia abierta de datos, textos o imágenes.
+- Open Coin Data y Banknote Dimensions: candidatos condicionados; antes de aceptar registros se requiere auditar muestras, granularidad, procedencia por atributo, exactitud y licencia aplicable.
+- NumisLib: pendiente de verificar el alcance real de la licencia sobre los datos y la trazabilidad de los registros.
+- Numista: excluida conforme a D-008.
+
+No se ha aprobado la reutilización de ninguna fotografía ni diseño monetario por el mero hecho de que un dataset o repositorio tenga licencia abierta. Los derechos de datos, textos, fotografías y diseños se mantienen separados. Los recursos sin autorización clara solo podrán conservarse como referencia/enlace, cuando proceda.
+
+### Trabajo pendiente de F0-01
+
+- Auditar muestras documentales de los candidatos sin descargar ni importar contenido.
+- Registrar procedencia por atributo y limitaciones de calidad.
+- Clasificar derechos y restricciones por tipo de material.
+- Documentar el inventario conocido, las lagunas, exclusiones y fecha de corte.
+- Distinguir fuentes aptas para reutilización, fuentes aptas solo para verificación/referencia y fuentes excluidas.
+
+La aprobación de D-027 delimita el alcance semilla, pero no aprueba la incorporación de datasets, registros, textos, fotografías o diseños concretos. D-008 prevalece.
+
+
+## Auditoría documental de candidatos para el catálogo semilla — 2026-12-01
+
+Se revisaron las licencias declaradas y muestras representativas de los repositorios, sin clonar, descargar ni importar datasets o imágenes.
+
+### Resultados por candidato
+
+| Candidato | Evidencia revisada | Evaluación para el proyecto |
+|---|---|---|
+| Open Coin Data — Coinection | LICENSE declara CC BY 4.0. README describe un catálogo de monedas euro. Muestra: España, moneda conmemorativa de 2 € de 2024 (ID ES-2024-200-C), con país, valor, moneda, fecha, diseñador, descripción y tirada. | **Referencia auxiliar condicionada, no importación directa.** La licencia del repositorio es explícita, pero la muestra no aporta procedencia por atributo. Contrastar cada afirmación con DOUE/autoridad emisora antes de incorporarla. No reutilizar imágenes ni descripciones sin auditoría específica de sus derechos/procedencia. Cobertura limitada al euro; no cubre billetes, peseta, CUP/CUC, sucre ni XOF/XAF. |
+| Banknote Dimensions — Rising-Throne | LICENSE declara CC BY 4.0 para `data/` y `datapackage.json`. README y muestra CSV/JSON revisados. Incluye fuentes, URL, fecha, confianza y referencia para cada grupo de atributos. | **Candidato reutilizable para atributos físicos auxiliares, sujeto a revisión por atributo.** La muestra EUR/USD es pertinente para parte del semilla; no cubre peseta, CUP/CUC, sucre como moneda propia, XOF ni XAF. Los valores `assumption` (grosor/peso modelados) no son mediciones y no deben presentarse como hechos. Los valores `community` requieren contraste independiente; conservar confianza, URL y fecha. No es un catálogo de diseños/emisiones. |
+| NumisLib — World Currencies Database | README describe esquema y ficheros de base de datos/semillas; LICENSE contiene MIT, pero su texto se refiere a “Software” y documentación. La muestra/documentación no ofrece procedencia por registro/atributo ni una delimitación inequívoca de licencia de todos los datos. | **No aceptar para reutilización de datos.** Puede consultarse como referencia de modelado, pero no importar contenido mientras no se pueda acreditar licencia aplicable a los datos y trazabilidad suficiente. No contactar al proveedor conforme a D-008. |
+| Wikidata | Datos estructurados CC0; las referencias y calidad varían por afirmación. | **Fuente auxiliar aceptable** para entidades, identificadores y relaciones, seleccionando afirmaciones con referencias adecuadas y conservando procedencia. No usar como catálogo numismático único ni asumir que medios/imágenes enlazados son CC0. |
+| Fuentes institucionales | BCE/DOUE, AFA, Banco de España, Museo Numismático/BCE Ecuador, BCEAO/BEAC y fuentes oficiales nacionales. | **Fuentes de verificación primaria**, no autorización general de reutilización. Registrar hechos y enlaces; no copiar textos ni imágenes si no hay licencia explícita compatible. |
+
+### Decisión operativa resultante
+
+- No existe un dataset maestro aceptable para importar el catálogo semilla completo.
+- Open Coin Data puede orientar la búsqueda de monedas euro; la aceptación de cada dato requiere contraste y procedencia por afirmación.
+- Banknote Dimensions puede complementar especificaciones físicas puntuales, preservando atribución, fuente, fecha y confianza; excluir valores modelados si se pretende registrar medidas reales.
+- NumisLib no supera el umbral de licencia/trazabilidad para reutilización de sus datos.
+- Wikidata y las fuentes institucionales cumplen funciones auxiliares y de verificación, no sustituyen la curación numismática.
+- No se aprueba ninguna imagen de terceros. Los derechos de fotografía y de diseño monetario se evalúan separadamente y D-008 prevalece.
+- Para Cuba CUP/CUC, peseta histórica y monedas/billetes XOF/XAF persisten lagunas de catálogo estructurado abierto. Se documentan como cobertura pendiente; no se rellenarán con fuentes secundarias sin trazabilidad suficiente.
+
+**Conclusión F0-01:** el alcance semilla está delimitado y los candidatos principales han sido auditados documentalmente a nivel de licencia declarada, estructura y muestras. La salida viable es un catálogo curado con fuentes institucionales y Wikidata como apoyo, más complementos muy acotados de Open Coin Data y Banknote Dimensions tras validación individual. No se descargó ni importó contenido, no se aprobaron imágenes, no se contactó con proveedores y no se implementó automatización.
