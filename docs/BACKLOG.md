@@ -9,7 +9,7 @@ Prioridad orientativa. Este bloque es la única planificación activa; las secci
 - [x] Obtener autorización expresa y registrar el cierre formal de Fase 0 (D-035).
 - [x] Auditar dependencias y diferencias de PR #1–#4.
 - [x] Obtener autorización expresa e independiente para integrar la cadena documental.
-- [x] Integrar PR #1–#4 en `main`; conservar las ramas y registrar los commits en `docs/STATE.md`.
+- [x] Integrar PR #1–#3 en `main` y consolidar todo el contenido de PR #4 mediante PR de reemplazo #5; conservar las ramas y registrar los commits en `docs/STATE.md`.
 
 ## Antes de iniciar desarrollo de Fase 1
 
@@ -55,7 +55,7 @@ Prioridad orientativa. Este bloque es la única planificación activa; las secci
 
 ## Situación de Git
 
-- PR #1–#4 están integradas en `main`; no quedan PR pendientes de esta cadena.
+- PR #1–#3 están fusionadas; todo el contenido de PR #4 quedó integrado mediante PR #5. PR #4 se cerró como sustituida y PR #5 está fusionada.
 - Las ramas de origen se conservan; no se han eliminado.
 - La rama habitual de trabajo es `main`; las ramas temporales se usarán solo por una razón concreta.
 - No se ha iniciado Fase 1/MVP. Su autorización sigue pendiente y es independiente del cierre de Fase 0 y de la integración documental.
