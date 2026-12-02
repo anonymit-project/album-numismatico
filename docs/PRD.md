@@ -20,6 +20,14 @@ Reglas de trabajo (obligatorias):
 
 ---
 
+### Comunicación y gestión del proyecto
+
+- El asistente actúa como jefe de proyecto y facilita el avance: propone el siguiente paso concreto, no traslada al usuario la planificación interna.
+- Respuestas breves y directas; ampliar solo cuando haya un riesgo, una decisión o una explicación técnica que lo justifique.
+- Hacer una pregunta sencilla cada vez. Evitar cuestionarios y bloques largos de opciones.
+- Presentar una recomendación por defecto y explicar brevemente su efecto.
+- Una propuesta solo queda aprobada con un sí explícito; el silencio o la falta de objeciones no cuentan como aprobación.
+
 ## 1. Visión del producto
 
 Una aplicación para **inventariar mi colección de billetes y monedas de todo el mundo** y ver de un vistazo qué tengo y qué me falta, con la experiencia de un **álbum de cromos coleccionable**.
@@ -203,18 +211,33 @@ Idioma, tema (claro/oscuro/sistema), vista de mapa por defecto, exportar datos, 
 
 ---
 
-## 8. Valoración en euros (propuesta a validar conmigo)
+## 8. Conservación y valoración
 
-El total en euros = suma de **valor facial × cantidad × tipo de cambio**, con estas reglas por moneda:
+### Conservación
 
-1. **Moneda vigente con cotización** → conversión al tipo de cambio de la última actualización (fecha visible).
-2. **Moneda sustituida por otra con factor fijo oficial** (p. ej. peseta → euro) → "**equivalencia nominal**" con el factor fijo, marcada como *valor facial histórico, no implica que sea canjeable* (`VERIFICAR` la situación de canje cuando lo muestres).
-3. **Moneda extinta o sin cotización** (URSS, monedas retiradas sin equivalencia, etc.) → **valor manual** introducido por el usuario; **por defecto 0** (mi idea). Mi propuesta: mostrarlas con insignia "sin valoración" y **no mezclar** con el total principal.
+La colección utilizará una escala orientativa común de cinco niveles para monedas y billetes: 1 Excelente, 2 Muy bueno, 3 Bueno, 4 Circulado y 5 Muy desgastado. «Sin evaluar» significa que no existe clasificación. Los criterios observables se adaptan al tipo de pieza (relieve, leyendas, detalles y golpes en monedas; pliegues, esquinas, roturas, manchas, integridad y legibilidad en billetes). La escala no es una certificación profesional ni se convierte automáticamente a Sheldon/ANA, escala europea, UNC, VF, XF u otras. Conservación no acredita autenticidad.
 
-**KPI propuesto:** dos totales, "Valor facial vigente (€)" y "Valor facial histórico/manual (€)", más el total combinado.
+### Conceptos e indicadores de valor
 
-**FX:** buscar una fuente **gratuita, sin clave si es posible, con cobertura amplia de divisas** (las de los bancos centrales suelen cubrir pocas). Cachear la tasa (p. ej. con fecha) y refrescar **al abrir la app** con tolerancia a fallos (usar la última tasa conocida si falla). `VERIFICAR` cobertura de divisas poco comunes y licencias de uso.
+Mantener separados:
+1. **Valor facial:** denominación original de la pieza, sin presentarlo como precio o patrimonio.
+2. **Equivalencia nominal histórica:** conversión mediante factor oficial documentado; no implica que la pieza sea canjeable hoy.
+3. **Valoración manual:** estimación privada y opcional introducida por el usuario para una pieza de su colección.
+4. **Valor de mercado:** no se calculará automáticamente en V1.
 
+No sumar estas categorías en un total combinado. Mostrar indicadores independientes: valor facial vigente convertido, equivalencia nominal histórica, valoración manual y valor de mercado solo si existe un dato fiable.
+
+### Conversión a EUR
+
+- **Moneda vigente con cotización utilizable:** convertir valor facial × cantidad con la última tasa disponible y mostrar moneda/importe original, resultado, fecha y fuente de la tasa.
+- **Moneda sustituida:** calcular equivalencia nominal únicamente con un factor oficial documentado, exacto y con orientación explícita (unidades destino por unidad origen). La equivalencia no implica canje actual.
+- **Moneda retirada, extinta o sin cotización fiable:** conservar el valor facial histórico sin conversión arbitraria. La valoración manual es opcional; si no existe, mostrar «Sin valoración», nunca asignar cero por defecto.
+- **Fallo de actualización FX:** puede utilizarse la última tasa conocida, pero su fecha/antigüedad debe quedar visible y no presentarse como actual.
+- No usar tipos informales ni tasas históricas arbitrarias.
+
+### Alcance y dependencias
+
+El valor de mercado automático queda fuera de V1: precios anunciados no equivalen a precios vendidos y no existe aún cobertura verificada, fuente/licencia ni mantenimiento adecuados. La valoración manual por ejemplar sí podrá ser privada. No se amplía el modelo conceptual: se reutilizan user_collection_entry, los racionales exactos de valor facial y currency_transition. El histórico completo de cotizaciones se aplaza; V1 contempla conservar última tasa y fecha mediante caché, sujeto a F0-06 y diseño posterior. No hay proveedor FX aprobado ni autorización para contratar o implementar.
 ---
 
 ## 9. Identificación por foto
@@ -276,13 +299,16 @@ Emisor/país, continente, moneda, tipo (moneda/billete), año/década, conmemora
 
 ## 12. Cuentas, privacidad y RGPD
 
-- Registro con **correo (enlace mágico) y/o Google** (propón la opción más simple con la herramienta elegida). Aunque la autenticación esté activa, mi colección es **privada por defecto**.
-- **Seguridad:** reglas de acceso por fila (RLS) para que cada usuario solo vea/edite lo suyo; el catálogo es de lectura general; contribuciones moderadas.
-- **RGPD (en español, explicado para no expertos):** guardar solo lo mínimo (correo, colección, ajustes, fotos aportadas), política de privacidad clara, **exportación y borrado de cuenta**, consentimiento explícito para el uso de fotos con servicios externos y para usarlas en mejorar el sistema.
-- Aviso legal mínimo y atribución de fuentes/imágenes con sus licencias.
-- Cada imagen de usuario: no almacenar metadatos personales innecesarios (limpiar EXIF/GPS al subir).
-
----
+Requisitos aprobados mediante D-029:
+- Acceso solo para usuarios autorizados, sin registro público; enlace mágico por correo como opción inicial.
+- Perfil, colección, posesiones, notas, adquisiciones, ubicación física y fotografías privadas por defecto. Catálogo maestro de lectura general.
+- RLS obligatoria en todas las tablas privadas y aislamiento equivalente en Storage; bucket de fotografías privado. La clave privilegiada nunca se expone al frontend.
+- Recoger solo identificador interno, correo, preferencias y datos necesarios para la colección; evitar datos personales innecesarios.
+- Eliminar EXIF/GPS. No enviar fotos a servicios externos ni usarlas para identificación/entrenamiento en V1.
+- Exportación JSON/CSV y descarga de fotografías; eliminación de cuenta y datos asociados.
+- Backups cifrados externos, dos ubicaciones y pruebas de restauración; retención histórica propuesta máxima de 90 días, con purga documentada.
+- Sin perfiles públicos, compartición, contribuciones, comentarios, mensajería ni intercambio en V1. La compartición genérica de D-004 queda aplazada y requerirá decisión posterior.
+- Revisar RGPD/LOPDGDD, responsable del tratamiento, proveedores, encargados, región y transferencias antes del despliegue. No se presume aplicabilidad automática de la excepción doméstica.
 
 ## 13. Arquitectura, repositorio y documentación
 
@@ -346,8 +372,7 @@ Comparación de duplicados/buscadas entre usuarios, intercambios, gamificación 
 
 1. Confirmar el **stack** y servicios gratuitos concretos (backend, hosting, función serverless para la foto, FX) tras la verificación de la Fase 0.
 2. **Estados desaparecidos en el mapa** (URSS, RDA...): ¿sección propia, marcador, o ambas?
-3. Reglas de **valoración** de monedas extintas o sin cotización (propuesta de la sección 8).
-4. **Escala de estados de conservación simple** (propón 4-5 niveles).
+3. F0-06 (D-032): Frankfurter candidato FX principal y BCE alternativa según cobertura; verificar condiciones/cobertura antes de implementar.
 5. **Imágenes del catálogo:** qué se puede usar legalmente y qué se queda en solo-enlaces o solo-usuarios.
 6. **Moderación** de contribuciones: ¿quién aprueba? (¿solo yo?).
 7. **Nivel de detalle numismático** por país (casos concretos con ejemplo, empezando por España/pesetas y euros conmemorativos).
@@ -382,3 +407,76 @@ Estas decisiones complementan los requisitos anteriores y prevalecen cuando conc
 - **Imágenes:** permitir fichas sin fotografía; usar placeholder/ilustración neutra hasta disponer de una imagen con derechos compatibles.
 
 El modelo conceptual y los criterios UX se desarrollan en `docs/DATA_MODEL.md` y `docs/MOCKUPS.md`.
+
+
+## 17. Costes, cuotas y proveedores externos — F0-06 (D-032)
+
+La arquitectura candidata continúa siendo Supabase Free + Cloudflare Pages Free, con límites y condiciones sujetos a cambios. No se considera garantizada la continuidad de un proyecto gratuito ni se presupone que el crecimiento mundial del catálogo, el almacenamiento fotográfico o el uso futuro quepan indefinidamente en las cuotas gratuitas.
+
+Para reducir el riesgo de pausa por inactividad de Supabase se contempla, como tarea operativa posterior, una consulta real de solo lectura a la base de datos mediante GitHub Actions. Debe usar API HTTPS/PostgREST y credenciales publicables/anon bajo RLS; nunca service_role ni permisos ampliados sobre datos privados. El cron debe ejecutarse desde una rama/configuración compatible. Es una mitigación no garantizada, no un SLA ni una implementación existente. Si no puede configurarse con seguridad, se acepta la pausa y se documenta la reactivación.
+
+Para FX, Frankfurter es el candidato principal y el BCE una alternativa para las monedas/fechas que cubra. La selección definitiva exige verificar cobertura por código y fecha, condiciones/licencia y atribución al implementar; no se rellenarán huecos mediante extrapolación. Las tasas de cambio no sustituyen factores oficiales de redenominación. Google OAuth se prioriza si todos los usuarios disponen de cuenta Google y se mantienen las condiciones compatibles; no se han creado credenciales.
+
+Los backups seguirán siendo exportaciones propias cifradas e independientes para base de datos y archivos, en dos ubicaciones, con restauración probada. No se incorporarán analítica, IA, SMTP externo, almacenamiento externo ni servicios de pago en V1 sin una justificación y aprobación específicas.
+
+**Reversibilidad:** proveedores, planes y mecanismos pueden revisarse conforme evolucione el proyecto. Antes de producción y tras cambios materiales se revalidarán costes, cuotas, condiciones, licencias, privacidad y portabilidad. El objetivo de 0 € no implica que el coste futuro esté garantizado.
+
+**Estado:** decisiones documentales aprobadas; no se han creado cuentas, configurado servicios, implementado el keep-alive, realizado cambios de esquema ni iniciado V1. Fase 0 continúa abierta.
+
+
+## 18. Alcance funcional V1 aprobado — F0-07 (2026-12-02; D-033)
+
+Este apartado concreta y prevalece sobre las fases y listas de funcionalidades anteriores cuando exista contradicción. V1 es una primera versión útil y ampliable, no el producto definitivo ni un catálogo mundial exhaustivo.
+
+### 18.1 Objetivo y navegación
+V1 permite a usuarios autorizados consultar el catálogo disponible y mantener una colección personal privada, sincronizada entre dispositivos. Navegación: **Inicio, Álbum, Mapamundi, Buscar y Ajustes**. El Mapamundi/globo se conserva expresamente en V1; no se elimina ni se pospone como concepto. Su primera versión tendrá alcance acotado: globo interactivo de apariencia esférica mediante proyección ortográfica, usando D3-geo y geometrías Natural Earth renderizadas en SVG/Canvas. Permitirá rotación/exploración básica, marcadores de emisores/contextos solo cuando existan localizaciones defendibles y una indicación sencilla de cobertura/progreso basada únicamente en el catálogo conocido. No es un motor 3D completo. No usar teselas ni servicios geográficos externos. Validar durante desarrollo licencia/versiones, rendimiento, accesibilidad y fallback. El mapa plano, terreno 3D, métricas/coloreados configurables, overlays complejos y tratamiento cartográfico avanzado de estados históricos quedan aplazados.
+
+### 18.2 Funcionalidades imprescindibles
+- Acceso restringido a usuarios autorizados, sin registro público, y sincronización de datos entre dispositivos.
+- Privacidad por defecto, RLS en todas las tablas privadas y aislamiento equivalente de Storage.
+- Catálogo progresivo navegable por emisor → moneda → serie → pieza, sin exigir exhaustividad.
+- Búsqueda global básica y filtros pertinentes por emisor, moneda, tipo y posesión.
+- Álbum en cuadrícula y lista; selector de emisor visible; orden natural por denominación; filtros persistentes por usuario.
+- Fichas de moneda/billete con información disponible, imagen solo cuando tenga derechos compatibles y placeholder neutro en los demás casos.
+- Gestión manual de posesiones: marcar tengo/me falta, modificar cantidad, editar y eliminar la posesión; año/emisión cuando corresponda, conservación opcional según D-031 y notas privadas.
+- Progreso por ámbito (emisor, moneda y serie) calculado sobre piezas/diseños distintos conocidos, no sobre ejemplares físicos ni sobre un supuesto catálogo mundial completo. Mostrar el alcance/denominador disponible y evitar porcentajes engañosos.
+- Inicio con indicadores básicos y Mapamundi/globo simplificado.
+- Preferencias y filtros sincronizados, tema claro/oscuro y diseño adaptable móvil Android/escritorio.
+- Exportación de datos personales en JSON/CSV, eliminación de cuenta y datos asociados, backups cifrados independientes y restauración probada como requisitos de privacidad/operación previos a producción, conforme a D-029.
+- Mantenimiento manual selectivo del catálogo con aceptación humana conforme a D-030.
+
+### 18.3 Conveniente, pero aplazable
+- Importación CSV/XLSX y asistente de altas por lotes.
+- Valoración manual privada por ejemplar.
+- Conversión FX y equivalencias nominales históricas en interfaz; respetar D-031 y D-032 cuando se implemente.
+- Fotografías propias privadas, adquisición y ubicación física.
+- Filtros avanzados y estadísticas adicionales.
+- Mapa plano, selección de métricas de coloreado, detalle cartográfico histórico y capas avanzadas.
+- Modo de lectura offline y escritura/sincronización offline.
+- Idiomas adicionales al español.
+
+### 18.4 Fuera de V1
+Identificación por fotografía/escáner; wishlist y gestión específica de duplicados para intercambio; compartición de colecciones, perfiles públicos, contribuciones comunitarias, comentarios, mensajería, intercambios, gamificación/rachas, importadores automáticos del catálogo y cálculo automático de valor de mercado. Su exclusión no impide reconsiderarlos en futuras iteraciones.
+
+### 18.5 Criterios de producto y límites
+- No ampliar el modelo conceptual ni el esquema por F0-07. Las funciones iniciales reutilizan las entidades y atributos existentes; cualquier necesidad nueva requerirá propuesta y justificación separadas.
+- La ausencia de una pieza en el catálogo no debe interpretarse como ausencia en el mundo ni como «me falta» confirmada: diferenciar catálogo incompleto de posesión no registrada.
+- La cantidad de ejemplares no incrementa el numerador de progreso de diseños/piezas distintas.
+- La escala de conservación es orientativa, no certifica autenticidad ni sustituye una graduación profesional.
+- No presentar valor facial, equivalencia histórica, valoración manual y valor de mercado como magnitudes intercambiables ni combinarlas en un total.
+- Los datos de catálogo y la cobertura real deben identificarse; nunca mostrar un porcentaje mundial sin denominador fiable.
+- La primera versión del globo no debe bloquear el uso del álbum si la visualización cartográfica falla o no dispone de datos para un emisor.
+
+### 18.6 Hoja de ruta ajustada
+La Fase 1/MVP incorporará acceso privado, catálogo semilla, álbum, búsqueda, gestión manual de posesiones, progreso básico, globo simplificado, ajustes y requisitos de privacidad/exportación/backups de D-029. La importación, conversión FX, valoración manual, mapa plano y funciones avanzadas se trasladan a iteraciones posteriores. Esta concreción prevalece sobre la hoja de ruta anterior de la sección 14 en lo que resulte incompatible.
+
+**Estado:** alcance aprobado documentalmente mediante P55–P63 y auditado en F0-08 (D-034). La solución objetivo del globo se concreta en D-034. La aprobación documental no autoriza por sí sola programación, despliegue, cuentas, contratación, integración de PR ni cierre de Fase 0. Fase 0 permanece abierta hasta autorización expresa de cierre; Fase 1 requiere autorización independiente.
+
+
+### 18.7 Condiciones de autorización y producción — F0-08 (D-034)
+
+- La semilla se construirá con un lote pequeño y curado de registros representativos de los seis contextos aprobados; no se exige cobertura uniforme ni exhaustiva. Cada afirmación tendrá procedencia y estado de revisión. D-008 prevalece y las imágenes sin derechos compatibles se sustituyen por placeholders.
+- Antes de implementar autenticación se resolverá la elección entre Google OAuth y enlace mágico. Google OAuth solo se seleccionará si todos los usuarios previstos disponen de cuenta Google y la configuración es viable; en caso contrario se requiere decisión expresa de alternativa.
+- La auditoría documental no equivale a pruebas técnicas, auditoría de seguridad ni dictamen jurídico.
+- Antes de producción son obligatorios la revisión RGPD/LOPDGDD y contractual; pruebas de RLS y Storage; autenticación y recuperación; exportación/eliminación; backups cifrados independientes en dos ubicaciones y restauración real; procedimiento de incidentes; verificación de derechos; revisión de cuotas/costes y aceptación funcional Android/escritorio.
+- Se requieren autorizaciones separadas para cerrar Fase 0, integrar la cadena de PR/ramas y comenzar Fase 1. La aprobación de una no concede las otras.
