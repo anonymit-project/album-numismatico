@@ -1,3 +1,27 @@
+## Estado vigente — F0-08 auditado; cierre de Fase 0 propuesto, pendiente de autorización expresa (2026-12-02; D-034)
+
+**Resultado:** F0-01 a F0-08 completados documentalmente. P64–P72 aprobadas expresamente y registradas en D-034. La auditoría final no identifica bloqueos conceptuales que obliguen a reabrir Fase 0. Se recomienda su cierre, pero **Fase 0 no se declara cerrada todavía**: falta autorización expresa e independiente para el cierre.
+
+**Alcance V1:** prevalece D-033. Aplicación privada y sincronizada, catálogo mundial progresivo, semilla inicial de seis contextos, álbum, búsqueda básica, gestión manual de posesiones, progreso sobre catálogo conocido, ajustes y globo mundi simplificado. No se amplía el modelo de datos. Importación masiva, FX/valoración manual, escáner, wishlist, intercambio, funciones sociales, gamificación y cartografía avanzada siguen aplazados/fuera de V1.
+
+**Globo:** solución objetivo aprobada documentalmente: proyección ortográfica con D3-geo y geometrías Natural Earth, renderizada en SVG/Canvas; interacción básica y marcadores solo para emisores/contextos con localización defendible. No requiere motor 3D ni servicios geográficos externos. La vista no debe bloquear el álbum.
+
+**Viabilidad:** desarrollo por una persona con objetivo de 0 € considerado viable para un MVP acotado, sin garantía de coste cero, disponibilidad ni mantenimiento a escala. Supabase Free + Cloudflare Pages Free siguen siendo candidatos, no servicios contratados ni validados en producción. La posible pausa de Supabase se acepta como riesgo; keep-alive no garantizado.
+
+**Condiciones antes de iniciar Fase 1:** (1) autorización expresa de cierre de Fase 0; (2) autorización separada para integrar/consolidar documentación y ramas/PR pendientes; (3) autorización separada para iniciar Fase 1. Antes de implementar autenticación deberá resolverse Google OAuth frente a enlace mágico. El desarrollo deberá concretar un conjunto pequeño y curado de registros de los seis contextos, con procedencia por afirmación y sin imágenes de derechos dudosos.
+
+**Condiciones previas a producción:** revisión jurídica RGPD/LOPDGDD y de proveedores; región y encargados; textos informativos y retención; pruebas de RLS/Storage y aislamiento entre usuarios; autenticación/recuperación; exportación/eliminación; backups cifrados independientes en dos ubicaciones y restauración probada; seguridad, incidentes, cuotas, costes, derechos de contenido y pruebas Android/escritorio.
+
+**Modelo y validación:** no se modifica DATA_MODEL.md ni VALIDATION_RULES.md por F0-08. La auditoría no constituye validación técnica, auditoría de seguridad ni dictamen jurídico. No se han ejecutado pruebas de producto, restauración, RLS o UX física.
+
+**Git:** rama de trabajo research/source-automation-2026-11; base research/catalog-coverage-2026-11. Hay cuatro PR abiertas en borrador (#1–#4), encadenadas sobre ramas de documentación/investigación. No se ha fusionado, cerrado, retargeteado ni modificado ninguna PR; main permanece intacta. La integración se realizará solo tras autorización independiente y revisión de dependencias.
+
+**No realizado:** no se ha programado MVP, creado cuentas/proyectos, contratado servicios, desplegado, importado/descargado datasets ni imágenes, implementado keep-alive, ni modificado el modelo. No se ha autorizado iniciar Fase 1.
+
+**Siguiente paso único:** solicitar autorización expresa para cerrar Fase 0. No integrar PR ni iniciar Fase 1 en la misma autorización.
+
+---
+
 ## Estado vigente — F0-07 aprobado documentalmente (2026-12-02; D-033)
 
 **Resultado:** P55–P63 aprobadas. V1 queda definida como aplicación privada y sincronizada para consultar el catálogo progresivo y gestionar posesiones manualmente. Navegación: Inicio, Álbum, Mapamundi, Buscar y Ajustes. Por modificación expresa del usuario, el **globo mundi se conserva en V1** con alcance inicial sencillo (exploración de emisores/contextos y cobertura/progreso básico); mapa plano y cartografía avanzada se aplazan.
