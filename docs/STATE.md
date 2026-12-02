@@ -1,3 +1,17 @@
+## Estado vigente — F0-06 aprobado documentalmente (2026-12-02; D-032)
+
+**Resultado:** P49–P54 aprobadas. Supabase Free + Cloudflare Pages Free se mantienen como arquitectura candidata; Frankfurter es candidato FX principal y BCE alternativa según cobertura; Google OAuth queda condicionado a que todos los usuarios dispongan de cuenta Google. Se mantienen backups propios cifrados en dos ubicaciones y se descartan proveedores adicionales no justificados en V1.
+
+**Supabase:** se documenta un keep-alive futuro mediante GitHub Actions y una consulta real, inocua y de solo lectura a la base de datos por HTTPS/PostgREST, usando credenciales publicables/anon bajo RLS. Nunca service_role ni exposición de datos privados. No garantiza evitar la pausa; falta verificar rama predeterminada/cron y diseñar la implementación segura. Si no es viable, aceptar la pausa y documentar reactivación.
+
+**Evolución:** proveedores, planes y mecanismos son revisables. Antes de producción y tras cambios materiales se revalidarán cuotas, precios, licencias, condiciones, privacidad y portabilidad. El objetivo 0 € no garantiza coste futuro cero.
+
+**Límites:** F0-06 cerrado solo documentalmente. No se han creado cuentas, credenciales ni proyectos; no hay servicios contratados ni keep-alive implementado; no se han modificado esquemas ni iniciado V1. Fase 0 sigue abierta y V1 bloqueada.
+
+**Siguiente tarea única:** F0-07 — revisar UX y congelar (o ajustar) el alcance funcional V1, partiendo del prototipo y del feedback del usuario y su amigo. No iniciar código de producto.
+
+---
+
 ## Estado vigente — F0-05 aprobado documentalmente (2026-12-01; D-031)
 
 **Resultado:** P38–P48 aprobadas. Se ha definido una escala orientativa de conservación, la separación entre valor facial, equivalencia nominal histórica, valoración manual y valor de mercado, y los límites de conversión a EUR. El PRD y las reglas conceptuales quedan alineados.
