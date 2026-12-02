@@ -4,11 +4,12 @@ Prioridad orientativa. Este bloque es la única planificación activa; las secci
 
 ## Fase 0 — cerrada formalmente (2026-12-02; D-035)
 
-- [x] F0-01 a F0-07 completados documentalmente.
-- [x] F0-08: auditoría final, coherencia, derechos, privacidad, seguridad, backups, costes, mantenimiento, globo y viabilidad.
+- [x] F0-01 a F0-08 completados documentalmente.
 - [x] Aprobar P64–P72 y registrar D-034.
-- [x] Obtener autorización expresa e independiente y registrar el cierre formal de Fase 0 (D-035).
-- [ ] Obtener autorización independiente para revisar e integrar la cadena documental de PR/ramas; revisar diferencias y dependencias antes de cualquier fusión. No fusionar por defecto.
+- [x] Obtener autorización expresa y registrar el cierre formal de Fase 0 (D-035).
+- [x] Auditar dependencias y diferencias de PR #1–#4.
+- [x] Obtener autorización expresa e independiente para integrar la cadena documental.
+- [x] Integrar PR #1–#4 en `main`; conservar las ramas y registrar los commits en `docs/STATE.md`.
 
 ## Antes de iniciar desarrollo de Fase 1
 
@@ -52,14 +53,12 @@ Prioridad orientativa. Este bloque es la única planificación activa; las secci
 - Importadores automáticos del catálogo y valoración de mercado automática.
 - Automatización avanzada del mantenimiento y ampliación mundial acelerada.
 
-## Situación de Git pendiente de autorización
+## Situación de Git
 
-- PR #1: docs/phase-0-project-context → main (borrador).
-- PR #2: research/catalog-coverage-2026-11 → docs/phase-0-project-context (borrador).
-- PR #3: docs/chat-handoff-rule-2026-11 → research/catalog-coverage-2026-11 (borrador).
-- PR #4: research/source-automation-2026-11 → research/catalog-coverage-2026-11 (borrador).
-
-No fusionar, cerrar ni retargetear estas PR por esta actualización. Antes de integrar, revisar commits, diferencias y dependencias de la cadena completa.
+- PR #1–#4 están integradas en `main`; no quedan PR pendientes de esta cadena.
+- Las ramas de origen se conservan; no se han eliminado.
+- La rama habitual de trabajo es `main`; las ramas temporales se usarán solo por una razón concreta.
+- No se ha iniciado Fase 1/MVP. Su autorización sigue pendiente y es independiente del cierre de Fase 0 y de la integración documental.
 
 ---
 
