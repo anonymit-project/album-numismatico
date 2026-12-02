@@ -372,7 +372,7 @@ Comparación de duplicados/buscadas entre usuarios, intercambios, gamificación 
 
 1. Confirmar el **stack** y servicios gratuitos concretos (backend, hosting, función serverless para la foto, FX) tras la verificación de la Fase 0.
 2. **Estados desaparecidos en el mapa** (URSS, RDA...): ¿sección propia, marcador, o ambas?
-3. Verificar en F0-06 la fuente FX y sus costes, cuotas, cobertura, licencia y condiciones; no hay proveedor aprobado.
+3. F0-06 (D-032): Frankfurter candidato FX principal y BCE alternativa según cobertura; verificar condiciones/cobertura antes de implementar.
 5. **Imágenes del catálogo:** qué se puede usar legalmente y qué se queda en solo-enlaces o solo-usuarios.
 6. **Moderación** de contribuciones: ¿quién aprueba? (¿solo yo?).
 7. **Nivel de detalle numismático** por país (casos concretos con ejemplo, empezando por España/pesetas y euros conmemorativos).
@@ -407,3 +407,18 @@ Estas decisiones complementan los requisitos anteriores y prevalecen cuando conc
 - **Imágenes:** permitir fichas sin fotografía; usar placeholder/ilustración neutra hasta disponer de una imagen con derechos compatibles.
 
 El modelo conceptual y los criterios UX se desarrollan en `docs/DATA_MODEL.md` y `docs/MOCKUPS.md`.
+
+
+## 17. Costes, cuotas y proveedores externos — F0-06 (D-032)
+
+La arquitectura candidata continúa siendo Supabase Free + Cloudflare Pages Free, con límites y condiciones sujetos a cambios. No se considera garantizada la continuidad de un proyecto gratuito ni se presupone que el crecimiento mundial del catálogo, el almacenamiento fotográfico o el uso futuro quepan indefinidamente en las cuotas gratuitas.
+
+Para reducir el riesgo de pausa por inactividad de Supabase se contempla, como tarea operativa posterior, una consulta real de solo lectura a la base de datos mediante GitHub Actions. Debe usar API HTTPS/PostgREST y credenciales publicables/anon bajo RLS; nunca service_role ni permisos ampliados sobre datos privados. El cron debe ejecutarse desde una rama/configuración compatible. Es una mitigación no garantizada, no un SLA ni una implementación existente. Si no puede configurarse con seguridad, se acepta la pausa y se documenta la reactivación.
+
+Para FX, Frankfurter es el candidato principal y el BCE una alternativa para las monedas/fechas que cubra. La selección definitiva exige verificar cobertura por código y fecha, condiciones/licencia y atribución al implementar; no se rellenarán huecos mediante extrapolación. Las tasas de cambio no sustituyen factores oficiales de redenominación. Google OAuth se prioriza si todos los usuarios disponen de cuenta Google y se mantienen las condiciones compatibles; no se han creado credenciales.
+
+Los backups seguirán siendo exportaciones propias cifradas e independientes para base de datos y archivos, en dos ubicaciones, con restauración probada. No se incorporarán analítica, IA, SMTP externo, almacenamiento externo ni servicios de pago en V1 sin una justificación y aprobación específicas.
+
+**Reversibilidad:** proveedores, planes y mecanismos pueden revisarse conforme evolucione el proyecto. Antes de producción y tras cambios materiales se revalidarán costes, cuotas, condiciones, licencias, privacidad y portabilidad. El objetivo de 0 € no implica que el coste futuro esté garantizado.
+
+**Estado:** decisiones documentales aprobadas; no se han creado cuentas, configurado servicios, implementado el keep-alive, realizado cambios de esquema ni iniciado V1. Fase 0 continúa abierta.
