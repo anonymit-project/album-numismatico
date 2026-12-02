@@ -2,13 +2,13 @@
 
 Prioridad orientativa. Este bloque es la única planificación activa; las secciones posteriores se conservan como registro histórico y no prevalecen sobre D-033/D-034.
 
-## Fase 0 — auditoría final
+## Fase 0 — cerrada formalmente (2026-12-02; D-035)
 
 - [x] F0-01 a F0-07 completados documentalmente.
 - [x] F0-08: auditoría final, coherencia, derechos, privacidad, seguridad, backups, costes, mantenimiento, globo y viabilidad.
 - [x] Aprobar P64–P72 y registrar D-034.
-- [ ] Obtener autorización expresa e independiente para declarar cerrada Fase 0.
-- [ ] Tras esa autorización, revisar e integrar la cadena documental de PR/ramas con aprobación separada; no fusionar por defecto ni tocar main antes de revisar dependencias y diferencias.
+- [x] Obtener autorización expresa e independiente y registrar el cierre formal de Fase 0 (D-035).
+- [ ] Obtener autorización independiente para revisar e integrar la cadena documental de PR/ramas; revisar diferencias y dependencias antes de cualquier fusión. No fusionar por defecto.
 
 ## Antes de iniciar desarrollo de Fase 1
 
