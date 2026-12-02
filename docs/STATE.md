@@ -1,4 +1,18 @@
-## Estado vigente — F0-08 auditado; cierre de Fase 0 propuesto, pendiente de autorización expresa (2026-12-02; D-034)
+## Estado vigente — Fase 0 cerrada formalmente (2026-12-02; autorización expresa del usuario; D-035)
+
+**Resultado:** el usuario ha autorizado expresamente el cierre formal de Fase 0. F0-01 a F0-08 quedan cerrados documentalmente; P64–P72 constan aprobadas y D-034 registra la auditoría final. El cierre es de descubrimiento/definición documental: no certifica implementación, seguridad, cumplimiento jurídico ni preparación para producción.
+
+**Autorizaciones independientes aún pendientes:**
+1. Integración/consolidación de la cadena de ramas y PR: NO autorizada. Las cuatro PR #1–#4 permanecen abiertas y en borrador; no se han fusionado, cerrado ni retargeteado.
+2. Inicio de Fase 1/MVP: NO autorizado. No programar producto, desplegar ni crear/configurar servicios.
+
+**Rama y Git:** esta actualización se registra en `research/source-automation-2026-11`. `main` permanece intacta. No se altera ninguna PR ni rama de la cadena.
+
+**Siguiente paso único:** solicitar autorización independiente para revisar e integrar la cadena de PR/ramas. No iniciar Fase 1; su autorización seguirá siendo independiente incluso después de una eventual integración.
+
+---
+
+## Registro previo — F0-08 auditado; cierre propuesto (2026-12-02; D-034)
 
 **Resultado:** F0-01 a F0-08 completados documentalmente. P64–P72 aprobadas expresamente y registradas en D-034. La auditoría final no identifica bloqueos conceptuales que obliguen a reabrir Fase 0. Se recomienda su cierre, pero **Fase 0 no se declara cerrada todavía**: falta autorización expresa e independiente para el cierre.
 
