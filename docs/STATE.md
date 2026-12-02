@@ -1,3 +1,21 @@
+## Estado vigente — F0-07 aprobado documentalmente (2026-12-02; D-033)
+
+**Resultado:** P55–P63 aprobadas. V1 queda definida como aplicación privada y sincronizada para consultar el catálogo progresivo y gestionar posesiones manualmente. Navegación: Inicio, Álbum, Mapamundi, Buscar y Ajustes. Por modificación expresa del usuario, el **globo mundi se conserva en V1** con alcance inicial sencillo (exploración de emisores/contextos y cobertura/progreso básico); mapa plano y cartografía avanzada se aplazan.
+
+**V1 imprescindible:** catálogo progresivo navegable; búsqueda básica; álbum en cuadrícula/lista; filtros persistentes; alta/edición/eliminación manual de posesiones; cantidades, año/emisión cuando corresponda, conservación opcional y notas; progreso por piezas distintas y denominadores conocidos; tema claro/oscuro; Android/escritorio; autenticación restringida, privacidad/RLS/Storage, exportación/eliminación y backups/restauración conforme a D-029.
+
+**Aplazado/fuera:** importación masiva; valoración manual y FX en interfaz; fotografías propias, adquisición y ubicación; mapa plano/avanzado; offline; idiomas adicionales; escáner; wishlist/intercambio; compartición, contribuciones y funciones sociales; gamificación y valor de mercado automático.
+
+**Modelo:** no se modifica DATA_MODEL.md, VALIDATION_RULES.md ni el modelo conceptual. El progreso cuenta diseños/piezas distintas, no ejemplares, y nunca se extrapola a un catálogo mundial supuestamente completo.
+
+**UX existente:** index.html contempla breakpoints responsive, pero no se han realizado pruebas en Android físico ni matriz de navegadores. La demo tiene datos ficticios, errores en algunos contadores/filtros y carece de persistencia, autenticación, sincronización y operaciones completas. No se considera UX validada para producción.
+
+**Límites:** F0-07 cerrado solo documentalmente. No se ha programado, desplegado, creado cuentas, contratado servicios, importado contenido ni modificado el modelo. Fase 0 sigue abierta y V1 bloqueada.
+
+**Siguiente tarea única:** F0-08 — auditoría final y propuesta de cierre de Fase 0. No iniciar MVP hasta aprobación expresa del cierre.
+
+---
+
 ## Estado vigente — F0-06 aprobado documentalmente (2026-12-02; D-032)
 
 **Resultado:** P49–P54 aprobadas. Supabase Free + Cloudflare Pages Free se mantienen como arquitectura candidata; Frankfurter es candidato FX principal y BCE alternativa según cobertura; Google OAuth queda condicionado a que todos los usuarios dispongan de cuenta Google. Se mantienen backups propios cifrados en dos ubicaciones y se descartan proveedores adicionales no justificados en V1.
