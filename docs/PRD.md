@@ -422,3 +422,52 @@ Los backups seguirán siendo exportaciones propias cifradas e independientes par
 **Reversibilidad:** proveedores, planes y mecanismos pueden revisarse conforme evolucione el proyecto. Antes de producción y tras cambios materiales se revalidarán costes, cuotas, condiciones, licencias, privacidad y portabilidad. El objetivo de 0 € no implica que el coste futuro esté garantizado.
 
 **Estado:** decisiones documentales aprobadas; no se han creado cuentas, configurado servicios, implementado el keep-alive, realizado cambios de esquema ni iniciado V1. Fase 0 continúa abierta.
+
+
+## 18. Alcance funcional V1 aprobado — F0-07 (2026-12-02; D-033)
+
+Este apartado concreta y prevalece sobre las fases y listas de funcionalidades anteriores cuando exista contradicción. V1 es una primera versión útil y ampliable, no el producto definitivo ni un catálogo mundial exhaustivo.
+
+### 18.1 Objetivo y navegación
+V1 permite a usuarios autorizados consultar el catálogo disponible y mantener una colección personal privada, sincronizada entre dispositivos. Navegación: **Inicio, Álbum, Mapamundi, Buscar y Ajustes**. El Mapamundi/globo se conserva expresamente en V1; no se elimina ni se pospone como concepto. Su primera versión tendrá alcance acotado: globo 3D de exploración, emisores/contextos representados cuando existan datos geográficos defendibles y una indicación sencilla de cobertura/progreso basada únicamente en el catálogo conocido. El mapa plano, métricas/coloreados configurables, overlays complejos y tratamiento cartográfico avanzado de estados históricos quedan aplazados. No usar teselas o servicios de pago; tecnología cartográfica concreta pendiente de validación técnica.
+
+### 18.2 Funcionalidades imprescindibles
+- Acceso restringido a usuarios autorizados, sin registro público, y sincronización de datos entre dispositivos.
+- Privacidad por defecto, RLS en todas las tablas privadas y aislamiento equivalente de Storage.
+- Catálogo progresivo navegable por emisor → moneda → serie → pieza, sin exigir exhaustividad.
+- Búsqueda global básica y filtros pertinentes por emisor, moneda, tipo y posesión.
+- Álbum en cuadrícula y lista; selector de emisor visible; orden natural por denominación; filtros persistentes por usuario.
+- Fichas de moneda/billete con información disponible, imagen solo cuando tenga derechos compatibles y placeholder neutro en los demás casos.
+- Gestión manual de posesiones: marcar tengo/me falta, modificar cantidad, editar y eliminar la posesión; año/emisión cuando corresponda, conservación opcional según D-031 y notas privadas.
+- Progreso por ámbito (emisor, moneda y serie) calculado sobre piezas/diseños distintos conocidos, no sobre ejemplares físicos ni sobre un supuesto catálogo mundial completo. Mostrar el alcance/denominador disponible y evitar porcentajes engañosos.
+- Inicio con indicadores básicos y Mapamundi/globo simplificado.
+- Preferencias y filtros sincronizados, tema claro/oscuro y diseño adaptable móvil Android/escritorio.
+- Exportación de datos personales en JSON/CSV, eliminación de cuenta y datos asociados, backups cifrados independientes y restauración probada como requisitos de privacidad/operación previos a producción, conforme a D-029.
+- Mantenimiento manual selectivo del catálogo con aceptación humana conforme a D-030.
+
+### 18.3 Conveniente, pero aplazable
+- Importación CSV/XLSX y asistente de altas por lotes.
+- Valoración manual privada por ejemplar.
+- Conversión FX y equivalencias nominales históricas en interfaz; respetar D-031 y D-032 cuando se implemente.
+- Fotografías propias privadas, adquisición y ubicación física.
+- Filtros avanzados y estadísticas adicionales.
+- Mapa plano, selección de métricas de coloreado, detalle cartográfico histórico y capas avanzadas.
+- Modo de lectura offline y escritura/sincronización offline.
+- Idiomas adicionales al español.
+
+### 18.4 Fuera de V1
+Identificación por fotografía/escáner; wishlist y gestión específica de duplicados para intercambio; compartición de colecciones, perfiles públicos, contribuciones comunitarias, comentarios, mensajería, intercambios, gamificación/rachas, importadores automáticos del catálogo y cálculo automático de valor de mercado. Su exclusión no impide reconsiderarlos en futuras iteraciones.
+
+### 18.5 Criterios de producto y límites
+- No ampliar el modelo conceptual ni el esquema por F0-07. Las funciones iniciales reutilizan las entidades y atributos existentes; cualquier necesidad nueva requerirá propuesta y justificación separadas.
+- La ausencia de una pieza en el catálogo no debe interpretarse como ausencia en el mundo ni como «me falta» confirmada: diferenciar catálogo incompleto de posesión no registrada.
+- La cantidad de ejemplares no incrementa el numerador de progreso de diseños/piezas distintas.
+- La escala de conservación es orientativa, no certifica autenticidad ni sustituye una graduación profesional.
+- No presentar valor facial, equivalencia histórica, valoración manual y valor de mercado como magnitudes intercambiables ni combinarlas en un total.
+- Los datos de catálogo y la cobertura real deben identificarse; nunca mostrar un porcentaje mundial sin denominador fiable.
+- La primera versión del globo no debe bloquear el uso del álbum si la visualización cartográfica falla o no dispone de datos para un emisor.
+
+### 18.6 Hoja de ruta ajustada
+La Fase 1/MVP incorporará acceso privado, catálogo semilla, álbum, búsqueda, gestión manual de posesiones, progreso básico, globo simplificado, ajustes y requisitos de privacidad/exportación/backups de D-029. La importación, conversión FX, valoración manual, mapa plano y funciones avanzadas se trasladan a iteraciones posteriores. Esta concreción prevalece sobre la hoja de ruta anterior de la sección 14 en lo que resulte incompatible.
+
+**Estado:** alcance aprobado documentalmente mediante P55–P63, con la modificación expresa de mantener el globo mundi dentro de V1. No autoriza todavía programar, desplegar, crear cuentas ni contratar servicios. Fase 0 continúa abierta y V1 sigue bloqueada hasta F0-08 y aprobación expresa de cierre.
