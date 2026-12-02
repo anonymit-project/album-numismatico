@@ -326,3 +326,5 @@ Registro vivo de decisiones de producto. Las propuestas no aprobadas se etiqueta
 - **Autorizaciones independientes:** la integración/consolidación de ramas y PR requiere autorización propia. El inicio de Fase 1/MVP requiere otra autorización expresa e independiente. Ninguna se concede mediante D-035.
 - **Estado Git:** el registro se realiza en `research/source-automation-2026-11`. `main` no se modifica. Las PR #1–#4 permanecen abiertas y en borrador, sin fusionar, cerrar ni retargetear.
 - **Motivo:** completar formalmente la fase documental sin confundir su cierre con integración de cambios ni comienzo de desarrollo.
+
+- **Actualización posterior — integración documental (2026-12-02):** el usuario autorizó expresamente la integración tras la auditoría de dependencias y diferencias. Se integraron PR #1, #2 y #3 mediante merge commits y PR #4 mediante squash merge, todas en `main`. Los SHA de integración quedan registrados en `docs/STATE.md`. Las ramas de origen se conservaron. Esta autorización no inicia Fase 1/MVP, que sigue pendiente de autorización expresa e independiente.
