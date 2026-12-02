@@ -465,7 +465,7 @@ Trabajar en este orden, cerrando un bloque antes de pasar al siguiente. Las esti
 | F0-03 | Privacidad, seguridad y moderación | Definir requisitos mínimos para colecciones privadas y el alcance V1. | Alta |
 | F0-04 | Mantenimiento y revisión humana | Definir cómo revisar, resolver conflictos y mantener el catálogo progresivo con esfuerzo asumible. | Alta |
 | F0-05 | Conservación y valoración | Definir escala orientativa, conceptos de valor y reglas de conversión sin confundir facial, equivalencia y patrimonio. | Alta — completado documentalmente (D-031) |
-| F0-06 | Costes, cuotas y proveedores | Verificar costes y límites de servicios que se planteen para V1. | Crítica |
+| F0-06 | Costes, cuotas y proveedores | Verificar costes y límites de servicios que se planteen para V1. | Alta — completado documentalmente (D-032) |
 | F0-07 | UX y alcance V1 | Revisar prototipo en Android/escritorio y congelar alcance funcional. | Media |
 | F0-08 | Auditoría y propuesta de cierre | Comprobar requisitos, riesgos, aplazamientos y preparar propuesta de cierre para aprobación expresa. | Crítica |
 
@@ -568,3 +568,18 @@ Trabajar en este orden, cerrando un bloque antes de pasar al siguiente. Las esti
 **Resultado:** F0-05 completado documentalmente tras aprobación expresa de P38–P48. D-031 registrada; PRD, modelo conceptual y reglas de validación alineados. No se ha implementado conversión, caché, valoración ni esquema físico. Fase 0 permanece abierta y V1 bloqueada.
 
 **Siguiente bloque:** F0-06 — verificar costes, cuotas, licencias y condiciones actuales de infraestructura y proveedores externos, incluida FX.
+
+
+## Cierre documental de F0-06 — costes, cuotas y proveedores (2026-12-02; D-032)
+
+- [x] Mantener Supabase Free + Cloudflare Pages Free como arquitectura candidata, aceptando límites, posible pausa, ausencia de SLA y revisión periódica de cuotas/precios.
+- [x] Registrar un keep-alive futuro con GitHub Actions: consulta real de solo lectura a la base de datos mediante HTTPS/PostgREST, con credenciales publicables/anon y RLS. No usar service_role ni abrir datos privados. Es una mitigación no garantizada y queda pendiente comprobar cron/branch predeterminada y diseñarlo de forma segura antes de implementarlo.
+- [x] Priorizar Google OAuth condicionado a que todos los usuarios tengan cuenta Google y a que las condiciones sigan siendo compatibles; no crear cuentas ni credenciales durante Fase 0.
+- [x] Seleccionar Frankfurter como candidato FX principal y BCE como alternativa para su cobertura; verificar por moneda/fecha licencia y atribución al implementar. No extrapolar huecos ni confundir FX con factores históricos oficiales.
+- [x] Mantener backups manuales cifrados e independientes de base de datos y archivos, en dos ubicaciones, con restauración probada.
+- [x] No añadir analítica, IA, SMTP externo, almacenamiento externo ni servicios de pago en V1 sin justificación y aprobación expresa.
+- [x] Documentar reversibilidad: revisar proveedores, cuotas, precios, licencias y condiciones conforme cambie el proyecto y antes de producción.
+
+**Resultado:** F0-06 completado documentalmente tras aprobación expresa de P49–P54. D-032 registrada; PRD, estado y backlog alineados. No se han creado cuentas, contratado servicios, configurado proveedores, implementado keep-alive ni modificado el modelo/esquema. Fase 0 permanece abierta y V1 bloqueada.
+
+**Siguiente bloque:** F0-07 — revisión UX y alcance funcional V1. Revisar el prototipo en Android/escritorio, detectar cambios necesarios y delimitar un alcance realista; las decisiones previas pueden revisarse si el feedback o la evolución del proyecto lo justifican.
