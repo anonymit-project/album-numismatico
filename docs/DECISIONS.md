@@ -316,3 +316,13 @@ Registro vivo de decisiones de producto. Las propuestas no aprobadas se etiqueta
 - **Condiciones de cierre y autorizaciones:** separar expresamente (1) autorización para declarar cerrada Fase 0; (2) autorización para integrar/consolidar la cadena documental de ramas/PR tras revisar diferencias y dependencias; y (3) autorización para iniciar Fase 1/MVP. Ninguna autorización se presume por la aprobación de las otras. F0-08 y P64–P72 quedan completados/aprobados; Fase 0 permanece abierta hasta recibir la autorización 1. La integración de PR no se ha realizado ni autorizado en esta decisión; Fase 1 no está autorizada.
 - **Modelo:** no se modifica DATA_MODEL.md ni VALIDATION_RULES.md. Cualquier cambio futuro requiere propuesta separada y aprobación.
 - **Motivo:** cerrar la definición documental sin confundirla con la validación técnica/jurídica, preservar el presupuesto y evitar que el inicio del desarrollo o la integración Git se interpreten como aprobaciones implícitas.
+
+
+## D-035 — Cierre formal de Fase 0
+
+- **Estado:** Aprobada por autorización expresa del usuario (2026-12-02).
+- **Decisión:** declarar formalmente cerrada Fase 0, tras completar documentalmente F0-01–F0-08 y aprobar P64–P72, registradas en D-034.
+- **Alcance del cierre:** cierre de la fase de descubrimiento y definición documental. No constituye validación técnica, auditoría de seguridad, dictamen jurídico, certificación de producción ni aprobación automática de tareas posteriores.
+- **Autorizaciones independientes:** la integración/consolidación de ramas y PR requiere autorización propia. El inicio de Fase 1/MVP requiere otra autorización expresa e independiente. Ninguna se concede mediante D-035.
+- **Estado Git:** el registro se realiza en `research/source-automation-2026-11`. `main` no se modifica. Las PR #1–#4 permanecen abiertas y en borrador, sin fusionar, cerrar ni retargetear.
+- **Motivo:** completar formalmente la fase documental sin confundir su cierre con integración de cambios ni comienzo de desarrollo.
