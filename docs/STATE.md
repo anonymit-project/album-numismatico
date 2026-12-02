@@ -1,15 +1,19 @@
-## Estado vigente — Fase 0 cerrada formalmente (2026-12-02; autorización expresa del usuario; D-035)
+## Estado vigente — Fase 0 cerrada e integración documental consolidada (2026-12-02)
 
-**Resultado:** el usuario ha autorizado expresamente el cierre formal de Fase 0. F0-01 a F0-08 quedan cerrados documentalmente; P64–P72 constan aprobadas y D-034 registra la auditoría final. El cierre es de descubrimiento/definición documental: no certifica implementación, seguridad, cumplimiento jurídico ni preparación para producción.
+**Resultado:** Fase 0 está cerrada formalmente por autorización expresa del usuario (D-035). F0-01–F0-08 están completados documentalmente y P64–P72 aprobadas. La cadena documental de PR #1–#4 también ha sido integrada en `main` tras autorización expresa independiente. La integración no constituye validación técnica, auditoría de seguridad, dictamen jurídico ni aprobación de Fase 1.
 
-**Autorizaciones independientes aún pendientes:**
-1. Integración/consolidación de la cadena de ramas y PR: NO autorizada. Las cuatro PR #1–#4 permanecen abiertas y en borrador; no se han fusionado, cerrado ni retargeteado.
-2. Inicio de Fase 1/MVP: NO autorizado. No programar producto, desplegar ni crear/configurar servicios.
+**Integración Git completada:**
+- PR #1 → `main`, merge commit `2c80450a12e995f6fe6da504df87d2df33f72b02`.
+- PR #2 → `main`, merge commit `777f98b20e28e2ff637ec794c62d5ca9ca25de58`.
+- PR #3 → `main`, merge commit `4cc4cd2b8548fb64f3219958d10812f1441f22e7`.
+- PR #4 → `main`, pendiente de consolidación final en el momento de esta actualización.
+- Se preservaron las ramas; no se eliminaron ramas ni se inició desarrollo.
 
-**Rama y Git:** esta actualización se registra en `research/source-automation-2026-11`. `main` permanece intacta. No se altera ninguna PR ni rama de la cadena.
+**Autorización pendiente:** inicio de Fase 1/MVP. No programar producto, desplegar, crear/configurar servicios ni importar contenido hasta recibir autorización expresa e independiente.
 
-**Siguiente paso único:** solicitar autorización independiente para revisar e integrar la cadena de PR/ramas. No iniciar Fase 1; su autorización seguirá siendo independiente incluso después de una eventual integración.
+**Rama y Git:** la rama habitual vuelve a ser `main`, conforme a D-022 y `AGENTS.md`. Las ramas temporales se reservarán para trabajos aislados con motivo concreto. La integración de la cadena documental no modifica el alcance de V1 ni autoriza su implementación.
 
+**Siguiente paso único:** solicitar autorización expresa para iniciar Fase 1/MVP, o continuar con una tarea documental concreta sin iniciar desarrollo.
 ---
 
 ## Registro previo — F0-08 auditado; cierre propuesto (2026-12-02; D-034)
