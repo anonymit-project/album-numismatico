@@ -4,11 +4,11 @@
 
 **Separación de datos:** las vistas nuevas son estados vacíos; no incluyen monedas, países, contadores ni marcadores ficticios. El prototipo legado sigue conteniendo datos demostrativos y se identifica expresamente como referencia UX, no como catálogo ni producto.
 
-**Toolchain fijada:** Node.js 26.13.0 LTS; React/React DOM 19.3.1; Vite 8.4.1; @vitejs/plugin-react 6.3.1; TypeScript 6.0.3; Vitest 5.1.2; ESLint 10.16.0; typescript-eslint 8.74.0. Node mínimo declarado: 22.12.0. D-037 registra las decisiones y compatibilidades.
+**Toolchain fijada:** Node.js 26.13.1 LTS; React/React DOM 19.3.1; Vite 8.4.1; @vitejs/plugin-react 6.3.1; TypeScript 6.0.3; Vitest 5.1.2; ESLint 10.16.0; typescript-eslint 8.74.0. Node mínimo declarado: 22.12.0. D-037 registra las decisiones y compatibilidades.
 
 **Pendiente crítico:** no se ha generado/versionado `package-lock.json`; por ello, aunque las dependencias directas están fijadas, la reproducibilidad transitiva no está cerrada. La CI usa temporalmente `npm install`, no `npm ci`. No declarar F1-01 completado hasta añadir el lockfile.
 
-**Pruebas CI verificadas:** workflow `Frontend CI`, ejecución #13 (`47413671583`), commit `f4ea9264140d9ae48d4cf571e0c82d4ff7041c3d`, resultado `success`. Node.js 26.13.0 / npm 11.20.0; instalación correcta (136 paquetes), ESLint correcto, typecheck correcto, Vitest 1 archivo y 2 tests superados, build Vite correcto (24 módulos transformados; JS 223,81 kB / 70,04 kB gzip). No se han ejecutado pruebas locales ni pruebas físicas Android/escritorio.
+**Pruebas CI verificadas:** workflow `Frontend CI`, ejecución #13 (`47413671583`), commit `f4ea9264140d9ae48d4cf571e0c82d4ff7041c3d`, resultado `success` con Node.js 26.13.0 / npm 11.20.0. Esta ejecución es evidencia funcional previa, pero usa un parche de Node anterior al vigente. Se actualizó el pin a 26.13.1 (parche de seguridad publicado el 2026-11-11); queda pendiente verificar una nueva ejecución CI sobre ese pin. No se han ejecutado pruebas locales ni pruebas físicas Android/escritorio.
 
 **Límites respetados:** sin credenciales, backend, autenticación, proyectos cloud, facturación, despliegues ni servicios externos. No se ha modificado el modelo conceptual ni ampliado V1.
 
