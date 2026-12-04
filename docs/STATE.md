@@ -12,7 +12,9 @@
 
 **Límites respetados:** sin credenciales, backend, autenticación, proyectos cloud, facturación, despliegues ni servicios externos. No se ha modificado el modelo conceptual ni ampliado V1.
 
-**Siguiente paso único:** cerrar la reproducibilidad de dependencias generando y versionando el lockfile; después verificar CI y corregir cualquier fallo.
+**Git:** cambios aplicados directamente en `main`, sin ramas ni PR. Desde el baseline `2702cfdcf595898b0b853dca2179681c1a752117` hasta el último commit previo a este registro (`dcfb22e5ce3311110bd91f8dd8c271abef5c21f5`), el historial contiene 41 commits y 29 archivos modificados. La ejecución CI #13 valida el commit de código `f4ea9264140d9ae48d4cf571e0c82d4ff7041c3d`.
+
+**Siguiente paso único:** cerrar la reproducibilidad de dependencias generando y versionando el lockfile; después migrar CI a `npm ci` y verificarlo.
 
 ---
 
