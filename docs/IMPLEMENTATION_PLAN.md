@@ -82,3 +82,20 @@ La arquitectura es una recomendación técnica de partida, no una garantía de c
 - Cloudflare Pages limits: https://developers.cloudflare.com/pages/platform/limits/
 - Vite getting started: https://vite.dev/guide/
 
+
+
+## F1-01 — avance de implementación (2026-12-04)
+
+- [x] Crear scaffold React + TypeScript + Vite y estructura por vistas/componentes.
+- [x] Establecer navegación V1: Inicio, Álbum, Mapamundi, Buscar y Ajustes.
+- [x] Crear base responsive móvil primero y accesibilidad estructural (skip link, foco visible, navegación etiquetada).
+- [x] Añadir ESLint, typecheck TypeScript, Vitest y un test unitario de navegación.
+- [x] Añadir GitHub Actions para ejecutar lint, typecheck, tests y build en push/PR a `main`.
+- [x] Añadir manifest e icono PWA sin service worker ni capacidades offline.
+- [x] Preservar el prototipo original en `prototype/index.html`, separado de la app nueva.
+- [x] Evitar catálogo, KPIs y marcadores ficticios en las vistas nuevas.
+- [ ] Generar y versionar `package-lock.json`; migrar instalación de CI a `npm ci`.
+- [ ] Ejecutar y verificar en CI lint, typecheck, tests y build; no se considera superado hasta disponer del resultado real.
+- [ ] Confirmar build reproducible con lockfile.
+
+**Versiones verificadas el 2026-12-04:** Node.js 26.13.0 LTS; Vite 8.4.1; @vitejs/plugin-react 6.3.1; React/React DOM 19.3.1; TypeScript 6.0.3; Vitest 5.1.2; ESLint 10.16.0; typescript-eslint 8.74.0. Licencias declaradas consultadas: MIT para React, Vite, Vitest, ESLint, typescript-eslint y plugin React; Apache-2.0 para TypeScript. No se añadió vite-plugin-pwa: manifest + icono bastan para preparar la estructura sin activar un service worker.
