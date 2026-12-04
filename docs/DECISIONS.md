@@ -339,3 +339,15 @@ Registro vivo de decisiones de producto. Las propuestas no aprobadas se etiqueta
 - **Dependencias:** la elección entre Google OAuth y enlace mágico debe resolverse antes de implementar autenticación. No bloquea el scaffold frontend ni el diseño físico de base de datos.
 - **Seguridad:** las colecciones seguirán privadas por defecto; RLS y Storage privado son requisitos obligatorios, no tareas opcionales.
 - **Motivo:** comenzar la implementación del MVP después del cierre formal de Fase 0 y de la integración documental independiente.
+
+
+## D-037 — Fundación frontend y toolchain (2026-12-04)
+
+- **Estado:** Decisión técnica aplicada en F1-01; su validación de build/CI queda pendiente.
+- **Decisión:** adoptar React 19.3.1 + TypeScript 6.0.3 + Vite 8.4.1. Usar Vitest 5.1.2 para tests y ESLint 10.16.0 con typescript-eslint 8.74.0 para lint. Las dependencias directas quedan fijadas a versiones exactas.
+- **Compatibilidad:** Node.js 26.13.0 LTS como versión de referencia en `.nvmrc` y CI; mínimo declarado para el proyecto Node.js 22.12.0. Vite 8 requiere Node 20.19+ o 22.12+; TypeScript 6.0.3 se mantiene dentro del rango oficialmente soportado por typescript-eslint (menor que 6.1.0), en lugar de adoptar TypeScript 7.0.2, todavía fuera de ese rango.
+- **PWA:** incluir manifest e icono SVG propios, sin registrar service worker ni activar caché/offline. No hay servicios externos.
+- **Prototipo:** preservar el HTML original sin cambios en `prototype/index.html`; `index.html` raíz pasa a ser la entrada Vite. El prototipo no es fuente de datos ni implementación de producto.
+- **Estructura:** shell React y vistas vacías para Inicio, Álbum, Mapamundi, Buscar y Ajustes. No se incorporan datos ficticios ni se implementan funciones de dominio.
+- **Limitación pendiente:** no se ha generado ni versionado `package-lock.json`. Aunque las dependencias directas están fijadas, el árbol transitivo aún puede variar; no se considera cerrada la reproducibilidad completa hasta añadir el lockfile y cambiar CI a `npm ci`.
+- **Motivo:** establecer una base actual y mantenible, manteniendo el MVP acotado y evitando introducir servicios o funcionalidad que no corresponden a F1-01.
