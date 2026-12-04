@@ -52,7 +52,7 @@ MVP previsto para 2 usuarios: España (pesetas y euros, incluidas conmemorativas
 
 ## Desarrollo
 
-Requisitos locales: Node.js 26.13.0 (o una versión compatible con Vite 8: 20.19+ o 22.12+) y npm 10.9+.
+Requisitos locales: Node.js 26.13.1 (o una versión compatible con Vite 8: 20.19+ o 22.12+) y npm 10.9+.
 
 ```bash
 npm install
