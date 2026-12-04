@@ -1,0 +1,84 @@
+# Plan técnico de implementación — Fase 1
+
+**Estado:** plan inicial de trabajo, abierto a revisión por evidencia técnica. No amplía el alcance de V1 de D-033 ni modifica el modelo conceptual aprobado.
+
+## Objetivo
+
+Construir incrementalmente una PWA privada y sincronizada para dos o tres usuarios, priorizando el catálogo fiable y el ciclo de consulta/registro de posesiones. Presupuesto objetivo: 0 €; no contratar ni activar servicios de pago sin autorización específica.
+
+## Arquitectura de partida recomendada
+
+- **Frontend:** React + TypeScript + Vite. Aplicación cliente PWA, móvil primero, escritorio usable. Vite permite compilar recursos estáticos y ofrece plantilla React/TypeScript oficial; requiere Node.js 20.19+ o 22.12+ según la documentación consultada el 2026-12-04.
+- **Hosting estático:** Cloudflare Pages Free, sin Functions en la primera versión si no son necesarias. Los recursos estáticos se sirven sin coste según límites publicados; el plan Free publica hasta 500 builds mensuales y un build concurrente.
+- **Backend:** Supabase (PostgreSQL, Auth y Storage), condicionado a mantener el uso dentro del plan Free y verificar región/condiciones al crear el proyecto. El plan Free publica 500 MB de base de datos, 1 GB de Storage y 50.000 MAU; no incluye backups automáticos descargables y puede pausar proyectos con baja actividad durante siete días.
+- **Seguridad:** catálogo público de solo lectura; inventario y preferencias privados con RLS por usuario. No exponer claves privilegiadas en cliente. No relajar RLS para tareas de mantenimiento.
+- **Globo:** D3-geo + geometrías Natural Earth locales, SVG/Canvas, sin tiles ni servicios cartográficos externos; el álbum debe seguir funcionando si el globo falla.
+- **Calidad:** TypeScript con chequeo explícito, tests unitarios de dominio, tests de integración para políticas/consultas y pruebas end-to-end de flujos críticos; CI en GitHub Actions. Las herramientas y versiones concretas se fijarán al crear el scaffold y se verificarán entonces.
+
+La arquitectura es una recomendación técnica de partida, no una garantía de coste cero, disponibilidad o cumplimiento jurídico. Las cuotas y políticas pueden cambiar y deberán revalidarse antes de producción.
+
+## Incrementos de implementación
+
+### F1-00 — Preparación técnica y autorización (completado, 2026-12-04)
+- [x] Registrar autorización expresa de inicio de Fase 1.
+- [x] Traducir D-033/D-034 a incrementos verificables sin ampliar V1.
+- [x] Identificar dependencias que deben resolverse antes de su implementación.
+- [x] Verificar las condiciones públicas de partida de Supabase Free, Cloudflare Pages y Vite.
+
+### F1-01 — Fundación frontend y calidad
+- Crear scaffold React + TypeScript + Vite.
+- Incorporar estructura de componentes, rutas/vistas, diseño responsive y accesibilidad básica.
+- Añadir lint, chequeo de tipos, tests y CI.
+- Sustituir gradualmente el prototipo monolítico; no presentar los datos ficticios del prototipo como catálogo real.
+- Criterio de salida: build reproducible y checks automáticos verdes; sin credenciales ni backend real.
+
+### F1-02 — Esquema físico PostgreSQL
+- Traducir el modelo conceptual aprobado a migraciones versionadas.
+- Separar catálogo, procedencia/evidencias, diseño/emisión y posesiones.
+- Definir claves, constraints, índices y reglas temporales sin añadir entidades/campos de dominio no aprobados.
+- Añadir fixtures pequeños y pruebas para los seis casos de MODEL_VALIDATION.
+- Criterio de salida: migraciones reproducibles y validación automatizada del esquema.
+
+### F1-03 — Autenticación y aislamiento privado
+- Antes de codificar autenticación, resolver Google OAuth frente a enlace mágico conforme a D-032/D-034 y confirmar que todos los usuarios previstos pueden usar el método elegido.
+- Configurar altas restringidas, recuperación y sesiones.
+- Implementar y probar RLS en cada tabla privada y aislamiento de Storage.
+- No crear proyecto Supabase hasta que el usuario complete el alta guiada y confirme región/plan Free.
+
+### F1-04 — Catálogo semilla trazable
+- Preparar un lote pequeño, curado y versionado de España (peseta/euro), Andorra, Cuba (CUP/CUC), Ecuador (sucre/USD), XOF y XAF.
+- Cada hecho/afirmación conservará fuente, URL/identificador, fecha, precisión, estado de verificación y revisor.
+- No importar imágenes ni textos si no se ha verificado su licencia; usar placeholders.
+
+### F1-05 — Álbum, búsqueda y posesiones
+- Navegar emisor → moneda → diseño/emisión.
+- Buscar y filtrar catálogo.
+- Alta/edición/borrado manual de posesiones, cantidades y conservación orientativa.
+- Progreso sobre piezas distintas y denominadores conocidos; nunca inferir exhaustividad.
+
+### F1-06 — Globo simplificado
+- Integrar D3-geo y Natural Earth local.
+- Marcadores solo con coordenadas defendibles.
+- Fallback sin mapa y pruebas de rendimiento móvil.
+
+### F1-07 — Privacidad, portabilidad y operación
+- Exportación y eliminación de datos/cuenta.
+- Backups cifrados independientes en dos ubicaciones y restauración probada.
+- Revisión de privacidad/proveedores, incidentes, costes, límites y pruebas Android/escritorio antes de producción.
+
+## Dependencias y decisiones aún abiertas
+
+- **Autenticación:** bloquea F1-03, no F1-01/F1-02.
+- **Cuentas/proyectos externos:** requieren guía y acción del usuario; no se crean automáticamente.
+- **Producción:** bloqueada hasta completar revisión jurídica, RLS/Storage, exportación/eliminación, backups/restauración y aceptación funcional.
+- **Modelo conceptual:** no se amplía por conveniencia de implementación; cualquier cambio requiere propuesta separada y aprobación.
+- **Imágenes:** D-008 prevalece; placeholders por defecto.
+
+## Fuentes oficiales consultadas (2026-12-04)
+
+- Supabase pricing: https://supabase.com/pricing
+- Supabase pausa por inactividad: https://supabase.com/docs/guides/platform/free-project-pausing
+- Supabase checklist de producción: https://supabase.com/docs/guides/deployment/going-into-prod
+- Cloudflare Pages limits: https://developers.cloudflare.com/pages/platform/limits/
+- Vite getting started: https://vite.dev/guide/
+
