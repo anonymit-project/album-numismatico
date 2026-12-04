@@ -1,3 +1,21 @@
+## Estado vigente — F1-01 en implementación (2026-12-04; D-037)
+
+**Avance:** scaffold React + TypeScript + Vite creado directamente en `main`. Se han añadido estructura por vistas/componentes, navegación V1, estilos responsive móvil primero, lint, typecheck, Vitest, workflow de GitHub Actions y estructura PWA mínima (manifest + icono, sin service worker). El prototipo HTML original se conserva en `prototype/index.html`.
+
+**Separación de datos:** las vistas nuevas son estados vacíos; no incluyen monedas, países, contadores ni marcadores ficticios. El prototipo legado sigue conteniendo datos demostrativos y se identifica expresamente como referencia UX, no como catálogo ni producto.
+
+**Toolchain fijada:** Node.js 26.13.0 LTS; React/React DOM 19.3.1; Vite 8.4.1; @vitejs/plugin-react 6.3.1; TypeScript 6.0.3; Vitest 5.1.2; ESLint 10.16.0; typescript-eslint 8.74.0. Node mínimo declarado: 22.12.0. D-037 registra las decisiones y compatibilidades.
+
+**Pendiente crítico:** no se ha generado/versionado `package-lock.json`; por ello, aunque las dependencias directas están fijadas, la reproducibilidad transitiva no está cerrada. La CI usa temporalmente `npm install`, no `npm ci`. No declarar F1-01 completado hasta añadir el lockfile y verificar los checks.
+
+**Pruebas:** se ha incorporado un test unitario para navegación, pero no se afirma que se haya ejecutado localmente. La ejecución CI se verificará y registrará cuando GitHub publique el resultado.
+
+**Límites respetados:** sin credenciales, backend, autenticación, proyectos cloud, facturación, despliegues ni servicios externos. No se ha modificado el modelo conceptual ni ampliado V1.
+
+**Siguiente paso único:** cerrar la reproducibilidad de dependencias generando y versionando el lockfile; después verificar CI y corregir cualquier fallo.
+
+---
+
 ## Estado vigente — Fase 1 iniciada (2026-12-04; D-036)
 
 **Resultado:** el usuario autorizó expresamente el inicio de Fase 1/MVP. Fase 0 permanece cerrada formalmente (D-035), y la cadena documental PR #1–#5 está consolidada en `main`.
