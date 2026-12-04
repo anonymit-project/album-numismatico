@@ -2,7 +2,7 @@
 
 Aplicación web progresiva (PWA) para catalogar monedas y billetes actuales e históricos y gestionar colecciones privadas con una experiencia visual de álbum de cromos.
 
-> **Estado:** Fase 0 cerrada formalmente (D-035). Existe un prototipo UX desechable en `index.html`, autorizado por D-009/D-010; no es el producto ni supone el inicio de Fase 1.
+> **Estado:** Fase 1 iniciada (D-036), tras el cierre formal de Fase 0 (D-035). Existe un prototipo UX desechable en `index.html`, autorizado por D-009/D-010; no es el producto ni supone el inicio de Fase 1.
 
 ## Objetivos
 
