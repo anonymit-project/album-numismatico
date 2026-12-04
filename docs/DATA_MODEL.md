@@ -1,6 +1,6 @@
 # Modelo de datos conceptual
 
-**Estado:** modelo conceptual actualizado y aprobado en Fase 0 (26/11/2026). No constituye todavía un esquema SQL ni autoriza el inicio del MVP.
+**Estado:** modelo conceptual actualizado y aprobado en Fase 0 (26/11/2026). Es la referencia de dominio para el diseño físico y las migraciones de Fase 1; no debe ampliarse sin propuesta y aprobación separadas.
 
 ## Principios
 1. Separar emisor político/legal, autoridad monetaria, moneda, diseño visual, emisión y posesión.
@@ -115,11 +115,11 @@ Propuestas de alta/corrección con estado y moderador; sesiones de identificaci�
 
 La especificación inicial de valores controlados, precisión temporal, procedencia/evidencia, coherencia entre entidades y severidades de validación se encuentra en [VALIDATION_RULES.md](VALIDATION_RULES.md). Debe leerse junto con este modelo. No introduce SQL ni altera las decisiones D-001–D-020.
 
-## Pendiente para diseño físico y validación de Fase 0
-- Definir esquema SQL y constraints solo tras cerrar el resto de Fase 0; este documento es conceptual.
+## Pendiente para diseño físico y validación de Fase 1
+- Definir esquema SQL y constraints mediante migraciones versionadas de Fase 1; este documento sigue siendo conceptual.
 - Determinar granularidad de emisión/año en series con múltiples años y diseños idénticos.
 - Representar variantes que el usuario quiera separar aunque sean visualmente casi iguales.
-- Traducir los vocabularios y reglas conceptuales de VALIDATION_RULES.md a constraints/tests únicamente tras aprobar el cierre de Fase 0 y autorizar esa implementación.
+- Traducir los vocabularios y reglas conceptuales de VALIDATION_RULES.md a constraints/tests durante Fase 1, sin modificar los vocabularios aprobados.
 - Ordenar denominaciones históricas no decimales o no normalizadas.
 - Diseño físico de la conservación/valoración y tratamiento de monedas sin cotización conforme a D-031, sin ampliar el modelo conceptual.
 - Modelo de almacenamiento/licencia de imágenes.
