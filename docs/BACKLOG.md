@@ -43,7 +43,7 @@ Prioridad orientativa. Este bloque es la única planificación activa; las secci
 - PR #1–#3 están fusionadas; todo el contenido de PR #4 quedó integrado mediante PR #5. PR #4 se cerró como sustituida y PR #5 está fusionada.
 - Las ramas de origen se conservan; no se han eliminado.
 - La rama habitual de trabajo es `main`; las ramas temporales se usarán solo por una razón concreta.
-- No se ha iniciado Fase 1/MVP. Su autorización sigue pendiente y es independiente del cierre de Fase 0 y de la integración documental.
+- Fase 1/MVP está iniciada por autorización expresa D-036; Fase 0 y la integración documental están cerradas.
 
 ---
 
