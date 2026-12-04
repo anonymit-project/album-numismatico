@@ -12,7 +12,7 @@ Prioridad orientativa. Este bloque es la única planificación activa; las secci
 ## Fase 1 — iniciada (2026-12-04; D-036)
 
 - [x] F1-00 Preparación técnica, registro de autorización y plan de implementación.
-- [ ] F1-01 Fundación frontend: React + TypeScript + Vite, PWA shell, lint, typecheck, tests y CI. Sin credenciales ni backend real.
+- [ ] F1-01 Fundación frontend (en curso): scaffold React + TypeScript + Vite, vistas, responsive, lint, typecheck, Vitest, CI y manifest PWA ya añadidos. Pendiente generar/versionar package-lock.json, migrar CI a npm ci y verificar checks reales. Sin credenciales ni backend real.
 - [ ] F1-02 Esquema físico PostgreSQL: migraciones versionadas, constraints, índices y pruebas basadas en DATA_MODEL/VALIDATION_RULES.
 - [ ] F1-03 Autenticación y aislamiento: resolver OAuth frente a enlace mágico antes de implementarlo; RLS y Storage privado con pruebas.
 - [ ] F1-04 Catálogo semilla curado y trazable para los seis contextos, sin imágenes no autorizadas.
