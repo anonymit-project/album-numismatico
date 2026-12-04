@@ -328,3 +328,14 @@ Registro vivo de decisiones de producto. Las propuestas no aprobadas se etiqueta
 - **Motivo:** completar formalmente la fase documental sin confundir su cierre con integración de cambios ni comienzo de desarrollo.
 
 - **Actualización posterior — integración documental (2026-12-02):** el usuario autorizó expresamente la integración tras la auditoría de dependencias y diferencias. Se integraron PR #1, #2 y #3 mediante merge commits. El contenido de PR #4 se integró mediante la PR de reemplazo #5, squash commit `cd6b3557883ba4596ddcca8e6fd0a9b51acd1be4`; la PR #4 original se cerró como sustituida. Los SHA de integración quedan registrados en `docs/STATE.md`. Las ramas de origen se conservaron. Esta autorización no inicia Fase 1/MVP, que sigue pendiente de autorización expresa e independiente.
+
+
+## D-036 — Autorización de inicio de Fase 1
+
+- **Estado:** Aprobada por autorización expresa del usuario (2026-12-04).
+- **Decisión:** iniciar Fase 1/MVP conforme al alcance V1 aprobado en D-033 y las condiciones técnicas/de seguridad de D-034.
+- **Alcance:** se autoriza el trabajo de diseño físico, implementación incremental, pruebas y preparación técnica necesarios para el MVP. No se amplía el alcance funcional ni se modifican por implicación las decisiones del modelo conceptual.
+- **Límites económicos y operativos:** se mantiene el objetivo de 0 €. Esta autorización no autoriza contratar planes, activar facturación, comprar dominios, crear proyectos cloud en nombre del usuario ni desplegar a producción. Las altas y configuración de proveedores se guiarán cuando sean necesarias y requerirán la acción del usuario.
+- **Dependencias:** la elección entre Google OAuth y enlace mágico debe resolverse antes de implementar autenticación. No bloquea el scaffold frontend ni el diseño físico de base de datos.
+- **Seguridad:** las colecciones seguirán privadas por defecto; RLS y Storage privado son requisitos obligatorios, no tareas opcionales.
+- **Motivo:** comenzar la implementación del MVP después del cierre formal de Fase 0 y de la integración documental independiente.
