@@ -52,4 +52,16 @@ MVP previsto para 2 usuarios: España (pesetas y euros, incluidas conmemorativas
 
 ## Desarrollo
 
-El prototipo UX se abre directamente como fichero HTML, sin instalación ni compilación. La arquitectura técnica de partida está documentada en `docs/IMPLEMENTATION_PLAN.md`; las versiones se verifican al implementar.
+Requisitos locales: Node.js 26.13.0 (o una versión compatible con Vite 8: 20.19+ o 22.12+) y npm 10.9+.
+
+```bash
+npm install
+npm run dev
+npm run check
+```
+
+La fundación usa React 19.3.1, TypeScript 6.0.3, Vite 8.4.1, Vitest 5.1.2 y ESLint 10.16.0. Las dependencias directas están fijadas a versiones exactas. **Pendiente:** generar y versionar `package-lock.json` para fijar también el árbol transitivo y poder usar `npm ci`; hasta entonces la reproducibilidad total de dependencias no está cerrada.
+
+El prototipo UX original se conserva sin cambios en `prototype/index.html`; contiene datos ficticios y no forma parte de la aplicación React. La nueva aplicación no incluye registros de catálogo de demostración.
+
+La estructura PWA incluye `public/manifest.webmanifest` e icono propio. No se registra service worker ni se activa caché/offline en esta iteración.
