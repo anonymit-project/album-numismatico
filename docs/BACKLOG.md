@@ -5,42 +5,27 @@ Prioridad orientativa. Este bloque es la única planificación activa; las secci
 ## Fase 0 — cerrada formalmente (2026-12-02; D-035)
 
 - [x] F0-01 a F0-08 completados documentalmente.
-- [x] Aprobar P64–P72 y registrar D-034.
-- [x] Obtener autorización expresa y registrar el cierre formal de Fase 0 (D-035).
-- [x] Auditar dependencias y diferencias de PR #1–#4.
-- [x] Obtener autorización expresa e independiente para integrar la cadena documental.
-- [x] Integrar PR #1–#3 en `main` y consolidar todo el contenido de PR #4 mediante PR de reemplazo #5; conservar las ramas y registrar los commits en `docs/STATE.md`.
+- [x] P64–P72 aprobadas y registradas en D-034.
+- [x] Cierre formal autorizado y registrado en D-035.
+- [x] Cadena documental integrada en `main`: PR #1–#3 y PR #5; PR #4 sustituida y cerrada.
 
-## Antes de iniciar desarrollo de Fase 1
+## Fase 1 — iniciada (2026-12-04; D-036)
 
-- [ ] Obtener autorización expresa e independiente para iniciar Fase 1/MVP.
-- [ ] Resolver autenticación: Google OAuth solo si todos los usuarios previstos tienen cuenta Google y la configuración es viable; en caso contrario, decidir enlace mágico u otra alternativa antes de implementar.
-- [ ] Definir un lote inicial pequeño y curado de registros representativos de España, Andorra, Cuba, Ecuador, XOF y XAF. No exigir cobertura exhaustiva de los seis contextos; cada afirmación deberá tener procedencia y estado de revisión. No incorporar imágenes sin derechos compatibles.
-- [ ] Convertir D-033 en criterios de aceptación y plan técnico por incrementos; mantener el modelo sin cambios salvo propuesta y aprobación separadas.
-- [ ] Validar en una prueba técnica temprana la proyección ortográfica del globo, el renderizado SVG/Canvas, rendimiento y fallback. Mantener el álbum utilizable si el globo falla.
-- [ ] Guiar al usuario, cuando corresponda y con autorización, en el alta de Supabase/Cloudflare y selección de región europea; comprobar que no se activa facturación ni un plan de pago.
-- [ ] Antes de implementar keep-alive, comprobar rama predeterminada, cron y condiciones vigentes de GitHub Actions; no usar service_role ni relajar RLS. Si no es seguro/viable, aceptar la pausa de Supabase y documentar reactivación.
+- [x] F1-00 Preparación técnica, registro de autorización y plan de implementación.
+- [ ] F1-01 Fundación frontend: React + TypeScript + Vite, PWA shell, lint, typecheck, tests y CI. Sin credenciales ni backend real.
+- [ ] F1-02 Esquema físico PostgreSQL: migraciones versionadas, constraints, índices y pruebas basadas en DATA_MODEL/VALIDATION_RULES.
+- [ ] F1-03 Autenticación y aislamiento: resolver OAuth frente a enlace mágico antes de implementarlo; RLS y Storage privado con pruebas.
+- [ ] F1-04 Catálogo semilla curado y trazable para los seis contextos, sin imágenes no autorizadas.
+- [ ] F1-05 Álbum, búsqueda y gestión manual de posesiones; progreso por piezas distintas.
+- [ ] F1-06 Globo ortográfico simplificado con D3-geo/Natural Earth y fallback.
+- [ ] F1-07 Exportación, eliminación, backups/restauración, privacidad y preparación de producción.
 
-## Durante el desarrollo de Fase 1
+## Condiciones activas de ejecución
 
-- [ ] Implementar y probar RLS en todas las tablas privadas y aislamiento equivalente de Storage.
-- [ ] Mantener secretos fuera del frontend y del repositorio; aplicar controles de sesión, autorización y recuperación.
-- [ ] Implementar exportación y eliminación de cuenta/datos; diseñar retención y purga sin reintroducir datos borrados en restauraciones.
-- [ ] Automatizar tests de reglas de dominio, acceso cruzado, operaciones de colección y regresión responsive.
-- [ ] Mantener procedencia, licencias y revisión humana en cada incorporación al catálogo.
-- [ ] Documentar incidencias, operación, límites gratuitos y procedimiento de reactivación/recuperación.
-- [ ] Probar Android físico y navegadores de escritorio; accesibilidad, teclado, foco, contraste, orientación y rendimiento.
-
-## Antes de producción — bloqueantes
-
-- [ ] Revisión jurídica RGPD/LOPDGDD y contractual de proveedores: responsable/encargados, región, transferencias, base jurídica, conservación, textos informativos y derechos de los interesados. La documentación del proyecto no es dictamen jurídico.
-- [ ] Pruebas de seguridad: RLS por usuario/rol, Storage privado, autorización backend, gestión de sesiones, secretos, dependencias y configuración.
-- [ ] Exportación y eliminación verificadas de extremo a extremo.
-- [ ] Backups cifrados de base de datos y archivos en dos ubicaciones independientes; restauración real probada y procedimiento documentado. No almacenar backups en Git ni en el repositorio público.
-- [ ] Procedimiento de incidentes y control de acceso administrativo.
-- [ ] Verificar derechos y procedencia de todos los datos, textos y recursos visuales publicados.
-- [ ] Revalidar precios, cuotas, límites, región, privacidad y términos de Supabase, Cloudflare y proveedores auxiliares; confirmar que el uso cabe en el presupuesto autorizado.
-- [ ] Aceptación funcional, UX y rendimiento en Android/escritorio; verificar que el fallo del globo no impide usar el álbum.
+- [ ] Mantener gasto en 0 €; no contratar ni activar facturación.
+- [ ] No crear proyectos cloud ni desplegar sin guiar al usuario y confirmar cada paso externo.
+- [ ] No iniciar autenticación hasta resolver el método.
+- [ ] No declarar producción lista hasta completar las pruebas de seguridad, privacidad, backups, restauración y aceptación Android/escritorio.
 
 ## Aplazado / fuera de V1
 
