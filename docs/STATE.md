@@ -1,19 +1,22 @@
-## Estado vigente — Fase 0 cerrada e integración documental consolidada (2026-12-02)
+## Estado vigente — Fase 1 iniciada (2026-12-04; D-036)
 
-**Resultado:** Fase 0 está cerrada formalmente por autorización expresa del usuario (D-035). F0-01–F0-08 están completados documentalmente y P64–P72 aprobadas. La cadena documental de PR #1–#4 también ha sido integrada en `main` tras autorización expresa independiente. La integración no constituye validación técnica, auditoría de seguridad, dictamen jurídico ni aprobación de Fase 1.
+**Resultado:** el usuario autorizó expresamente el inicio de Fase 1/MVP. Fase 0 permanece cerrada formalmente (D-035), y la cadena documental PR #1–#5 está consolidada en `main`.
 
-**Integración Git completada:**
-- PR #1 → `main`, merge commit `2c80450a12e995f6fe6da504df87d2df33f72b02`.
-- PR #2 → `main`, merge commit `777f98b20e28e2ff637ec794c62d5ca9ca25de58`.
-- PR #3 → `main`, merge commit `4cc4cd2b8548fb64f3219958d10812f1441f22e7`.
-- El contenido de PR #4 se integró mediante PR de reemplazo #5, squash commit `cd6b3557883ba4596ddcca8e6fd0a9b51acd1be4`. PR #4 original quedó cerrada como sustituida; PR #5 está fusionada.
-- Se preservaron las ramas; no se eliminaron ramas ni se inició desarrollo.
+**Integración Git:**
+- PR #1 → merge commit `2c80450a12e995f6fe6da504df87d2df33f72b02`.
+- PR #2 → merge commit `777f98b20e28e2ff637ec794c62d5ca9ca25de58`.
+- PR #3 → merge commit `4cc4cd2b8548fb64f3219958d10812f1441f22e7`.
+- Contenido de PR #4 → PR #5, squash commit `cd6b3557883ba4596ddcca8e6fd0a9b51acd1be4`; PR #4 cerrada como sustituida y PR #5 fusionada.
 
-**Autorización pendiente:** inicio de Fase 1/MVP. No programar producto, desplegar, crear/configurar servicios ni importar contenido hasta recibir autorización expresa e independiente.
+**Fase 1 — primer incremento:** F1-00 preparación técnica y autorización completado. Plan de implementación en `docs/IMPLEMENTATION_PLAN.md`. Siguiente tarea: F1-01, scaffold frontend React + TypeScript + Vite con lint, chequeo de tipos, tests y CI. No se han creado proyectos cloud, cuentas, credenciales ni despliegues.
 
-**Rama y Git:** la rama habitual vuelve a ser `main`, conforme a D-022 y `AGENTS.md`. Las ramas temporales se reservarán para trabajos aislados con motivo concreto. La integración de la cadena documental no modifica el alcance de V1 ni autoriza su implementación.
+**Arquitectura de partida recomendada:** React + TypeScript + Vite; Cloudflare Pages para recursos estáticos; Supabase PostgreSQL/Auth/Storage; D3-geo + Natural Earth local para el globo. Verificación inicial de planes/límites y fuentes oficiales en `docs/IMPLEMENTATION_PLAN.md`. Versiones y condiciones deben revalidarse al implementar.
 
-**Siguiente paso único:** solicitar autorización expresa para iniciar Fase 1/MVP, o continuar con una tarea documental concreta sin iniciar desarrollo.
+**Bloqueo localizado:** la elección Google OAuth frente a enlace mágico debe resolverse antes de F1-03 (autenticación). No bloquea F1-01 ni F1-02.
+
+**Límites:** se mantiene el presupuesto objetivo 0 €. No contratar planes, activar facturación, crear proyectos cloud ni desplegar a producción sin guía y acción expresa del usuario. No ampliar el modelo conceptual ni incorporar imágenes sin derechos compatibles.
+
+**Siguiente paso único:** ejecutar F1-01 en `main`, dejando un scaffold compilable y verificable, sin backend real ni credenciales.
 ---
 
 ## Registro previo — F0-08 auditado; cierre propuesto (2026-12-02; D-034)
