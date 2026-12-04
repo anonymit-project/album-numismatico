@@ -32,7 +32,7 @@ export function App() {
         </a>
         <span className="privacy-label">
           <span aria-hidden="true" className="privacy-dot" />
-          Espacio privado
+          Fundación frontend
         </span>
       </header>
 
