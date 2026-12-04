@@ -480,3 +480,4 @@ La Fase 1/MVP incorporará acceso privado, catálogo semilla, álbum, búsqueda,
 - La auditoría documental no equivale a pruebas técnicas, auditoría de seguridad ni dictamen jurídico.
 - Antes de producción son obligatorios la revisión RGPD/LOPDGDD y contractual; pruebas de RLS y Storage; autenticación y recuperación; exportación/eliminación; backups cifrados independientes en dos ubicaciones y restauración real; procedimiento de incidentes; verificación de derechos; revisión de cuotas/costes y aceptación funcional Android/escritorio.
 - Se requieren autorizaciones separadas para cerrar Fase 0, integrar la cadena de PR/ramas y comenzar Fase 1. La aprobación de una no concede las otras.
+- **Actualización:** Fase 0 se cerró mediante D-035, la cadena documental se integró en `main` y el usuario autorizó el inicio de Fase 1 el 2026-12-04 mediante D-036.
