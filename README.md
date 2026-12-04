@@ -2,7 +2,7 @@
 
 Aplicación web progresiva (PWA) para catalogar monedas y billetes actuales e históricos y gestionar colecciones privadas con una experiencia visual de álbum de cromos.
 
-> **Estado:** Fase 1 iniciada (D-036), tras el cierre formal de Fase 0 (D-035). Existe un prototipo UX desechable en `index.html`, autorizado por D-009/D-010; no es la implementación funcional del MVP.
+> **Estado:** Fase 1 iniciada (D-036), tras el cierre formal de Fase 0 (D-035). El prototipo UX desechable se conserva en `prototype/index.html`; la aplicación React es una fundación técnica, todavía sin catálogo ni backend.
 
 ## Objetivos
 
@@ -22,7 +22,7 @@ MVP previsto para 2 usuarios: España (pesetas y euros, incluidas conmemorativas
 ## Estado actual
 
 - Fase 0 está cerrada y Fase 1/MVP está iniciada por autorización expresa (D-036).
-- Prototipo visual responsive en `index.html`, publicado mediante GitHub Pages según confirmación del usuario y compartido para recibir feedback; sin backend ni persistencia. La revisión UX queda diferida y no bloquea el cierre documental de Fase 0; siguen pendientes la prueba propia en Android/escritorio y el análisis del feedback cuando llegue.
+- Prototipo visual responsive conservado en `prototype/index.html`, separado de la aplicación React. Sigue siendo una demo ficticia y no persistente.
 - Mockups conceptuales revisados: Álbum, Mapa y Resumen.
 - Requisitos y decisiones de producto se documentan en `docs/`.
 - La investigación documental está consolidada. La implementación avanza por incrementos; ver `docs/STATE.md`, `docs/BACKLOG.md` y `docs/IMPLEMENTATION_PLAN.md`.
