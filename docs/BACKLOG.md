@@ -12,7 +12,7 @@ Prioridad orientativa. Este bloque es la única planificación activa; las secci
 ## Fase 1 — iniciada (2026-12-04; D-036)
 
 - [x] F1-00 Preparación técnica, registro de autorización y plan de implementación.
-- [ ] F1-01 Fundación frontend (cierre pendiente de nueva CI): scaffold React + TypeScript + Vite, vistas, responsive, lint, typecheck, Vitest, CI y manifest PWA. `package-lock.json` versionado y CI migrada a `npm ci` conforme a D-038; falta verificar la nueva ejecución CI con Node.js 26.13.1 para cerrar. Sin credenciales ni backend real.
+- [x] F1-01 Fundación frontend completado (2026-12-06; D-038): scaffold React + TypeScript + Vite, vistas, responsive, lint, typecheck, Vitest, CI y manifest PWA; lockfile versionado y CI con `npm ci`. GitHub Actions #25 terminó correctamente con Node.js 26.13.1; `npm ci`, lint, typecheck, 2 tests y build verificados. Sin credenciales ni backend real.
 - [ ] F1-02 Esquema físico PostgreSQL: migraciones versionadas, constraints, índices y pruebas basadas en DATA_MODEL/VALIDATION_RULES.
 - [ ] F1-03 Autenticación y aislamiento: resolver OAuth frente a enlace mágico antes de implementarlo; RLS y Storage privado con pruebas.
 - [ ] F1-04 Catálogo semilla curado y trazable para los seis contextos, sin imágenes no autorizadas.

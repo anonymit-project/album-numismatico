@@ -84,7 +84,7 @@ La arquitectura es una recomendación técnica de partida, no una garantía de c
 
 
 
-## F1-01 — avance de implementación (2026-12-04)
+## F1-01 — completado (2026-12-06; D-038)
 
 - [x] Crear scaffold React + TypeScript + Vite y estructura por vistas/componentes.
 - [x] Establecer navegación V1: Inicio, Álbum, Mapamundi, Buscar y Ajustes.
@@ -95,9 +95,9 @@ La arquitectura es una recomendación técnica de partida, no una garantía de c
 - [x] Preservar el prototipo original en `prototype/index.html`, separado de la app nueva.
 - [x] Evitar catálogo, KPIs y marcadores ficticios en las vistas nuevas.
 - [x] Generar y versionar `package-lock.json`; migrar instalación de CI a `npm ci` (D-038).
-- [x] Ejecutar y verificar en CI lint, typecheck, tests y build. GitHub Actions #13: todos correctos; Vitest 2/2; build Vite 8.4.1 correcto.
-- [ ] Confirmar build reproducible mediante la nueva CI con lockfile y `npm ci`.
+- [x] Ejecutar `npm ci` sin alterar el lockfile y `npm run check` localmente (lint, typecheck, 2/2 tests y build Vite 8.4.1).
+- [x] Confirmar build reproducible en CI: GitHub Actions `Frontend CI` #25 (`47627118850`), commit `f48601ef1f9ff340b8faab99d1a26ed79ffa98bf`, Node.js 26.13.1; instalación, lint, typecheck, tests y build correctos.
 
-**CI previa:** ejecución #13 (`47413671583`) en commit `f4ea9264140d9ae48d4cf571e0c82d4ff7041c3d`, completada con éxito. La nueva ejecución con `npm ci` queda pendiente hasta enviar estos cambios a `main`.
+**Resultado:** criterios de salida cumplidos; F1-01 cerrado formalmente. La ejecución #24 (`63a2310e54a7b814b231ad9e868547e1d462af0a`) ya validaba Node.js 26.13.1, y #25 añade la verificación reproducible con lockfile y `npm ci`.
 
 **Versiones verificadas el 2026-12-04:** Node.js 26.13.1 LTS; Vite 8.4.1; @vitejs/plugin-react 6.3.1; React/React DOM 19.3.1; TypeScript 6.0.3; Vitest 5.1.2; ESLint 10.16.0; typescript-eslint 8.74.0. Licencias declaradas consultadas: MIT para React, Vite, Vitest, ESLint, typescript-eslint y plugin React; Apache-2.0 para TypeScript. No se añadió vite-plugin-pwa: manifest + icono bastan para preparar la estructura sin activar un service worker.

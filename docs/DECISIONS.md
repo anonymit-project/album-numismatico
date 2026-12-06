@@ -356,7 +356,7 @@ Registro vivo de decisiones de producto. Las propuestas no aprobadas se etiqueta
 
 ## D-038 — Instalación reproducible de dependencias (2026-12-06)
 
-- **Estado:** aplicada en F1-01; pendiente de validar la nueva ejecución CI antes del cierre formal del incremento.
+- **Estado:** aplicada y validada al completar F1-01. GitHub Actions `Frontend CI` #25 (`47627118850`), commit `f48601ef1f9ff340b8faab99d1a26ed79ffa98bf`, finalizó `success` con Node.js 26.13.1; `npm ci`, lint, typecheck, tests y build correctos.
 - **Decisión:** versionar `package-lock.json` (lockfileVersion 3) y usar `npm ci --no-audit --no-fund` en GitHub Actions. Mantener las versiones declaradas en `package.json`; el lockfile fija el árbol transitivo.
-- **Verificación requerida:** `npm ci` debe aceptar el lockfile sin modificarlo y el workflow debe completar lint, typecheck, tests y build en Node.js 26.13.1.
+- **Verificación:** `npm ci` aceptó el lockfile sin alterarlo; la CI completó lint, typecheck, tests y build en Node.js 26.13.1. Ejecución local adicional: `npm ci` y `npm run check`, 2/2 tests y build correctos.
 - **Motivo:** hacer reproducible la instalación en CI y detectar divergencias entre `package.json` y el lockfile de forma temprana.

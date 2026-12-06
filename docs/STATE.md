@@ -1,4 +1,4 @@
-## Estado vigente — F1-01 pendiente de CI final (2026-12-06; D-038)
+## Estado vigente — F1-01 completado (2026-12-06; D-038)
 
 **Avance:** scaffold React + TypeScript + Vite creado directamente en `main`. Se han añadido estructura por vistas/componentes, navegación V1, estilos responsive móvil primero, lint, typecheck, Vitest, workflow de GitHub Actions y estructura PWA mínima (manifest + icono, sin service worker). El prototipo HTML original se conserva en `prototype/index.html`.
 
@@ -6,15 +6,17 @@
 
 **Toolchain fijada:** Node.js 26.13.1 LTS; React/React DOM 19.3.1; Vite 8.4.1; @vitejs/plugin-react 6.3.1; TypeScript 6.0.3; Vitest 5.1.2; ESLint 10.16.0; typescript-eslint 8.74.0. Node mínimo declarado: 22.12.0. D-037 registra las decisiones y compatibilidades.
 
-**Reproducibilidad:** `package-lock.json` (lockfileVersion 3) generado y versionado; GitHub Actions cambia a `npm ci --no-audit --no-fund`. D-038 registra la decisión. F1-01 no se cierra hasta que la nueva CI sobre el commit actualizado finalice correctamente.
+**Reproducibilidad:** `package-lock.json` (lockfileVersion 3) generado y versionado; GitHub Actions instala con `npm ci --no-audit --no-fund`. La instalación limpia no alteró el lockfile.
 
-**Pruebas CI verificadas:** la ejecución #24 en el commit `63a2310e54a7b814b231ad9e868547e1d462af0a` finalizó `success` con Node.js 26.13.1 y validó instalación, lint, typecheck, tests y build; aún utilizaba `npm install`. La siguiente verificación requerida es una ejecución nueva con el lockfile y `npm ci`. No se han ejecutado pruebas físicas Android/escritorio.
+**Pruebas verificadas:** GitHub Actions `Frontend CI` #25 (`47627118850`), commit `f48601ef1f9ff340b8faab99d1a26ed79ffa98bf`, `success`. Ejecutó instalación con `npm ci` y el job completo de lint, typecheck, tests y build; se usó Node.js 26.13.1. En local, `npm ci` y `npm run check` también terminaron correctamente (2/2 tests; build Vite 8.4.1). No se han ejecutado pruebas físicas Android/escritorio.
+
+**Cierre:** se cumplen los criterios de salida de F1-01; queda cerrado formalmente. El scaffold no incorpora credenciales ni backend real.
 
 **Límites respetados:** sin credenciales, backend, autenticación, proyectos cloud, facturación, despliegues ni servicios externos. No se ha modificado el modelo conceptual ni ampliado V1.
 
-**Git:** cambios preparados directamente sobre `main`, sin ramas ni PR. La CI #24 valida el pin actual de Node pero no el lockfile nuevo.
+**Git:** commit funcional `f48601ef1f9ff340b8faab99d1a26ed79ffa98bf` publicado directamente en `main`, sin ramas ni PR. La CI #24 (`63a2310e54a7b814b231ad9e868547e1d462af0a`) se conserva como evidencia previa al lockfile; #25 valida el cambio reproducible.
 
-**Siguiente paso único:** verificar la nueva CI con `npm ci`; cerrar F1-01 y actualizar este estado solo si termina correctamente.
+**Siguiente paso único:** iniciar F1-02 — esquema físico PostgreSQL reproducible, respetando DATA_MODEL.md y VALIDATION_RULES.md sin ampliar el modelo conceptual.
 
 ---
 
