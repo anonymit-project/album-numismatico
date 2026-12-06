@@ -1,4 +1,4 @@
-## Estado vigente — F1-01 en implementación (2026-12-04; D-037)
+## Estado vigente — F1-01 pendiente de CI final (2026-12-06; D-038)
 
 **Avance:** scaffold React + TypeScript + Vite creado directamente en `main`. Se han añadido estructura por vistas/componentes, navegación V1, estilos responsive móvil primero, lint, typecheck, Vitest, workflow de GitHub Actions y estructura PWA mínima (manifest + icono, sin service worker). El prototipo HTML original se conserva en `prototype/index.html`.
 
@@ -6,15 +6,15 @@
 
 **Toolchain fijada:** Node.js 26.13.1 LTS; React/React DOM 19.3.1; Vite 8.4.1; @vitejs/plugin-react 6.3.1; TypeScript 6.0.3; Vitest 5.1.2; ESLint 10.16.0; typescript-eslint 8.74.0. Node mínimo declarado: 22.12.0. D-037 registra las decisiones y compatibilidades.
 
-**Pendiente crítico:** no se ha generado/versionado `package-lock.json`; por ello, aunque las dependencias directas están fijadas, la reproducibilidad transitiva no está cerrada. La CI usa temporalmente `npm install`, no `npm ci`. No declarar F1-01 completado hasta añadir el lockfile.
+**Reproducibilidad:** `package-lock.json` (lockfileVersion 3) generado y versionado; GitHub Actions cambia a `npm ci --no-audit --no-fund`. D-038 registra la decisión. F1-01 no se cierra hasta que la nueva CI sobre el commit actualizado finalice correctamente.
 
-**Pruebas CI verificadas:** workflow `Frontend CI`, ejecución #13 (`47413671583`), commit `f4ea9264140d9ae48d4cf571e0c82d4ff7041c3d`, resultado `success` con Node.js 26.13.0 / npm 11.20.0. Esta ejecución es evidencia funcional previa, pero usa un parche de Node anterior al vigente. Se actualizó el pin a 26.13.1 (parche de seguridad publicado el 2026-11-11); queda pendiente verificar una nueva ejecución CI sobre ese pin. No se han ejecutado pruebas locales ni pruebas físicas Android/escritorio.
+**Pruebas CI verificadas:** la ejecución #24 en el commit `63a2310e54a7b814b231ad9e868547e1d462af0a` finalizó `success` con Node.js 26.13.1 y validó instalación, lint, typecheck, tests y build; aún utilizaba `npm install`. La siguiente verificación requerida es una ejecución nueva con el lockfile y `npm ci`. No se han ejecutado pruebas físicas Android/escritorio.
 
 **Límites respetados:** sin credenciales, backend, autenticación, proyectos cloud, facturación, despliegues ni servicios externos. No se ha modificado el modelo conceptual ni ampliado V1.
 
-**Git:** cambios aplicados directamente en `main`, sin ramas ni PR. Desde el baseline `2702cfdcf595898b0b853dca2179681c1a752117` hasta el último commit previo a este registro (`dcfb22e5ce3311110bd91f8dd8c271abef5c21f5`), el historial contiene 41 commits y 29 archivos modificados. La ejecución CI #13 valida el commit de código `f4ea9264140d9ae48d4cf571e0c82d4ff7041c3d`.
+**Git:** cambios preparados directamente sobre `main`, sin ramas ni PR. La CI #24 valida el pin actual de Node pero no el lockfile nuevo.
 
-**Siguiente paso único:** cerrar la reproducibilidad de dependencias generando y versionando el lockfile; después migrar CI a `npm ci` y verificarlo.
+**Siguiente paso único:** verificar la nueva CI con `npm ci`; cerrar F1-01 y actualizar este estado solo si termina correctamente.
 
 ---
 

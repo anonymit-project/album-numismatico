@@ -352,3 +352,11 @@ Registro vivo de decisiones de producto. Las propuestas no aprobadas se etiqueta
 - **Estructura:** shell React y vistas vacías para Inicio, Álbum, Mapamundi, Buscar y Ajustes. No se incorporan datos ficticios ni se implementan funciones de dominio.
 - **Limitación pendiente:** no se ha generado ni versionado `package-lock.json`. Aunque las dependencias directas están fijadas, el árbol transitivo aún puede variar; no se considera cerrada la reproducibilidad completa hasta añadir el lockfile y cambiar CI a `npm ci`.
 - **Motivo:** establecer una base actual y mantenible, manteniendo el MVP acotado y evitando introducir servicios o funcionalidad que no corresponden a F1-01.
+
+
+## D-038 — Instalación reproducible de dependencias (2026-12-06)
+
+- **Estado:** aplicada en F1-01; pendiente de validar la nueva ejecución CI antes del cierre formal del incremento.
+- **Decisión:** versionar `package-lock.json` (lockfileVersion 3) y usar `npm ci --no-audit --no-fund` en GitHub Actions. Mantener las versiones declaradas en `package.json`; el lockfile fija el árbol transitivo.
+- **Verificación requerida:** `npm ci` debe aceptar el lockfile sin modificarlo y el workflow debe completar lint, typecheck, tests y build en Node.js 26.13.1.
+- **Motivo:** hacer reproducible la instalación en CI y detectar divergencias entre `package.json` y el lockfile de forma temprana.

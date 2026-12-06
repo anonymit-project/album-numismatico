@@ -94,10 +94,10 @@ La arquitectura es una recomendación técnica de partida, no una garantía de c
 - [x] Añadir manifest e icono PWA sin service worker ni capacidades offline.
 - [x] Preservar el prototipo original en `prototype/index.html`, separado de la app nueva.
 - [x] Evitar catálogo, KPIs y marcadores ficticios en las vistas nuevas.
-- [ ] Generar y versionar `package-lock.json`; migrar instalación de CI a `npm ci`.
+- [x] Generar y versionar `package-lock.json`; migrar instalación de CI a `npm ci` (D-038).
 - [x] Ejecutar y verificar en CI lint, typecheck, tests y build. GitHub Actions #13: todos correctos; Vitest 2/2; build Vite 8.4.1 correcto.
-- [ ] Confirmar build reproducible con lockfile (pendiente de generar/versionar package-lock.json y usar npm ci).
+- [ ] Confirmar build reproducible mediante la nueva CI con lockfile y `npm ci`.
 
-**CI:** ejecución #13 (`47413671583`) en commit `f4ea9264140d9ae48d4cf571e0c82d4ff7041c3d`, completada con éxito. Se verificó también la compatibilidad de `actions/checkout@v7` y `actions/setup-node@v7` con el runtime Node 24 de GitHub Actions.
+**CI previa:** ejecución #13 (`47413671583`) en commit `f4ea9264140d9ae48d4cf571e0c82d4ff7041c3d`, completada con éxito. La nueva ejecución con `npm ci` queda pendiente hasta enviar estos cambios a `main`.
 
 **Versiones verificadas el 2026-12-04:** Node.js 26.13.1 LTS; Vite 8.4.1; @vitejs/plugin-react 6.3.1; React/React DOM 19.3.1; TypeScript 6.0.3; Vitest 5.1.2; ESLint 10.16.0; typescript-eslint 8.74.0. Licencias declaradas consultadas: MIT para React, Vite, Vitest, ESLint, typescript-eslint y plugin React; Apache-2.0 para TypeScript. No se añadió vite-plugin-pwa: manifest + icono bastan para preparar la estructura sin activar un service worker.
