@@ -77,7 +77,6 @@ try {
   const euroIssue = await createDesignAndIssue({ issuerId: spain, currencyId: eur, year: 2002, face: '1 euro', numerator: 1, denominator: 1 })
   const ecbEu = await createAuthority('European Central Bank')
   await client.query("INSERT INTO catalog_issue_monetary_authority (catalog_issue_id,monetary_authority_id,role) VALUES ($1,$2,'legal_issuer'),($1,$2,'operational_issuer')", [euroIssue, ecbEu])
-  assert.equal((await client.query("SELECT factor_numerator || '/' || factor_denominator AS factor FROM currency_transition WHERE from_currency_id=$1 AND to_currency_id=$2", [esp, eur])).rows[0].factor, '500/83193')
   await rejected(`UPDATE catalog_issue SET face_value_denominator=0 WHERE id='${euroIssue}'`, '23514')
 
   // XOF/XAF: distinct currencies and authorities; no transition is implied.
@@ -92,6 +91,7 @@ try {
 
   // Peseta: rational exact factor is destination EUR units per source ESP unit.
   await client.query("INSERT INTO currency_transition (from_currency_id,to_currency_id,transition_type,factor_numerator,factor_denominator) VALUES ($1,$2,'replacement',500,83193)", [esp, eur])
+  assert.equal((await client.query("SELECT factor_numerator || '/' || factor_denominator AS factor FROM currency_transition WHERE from_currency_id=$1 AND to_currency_id=$2", [esp, eur])).rows[0].factor, '500/83193')
 
   // Core rejection checks: closed vocabularies, exact rational integrity, references,
   // directed transitions and evidence targets are enforced by PostgreSQL itself.
