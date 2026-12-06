@@ -13,7 +13,7 @@ Prioridad orientativa. Este bloque es la única planificación activa; las secci
 
 - [x] F1-00 Preparación técnica, registro de autorización y plan de implementación.
 - [x] F1-01 Fundación frontend completado (2026-12-06; D-038): scaffold React + TypeScript + Vite, vistas, responsive, lint, typecheck, Vitest, CI y manifest PWA; lockfile versionado y CI con `npm ci`. GitHub Actions #25 terminó correctamente con Node.js 26.13.1; `npm ci`, lint, typecheck, 2 tests y build verificados. Sin credenciales ni backend real.
-- [ ] F1-02 Esquema físico PostgreSQL: primera migración y prueba de integración preparadas; pendiente resultado de PostgreSQL 17 en CI y correcciones que resulten.
+- [x] F1-02 Esquema físico PostgreSQL completado (2026-12-06; D-039): migración versionada y fixtures de los seis casos; Frontend CI #28 (`47634124334`) pasó checks e integración PostgreSQL 17.12 en `825e39c8d5e7f8e8de8a8277328e45b29b951ac6`.
 - [ ] F1-03 Autenticación y aislamiento: resolver OAuth frente a enlace mágico antes de implementarlo; RLS y Storage privado con pruebas.
 - [ ] F1-04 Catálogo semilla curado y trazable para los seis contextos, sin imágenes no autorizadas.
 - [ ] F1-05 Álbum, búsqueda y gestión manual de posesiones; progreso por piezas distintas.

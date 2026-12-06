@@ -103,7 +103,7 @@ La arquitectura es una recomendación técnica de partida, no una garantía de c
 **Versiones verificadas el 2026-12-04:** Node.js 26.13.1 LTS; Vite 8.4.1; @vitejs/plugin-react 6.3.1; React/React DOM 19.3.1; TypeScript 6.0.3; Vitest 5.1.2; ESLint 10.16.0; typescript-eslint 8.74.0. Licencias declaradas consultadas: MIT para React, Vite, Vitest, ESLint, typescript-eslint y plugin React; Apache-2.0 para TypeScript. No se añadió vite-plugin-pwa: manifest + icono bastan para preparar la estructura sin activar un service worker.
 
 
-## F1-02 — en curso (2026-12-06; D-039)
+## F1-02 — completado (2026-12-06; D-039)
 
 - [x] Preparar migración PostgreSQL inicial versionada en `supabase/migrations/`.
 - [x] Separar tablas de emisor, autoridad, moneda, relaciones, eventos, transición, diseño, emisión, evidencia e inventario privado.
@@ -111,6 +111,6 @@ La arquitectura es una recomendación técnica de partida, no una garantía de c
 - [x] Añadir fixtures transaccionales para Andorra, Cuba, Ecuador, euro, XOF/XAF y peseta, con casos negativos.
 - [x] Añadir servicio PostgreSQL 17 efímero y paso `test:db` a CI; no requiere credenciales ni proyecto externo.
 - [x] Verificar localmente `npm run check` (lint, typecheck, 2/2 tests frontend y build).
-- [ ] Ejecutar/revisar CI con integración PostgreSQL. No hay PostgreSQL ni Docker disponible localmente; no dar por superada la migración hasta ese resultado.
+- [x] Ejecutar/revisar CI con integración PostgreSQL 17.12. `Frontend CI` #28 (`47634124334`), commit `825e39c8d5e7f8e8de8a8277328e45b29b951ac6`, terminó `success` y registró que pasaron los seis casos más los rechazos de constraints.
 
-**Límites de esta propuesta:** no modifica `DATA_MODEL.md` ni `VALIDATION_RULES.md`; el catálogo semilla de prueba se revierte dentro de una transacción. No implementa autenticación/RLS ni integra `owner_id` con un proveedor. Wishlist y fotografías propias siguen aplazadas por D-033. V-05 y la unicidad temporal de códigos ISO quedan sin constraint más estricto hasta que la precisión conceptual permita expresarlo correctamente.
+**Resultado:** criterios de salida de F1-02 cumplidos. El primer intento CI #27 detectó una aserción ejecutada antes de insertar la transición peseta/euro; se corrigió y la ejecución #28 pasó. No modifica `DATA_MODEL.md` ni `VALIDATION_RULES.md`; los fixtures se revierten dentro de una transacción. No implementa autenticación/RLS ni integra `owner_id` con un proveedor. Wishlist y fotografías propias siguen aplazadas por D-033. V-05 y la unicidad temporal de códigos ISO quedan sin constraint más estricto hasta que la precisión conceptual permita expresarlo correctamente.

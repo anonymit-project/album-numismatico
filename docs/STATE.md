@@ -1,16 +1,18 @@
-## Estado vigente — F1-02 en curso (2026-12-06; D-039)
+## Estado vigente — F1-02 completado (2026-12-06; D-039)
 
 **Avance:** primera propuesta del esquema físico creada en `supabase/migrations/20261206000000_initial_catalog_schema.sql`, con tablas separadas para catálogo, relaciones, procedencia, diseños/emisiones y datos de posesión/preferencias. El modelo conceptual y `VALIDATION_RULES.md` no se modificaron.
 
-**Pruebas preparadas:** `scripts/test-postgres-schema.mjs` incluye fixtures estructurales para Andorra, Cuba, Ecuador, euro, XOF/XAF y peseta, más casos negativos de constraints. La CI levanta PostgreSQL 17 temporal para ejecutar la migración y el script. PostgreSQL 17 sigue soportado oficialmente hasta noviembre de 2029 ([política de versiones PostgreSQL](https://www.postgresql.org/support/versioning/)).
+**Pruebas verificadas:** `scripts/test-postgres-schema.mjs` incluye fixtures estructurales para Andorra, Cuba, Ecuador, euro, XOF/XAF y peseta, más casos negativos de constraints. GitHub Actions `Frontend CI` #28 (`47634124334`), commit `825e39c8d5e7f8e8de8a8277328e45b29b951ac6`, terminó `success`: checks frontend e integración sobre PostgreSQL 17.12; el log confirma «PostgreSQL schema integration checks passed (six conceptual cases plus constraint failures)». PostgreSQL 17 sigue soportado oficialmente hasta noviembre de 2029 ([política de versiones PostgreSQL](https://www.postgresql.org/support/versioning/)).
 
-**Verificación realizada:** `npm run check` local pasó (lint, typecheck, 2/2 tests frontend y build). No se ejecutó el test PostgreSQL localmente: no hay cliente/servidor PostgreSQL ni daemon Docker disponible en el entorno. La comprobación de integración queda pendiente de la CI tras publicar el commit; no se declara superada.
+**Verificación realizada:** localmente, `npm ci` y `npm run check` pasaron (lint, typecheck, 2/2 tests frontend y build). No se ejecutó el test PostgreSQL localmente: no hay cliente/servidor PostgreSQL ni daemon Docker disponible. La integración sí se ejecutó en CI y terminó correctamente. La ejecución #27 detectó un orden incorrecto en una aserción del fixture peseta/euro; se corrigió en `825e39c` y #28 pasó.
 
 **Decisiones físicas:** vocabularios cerrados mediante `CHECK`; relaciones de dominio separadas; eventos/evidencias usan tipo + UUID validado por trigger por tener varios posibles objetos existentes. No se fuerza unicidad global de ISO 4217 porque la reutilización temporal está permitida y V-05 no resuelve el significado de extremos temporales nulos. `owner_id` queda sin FK a un proveedor de autenticación; autenticación y RLS corresponden a F1-03. Wishlist y fotos personales quedan fuera de esta migración inicial por estar fuera de V1.
 
 **Límites:** sin datos de catálogo de producción, credenciales, autenticación, RLS, proyectos Supabase/Cloudflare, facturación ni despliegues. La prueba usa fixtures transaccionales y hace rollback; no incorpora el seed al catálogo.
 
-**Siguiente paso único:** ejecutar y revisar `Frontend CI` tras el commit. Si PostgreSQL falla, corregir la migración/prueba y repetir CI; solo entonces completar F1-02 y cerrar D-039 con evidencia.
+**Cierre:** se cumplen los criterios de salida de F1-02; D-039 queda validada con evidencia CI. No se declaran listas autenticación, RLS, seed productivo ni producción.
+
+**Siguiente paso único:** F1-03 — resolver OAuth frente a enlace mágico antes de implementar autenticación y RLS; no crear proyecto Supabase sin guía y acción del usuario.
 
 ---
 

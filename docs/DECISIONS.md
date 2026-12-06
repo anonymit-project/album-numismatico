@@ -364,7 +364,7 @@ Registro vivo de decisiones de producto. Las propuestas no aprobadas se etiqueta
 
 ## D-039 — Convenciones del esquema físico inicial (2026-12-06)
 
-- **Estado:** aplicada en la primera propuesta de F1-02; cierre de F1-02 pendiente de ejecutar la integración PostgreSQL en CI y revisar sus resultados.
+- **Estado:** aplicada y validada al completar F1-02 (2026-12-06). Frontend CI #28 (`47634124334`) en commit `825e39c8d5e7f8e8de8a8277328e45b29b951ac6` terminó correctamente, incluida la prueba de integración PostgreSQL 17.12 para seis casos conceptuales y constraints negativos.
 - **Migraciones:** SQL PostgreSQL versionado en `supabase/migrations/`, compatible con el formato de migración de Supabase, sin crear ni configurar un proyecto Supabase.
 - **Vocabularios:** materializar los valores aprobados con `CHECK` y no con enums nativos, para que una ampliación aprobada/documentada pueda desplegarse mediante migración explícita. Los campos opcionales siguen aceptando `NULL` cuando el modelo expresa desconocimiento.
 - **Referencias polimórficas:** `currency_status_event` y `catalog_evidence` conservan el tipo de objeto + UUID porque pueden referirse a varias entidades existentes. Triggers validan existencia y bloquean borrados que dejarían referencias huérfanas; no se introduce una entidad de dominio unificadora.
