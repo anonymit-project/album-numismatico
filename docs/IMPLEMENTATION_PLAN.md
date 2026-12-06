@@ -101,3 +101,16 @@ La arquitectura es una recomendación técnica de partida, no una garantía de c
 **Resultado:** criterios de salida cumplidos; F1-01 cerrado formalmente. La ejecución #24 (`63a2310e54a7b814b231ad9e868547e1d462af0a`) ya validaba Node.js 26.13.1, y #25 añade la verificación reproducible con lockfile y `npm ci`.
 
 **Versiones verificadas el 2026-12-04:** Node.js 26.13.1 LTS; Vite 8.4.1; @vitejs/plugin-react 6.3.1; React/React DOM 19.3.1; TypeScript 6.0.3; Vitest 5.1.2; ESLint 10.16.0; typescript-eslint 8.74.0. Licencias declaradas consultadas: MIT para React, Vite, Vitest, ESLint, typescript-eslint y plugin React; Apache-2.0 para TypeScript. No se añadió vite-plugin-pwa: manifest + icono bastan para preparar la estructura sin activar un service worker.
+
+
+## F1-02 — en curso (2026-12-06; D-039)
+
+- [x] Preparar migración PostgreSQL inicial versionada en `supabase/migrations/`.
+- [x] Separar tablas de emisor, autoridad, moneda, relaciones, eventos, transición, diseño, emisión, evidencia e inventario privado.
+- [x] Traducir vocabularios cerrados y restricciones matemáticas/temporales seleccionadas sin cambiar los documentos conceptuales.
+- [x] Añadir fixtures transaccionales para Andorra, Cuba, Ecuador, euro, XOF/XAF y peseta, con casos negativos.
+- [x] Añadir servicio PostgreSQL 17 efímero y paso `test:db` a CI; no requiere credenciales ni proyecto externo.
+- [x] Verificar localmente `npm run check` (lint, typecheck, 2/2 tests frontend y build).
+- [ ] Ejecutar/revisar CI con integración PostgreSQL. No hay PostgreSQL ni Docker disponible localmente; no dar por superada la migración hasta ese resultado.
+
+**Límites de esta propuesta:** no modifica `DATA_MODEL.md` ni `VALIDATION_RULES.md`; el catálogo semilla de prueba se revierte dentro de una transacción. No implementa autenticación/RLS ni integra `owner_id` con un proveedor. Wishlist y fotografías propias siguen aplazadas por D-033. V-05 y la unicidad temporal de códigos ISO quedan sin constraint más estricto hasta que la precisión conceptual permita expresarlo correctamente.

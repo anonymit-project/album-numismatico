@@ -18,6 +18,20 @@ jobs:
   quality:
     name: Lint, typecheck, tests and build
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17.12
+        env:
+          POSTGRES_DB: album_test
+          POSTGRES_USER: postgres
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d album_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -33,3 +47,11 @@ jobs:
 
       - name: Run quality checks
         run: npm run check
+
+      - name: Run PostgreSQL migration integration checks
+        run: npm run test:db
+        env:
+          PGHOST: 127.0.0.1
+          PGPORT: 5432
+          PGDATABASE: album_test
+          PGUSER: postgres

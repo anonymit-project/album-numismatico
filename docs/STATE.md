@@ -1,4 +1,20 @@
-## Estado vigente — F1-01 completado (2026-12-06; D-038)
+## Estado vigente — F1-02 en curso (2026-12-06; D-039)
+
+**Avance:** primera propuesta del esquema físico creada en `supabase/migrations/20261206000000_initial_catalog_schema.sql`, con tablas separadas para catálogo, relaciones, procedencia, diseños/emisiones y datos de posesión/preferencias. El modelo conceptual y `VALIDATION_RULES.md` no se modificaron.
+
+**Pruebas preparadas:** `scripts/test-postgres-schema.mjs` incluye fixtures estructurales para Andorra, Cuba, Ecuador, euro, XOF/XAF y peseta, más casos negativos de constraints. La CI levanta PostgreSQL 17 temporal para ejecutar la migración y el script. PostgreSQL 17 sigue soportado oficialmente hasta noviembre de 2029 ([política de versiones PostgreSQL](https://www.postgresql.org/support/versioning/)).
+
+**Verificación realizada:** `npm run check` local pasó (lint, typecheck, 2/2 tests frontend y build). No se ejecutó el test PostgreSQL localmente: no hay cliente/servidor PostgreSQL ni daemon Docker disponible en el entorno. La comprobación de integración queda pendiente de la CI tras publicar el commit; no se declara superada.
+
+**Decisiones físicas:** vocabularios cerrados mediante `CHECK`; relaciones de dominio separadas; eventos/evidencias usan tipo + UUID validado por trigger por tener varios posibles objetos existentes. No se fuerza unicidad global de ISO 4217 porque la reutilización temporal está permitida y V-05 no resuelve el significado de extremos temporales nulos. `owner_id` queda sin FK a un proveedor de autenticación; autenticación y RLS corresponden a F1-03. Wishlist y fotos personales quedan fuera de esta migración inicial por estar fuera de V1.
+
+**Límites:** sin datos de catálogo de producción, credenciales, autenticación, RLS, proyectos Supabase/Cloudflare, facturación ni despliegues. La prueba usa fixtures transaccionales y hace rollback; no incorpora el seed al catálogo.
+
+**Siguiente paso único:** ejecutar y revisar `Frontend CI` tras el commit. Si PostgreSQL falla, corregir la migración/prueba y repetir CI; solo entonces completar F1-02 y cerrar D-039 con evidencia.
+
+---
+
+## Estado anterior — F1-01 completado (2026-12-06; D-038)
 
 **Avance:** scaffold React + TypeScript + Vite creado directamente en `main`. Se han añadido estructura por vistas/componentes, navegación V1, estilos responsive móvil primero, lint, typecheck, Vitest, workflow de GitHub Actions y estructura PWA mínima (manifest + icono, sin service worker). El prototipo HTML original se conserva en `prototype/index.html`.
 

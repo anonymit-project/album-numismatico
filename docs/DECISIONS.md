@@ -360,3 +360,16 @@ Registro vivo de decisiones de producto. Las propuestas no aprobadas se etiqueta
 - **Decisión:** versionar `package-lock.json` (lockfileVersion 3) y usar `npm ci --no-audit --no-fund` en GitHub Actions. Mantener las versiones declaradas en `package.json`; el lockfile fija el árbol transitivo.
 - **Verificación:** `npm ci` aceptó el lockfile sin alterarlo; la CI completó lint, typecheck, tests y build en Node.js 26.13.1. Ejecución local adicional: `npm ci` y `npm run check`, 2/2 tests y build correctos.
 - **Motivo:** hacer reproducible la instalación en CI y detectar divergencias entre `package.json` y el lockfile de forma temprana.
+
+
+## D-039 — Convenciones del esquema físico inicial (2026-12-06)
+
+- **Estado:** aplicada en la primera propuesta de F1-02; cierre de F1-02 pendiente de ejecutar la integración PostgreSQL en CI y revisar sus resultados.
+- **Migraciones:** SQL PostgreSQL versionado en `supabase/migrations/`, compatible con el formato de migración de Supabase, sin crear ni configurar un proyecto Supabase.
+- **Vocabularios:** materializar los valores aprobados con `CHECK` y no con enums nativos, para que una ampliación aprobada/documentada pueda desplegarse mediante migración explícita. Los campos opcionales siguen aceptando `NULL` cuando el modelo expresa desconocimiento.
+- **Referencias polimórficas:** `currency_status_event` y `catalog_evidence` conservan el tipo de objeto + UUID porque pueden referirse a varias entidades existentes. Triggers validan existencia y bloquean borrados que dejarían referencias huérfanas; no se introduce una entidad de dominio unificadora.
+- **Códigos ISO 4217:** índice no único; la regla de duplicidad depende de solapamiento temporal y no debe convertirse en unicidad global. La comprobación de solapamientos requiere resolver V-05 (extremos nulos abiertos/desconocidos) y evidencia externa por código.
+- **Identidad privada:** `owner_id` UUID sin FK a `auth.users`; no se implementa ni presupone autenticación. F1-03 definirá integración y RLS.
+- **Alcance V1:** no se crea tabla de wishlist ni soporte para fotos personales en esta migración inicial; siguen fuera de V1 conforme a D-033.
+- **Prueba:** fixtures de seis contextos y casos de rechazo ejecutables contra PostgreSQL 17 temporal en CI. PostgreSQL 17 está soportado por el proyecto PostgreSQL hasta noviembre de 2029 ([política oficial](https://www.postgresql.org/support/versioning/)). No se considerará aprobada la migración hasta que la integración se ejecute y termine bien.
+- **Motivo:** preservar la separación conceptual, validar integridad referencial en PostgreSQL real y mantener las decisiones de proveedor/autenticación/operación fuera del esquema inicial.

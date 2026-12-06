@@ -55,13 +55,17 @@ MVP previsto para 2 usuarios: España (pesetas y euros, incluidas conmemorativas
 Requisitos locales: Node.js 26.13.1 (o una versión compatible con Vite 8: 20.19+ o 22.12+) y npm 10.9+.
 
 ```bash
-npm install
+npm ci
 npm run dev
 npm run check
 ```
 
-La fundación usa React 19.3.1, TypeScript 6.0.3, Vite 8.4.1, Vitest 5.1.2 y ESLint 10.16.0. Las dependencias directas están fijadas a versiones exactas. **Pendiente:** generar y versionar `package-lock.json` para fijar también el árbol transitivo y poder usar `npm ci`; hasta entonces la reproducibilidad total de dependencias no está cerrada.
+La fundación usa React 19.3.1, TypeScript 6.0.3, Vite 8.4.1, Vitest 5.1.2 y ESLint 10.16.0. Las dependencias directas están fijadas a versiones exactas y `package-lock.json` fija el árbol transitivo; CI instala con `npm ci` (D-038).
 
 El prototipo UX original se conserva sin cambios en `prototype/index.html`; contiene datos ficticios y no forma parte de la aplicación React. La nueva aplicación no incluye registros de catálogo de demostración.
 
 La estructura PWA incluye `public/manifest.webmanifest` e icono propio. No se registra service worker ni se activa caché/offline en esta iteración.
+
+## Esquema PostgreSQL (F1-02)
+
+Las migraciones versionadas están en `supabase/migrations/`. La prueba de integración necesita PostgreSQL local accesible por `PGHOST`, `PGPORT`, `PGDATABASE` y `PGUSER` y se ejecuta con `npm run test:db`. En GitHub Actions se levanta una instancia efímera PostgreSQL 17 y se ejecuta la misma migración y el mismo script. Los fixtures se revierten al terminar.
