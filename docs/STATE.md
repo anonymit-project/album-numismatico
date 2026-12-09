@@ -1,18 +1,19 @@
-## Estado vigente — F1-02 completado (2026-12-06; D-039)
+## Estado vigente — F1-03 en curso (2026-12-09; D-040)
 
-**Avance:** primera propuesta del esquema físico creada en `supabase/migrations/20261206000000_initial_catalog_schema.sql`, con tablas separadas para catálogo, relaciones, procedencia, diseños/emisiones y datos de posesión/preferencias. El modelo conceptual y `VALIDATION_RULES.md` no se modificaron.
+**Decisión:** el usuario confirmó Google OAuth con sus cuentas Google habituales. No se requieren cuentas exclusivas para el álbum. D-040 registra acceso cerrado, catálogo compartido de solo lectura y datos privados por propietario.
 
-**Pruebas verificadas:** `scripts/test-postgres-schema.mjs` incluye fixtures estructurales para Andorra, Cuba, Ecuador, euro, XOF/XAF y peseta, más casos negativos de constraints. GitHub Actions `Frontend CI` #28 (`47634124334`), commit `825e39c8d5e7f8e8de8a8277328e45b29b951ac6`, terminó `success`: checks frontend e integración sobre PostgreSQL 17.12; el log confirma «PostgreSQL schema integration checks passed (six conceptual cases plus constraint failures)». PostgreSQL 17 sigue soportado oficialmente hasta noviembre de 2029 ([política de versiones PostgreSQL](https://www.postgresql.org/support/versioning/)).
+**Implementación añadida:**
+- Migración `supabase/migrations/20261209000000_auth_rls.sql`: FK de las tres tablas privadas a `auth.users` con borrado en cascada; `owner_id` por defecto `auth.uid()`; políticas RLS CRUD de propietario; catálogo de solo lectura para `authenticated`; sin acceso anónimo ni escritura del catálogo desde el cliente.
+- `scripts/test-postgres-schema.mjs`: amplía la integración PostgreSQL con roles de prueba y un shim de `auth.uid()`; comprueba dos usuarios, aislamiento de lectura/escritura, falsificación de propietario, acceso anónimo, escritura del catálogo y borrado en cascada.
+- `docs/AUTHENTICATION.md`: procedimiento de alta restringida, configuración Google OAuth, recuperación, sesiones, permisos y límites de prueba.
+- D-040 registrada en `docs/DECISIONS.md`; BACKLOG y plan actualizados.
 
-**Verificación realizada:** localmente, `npm ci` y `npm run check` pasaron (lint, typecheck, 2/2 tests frontend y build). No se ejecutó el test PostgreSQL localmente: no hay cliente/servidor PostgreSQL ni daemon Docker disponible. La integración sí se ejecutó en CI y terminó correctamente. La ejecución #27 detectó un orden incorrecto en una aserción del fixture peseta/euro; se corrigió en `825e39c` y #28 pasó.
+**Verificación:** el workflow de CI del commit de implementación está pendiente de resultado final. No se afirmará que las pruebas RLS pasan hasta comprobar la ejecución PostgreSQL 17 en GitHub Actions.
 
-**Decisiones físicas:** vocabularios cerrados mediante `CHECK`; relaciones de dominio separadas; eventos/evidencias usan tipo + UUID validado por trigger por tener varios posibles objetos existentes. No se fuerza unicidad global de ISO 4217 porque la reutilización temporal está permitida y V-05 no resuelve el significado de extremos temporales nulos. `owner_id` queda sin FK a un proveedor de autenticación; autenticación y RLS corresponden a F1-03. Wishlist y fotos personales quedan fuera de esta migración inicial por estar fuera de V1.
+**Límites:** las pruebas simulan los roles y `auth.uid()` de Supabase sobre PostgreSQL estándar; no prueban JWT reales, Supabase Auth, Google OAuth ni Storage. No se ha creado proyecto Supabase, configurado credenciales, integrado aún el SDK/frontend ni desplegado. No se crea Storage personal porque las fotos propias siguen fuera de V1 por D-033/D-039.
 
-**Límites:** sin datos de catálogo de producción, credenciales, autenticación, RLS, proyectos Supabase/Cloudflare, facturación ni despliegues. La prueba usa fixtures transaccionales y hace rollback; no incorpora el seed al catálogo.
+**Siguiente paso:** completar la integración de Supabase Auth en el frontend y, después, guiar al usuario para crear/configurar el proyecto Free y Google OAuth. Las pruebas reales de autenticación quedarán pendientes hasta esa configuración.
 
-**Cierre:** se cumplen los criterios de salida de F1-02; D-039 queda validada con evidencia CI. No se declaran listas autenticación, RLS, seed productivo ni producción.
-
-**Siguiente paso único:** F1-03 — resolver OAuth frente a enlace mágico antes de implementar autenticación y RLS; no crear proyecto Supabase sin guía y acción del usuario.
 
 ---
 
