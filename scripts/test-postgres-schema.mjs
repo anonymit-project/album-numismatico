@@ -17,8 +17,8 @@ await client.connect()
 // PostgreSQL CI does not run the Supabase stack. These minimal roles/auth objects
 // emulate the Supabase SQL contract for RLS tests; they do not test OAuth or Auth itself.
 await client.query(`
-  DO $ BEGIN CREATE ROLE anon NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $;
-  DO $ BEGIN CREATE ROLE authenticated NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $;
+  DO $$ BEGIN CREATE ROLE anon NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+  DO $$ BEGIN CREATE ROLE authenticated NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 `)
 
 async function rejected(sql, expectedCode) {
@@ -41,7 +41,7 @@ try {
     CREATE TABLE auth.users (id uuid PRIMARY KEY);
     CREATE FUNCTION auth.uid() RETURNS uuid
       LANGUAGE sql STABLE
-      AS $ SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $;
+      AS $$ SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
     GRANT USAGE ON SCHEMA auth TO authenticated;
     GRANT EXECUTE ON FUNCTION auth.uid() TO authenticated;
   `)
