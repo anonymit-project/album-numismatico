@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 import { Client } from 'pg'
 
 const migration = await readFile(resolve('supabase/migrations/20261206000000_initial_catalog_schema.sql'), 'utf8')
+const authMigration = await readFile(resolve('supabase/migrations/20261209000000_auth_rls.sql'), 'utf8')
 const client = new Client({
   host: process.env.PGHOST ?? '127.0.0.1',
   port: Number(process.env.PGPORT ?? 5432),
@@ -46,6 +47,7 @@ try {
     GRANT EXECUTE ON FUNCTION auth.uid() TO authenticated;
   `)
   await client.query(migration)
+  await client.query(authMigration)
 
   const source = await client.query(`INSERT INTO catalog_source (title, source_type) VALUES ('F1-02 structural fixture', 'official_institutional') RETURNING id`)
   const createIssuer = async (name, issuer_type = 'sovereign_state') => (await client.query('INSERT INTO issuer (name, issuer_type) VALUES ($1, $2) RETURNING id', [name, issuer_type])).rows[0].id
