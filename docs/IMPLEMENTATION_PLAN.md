@@ -40,10 +40,14 @@ La arquitectura es una recomendación técnica de partida, no una garantía de c
 - Criterio de salida: migraciones reproducibles y validación automatizada del esquema.
 
 ### F1-03 — Autenticación y aislamiento privado
-- Antes de codificar autenticación, resolver Google OAuth frente a enlace mágico conforme a D-032/D-034 y confirmar que todos los usuarios previstos pueden usar el método elegido.
-- Configurar altas restringidas, recuperación y sesiones.
-- Implementar y probar RLS en cada tabla privada y aislamiento de Storage.
-- No crear proyecto Supabase hasta que el usuario complete el alta guiada y confirme región/plan Free.
+- [x] Resolver el método: Google OAuth con cuentas habituales de los usuarios (D-040).
+- [x] Vincular las tres tablas privadas a auth.users, establecer auth.uid() como owner_id por defecto y aplicar RLS CRUD por propietario.
+- [x] Restringir el catálogo a lectura autenticada y bloquear anon y escritura desde authenticated.
+- [x] Probar aislamiento de dos usuarios, owner_id falsificado, acceso anónimo, escritura del catálogo y borrado en cascada en PostgreSQL 17 CI.
+- [ ] Integrar el SDK de Supabase y el flujo de sesión/OAuth en el frontend.
+- [ ] Crear/configurar el proyecto Supabase solo con guía y acción del usuario; desactivar altas públicas, preaprovisionar usuarios y configurar Google OAuth.
+- [ ] Validar el flujo real con JWT/Supabase Auth en un proyecto de prueba antes de producción.
+- Storage personal no aplica a V1: fotos propias y Wishlist están fuera de alcance por D-033/D-039.
 
 ### F1-04 — Catálogo semilla trazable
 - Preparar un lote pequeño, curado y versionado de España (peseta/euro), Andorra, Cuba (CUP/CUC), Ecuador (sucre/USD), XOF y XAF.
@@ -68,7 +72,7 @@ La arquitectura es una recomendación técnica de partida, no una garantía de c
 
 ## Dependencias y decisiones aún abiertas
 
-- **Autenticación:** bloquea F1-03, no F1-01/F1-02.
+- **Autenticación:** el método está resuelto por D-040; la integración frontend y la configuración externa siguen pendientes dentro de F1-03.
 - **Cuentas/proyectos externos:** requieren guía y acción del usuario; no se crean automáticamente.
 - **Producción:** bloqueada hasta completar revisión jurídica, RLS/Storage, exportación/eliminación, backups/restauración y aceptación funcional.
 - **Modelo conceptual:** no se amplía por conveniencia de implementación; cualquier cambio requiere propuesta separada y aprobación.
