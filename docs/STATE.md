@@ -8,7 +8,7 @@
 - `docs/AUTHENTICATION.md`: procedimiento de alta restringida, configuración Google OAuth, recuperación, sesiones, permisos y límites de prueba.
 - D-040 registrada en `docs/DECISIONS.md`; BACKLOG y plan actualizados.
 
-**Verificación:** el workflow de CI del commit de implementación está pendiente de resultado final. No se afirmará que las pruebas RLS pasan hasta comprobar la ejecución PostgreSQL 17 en GitHub Actions.
+**Verificación:** GitHub Actions `Frontend CI` #40 (`48260368871`), commit `cf83b20789327a8600725f131f0ca8a813a40165`, terminó `success`: `npm ci`, lint, typecheck, 2/2 tests frontend, build y `npm run test:db` sobre PostgreSQL 17.12. La prueba RLS de dos usuarios pasó. El primer intento #39 detectó que el helper de rechazos no recibía el parámetro del caso de `owner_id` falsificado; se corrigió y #40 pasó.
 
 **Límites:** las pruebas simulan los roles y `auth.uid()` de Supabase sobre PostgreSQL estándar; no prueban JWT reales, Supabase Auth, Google OAuth ni Storage. No se ha creado proyecto Supabase, configurado credenciales, integrado aún el SDK/frontend ni desplegado. No se crea Storage personal porque las fotos propias siguen fuera de V1 por D-033/D-039.
 
