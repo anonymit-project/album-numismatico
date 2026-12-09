@@ -2,9 +2,32 @@
 
 ## Decisión
 
-La aplicación utilizará **Google OAuth mediante Supabase Auth**. Cada usuario entrará con su cuenta Google habitual; no necesita una cuenta reservada al álbum ni una contraseña adicional. Google se utiliza únicamente para identificar al usuario durante el inicio de sesión.
+La aplicación utiliza Google OAuth mediante Supabase Auth. Cada usuario entra con su cuenta Google habitual; no necesita una cuenta reservada al álbum ni una contraseña adicional. Google se utiliza únicamente para identificar al usuario durante el inicio de sesión.
 
 No se habilitará el acceso anónimo ni el registro público. El catálogo compartido será de solo lectura para usuarios autenticados; las posesiones, el perfil y las preferencias serán privados por usuario.
+
+## Integración frontend incorporada
+
+- Dependencia directa fijada a `@supabase/supabase-js@2.120.0`; `package-lock.json` conserva la instalación reproducible mediante `npm ci`.
+- Cliente único en `src/auth/supabase.ts`, creado solo cuando la configuración es válida.
+- Variables públicas de compilación: `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY`. Plantilla versionada en `.env.example`; el archivo real `.env.local` está excluido por Git.
+- Se rechazan claves con formato secret/service_role y URL remotas sin HTTPS. Se permite HTTP únicamente para localhost.
+- `AuthProvider` escucha los eventos de Supabase Auth, recupera la sesión existente y limpia la suscripción al desmontar.
+- Supabase mantiene la sesión en almacenamiento del navegador y renueva tokens automáticamente; el cliente detecta el retorno OAuth en la URL.
+- Inicio de sesión Google con redirección al origen actual y cierre de sesión.
+- Toda la aplicación queda detrás de la comprobación de sesión. Sin configuración, con configuración inválida, mientras se comprueba la sesión o sin usuario autenticado se muestran estados separados y no se monta la navegación privada.
+
+No se solicitan ni almacenan tokens de acceso de Google para APIs externas. La clave publicable es visible en el navegador por diseño y no sustituye RLS. Nunca incluir una clave secret/service_role ni secretos OAuth en variables `VITE_*`.
+
+## Configuración local (cuando exista proyecto)
+
+1. Copiar `.env.example` a `.env.local`.
+2. Introducir la URL del proyecto y su clave publicable (preferentemente `sb_publishable_...`) desde el panel de Supabase.
+3. En el proveedor Google de Supabase, configurar el Client ID/Secret y la URI callback que muestre el panel.
+4. Añadir el origen local (por ejemplo `http://localhost:5173`) a las URLs de retorno permitidas de Supabase.
+5. Reiniciar Vite después de cambiar variables de entorno.
+
+No crear proyecto ni configurar credenciales como parte de esta iteración.
 
 ## Alta restringida
 
@@ -12,19 +35,19 @@ La configuración de producción deberá seguir este orden:
 
 1. Crear el proyecto Supabase únicamente con la guía y confirmación del usuario; mantener el plan Free y verificar región/costes antes de continuar.
 2. Configurar Google como proveedor OAuth en Supabase y registrar en Google Cloud un cliente OAuth de tipo Web.
-3. En Google Cloud, registrar el origen web de la aplicación y la URI de callback que indique el proyecto Supabase (https://<project-ref>.supabase.co/auth/v1/callback).
+3. En Google Cloud, registrar el origen web de la aplicación y la URI de callback que indique el proyecto Supabase (`https://<project-ref>.supabase.co/auth/v1/callback`).
 4. En Supabase, introducir el Client ID y Client Secret de Google y configurar las URLs de retorno permitidas de la aplicación.
 5. Desactivar **Allow new users to sign up**. No dejar abierto el alta OAuth a cualquier cuenta Google.
 6. Preaprovisionar las cuentas autorizadas mediante una operación administrativa segura, con sus direcciones Google verificadas. No enviar invitaciones por correo como requisito de acceso.
 7. Comprobar que cada usuario inicia sesión con la misma dirección verificada que se preaprovisionó y que una cuenta no autorizada no puede crear un usuario nuevo.
 
-La clave service_role y cualquier secreto OAuth permanecen exclusivamente en el entorno administrativo/proveedor; nunca en el frontend, variables VITE_*, Git ni registros del navegador. El frontend solo podrá utilizar la clave pública/publishable del proyecto.
+La clave service_role y cualquier secreto OAuth permanecen exclusivamente en el entorno administrativo/proveedor; nunca en el frontend, variables VITE_*, Git ni registros del navegador. El frontend solo utiliza la clave publicable del proyecto.
 
 ## Recuperación y sesiones
 
 - La recuperación de la cuenta Google corresponde a Google. La aplicación no tendrá contraseña propia ni flujo de restablecimiento por correo.
 - Si se pierde definitivamente el acceso a la cuenta Google, no hay recuperación autónoma alternativa prevista en V1. El responsable del proyecto deberá verificar la identidad por un canal independiente antes de tramitar una sustitución administrativa de identidad; no se debe crear otra cuenta y transferir datos automáticamente.
-- Supabase Auth gestionará la sesión y la renovación de tokens. La aplicación debe ofrecer cierre de sesión y no almacenar tokens OAuth de Google si no necesita acceder a APIs de Google.
+- Supabase Auth gestiona la sesión y la renovación de tokens. La aplicación ofrece cierre de sesión y no almacena tokens OAuth de Google si no necesita acceder a APIs de Google.
 - Revocar sesiones comprometidas se hará desde las herramientas administrativas de Supabase. Antes de producción se probará expiración, renovación y cierre de sesión en Android y escritorio.
 
 ## Políticas de datos
@@ -47,10 +70,16 @@ No se crea bucket ni política de Storage en F1-03: las fotografías propias y W
 
 ## Pruebas y alcance de la evidencia
 
-scripts/test-postgres-schema.mjs prepara roles anon/authenticated y una implementación mínima de prueba de auth.uid() sobre PostgreSQL 17. Comprueba dos usuarios, CRUD propio, invisibilidad y no modificación cruzada, rechazo de owner_id falsificado, lectura autenticada del catálogo, denegación de escritura/lectura anónima y cascada al borrar un usuario.
+Se añaden pruebas unitarias de configuración para ausencia de variables, configuración parcial, URL HTTPS, localhost, rechazo de URL remota insegura y rechazo de claves privilegiadas. La integración con Google/Supabase real no se puede probar sin el proyecto y las credenciales.
 
-**Límite importante:** estas son pruebas reales de PostgreSQL/RLS contra un shim de los roles y la función de Supabase; no ejecutan Supabase Auth, Google OAuth, JWT reales, Storage ni el proyecto cloud. Antes de producción habrá que ejecutar pruebas adicionales contra una instancia local/de prueba de Supabase y validar el flujo OAuth real.
+La suite PostgreSQL existente prepara roles anon/authenticated y una implementación mínima de prueba de auth.uid() sobre PostgreSQL 17. Comprueba dos usuarios, CRUD propio, invisibilidad y no modificación cruzada, rechazo de owner_id falsificado, lectura autenticada del catálogo, denegación de escritura/lectura anónima y cascada al borrar un usuario.
+
+**Límite importante:** las pruebas PostgreSQL simulan roles y auth.uid(); no ejecutan Supabase Auth, Google OAuth ni JWT reales. Antes de producción habrá que ejecutar pruebas adicionales contra una instancia local/de prueba de Supabase y validar el flujo OAuth real.
 
 ## Costes y dependencias
 
-Google OAuth y Supabase Auth están incluidos en el candidato Supabase Free y no requieren SMTP para iniciar sesión. No se presupone que cualquier servicio externo futuro (correo administrativo, dominio, hosting u otros) sea gratuito. El plan Free puede pausar proyectos inactivos; no se añadirá un keep-alive ni se relajará RLS para evitarlo.
+El SDK es MIT y no implica coste de licencia. Google OAuth y Supabase Auth están incluidos en el candidato Supabase Free; no se presupone que cualquier servicio externo futuro (correo administrativo, dominio, hosting u otros) sea gratuito. El plan Free puede pausar proyectos inactivos; no se añade keep-alive ni se relaja RLS para evitarlo.
+
+## Estado
+
+F1-03 sigue abierto hasta configurar el proyecto Supabase, restringir altas, preaprovisionar usuarios y completar pruebas reales de OAuth/JWT/sesiones. No se ha creado proyecto, configurado credenciales externas ni desplegado.
