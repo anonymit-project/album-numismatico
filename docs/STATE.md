@@ -11,7 +11,7 @@
 - Toda la aplicación queda protegida: sin configuración, configuración inválida, carga y sesión ausente muestran estados específicos; la navegación privada solo se monta con sesión.
 - Siete pruebas unitarias de configuración cubren ausencia, configuración parcial, HTTPS, localhost, URL insegura y rechazo de claves privilegiadas.
 
-**Verificación:** GitHub Actions `Frontend CI` #45 (`48292074986`), commit `aa29d6415243be4773e605d095181d9455fee820`, terminó `success`: `npm ci`, lint, typecheck, 9/9 tests, build y pruebas de migración/RLS sobre PostgreSQL 17.12. La primera ejecución #43 detectó un error de estrechamiento TypeScript al decodificar el payload JWT; se corrigió en `89a52c133ce75d37545bdf798b022e5c569046c1` y la ejecución final pasó.
+**Verificación:** GitHub Actions `Frontend CI` #48 (`48292502700`), commit `3f6dd5ea91c6847b89195443c394d2baa04c64d7`, terminó `success`: `npm ci`, lint, typecheck, 9/9 tests, build y pruebas de migración/RLS sobre PostgreSQL 17.12. La primera ejecución #43 detectó un error de estrechamiento TypeScript al decodificar el payload JWT; se corrigió en `89a52c133ce75d37545bdf798b022e5c569046c1` y la ejecución final pasó.
 
 **Límites:** no se ha creado proyecto Supabase, configurado Google OAuth/credenciales, desplegado ni ejecutado prueba OAuth/JWT real. F1-03 no se cierra. Storage personal no aplica a V1 (D-033/D-039).
 

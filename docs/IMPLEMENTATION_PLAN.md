@@ -46,7 +46,7 @@ La arquitectura es una recomendación técnica de partida, no una garantía de c
 - [x] Probar aislamiento de dos usuarios, owner_id falsificado, acceso anónimo, escritura del catálogo y borrado en cascada en PostgreSQL 17 CI.
 - [x] Integrar `@supabase/supabase-js@2.120.0`, cliente condicionado por variables de entorno, sesión persistente/renovable, recuperación y escucha de sesión.
 - [x] Implementar inicio Google OAuth, cierre de sesión, protección de la aplicación y estados de configuración/autenticación.
-- [x] Añadir siete pruebas unitarias de configuración y bloqueo de claves privilegiadas. Frontend CI #45 (`48292074986`) pasó `npm ci`, lint, typecheck, 9/9 tests, build y PostgreSQL 17.12.
+- [x] Añadir siete pruebas unitarias de configuración y bloqueo de claves privilegiadas. Frontend CI #48 (`48292502700`) pasó `npm ci`, lint, typecheck, 9/9 tests, build y PostgreSQL 17.12.
 - [ ] Crear/configurar el proyecto Supabase solo con guía y acción del usuario; desactivar altas públicas, preaprovisionar usuarios y configurar Google OAuth.
 - [ ] Validar el flujo real con JWT/Supabase Auth en un proyecto de prueba antes de producción.
 - Storage personal no aplica a V1: fotos propias y Wishlist están fuera de alcance por D-033/D-039.
