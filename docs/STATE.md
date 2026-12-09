@@ -11,7 +11,7 @@
 - Protección de toda la aplicación: sin configuración, configuración inválida, carga y sesión ausente muestran pantallas específicas; la navegación privada solo se monta con sesión.
 - Pruebas unitarias de la configuración.
 
-**Verificación:** la CI #43 detectó un error de estrechamiento TypeScript al decodificar el payload JWT; corregido en el commit `89a52c133ce75d37545bdf798b022e5c569046c1`. La ejecución final de CI queda pendiente. La CI #40 anterior sigue siendo la evidencia de RLS/PostgreSQL, no de esta integración frontend.
+**Verificación:** GitHub Actions `Frontend CI` #45 (`48292074986`), commit `aa29d6415243be4773e605d095181d9455fee820`, terminó `success`: `npm ci`, lint, typecheck, 9/9 tests, build y pruebas de migración/RLS sobre PostgreSQL 17.12. La primera ejecución #43 detectó un error de estrechamiento TypeScript al decodificar el payload JWT; se corrigió en `89a52c133ce75d37545bdf798b022e5c569046c1` y la ejecución final pasó. La CI #40 sigue siendo la evidencia específica del cambio RLS previo.
 
 **Límites:** no se ha creado proyecto Supabase, configurado Google OAuth/credenciales, desplegado ni ejecutado prueba OAuth/JWT real. F1-03 no se cierra. Storage personal no aplica a V1 (D-033/D-039).
 

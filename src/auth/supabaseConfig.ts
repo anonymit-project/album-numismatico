@@ -18,12 +18,9 @@ function isPrivilegedKey(key: string): boolean {
     return false;
   }
 
-  const encodedPayload = parts[1];
-  if (!encodedPayload) return false;
-
   try {
     const payload = JSON.parse(
-      atob(encodedPayload.replace(/-/g, "+").replace(/_/g, "/")),
+      atob(parts[1].replace(/-/g, "+").replace(/_/g, "/")),
     ) as { role?: unknown };
     return payload.role === "service_role";
   } catch {
