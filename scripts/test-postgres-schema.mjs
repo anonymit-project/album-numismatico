@@ -22,11 +22,11 @@ await client.query(`
   DO $$ BEGIN CREATE ROLE authenticated NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 `)
 
-async function rejected(sql, expectedCode) {
+async function rejected(sql, expectedCode, params = []) {
   await client.query('SAVEPOINT expected_rejection')
   let actual
   try {
-    await client.query(sql)
+    await client.query(sql, params)
   } catch (error) {
     actual = error
   }
@@ -160,7 +160,7 @@ try {
   assert.equal((await client.query('UPDATE user_collection_entry SET notes=$1 WHERE owner_id=$2', ['tamper', userB])).rowCount, 0)
   assert.equal((await client.query('DELETE FROM user_collection_entry WHERE owner_id=$1', [userB])).rowCount, 0)
   assert.equal((await client.query('UPDATE user_collection_entry SET notes=$1 WHERE owner_id=$2', ['owned update', userA])).rowCount, 1)
-  await rejected('INSERT INTO user_profile (owner_id) VALUES ($1)', '42501')
+  await rejected('INSERT INTO user_profile (owner_id) VALUES ($1)', '42501', [userB])
   await rejected("INSERT INTO issuer (name,issuer_type) VALUES ('Untrusted client write','sovereign_state')", '42501')
 
   await setIdentity(userB)
