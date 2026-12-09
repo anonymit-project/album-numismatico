@@ -11,7 +11,7 @@
 - Protección de toda la aplicación: sin configuración, configuración inválida, carga y sesión ausente muestran pantallas específicas; la navegación privada solo se monta con sesión.
 - Pruebas unitarias de la configuración.
 
-**Verificación:** pendiente de la CI del commit de integración. La CI #40 anterior sigue siendo la evidencia de RLS/PostgreSQL, no de esta integración frontend.
+**Verificación:** la CI #43 detectó un error de estrechamiento TypeScript al decodificar el payload JWT; corregido en el commit `89a52c133ce75d37545bdf798b022e5c569046c1`. La ejecución final de CI queda pendiente. La CI #40 anterior sigue siendo la evidencia de RLS/PostgreSQL, no de esta integración frontend.
 
 **Límites:** no se ha creado proyecto Supabase, configurado Google OAuth/credenciales, desplegado ni ejecutado prueba OAuth/JWT real. F1-03 no se cierra. Storage personal no aplica a V1 (D-033/D-039).
 
