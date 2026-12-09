@@ -14,6 +14,13 @@ const client = new Client({
 
 await client.connect()
 
+// PostgreSQL CI does not run the Supabase stack. These minimal roles/auth objects
+// emulate the Supabase SQL contract for RLS tests; they do not test OAuth or Auth itself.
+await client.query(`
+  DO $ BEGIN CREATE ROLE anon NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $;
+  DO $ BEGIN CREATE ROLE authenticated NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $;
+`)
+
 async function rejected(sql, expectedCode) {
   await client.query('SAVEPOINT expected_rejection')
   let actual
@@ -29,6 +36,15 @@ async function rejected(sql, expectedCode) {
 
 try {
   await client.query('BEGIN')
+  await client.query(`
+    CREATE SCHEMA auth;
+    CREATE TABLE auth.users (id uuid PRIMARY KEY);
+    CREATE FUNCTION auth.uid() RETURNS uuid
+      LANGUAGE sql STABLE
+      AS $ SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $;
+    GRANT USAGE ON SCHEMA auth TO authenticated;
+    GRANT EXECUTE ON FUNCTION auth.uid() TO authenticated;
+  `)
   await client.query(migration)
 
   const source = await client.query(`INSERT INTO catalog_source (title, source_type) VALUES ('F1-02 structural fixture', 'official_institutional') RETURNING id`)
@@ -101,8 +117,69 @@ try {
   await rejected("INSERT INTO currency_status_event (event_type,subject_type,subject_id,date_precision) VALUES ('legal_tender_started','currency','00000000-0000-0000-0000-000000000099','unknown')", '23503')
   await rejected("INSERT INTO design_side (side_type,description) VALUES ('mint','not an approved side')", '23514')
 
+  // RLS isolation: two authenticated identities cannot read or mutate each other's rows.
+  const userA = '10000000-0000-4000-8000-000000000001'
+  const userB = '20000000-0000-4000-8000-000000000002'
+  await client.query('INSERT INTO auth.users (id) VALUES ($1), ($2)', [userA, userB])
+
+  const rlsObverse = (await client.query("INSERT INTO design_side (side_type,description) VALUES ('obverse','RLS fixture obverse') RETURNING id")).rows[0].id
+  const rlsReverse = (await client.query("INSERT INTO design_side (side_type,description) VALUES ('reverse','RLS fixture reverse') RETURNING id")).rows[0].id
+  const rlsDesign = (await client.query(
+    'INSERT INTO catalog_design (item_type,currency_id,primary_issuer_id,obverse_side_id,reverse_side_id) VALUES ($1,$2,$3,$4,$5) RETURNING id',
+    ['coin', eur, spain, rlsObverse, rlsReverse],
+  )).rows[0].id
+
+  await client.query('SET LOCAL ROLE authenticated')
+  const setIdentity = async id => client.query("SELECT set_config('request.jwt.claim.sub', $1, true)", [id])
+
+  await setIdentity(userA)
+  const ownedA = await client.query(
+    'INSERT INTO user_collection_entry (catalog_design_id) VALUES ($1) RETURNING owner_id',
+    [rlsDesign],
+  )
+  assert.equal(ownedA.rows[0].owner_id, userA, 'owner_id defaults to auth.uid()')
+  await client.query('INSERT INTO user_profile (language) VALUES ($1)', ['es'])
+  await client.query("INSERT INTO user_preferences DEFAULT VALUES")
+
+  await setIdentity(userB)
+  const ownedB = await client.query(
+    'INSERT INTO user_collection_entry (catalog_design_id) VALUES ($1) RETURNING owner_id',
+    [rlsDesign],
+  )
+  assert.equal(ownedB.rows[0].owner_id, userB)
+  await client.query('INSERT INTO user_profile (language) VALUES ($1)', ['en'])
+  await client.query("INSERT INTO user_preferences DEFAULT VALUES")
+
+  await setIdentity(userA)
+  assert.equal((await client.query('SELECT id FROM user_collection_entry')).rowCount, 1)
+  assert.equal((await client.query('SELECT owner_id FROM user_profile')).rows[0].owner_id, userA)
+  assert.equal((await client.query('SELECT owner_id FROM user_preferences')).rows[0].owner_id, userA)
+  assert.equal((await client.query('SELECT id FROM issuer')).rowCount > 0, true, 'authenticated users can read the shared catalogue')
+  assert.equal((await client.query('UPDATE user_collection_entry SET notes=$1 WHERE owner_id=$2', ['tamper', userB])).rowCount, 0)
+  assert.equal((await client.query('DELETE FROM user_collection_entry WHERE owner_id=$1', [userB])).rowCount, 0)
+  assert.equal((await client.query('UPDATE user_collection_entry SET notes=$1 WHERE owner_id=$2', ['owned update', userA])).rowCount, 1)
+  await rejected('INSERT INTO user_profile (owner_id) VALUES ($1)', '42501')
+  await rejected("INSERT INTO issuer (name,issuer_type) VALUES ('Untrusted client write','sovereign_state')", '42501')
+
+  await setIdentity(userB)
+  assert.equal((await client.query('SELECT id FROM user_collection_entry')).rowCount, 1)
+  assert.equal((await client.query('SELECT owner_id FROM user_profile')).rows[0].owner_id, userB)
+  assert.equal((await client.query('SELECT owner_id FROM user_preferences')).rows[0].owner_id, userB)
+
+  await client.query('RESET ROLE')
+  await client.query('SET LOCAL ROLE anon')
+  await rejected('SELECT * FROM user_collection_entry', '42501')
+  await rejected('SELECT * FROM issuer', '42501')
+  await client.query('RESET ROLE')
+
+  // Deleting an Auth user cascades only that user's private records.
+  await client.query('DELETE FROM auth.users WHERE id=$1', [userA])
+  assert.equal((await client.query('SELECT count(*)::int AS count FROM user_collection_entry WHERE owner_id=$1', [userA])).rows[0].count, 0)
+  assert.equal((await client.query('SELECT count(*)::int AS count FROM user_profile WHERE owner_id=$1', [userA])).rows[0].count, 0)
+  assert.equal((await client.query('SELECT count(*)::int AS count FROM user_preferences WHERE owner_id=$1', [userA])).rows[0].count, 0)
+
   await client.query('ROLLBACK')
-  console.log('PostgreSQL schema integration checks passed (six conceptual cases plus constraint failures).')
+  console.log('PostgreSQL schema and RLS checks passed (six conceptual cases, constraints, and two-user isolation).')
 } catch (error) {
   await client.query('ROLLBACK').catch(() => {})
   throw error
