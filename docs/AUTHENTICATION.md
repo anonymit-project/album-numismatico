@@ -19,15 +19,13 @@ Se permitirá el registro público mediante Google OAuth: cualquier persona podr
 
 No se solicitan ni almacenan tokens de acceso de Google para APIs externas. La clave publicable es visible en el navegador por diseño y no sustituye RLS. Nunca incluir una clave secret/service_role ni secretos OAuth en variables `VITE_*`.
 
-## Configuración local (cuando exista proyecto)
+## Configuración del proyecto Supabase
 
 1. Copiar `.env.example` a `.env.local`.
 2. Introducir la URL del proyecto y su clave publicable (preferentemente `sb_publishable_...`) desde el panel de Supabase.
 3. En el proveedor Google de Supabase, configurar el Client ID/Secret y la URI callback que muestre el panel.
 4. Añadir el origen local (por ejemplo `http://localhost:5173`) a las URLs de retorno permitidas de Supabase.
 5. Reiniciar Vite después de cambiar variables de entorno.
-
-No crear proyecto ni configurar credenciales como parte de esta iteración.
 
 ## Registro público
 
@@ -54,7 +52,7 @@ La clave service_role y cualquier secreto OAuth permanecen exclusivamente en el 
 
 ### Catálogo compartido
 
-Las 15 tablas de catálogo/procedencia tienen RLS habilitado y una política de SELECT para authenticated. No se concede acceso a anon, ni escritura a authenticated. La escritura administrativa del catálogo queda fuera del cliente normal.
+La migración `20261209000000_auth_rls.sql` configura RLS en las 15 tablas de catálogo/procedencia y una política de SELECT para `authenticated`. No concede acceso a `anon` ni escritura a `authenticated`. La escritura administrativa del catálogo queda fuera del cliente normal. **Estas políticas están definidas en el repositorio, pero su despliegue y verificación en el proyecto Supabase siguen pendientes.**
 
 ### Datos privados
 
