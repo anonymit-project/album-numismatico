@@ -4,7 +4,7 @@
 
 La aplicación utiliza Google OAuth mediante Supabase Auth. Cada usuario entra con su cuenta Google habitual; no necesita una cuenta reservada al álbum ni una contraseña adicional. Google se utiliza únicamente para identificar al usuario durante el inicio de sesión.
 
-No se habilitará el acceso anónimo ni el registro público. El catálogo compartido será de solo lectura para usuarios autenticados; las posesiones, el perfil y las preferencias serán privados por usuario.
+Se permitirá el registro público mediante Google OAuth: cualquier persona podrá crear una cuenta con su cuenta Google habitual. No se habilitará el acceso anónimo. El catálogo compartido será de solo lectura para usuarios autenticados; las posesiones, el perfil y las preferencias serán privados por usuario.
 
 ## Integración frontend incorporada
 
@@ -29,7 +29,7 @@ No se solicitan ni almacenan tokens de acceso de Google para APIs externas. La c
 
 No crear proyecto ni configurar credenciales como parte de esta iteración.
 
-## Alta restringida
+## Registro público
 
 La configuración de producción deberá seguir este orden:
 
@@ -37,9 +37,9 @@ La configuración de producción deberá seguir este orden:
 2. Configurar Google como proveedor OAuth en Supabase y registrar en Google Cloud un cliente OAuth de tipo Web.
 3. En Google Cloud, registrar el origen web de la aplicación y la URI de callback que indique el proyecto Supabase (`https://<project-ref>.supabase.co/auth/v1/callback`).
 4. En Supabase, introducir el Client ID y Client Secret de Google y configurar las URLs de retorno permitidas de la aplicación.
-5. Desactivar **Allow new users to sign up**. No dejar abierto el alta OAuth a cualquier cuenta Google.
-6. Preaprovisionar las cuentas autorizadas mediante una operación administrativa segura, con sus direcciones Google verificadas. No enviar invitaciones por correo como requisito de acceso.
-7. Comprobar que cada usuario inicia sesión con la misma dirección verificada que se preaprovisionó y que una cuenta no autorizada no puede crear un usuario nuevo.
+5. Mantener habilitado **Allow new users to sign up** para permitir el alta autónoma de cualquier cuenta Google.
+6. Comprobar que una cuenta Google nueva puede completar el registro y crear su identidad en Supabase Auth.
+7. Verificar que el alta pública no concede acceso anónimo, privilegios administrativos ni acceso a datos privados de otros usuarios; RLS sigue siendo la frontera de seguridad.
 
 La clave service_role y cualquier secreto OAuth permanecen exclusivamente en el entorno administrativo/proveedor; nunca en el frontend, variables VITE_*, Git ni registros del navegador. El frontend solo utiliza la clave publicable del proyecto.
 
@@ -82,4 +82,4 @@ El SDK es MIT y no implica coste de licencia. Google OAuth y Supabase Auth está
 
 ## Estado
 
-F1-03 sigue abierto hasta configurar el proyecto Supabase, restringir altas, preaprovisionar usuarios y completar pruebas reales de OAuth/JWT/sesiones. No se ha creado proyecto, configurado credenciales externas ni desplegado.
+F1-03 sigue abierto hasta desplegar las migraciones en Supabase y completar pruebas reales de OAuth/JWT/sesiones y aislamiento entre cuentas. El proyecto Supabase y Google OAuth ya están configurados y el registro público se ha probado con más de una cuenta. Las migraciones SQL aún no se han desplegado; por tanto, el aislamiento real de datos todavía no está verificado.
