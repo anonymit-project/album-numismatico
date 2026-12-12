@@ -375,14 +375,15 @@ Registro vivo de decisiones de producto. Las propuestas no aprobadas se etiqueta
 - **Motivo:** preservar la separación conceptual, validar integridad referencial en PostgreSQL real y mantener las decisiones de proveedor/autenticación/operación fuera del esquema inicial.
 
 
-## D-040 — Google OAuth y aislamiento por usuario (2026-12-09)
+## D-040 — Google OAuth, registro abierto y aislamiento por usuario (2026-12-12)
 
-- **Estado:** aprobada expresamente por el usuario; implementación RLS incorporada en F1-03.
-- **Autenticación:** utilizar Google OAuth mediante Supabase Auth con las cuentas Google habituales de los usuarios. No se requiere crear cuentas Google específicas ni utilizar las cuentas exclusivamente para el álbum.
-- **Acceso:** desactivar el registro público y preaprovisionar administrativamente las identidades autorizadas. El catálogo compartido será de solo lectura para usuarios autenticados; no habrá acceso anónimo ni escritura del catálogo desde el cliente.
-- **Datos privados:** las posesiones, el perfil y las preferencias quedan vinculados a auth.users mediante owner_id y protegidos por políticas RLS basadas en auth.uid(). Cada usuario solo puede consultar y modificar sus propias filas.
+- **Estado:** aprobada y actualizada por autorización expresa del usuario; implementación frontend y configuración OAuth probadas parcialmente en F1-03.
+- **Autenticación:** utilizar Google OAuth mediante Supabase Auth con las cuentas Google habituales. No se requiere crear cuentas Google específicas ni utilizarlas exclusivamente para el álbum.
+- **Acceso y registro:** permitir que cualquier persona pueda registrarse con una cuenta Google y crear una cuenta en la aplicación. Mantener habilitado el registro público de Supabase Auth; no preaprovisionar ni limitar administrativamente las identidades. El alta pública no concede privilegios especiales: los usuarios autenticados solo obtienen los permisos definidos por RLS.
+- **Catálogo compartido:** lectura para usuarios autenticados; sin acceso anónimo ni escritura desde el cliente.
+- **Datos privados:** posesiones, perfil y preferencias vinculados a auth.users mediante owner_id y protegidos por políticas RLS basadas en auth.uid(). Cada usuario solo puede consultar y modificar sus propias filas.
 - **Recuperación:** la recuperación ordinaria depende de Google. No se incorpora contraseña propia ni recuperación por correo. Una sustitución administrativa de identidad requerirá verificación independiente; no habrá transferencia automática de datos.
-- **Sesiones:** Supabase Auth gestionará sesión y renovación; la aplicación deberá permitir cerrar sesión. La configuración y prueba del flujo OAuth real quedan pendientes de la creación guiada del proyecto.
+- **Sesiones:** Supabase Auth gestiona sesión y renovación; la aplicación permite cerrar sesión.
 - **Storage:** no se crea bucket ni políticas de Storage para fotografías personales porque esas fotografías están fuera de V1 por D-033/D-039.
-- **Límites de verificación:** la suite PostgreSQL simula roles anon/authenticated y auth.uid() para probar las políticas RLS, pero no sustituye pruebas con JWT, Supabase Auth, Google OAuth ni Storage reales. Esas pruebas son requisito previo a producción.
-- **Motivo:** para dos o tres usuarios, Google OAuth evita gestionar contraseñas y no depende del SMTP integrado de Supabase; el registro cerrado y RLS mantienen el acceso limitado y el inventario privado.
+- **Límites de verificación:** las pruebas PostgreSQL simulan roles anon/authenticated y auth.uid(); no sustituyen pruebas con JWT, Supabase Auth, Google OAuth ni Storage reales. Las pruebas de aislamiento real entre cuentas siguen siendo requisito para cerrar F1-03 y antes de producción.
+- **Motivo:** permitir la incorporación autónoma de nuevos usuarios mediante una identidad Google habitual, sin sacrificar la privacidad de las colecciones ni la separación de permisos.
