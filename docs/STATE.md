@@ -1,21 +1,27 @@
-## Estado vigente — F1-03 frontend implementado; validación externa pendiente (2026-12-09; D-040)
+## Estado vigente — F1-03: OAuth operativo; migraciones y RLS real pendientes (2026-12-12; D-040 actualizada)
 
-**Decisión:** D-040 aprobada: Google OAuth con cuentas Google habituales, acceso cerrado, catálogo compartido de solo lectura y datos privados por propietario.
+**Decisión vigente:** D-040 permite el registro público mediante Google OAuth. Cualquier persona puede crear una cuenta con su cuenta Google habitual. No hay acceso anónimo; el catálogo es de solo lectura para autenticados y los datos privados se aíslan por propietario mediante RLS.
 
-**Integración frontend incorporada:**
-- SDK oficial `@supabase/supabase-js@2.120.0`, versión exacta declarada en `package.json` y árbol fijado en `package-lock.json`.
-- Cliente Supabase opcional configurado con `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY`; plantilla `.env.example` sin valores reales. `.env.local` queda ignorado por Git.
-- Validación de configuración ausente/parcial, HTTPS para URL remota y rechazo de claves secret/service_role.
-- `AuthProvider` recupera la sesión, escucha cambios, gestiona errores y se desuscribe correctamente. Supabase mantiene la sesión y renueva tokens automáticamente.
-- Inicio Google OAuth con retorno al origen de la aplicación y cierre de sesión.
-- Toda la aplicación queda protegida: sin configuración, configuración inválida, carga y sesión ausente muestran estados específicos; la navegación privada solo se monta con sesión.
-- Siete pruebas unitarias de configuración cubren ausencia, configuración parcial, HTTPS, localhost, URL insegura y rechazo de claves privilegiadas.
+**Integración frontend:** React + Supabase Auth implementados en F1-03. El cliente mantiene la sesión, procesa el retorno OAuth, permite iniciar/cerrar sesión y protege la navegación privada. La configuración utiliza `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY`; no se exponen claves privilegiadas.
 
-**Verificación:** GitHub Actions `Frontend CI` #48 (`48292502700`), commit `3f6dd5ea91c6847b89195443c394d2baa04c64d7`, terminó `success`: `npm ci`, lint, typecheck, 9/9 tests, build y pruebas de migración/RLS sobre PostgreSQL 17.12. La primera ejecución #43 detectó un error de estrechamiento TypeScript al decodificar el payload JWT; se corrigió en `89a52c133ce75d37545bdf798b022e5c569046c1` y la ejecución final pasó.
+**Configuración externa y pruebas confirmadas por el usuario:**
+- Proyecto Supabase creado y Google OAuth configurado.
+- Registro público habilitado.
+- Inicio de sesión, cierre de sesión y persistencia de sesión probados.
+- Más de una cuenta Google distinta ha podido registrarse e iniciar sesión; ambas identidades aparecen en Supabase Authentication → Users.
+- Esto acredita el flujo de autenticación y alta, pero no acredita todavía el aislamiento de datos.
 
-**Límites:** no se ha creado proyecto Supabase, configurado Google OAuth/credenciales, desplegado ni ejecutado prueba OAuth/JWT real. F1-03 no se cierra. Storage personal no aplica a V1 (D-033/D-039).
+**Migraciones y seguridad pendientes:**
+- Las migraciones `20261206000000_initial_catalog_schema.sql` y `20261209000000_auth_rls.sql` están versionadas en `supabase/migrations/`, pero todavía no se han ejecutado en el proyecto Supabase.
+- Las consultas de inspección confirmaron que las tablas privadas consultadas aún no existen en el esquema `public`.
+- No se ha verificado RLS real, las 18 tablas, sus políticas/permisos ni la separación efectiva entre las dos cuentas.
+- Ejecutar las migraciones en el orden establecido, una sola vez y comprobando el resultado de cada una. Después auditar tablas, RLS, políticas, FK y permisos, y probar aislamiento bidireccional con ambas cuentas.
+- No cerrar F1-03 hasta completar esas comprobaciones. Las pruebas PostgreSQL de CI simulan roles y `auth.uid()`; no sustituyen las pruebas reales en Supabase.
 
-**Siguiente paso:** guiar al usuario en la configuración externa de Supabase y Google OAuth, con altas restringidas y prueba real, sin crear el proyecto ni configurar credenciales automáticamente.
+**CI frontend:** GitHub Actions `Frontend CI` #48 (`48292502700`), commit `3f6dd5ea91c6847b89195443c394d2baa04c64d7`, terminó `success`: instalación reproducible, lint, typecheck, 9/9 tests, build y pruebas de migración/RLS sobre PostgreSQL 17.12.
+
+**Siguiente paso:** desplegar las dos migraciones en Supabase siguiendo el procedimiento controlado y verificar después la configuración efectiva de RLS.
+
 ---
 
 ## Estado anterior — F1-01 completado (2026-12-06; D-038)
