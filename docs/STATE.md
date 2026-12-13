@@ -6,6 +6,7 @@
 
 **Despliegue confirmado en Supabase** (proyecto `cjwbupbdwnekngbgdfok`, región `eu-west-1`):
 - Migraciones aplicadas: `20261213175511 initial_catalog_schema`, `20261213175851 auth_rls`, `20261213175925 tighten_private_table_privileges` y `20261213180012 fix_trigger_function_search_path`.
+- Los cuatro archivos versionados en `supabase/migrations/` usan ahora exactamente esas versiones, alineadas con el historial remoto de Supabase.
 - 18 tablas públicas creadas; RLS habilitado en las 18.
 - 3 políticas de propietario para `user_collection_entry`, `user_profile` y `user_preferences`, con FK a `auth.users(id)`, `ON DELETE CASCADE` y `auth.uid()` como valor predeterminado.
 - 15 políticas de lectura autenticada para el catálogo.
