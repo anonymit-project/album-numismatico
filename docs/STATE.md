@@ -1,26 +1,27 @@
-## Estado vigente — F1-03: OAuth operativo; migraciones y RLS real pendientes (2026-12-12; D-040 actualizada)
+## Estado vigente — F1-03: esquema y RLS desplegados; pruebas cruzadas pendientes (2026-12-13)
 
-**Decisión vigente:** D-040 permite el registro público mediante Google OAuth. Cualquier persona puede crear una cuenta con su cuenta Google habitual. No hay acceso anónimo; el catálogo es de solo lectura para autenticados y los datos privados se aíslan por propietario mediante RLS.
+**Decisión vigente:** D-040 permite registro público mediante Google OAuth. No hay acceso anónimo; el catálogo es de solo lectura para usuarios autenticados y los datos privados se aíslan por propietario.
 
-**Integración frontend:** React + Supabase Auth implementados en F1-03. El cliente mantiene la sesión, procesa el retorno OAuth, permite iniciar/cerrar sesión y protege la navegación privada. La configuración utiliza `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY`; no se exponen claves privilegiadas.
+**Autenticación:** Google OAuth, registro público, inicio/cierre y persistencia de sesión probados por el usuario con más de una cuenta Google. Ambas identidades aparecen en Supabase Auth Users.
 
-**Configuración externa y pruebas confirmadas por el usuario:**
-- Proyecto Supabase creado y Google OAuth configurado.
-- Registro público habilitado.
-- Inicio de sesión, cierre de sesión y persistencia de sesión probados.
-- Más de una cuenta Google distinta ha podido registrarse e iniciar sesión; ambas identidades aparecen en Supabase Authentication → Users.
-- Esto acredita el flujo de autenticación y alta, pero no acredita todavía el aislamiento de datos.
+**Despliegue confirmado en Supabase** (proyecto `cjwbupbdwnekngbgdfok`, región `eu-west-1`):
+- Migraciones aplicadas: `20261213175511 initial_catalog_schema`, `20261213175851 auth_rls` y `20261213175925 tighten_private_table_privileges`.
+- 18 tablas públicas creadas; RLS habilitado en las 18.
+- 3 políticas de propietario para `user_collection_entry`, `user_profile` y `user_preferences`, con FK a `auth.users(id)`, `ON DELETE CASCADE` y `auth.uid()` como valor predeterminado.
+- 15 políticas de lectura autenticada para el catálogo.
+- Privilegios privados verificados: authenticated conserva SELECT/INSERT/UPDATE/DELETE; TRUNCATE, REFERENCES y TRIGGER están revocados. `anon` no tiene acceso al esquema público.
 
-**Migraciones y seguridad pendientes:**
-- Las migraciones `20261206000000_initial_catalog_schema.sql` y `20261209000000_auth_rls.sql` están versionadas en `supabase/migrations/`, pero todavía no se han ejecutado en el proyecto Supabase.
-- Las consultas de inspección confirmaron que las tablas privadas consultadas aún no existen en el esquema `public`.
-- No se ha verificado RLS real, las 18 tablas, sus políticas/permisos ni la separación efectiva entre las dos cuentas.
-- Ejecutar las migraciones en el orden establecido, una sola vez y comprobando el resultado de cada una. Después auditar tablas, RLS, políticas, FK y permisos, y probar aislamiento bidireccional con ambas cuentas.
-- No cerrar F1-03 hasta completar esas comprobaciones. Las pruebas PostgreSQL de CI simulan roles y `auth.uid()`; no sustituyen las pruebas reales en Supabase.
+**Corrección durante el despliegue:** la migración inicial de RLS no revocaba expresamente los privilegios preexistentes de `authenticated` en las tres tablas privadas. Se detectó que incluían TRUNCATE (no protegido por RLS), se revocaron y se registró la corrección como tercera migración. La verificación posterior confirma que TRUNCATE/REFERENCES/TRIGGER ya no están permitidos.
 
-**CI frontend:** GitHub Actions `Frontend CI` #48 (`48292502700`), commit `3f6dd5ea91c6847b89195443c394d2baa04c64d7`, terminó `success`: instalación reproducible, lint, typecheck, 9/9 tests, build y pruebas de migración/RLS sobre PostgreSQL 17.12.
+**Pendiente antes de cerrar F1-03:**
+- Ejecutar pruebas reales de aislamiento bidireccional desde las dos sesiones Google: CRUD propio, invisibilidad cruzada, rechazo de modificación/borrado cruzado y rechazo de `owner_id` falsificado.
+- Verificar catálogo: lectura autenticada y ausencia de acceso anónimo/escritura cliente.
+- Revisar avisos de seguridad restantes: protección contra contraseñas filtradas desactivada (no afecta al acceso Google OAuth); dos funciones de triggers tienen `search_path` mutable y requieren endurecimiento.
+- No cerrar F1-03 hasta completar pruebas reales y resolver los avisos técnicos pertinentes.
 
-**Siguiente paso:** desplegar las dos migraciones en Supabase siguiendo el procedimiento controlado y verificar después la configuración efectiva de RLS.
+**CI:** las pruebas PostgreSQL de CI simulan roles y `auth.uid()`; no sustituyen pruebas contra JWT/Supabase Auth reales.
+
+**Siguiente paso:** ejecutar las pruebas cruzadas con las dos cuentas desde la aplicación y endurecer las funciones señaladas por el Security Advisor.
 
 ---
 
