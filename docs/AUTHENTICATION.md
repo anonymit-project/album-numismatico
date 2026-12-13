@@ -52,7 +52,7 @@ La clave service_role y cualquier secreto OAuth permanecen exclusivamente en el 
 
 ### Catálogo compartido
 
-La migración `20261209000000_auth_rls.sql` configura RLS en las 15 tablas de catálogo/procedencia y una política de SELECT para `authenticated`. No concede acceso a `anon` ni escritura a `authenticated`. La escritura administrativa del catálogo queda fuera del cliente normal. **Estas políticas están definidas en el repositorio, pero su despliegue y verificación en el proyecto Supabase siguen pendientes.**
+La migración `20261209000000_auth_rls.sql` configura RLS en las 15 tablas de catálogo/procedencia y una política de SELECT para `authenticated`. No concede acceso a `anon` ni escritura a `authenticated`. La escritura administrativa del catálogo queda fuera del cliente normal. **Despliegue confirmado:** RLS está habilitado en las 15 tablas de catálogo/procedencia y la política SELECT para authenticated está activa. El acceso anónimo y la escritura de clientes están revocados.
 
 ### Datos privados
 
@@ -80,4 +80,8 @@ El SDK es MIT y no implica coste de licencia. Google OAuth y Supabase Auth está
 
 ## Estado
 
-F1-03 sigue abierto hasta desplegar las migraciones en Supabase y completar pruebas reales de OAuth/JWT/sesiones y aislamiento entre cuentas. El proyecto Supabase y Google OAuth ya están configurados y el registro público se ha probado con más de una cuenta. Las migraciones SQL aún no se han desplegado; por tanto, el aislamiento real de datos todavía no está verificado.
+F1-03 sigue abierto hasta completar pruebas reales de aislamiento entre las dos cuentas. Google OAuth, registro público y persistencia de sesión están probados. Las tres migraciones están desplegadas en el proyecto Supabase: esquema inicial, RLS/Auth y endurecimiento de privilegios. Se verificaron 18 tablas con RLS, 3 políticas privadas, 15 políticas de catálogo y revocación de TRUNCATE/REFERENCES/TRIGGER a authenticated en las tablas privadas. Estas comprobaciones estructurales no sustituyen las pruebas bidireccionales con JWT reales.
+
+Durante el despliegue se detectó y corrigió un privilegio TRUNCATE heredado por authenticated, que habría permitido vaciar tablas privadas sin quedar limitado por RLS. La tercera migración revoca todos los privilegios previos y concede únicamente SELECT/INSERT/UPDATE/DELETE.
+
+El Security Advisor mantiene dos avisos sobre funciones de trigger con search_path mutable y uno sobre protección de contraseñas filtradas desactivada. La protección de contraseñas no interviene en el flujo Google OAuth; las funciones deben endurecerse antes de cerrar F1-03.
