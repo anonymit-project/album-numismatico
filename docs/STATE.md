@@ -5,7 +5,7 @@
 **Autenticación:** Google OAuth, registro público, inicio/cierre y persistencia de sesión probados por el usuario con más de una cuenta Google. Ambas identidades aparecen en Supabase Auth Users.
 
 **Despliegue confirmado en Supabase** (proyecto `cjwbupbdwnekngbgdfok`, región `eu-west-1`):
-- Migraciones aplicadas: `20261213175511 initial_catalog_schema`, `20261213175851 auth_rls` y `20261213175925 tighten_private_table_privileges`.
+- Migraciones aplicadas: `20261213175511 initial_catalog_schema`, `20261213175851 auth_rls`, `20261213175925 tighten_private_table_privileges` y `20261213180012 fix_trigger_function_search_path`.
 - 18 tablas públicas creadas; RLS habilitado en las 18.
 - 3 políticas de propietario para `user_collection_entry`, `user_profile` y `user_preferences`, con FK a `auth.users(id)`, `ON DELETE CASCADE` y `auth.uid()` como valor predeterminado.
 - 15 políticas de lectura autenticada para el catálogo.
@@ -16,7 +16,7 @@
 **Pendiente antes de cerrar F1-03:**
 - Ejecutar pruebas reales de aislamiento bidireccional desde las dos sesiones Google: CRUD propio, invisibilidad cruzada, rechazo de modificación/borrado cruzado y rechazo de `owner_id` falsificado.
 - Verificar catálogo: lectura autenticada y ausencia de acceso anónimo/escritura cliente.
-- Revisar avisos de seguridad restantes: protección contra contraseñas filtradas desactivada (no afecta al acceso Google OAuth); dos funciones de triggers tienen `search_path` mutable y requieren endurecimiento.
+- El endurecimiento de `search_path` ya está aplicado y verificado en ambas funciones; el Security Advisor ya no las señala. Solo permanece el aviso de protección contra contraseñas filtradas desactivada, aplicable a autenticación por contraseña y no al flujo Google OAuth usado por la aplicación.
 - No cerrar F1-03 hasta completar pruebas reales y resolver los avisos técnicos pertinentes.
 
 **CI:** las pruebas PostgreSQL de CI simulan roles y `auth.uid()`; no sustituyen pruebas contra JWT/Supabase Auth reales.
