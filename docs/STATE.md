@@ -15,7 +15,7 @@
 **Corrección durante el despliegue:** la migración inicial de RLS no revocaba expresamente los privilegios preexistentes de `authenticated` en las tres tablas privadas. Se detectó que incluían TRUNCATE (no protegido por RLS), se revocaron y se registró la corrección como tercera migración. La verificación posterior confirma que TRUNCATE/REFERENCES/TRIGGER ya no están permitidos.
 
 **Pendiente antes de cerrar F1-03:**
-- Pruebas SQL con rol `authenticated` y claims `sub` de las dos identidades existentes: cada identidad ve su fila de perfil y no ve la de la otra; se ha comprobado el rechazo de `owner_id` falsificado y que una actualización cruzada afecta cero filas. Son pruebas de RLS con claims simulados, no peticiones con JWT reales emitidos por Supabase Auth.
+- Pruebas SQL con rol `authenticated` y claims `sub` de las dos identidades existentes: cada identidad ve su fila de perfil y no ve la de la otra; se ha comprobado el rechazo de `owner_id` falsificado y que las operaciones de actualización y borrado cruzadas afectan cero filas. Son pruebas de RLS con claims simulados, no peticiones con JWT reales emitidos por Supabase Auth.
 - Pendiente ejecutar pruebas de extremo a extremo desde las dos sesiones Google reales: CRUD propio, invisibilidad cruzada, rechazo de modificación/borrado cruzado y rechazo de `owner_id` falsificado.
 - Verificar catálogo: lectura autenticada y ausencia de acceso anónimo/escritura cliente.
 - El endurecimiento de `search_path` ya está aplicado y verificado en ambas funciones; el Security Advisor ya no las señala. Solo permanece el aviso de protección contra contraseñas filtradas desactivada, aplicable a autenticación por contraseña y no al flujo Google OAuth usado por la aplicación.
