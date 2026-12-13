@@ -84,4 +84,4 @@ F1-03 sigue abierto hasta completar pruebas reales de aislamiento entre las dos 
 
 Durante el despliegue se detectó y corrigió un privilegio TRUNCATE heredado por authenticated, que habría permitido vaciar tablas privadas sin quedar limitado por RLS. La tercera migración revoca todos los privilegios previos y concede únicamente SELECT/INSERT/UPDATE/DELETE.
 
-El Security Advisor mantiene dos avisos sobre funciones de trigger con search_path mutable y uno sobre protección de contraseñas filtradas desactivada. La protección de contraseñas no interviene en el flujo Google OAuth; las funciones deben endurecerse antes de cerrar F1-03.
+Se fijó explícitamente `search_path = pg_catalog, public, pg_temp` en las dos funciones de trigger; el Security Advisor dejó de señalarlas. Permanece el aviso de protección contra contraseñas filtradas desactivada, que afecta a autenticación por contraseña y no al flujo Google OAuth utilizado por la aplicación.
