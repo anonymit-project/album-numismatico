@@ -387,3 +387,14 @@ Registro vivo de decisiones de producto. Las propuestas no aprobadas se etiqueta
 - **Storage:** no se crea bucket ni políticas de Storage para fotografías personales porque esas fotografías están fuera de V1 por D-033/D-039.
 - **Límites de verificación:** las pruebas PostgreSQL simulan roles anon/authenticated y auth.uid(); no sustituyen pruebas con JWT, Supabase Auth, Google OAuth ni Storage reales. Las pruebas de aislamiento real entre cuentas siguen siendo requisito para cerrar F1-03 y antes de producción.
 - **Motivo:** permitir la incorporación autónoma de nuevos usuarios mediante una identidad Google habitual, sin sacrificar la privacidad de las colecciones ni la separación de permisos.
+
+
+## D-041 — Cierre documental de F1-03 y transición a F1-04
+
+- **Estado:** Aplicada (2026-12-23), tras las pruebas comunicadas y ejecutadas por el usuario desde la aplicación.
+- **Decisión:** declarar F1-03 cerrada documentalmente. Google OAuth, persistencia de sesión y protección de la aplicación están operativos; dos cuentas Google reales comprobaron el aislamiento de lectura de perfiles en ambos sentidos. Un INSERT de perfil con `owner_id` ajeno/falsificado fue rechazado por RLS (HTTP 42501). Los perfiles temporales de prueba se eliminaron y se confirmó su ausencia.
+- **Evidencia de implementación:** migraciones F1-03 aplicadas en Supabase; RLS habilitado en las 18 tablas públicas, políticas de propietario en las tres tablas privadas y lectura autenticada en las 15 tablas de catálogo. Frontend CI #48 pasó lint, typecheck, 9/9 tests, build e integración PostgreSQL 17.12.
+- **Alcance del cierre:** cierra autenticación y aislamiento de perfiles para continuar con catálogo. No es una certificación de seguridad ni una declaración de preparación para producción. No se repiten pruebas generales sin un motivo concreto. Las operaciones de posesiones y preferencias se comprobarán funcionalmente cuando se implementen en F1-05; los requisitos de producción de F1-07 siguen vigentes.
+- **Storage:** no se crea bucket ni se prueba almacenamiento de fotografías personales, fuera de V1 por D-033/D-039.
+- **Siguiente paso:** F1-04, catálogo semilla trazable comenzando por España, sin ampliar el modelo ni incorporar imágenes sin derechos verificados.
+- **Motivo:** la autenticación real y el aislamiento de perfiles están suficientemente demostrados para avanzar; no convertir comprobaciones futuras de otras funcionalidades en bloqueos artificiales.
