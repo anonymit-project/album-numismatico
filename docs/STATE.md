@@ -1,24 +1,20 @@
-## Estado vigente — F1-04: seed de peseta ampliado importado y validado (2026-12-23)
+## Estado vigente — F1-04: catálogo español de euro importado; validación final pendiente (2026-12-23)
 
-**F1-03 cerrada documentalmente (D-041).** Google OAuth, persistencia de sesión, protección de rutas y aislamiento RLS están implementados. El usuario probó el flujo con dos cuentas Google reales desde la aplicación: cada cuenta consulta su propio perfil y no obtiene filas del perfil ajeno; el intento de insertar un perfil con propietario falsificado fue rechazado por RLS (HTTP 42501). Los perfiles temporales se eliminaron y se confirmó que no quedaban registros de prueba.
+**F1-03 cerrada documentalmente (D-041).** Google OAuth, persistencia de sesión, protección de rutas y aislamiento RLS están implementados y probados con dos cuentas reales. No se repiten pruebas generales de F1-03; CRUD de posesiones/preferencias se comprobará en F1-05.
 
-**Despliegue Supabase** (proyecto `cjwbupbdwnekngbgdfok`, región `eu-west-1`):
-- Migraciones aplicadas: `20261213175511 initial_catalog_schema`, `20261213175851 auth_rls`, `20261213175925 tighten_private_table_privileges` y `20261213180012 fix_trigger_function_search_path`.
-- 18 tablas públicas con RLS habilitado; 3 políticas de propietario para `user_collection_entry`, `user_profile` y `user_preferences`; 15 políticas de lectura autenticada para el catálogo.
-- Las pruebas PostgreSQL de CI cubren roles/políticas y restricciones; no se presentan como sustituto de las pruebas reales con sesión.
-- No se exige repetir pruebas generales de CRUD o aislamiento para cerrar F1-03. Las pruebas funcionales de posesiones y preferencias se harán al implementar F1-05, y los controles completos de producción permanecen en F1-07.
+**F1-04 — catálogo español ampliado en Git y Supabase.** El seed reproducible mantiene el lote de peseta y añade la moneda EUR separada de ESP. El catálogo incluye:
+- 8 denominaciones ordinarias de euro, con 15 combinaciones de diseño nacional/cara común: Catedral de Santiago, Cervantes, Juan Carlos I/Felipe VI y las dos generaciones de cara común (hasta 2006 / desde 2007).
+- 200 emisiones ordinarias por fecha de cuño, 2001–2025 (8 denominaciones × 25 años).
+- 29 emisiones conmemorativas de 2 € españolas, 2005–2026: 17 UNESCO, 5 conjuntas europeas y 7 diseños nacionales restantes. Incluye las dos emisiones de 2026 (Poblet y artículo 49).
+- Exclusión de plata/oro, proof y acabados exclusivos de colección. No se importan imágenes.
 
-**Límites de F1-03:** el uso de Storage para fotografías personales no aplica a V1 (D-033/D-039). El cierre no certifica seguridad ni declara la aplicación lista para producción.
+**Recuentos Supabase tras importar y repetir el seed:** 2 monedas (ESP/EUR), 27 fuentes, 68 caras, 60 diseños, 245 emisiones y 1.320 evidencias. No hay duplicados diseño/año, evidencias sin fuente ni evidencias con sujeto inexistente. Los 2026 tienen volumen publicado de 1.500.000 por emisión; los volúmenes FNMT publicados con una decimal de millón permanecen en notas y mintage queda NULL para no presentar redondeos como enteros exactos.
 
-**F1-04 — primer lote español de peseta completado y desplegado.** `supabase/seed.sql` contiene 16 diseños y 16 emisiones: las ocho denominaciones ordinarias de peseta de 2000 y las ocho emisiones circulantes de 2.000 pesetas de 1994–2001. La ampliación 1994–1999 incorpora seis diseños/emisiones, seis órdenes BOE y evidencias por campo. Las tiradas no acreditadas permanecen NULL; no se han importado imágenes ni modificado el esquema.
+**Límite documental deliberado:** la tabla oficial FNMT de producción ordinaria llega hasta 2025. No se crean emisiones ordinarias 2026 sin evidencia pública de fecha de cuño y circulación; tampoco se toma un euroset de acabado no circulado como prueba de circulación.
 
-**Validación Supabase:** el seed se ejecutó y se volvió a ejecutar para comprobar idempotencia. Los recuentos se mantienen: 12 fuentes, 32 caras, 16 diseños, 16 emisiones y 247 evidencias. No hay evidencias sin fuente ni evidencias con destino inexistente. En las emisiones de 2.000 pesetas 1994–2001 constan los años y diseños separados; tiradas conocidas: 1995 (6.151.000), 1998 (2.324.000) y 2000 (1.565.400). Las demás siguen NULL.
+**CI:** pendiente de resultado para el commit documental/catálogo más reciente. F1-04 permanece abierta hasta que CI y las comprobaciones finales pasen. No declarar F1-04 cerrada antes.
 
-**CI:** GitHub Actions `Frontend CI` #99, commit `16b9fe56af0a238ed91dd050455a11ef23f7bbb3`, terminó correctamente. Se corrigió `scripts/test-postgres-schema.mjs` para descubrir y aplicar en orden todas las migraciones SQL existentes, evitando nombres de archivo obsoletos. Lint, typecheck, tests, build e integración PostgreSQL 17.12 pasaron.
-
-**Siguiente:** ampliar el catálogo español con el euro y las dos emisiones conmemorativas de 2 € previstas en `SEED_SPAIN_PROPOSAL.md`; mantener trazabilidad por campo, separar diseños/emisiones y no inventar tiradas ni datos desconocidos.
-
-
+**Fuentes euro:** FNMT (catálogo y cuadros de producción), BOE (orden 2005 y órdenes de las dos monedas de 2026), Banco de España (caras nacionales, cara común desde 2007 y clasificación de conmemorativas) y BCE (marco común y emisiones de 2022/2026).
 ---
 
 ## Estado anterior — F1-01 completado (2026-12-06; D-038)
