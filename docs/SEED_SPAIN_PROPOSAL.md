@@ -1,9 +1,13 @@
 # Propuesta de catálogo semilla — España
 
-**Estado:** propuesta para F1-04; no son todavía registros importados.  
+**Estado:** primer subconjunto de peseta importado; euro y conmemorativas pendientes.  
 **Fecha de revisión de fuentes:** 2026-12-23.  
 **Alcance:** monedas, sin billetes en este primer lote.  
 **Modelo vinculante:** `docs/DATA_MODEL.md`, `docs/VALIDATION_RULES.md` y migraciones F1-02. No se modifica el esquema.
+
+## Estado de importación — 2026-12-23
+
+El seed reproducible `supabase/seed.sql` se ha ejecutado en el proyecto Supabase existente y repetido para comprobar idempotencia. Resultado: 1 emisor, 1 moneda, 1 autoridad monetaria, 6 fuentes, 20 caras, 10 diseños, 10 emisiones y 155 evidencias. No se han importado imágenes. La tirada de la emisión de 2.000 pesetas de 2000 se registra como 1.565.400, confirmada por la Orden BOE-A-2001-5931.
 
 ## Lote propuesto
 
@@ -81,4 +85,4 @@ No copiar imágenes ni textos de FNMT/Banco de España. Una página oficial es f
 4. Incorporar las dos conmemorativas elegidas.
 5. Validar el seed en PostgreSQL y revisar duplicidades diseño/emisión antes de ampliar a Andorra, Cuba, Ecuador, XOF y XAF.
 
-**No ejecutar importación ni crear filas genéricas hasta que cada registro tenga diseño y evidencia suficientes.**
+**No crear filas genéricas.** Cada nuevo registro debe tener diseño y evidencia suficientes. El seed actual es un primer subconjunto, no un catálogo español completo.
