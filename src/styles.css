@@ -141,3 +141,6 @@ button { cursor: pointer; }
   .editor-grid { grid-template-columns: 1fr; }
   .collection-editor { padding: 18px; }
 }
+
+.search-entry-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.search-entry-actions .secondary-button { padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px; color: var(--ink); background: transparent; font-size: 11px; }
