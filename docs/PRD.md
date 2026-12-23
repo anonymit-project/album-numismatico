@@ -299,8 +299,8 @@ Emisor/país, continente, moneda, tipo (moneda/billete), año/década, conmemora
 
 ## 12. Cuentas, privacidad y RGPD
 
-Requisitos aprobados mediante D-029:
-- Acceso solo para usuarios autorizados, sin registro público; enlace mágico por correo como opción inicial.
+Requisitos de privacidad aprobados mediante D-029; la decisión de autenticación original quedó sustituida por D-040:
+- Acceso mediante Google OAuth con registro público habilitado. Cualquier usuario puede registrarse con una cuenta Google; la autorización efectiva y el acceso a datos se limitan mediante RLS según D-040. No se usa enlace mágico ni contraseña propia.
 - Perfil, colección, posesiones, notas, adquisiciones, ubicación física y fotografías privadas por defecto. Catálogo maestro de lectura general.
 - RLS obligatoria en todas las tablas privadas y aislamiento equivalente en Storage; bucket de fotografías privado. La clave privilegiada nunca se expone al frontend.
 - Recoger solo identificador interno, correo, preferencias y datos necesarios para la colección; evitar datos personales innecesarios.
