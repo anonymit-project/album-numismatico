@@ -1890,4 +1890,10 @@ UPDATE public.catalog_evidence SET excerpt='La emisión usa la cara común actua
 UPDATE public.catalog_evidence SET excerpt='La emisión usa la cara común actualizada desde 2007; la cara nacional de la denominación no cambia. Diseño catalogado: 40000000-0000-4000-8000-000000000056.' WHERE id='60000000-0000-4000-8000-000000001484' AND subject_id='50000000-0000-4000-8000-000000000212' AND field_name='design_id';
 UPDATE public.catalog_evidence SET excerpt='La emisión usa la cara común actualizada desde 2007; la cara nacional de la denominación no cambia. Diseño catalogado: 40000000-0000-4000-8000-000000000057.' WHERE id='60000000-0000-4000-8000-000000001485' AND subject_id='50000000-0000-4000-8000-000000000213' AND field_name='design_id';
 UPDATE public.catalog_evidence SET excerpt='La emisión usa la cara común actualizada desde 2007; la cara nacional de la denominación no cambia. Diseño catalogado: 40000000-0000-4000-8000-000000000058.' WHERE id='60000000-0000-4000-8000-000000001486' AND subject_id='50000000-0000-4000-8000-000000000214' AND field_name='design_id';
+
+UPDATE public.catalog_design SET reverse_side_id='30000000-0000-4000-8000-000000000067'
+WHERE id='40000000-0000-4000-8000-000000000027';
+INSERT INTO public.catalog_evidence (id,source_id,subject_type,subject_id,field_name,locator,excerpt,verification_status,reviewed_at,reviewer)
+VALUES ('60000000-0000-4000-8000-000000001520','20000000-0000-4000-8000-000000000026','catalog_design','40000000-0000-4000-8000-000000000027','reverse_side_id','Orden EHA/1246/2005, artículo tercero','La moneda de 2005 utiliza la cara común de 2 euros anterior a la actualización de 2007.','verified','2026-12-23 00:00:00+00','curación F1-04')
+ON CONFLICT (id) DO UPDATE SET source_id=EXCLUDED.source_id,subject_type=EXCLUDED.subject_type,subject_id=EXCLUDED.subject_id,field_name=EXCLUDED.field_name,locator=EXCLUDED.locator,excerpt=EXCLUDED.excerpt,verification_status=EXCLUDED.verification_status,reviewed_at=EXCLUDED.reviewed_at,reviewer=EXCLUDED.reviewer;
 COMMIT;
