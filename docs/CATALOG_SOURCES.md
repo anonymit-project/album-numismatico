@@ -497,3 +497,15 @@ Fuentes consultadas para preparar la semilla inicial; se usan como referencia fa
 - **BCE, monedas conmemorativas de 2 euros** — confirma que las monedas de 2 euros conmemorativas son competencia nacional y que el Diario Oficial de la UE es la fuente multilingüe autorizada para los anuncios de nuevas emisiones: https://www.ecb.europa.eu/euro/coins/comm/html/index.en.html
 
 **Cautelas:** la documentación del Banco de España sobre monedas de peseta indica que los motivos de anverso/reverso variaban entre emisiones; una denominación no basta para crear una ficha de diseño. La FNMT documenta un cambio de efigie en las monedas de 1 y 2 euros desde 2015, que debe representarse como diseño/emisión diferenciado sin duplicar automáticamente los otros seis valores. Los datos de tirada, metal, diámetro y año solo se incorporarán cuando la fuente los atribuya a la emisión concreta. No se reutilizan las imágenes de estas páginas: se aplican D-008 y las restricciones específicas de reproducción monetaria; placeholder por defecto.
+
+
+## España — órdenes oficiales de las emisiones finales de peseta (2026-12-23)
+
+Fuentes primarias añadidas para identificar diseños y emisiones concretos:
+
+- [BOE-A-2000-10671 — Orden de 26 de mayo de 2000](https://www.boe.es/eli/es/o/2000/05/26/%282%29): acuerda para 2000 la emisión, acuñación y puesta en circulación de 1, 5, 10, 25, 50, 100, 200 y 500 pesetas; el apartado tercero describe anverso y reverso de cada denominación. El apartado sexto atribuye la acuñación a FNMT-RCM y la puesta en circulación al Banco de España.
+- [BOE-A-1999-23605 — Orden de 30 de noviembre de 1999](https://www.boe.es/diario_boe/txt.php?id=BOE-A-1999-23605): acuerda la emisión y puesta en circulación de la moneda de 2.000 pesetas de 2000 dedicada al V Centenario de Carlos V; especifica plata de ley mínima 925 milésimas, 18 g y 33 mm, además de los motivos.
+- [BOE-A-2001-5931 — Orden de 22 de marzo de 2001](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2001-5931): acuerda la emisión y puesta en circulación de la moneda de 2.000 pesetas de 2001; la identifica como última emisión circulante de 2.000 pesetas iniciada en 1994 y describe la Matrona Hispania. Especifica plata de ley mínima 925 milésimas, 18 g y 33 mm.
+- [Banco de España — Folleto de canje de monedas en pesetas](https://www.bde.es/f/webbde/INF/MenuVertical/BilletesYMonedas/ficheros/Canje_billetes_monedas_pesetas.pdf): confirma qué denominaciones estaban en circulación el 1-1-2002, describe características físicas y presenta las emisiones de 2.000 pesetas de 1994 a 2001. Advierte expresamente que los motivos de las monedas ordinarias variaban por año.
+
+**Criterio de catalogación:** la emisión ordinaria de 2000 y la moneda circulante de 2.000 pesetas de 2001 se separan de las monedas proof/conmemorativas de 2.000 pesetas emitidas en 2001. El valor facial y el año no identifican por sí solos un diseño. Estas fuentes oficiales sirven para verificar hechos y no conceden por sí mismas derechos de reproducción de imágenes.
