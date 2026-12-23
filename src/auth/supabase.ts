@@ -1,5 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import { readSupabaseConfiguration } from "./supabaseConfig";
+import type { Database } from "../data/database.types";
 
 const configuration = readSupabaseConfiguration({
   url: import.meta.env.VITE_SUPABASE_URL,
@@ -9,7 +10,7 @@ const configuration = readSupabaseConfiguration({
 export const supabaseConfiguration = configuration;
 export const supabase =
   configuration.status === "configured"
-    ? createClient(configuration.url, configuration.publishableKey, {
+    ? createClient<Database>(configuration.url, configuration.publishableKey, {
         auth: {
           autoRefreshToken: true,
           persistSession: true,
