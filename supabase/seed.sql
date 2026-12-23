@@ -2600,4 +2600,17 @@ INSERT INTO public.catalog_evidence (id,source_id,subject_type,subject_id,field_
 ('60000000-0000-4000-8000-000000002206','20000000-0000-4000-8000-000000000028','catalog_issue','50000000-0000-4000-8000-000000000245','diameter_mm','Banco de España: medidas de seguridad de la moneda de 2 euros','Diámetro oficial de la moneda de 2 euros: 25,75 mm.','verified','2026-12-23 00:00:00+00','curación F1-04'),
 ('60000000-0000-4000-8000-000000002207','20000000-0000-4000-8000-000000000028','catalog_issue','50000000-0000-4000-8000-000000000245','metal','Banco de España: medidas de seguridad de la moneda de 2 euros','Composición: exterior cobre-níquel; interior en tres capas: níquel-latón, níquel y níquel-latón.','verified','2026-12-23 00:00:00+00','curación F1-04')
 ON CONFLICT (id) DO UPDATE SET source_id=EXCLUDED.source_id,subject_type=EXCLUDED.subject_type,subject_id=EXCLUDED.subject_id,field_name=EXCLUDED.field_name,locator=EXCLUDED.locator,excerpt=EXCLUDED.excerpt,verification_status=EXCLUDED.verification_status,reviewed_at=EXCLUDED.reviewed_at,reviewer=EXCLUDED.reviewer;
+
+-- Apply euro technical attributes after all euro issue rows have been inserted.
+UPDATE public.catalog_issue SET face_value_original='1 euro'
+WHERE id BETWEEN '50000000-0000-4000-8000-000000000017'::uuid AND '50000000-0000-4000-8000-000000000216'::uuid AND face_value_original='1 euro de euro';
+UPDATE public.catalog_issue SET face_value_original='2 euros'
+WHERE id BETWEEN '50000000-0000-4000-8000-000000000017'::uuid AND '50000000-0000-4000-8000-000000000216'::uuid AND face_value_original='2 euros de euro';
+UPDATE public.catalog_issue SET metal=CASE
+ WHEN design_id BETWEEN '40000000-0000-4000-8000-000000000017'::uuid AND '40000000-0000-4000-8000-000000000019'::uuid THEN 'Acero recubierto de cobre'
+ WHEN design_id BETWEEN '40000000-0000-4000-8000-000000000020'::uuid AND '40000000-0000-4000-8000-000000000022'::uuid OR design_id BETWEEN '40000000-0000-4000-8000-000000000056'::uuid AND '40000000-0000-4000-8000-000000000058'::uuid THEN 'Oro nórdico'
+ WHEN design_id IN ('40000000-0000-4000-8000-000000000023','40000000-0000-4000-8000-000000000025','40000000-0000-4000-8000-000000000059') THEN 'Exterior níquel-latón; interior en tres capas: cobre-níquel, níquel y cobre-níquel'
+ WHEN design_id IN ('40000000-0000-4000-8000-000000000024','40000000-0000-4000-8000-000000000026','40000000-0000-4000-8000-000000000060') OR design_id BETWEEN '40000000-0000-4000-8000-000000000027'::uuid AND '40000000-0000-4000-8000-000000000055'::uuid THEN 'Exterior cobre-níquel; interior en tres capas: níquel-latón, níquel y níquel-latón'
+ ELSE metal END
+WHERE currency_id='10000000-0000-4000-8000-000000000004';
 COMMIT;
