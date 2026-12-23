@@ -1,13 +1,13 @@
 # Propuesta de catálogo semilla — España
 
-**Estado:** peseta y euro españoles importados; F1-04 pendiente de CI final y validación definitiva.  
+**Estado:** catálogo español de peseta y euro importado; F1-04 cerrada documentalmente (D-043).  
 **Fecha de revisión de fuentes:** 2026-12-23.  
 **Alcance:** monedas, sin billetes en este primer lote.  
 **Modelo vinculante:** `docs/DATA_MODEL.md`, `docs/VALIDATION_RULES.md` y migraciones F1-02. No se modifica el esquema.
 
 ## Estado de importación — 2026-12-23
 
-El seed reproducible supabase/seed.sql se ha ejecutado y repetido. Resultado: 1 emisor, 2 monedas (ESP/EUR), 1 autoridad monetaria, 28 fuentes, 68 caras, 60 diseños, 245 emisiones y 2.007 evidencias. La peseta conserva sus 16 diseños/emisiones; el euro añade 15 diseños ordinarios, 200 emisiones anuales 2001–2025 y 29 conmemorativas 2005–2026. No hay duplicados diseño/año ni evidencias huérfanas. No se han importado imágenes ni modificado el esquema. La CI final está pendiente.
+El seed reproducible supabase/seed.sql se ha ejecutado y repetido. Resultado: 1 emisor, 2 monedas (ESP/EUR), 1 autoridad monetaria, 28 fuentes, 68 caras, 60 diseños, 245 emisiones y 2.007 evidencias. La peseta conserva sus 16 diseños/emisiones; el euro añade 15 diseños ordinarios, 200 emisiones anuales 2001–2025 y 29 conmemorativas 2005–2026. No hay duplicados diseño/año ni evidencias huérfanas. No se han importado imágenes ni modificado el esquema. Frontend CI #115 (run 51373713387) pasó lint, typecheck, tests, build e integración PostgreSQL; F1-04 queda cerrada.
 
 ## Propuesta inicial (histórica; el resultado importado se detalla a continuación)
 
