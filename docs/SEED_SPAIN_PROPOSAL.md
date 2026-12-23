@@ -1,15 +1,76 @@
 # Propuesta de catálogo semilla — España
 
-**Estado:** semilla de peseta ampliada importada y validada; euro y conmemorativas pendientes.  
+**Estado:** peseta y euro españoles importados; F1-04 pendiente de CI final y validación definitiva.  
 **Fecha de revisión de fuentes:** 2026-12-23.  
 **Alcance:** monedas, sin billetes en este primer lote.  
 **Modelo vinculante:** `docs/DATA_MODEL.md`, `docs/VALIDATION_RULES.md` y migraciones F1-02. No se modifica el esquema.
 
 ## Estado de importación — 2026-12-23
 
-El seed reproducible `supabase/seed.sql` se ejecutó y se repitió para comprobar idempotencia. Resultado actual: 1 emisor, 1 moneda, 1 autoridad monetaria, 12 fuentes, 32 caras, 16 diseños, 16 emisiones y 247 evidencias. No hay evidencias sin fuente ni referencias a entidades inexistentes. No se han importado imágenes ni modificado el esquema. Las seis emisiones de 2.000 pesetas de 1994–1999 se han incorporado junto a las de 2000 y 2001; tiradas desconocidas siguen NULL. La CI #99 pasó todas las comprobaciones, incluida la integración PostgreSQL 17.12.
+El seed reproducible supabase/seed.sql se ha ejecutado y repetido. Resultado: 1 emisor, 2 monedas (ESP/EUR), 1 autoridad monetaria, 27 fuentes, 68 caras, 60 diseños, 245 emisiones y 1.320 evidencias. La peseta conserva sus 16 diseños/emisiones; el euro añade 15 diseños ordinarios, 200 emisiones anuales 2001–2025 y 29 conmemorativas 2005–2026. No hay duplicados diseño/año ni evidencias huérfanas. No se han importado imágenes ni modificado el esquema. La CI final está pendiente.
 
-## Lote propuesto
+## Propuesta inicial (histórica; el resultado importado se detalla a continuación)
+
+## Resultado de importación — euro español (2026-12-23)
+
+**Estado:** importado en supabase/seed.sql y Supabase; F1-04 pendiente de CI final.
+
+### Moneda ordinaria
+
+- Ocho denominaciones: 1, 2 y 5 céntimos; 10, 20 y 50 céntimos; 1 y 2 euros.
+- **15 diseños visuales ordinarios:** 1/2/5 céntimos comparten la cara nacional de la Catedral de Santiago y su cara común propia; 10/20/50 céntimos tienen Cervantes y las dos generaciones de cara común; 1/2 euros tienen Juan Carlos I hasta 2014 y Felipe VI desde 2015, combinados con cara común antigua hasta 2006 y nueva desde 2007.
+- **200 emisiones ordinarias:** ocho denominaciones por cada fecha de cuño de 2001 a 2025. El cuadro FNMT informa producción en millones con una decimal. Para no convertir redondeos en cifras exactas, esos valores se conservan en notes y mintage queda NULL.
+- No se añaden emisiones ordinarias de 2026 sin una fuente verificable de acuñación destinada a circulación. Las emisiones conmemorativas de 2026 sí están documentadas e incluidas.
+
+### Todas las conmemorativas españolas de 2 € (29)
+
+| Año | Emisión | Clasificación |
+|---:|---|---|
+| 2005 | IV centenario de El Quijote | Nacional |
+| 2007 | 50.º aniversario del Tratado de Roma | Conjunta europea |
+| 2009 | 10.º aniversario de la UEM | Conjunta europea |
+| 2010 | Centro histórico de Córdoba | UNESCO 1/17 |
+| 2011 | Alhambra, Generalife y Albaicín de Granada | UNESCO 2/17 |
+| 2012 | Catedral de Burgos | UNESCO 3/17 |
+| 2012 | 10.º aniversario del euro | Conjunta europea |
+| 2013 | Real Monasterio de San Lorenzo de El Escorial | UNESCO 4/17 |
+| 2014 | Park Güell | UNESCO 5/17 |
+| 2014 | Proclamación de Felipe VI | Nacional |
+| 2015 | Cueva de Altamira | UNESCO 6/17 |
+| 2015 | 30.º aniversario de la bandera europea | Conjunta europea |
+| 2016 | Acueducto de Segovia | UNESCO 7/17 |
+| 2017 | Santa María del Naranco | UNESCO 8/17 |
+| 2018 | Casco antiguo de Santiago de Compostela | UNESCO 9/17 |
+| 2018 | 50.º aniversario de Felipe VI | Nacional |
+| 2019 | Centro histórico de Ávila e iglesias extramuros | UNESCO 10/17 |
+| 2020 | Arquitectura mudéjar de Aragón | UNESCO 11/17 |
+| 2021 | Ciudad histórica de Toledo | UNESCO 12/17 |
+| 2022 | Parque Nacional de Garajonay | UNESCO 13/17 |
+| 2022 | 35.º aniversario del programa Erasmus | Conjunta europea |
+| 2022 | Quinto centenario de la primera vuelta al mundo | Nacional |
+| 2023 | Ciudad vieja de Cáceres | UNESCO 14/17 |
+| 2023 | Presidencia española del Consejo de la UE | Nacional |
+| 2024 | Catedral, Real Alcázar y Archivo de Indias de Sevilla | UNESCO 15/17 |
+| 2024 | Bicentenario de la Policía Nacional | Nacional |
+| 2025 | Ciudad Vieja de Salamanca | UNESCO 16/17 |
+| 2026 | Monasterio de Poblet | UNESCO 17/17 |
+| 2026 | España y la discapacidad: reforma del artículo 49 | Nacional |
+
+**Control de integridad:** 29 emisiones en total; 17 UNESCO, cinco conjuntas europeas y siete diseños nacionales no conjuntos. Se han incluido ambas emisiones de 2026. Para cada emisión se separan diseño, año, clasificación y evidencia.
+
+### Tiradas y exclusiones
+
+- Las dos emisiones de 2026 tienen volumen de emisión publicado por el BCE de **1.500.000** monedas cada una; el BOE fija ese mismo volumen como máximo.
+- Para 2005–2025, el cuadro de producción FNMT publica millones con una decimal. No se graban como enteros exactos: se deja mintage NULL y se conserva el valor redondeado en notes.
+- Fuera de alcance: monedas de colección en plata/oro, variantes proof y acabados exclusivos de coleccionistas. No se importan imágenes.
+
+### Fuentes euro incorporadas
+
+- FNMT: [moneda circulante](https://www.fnmt.es/coins), [denominaciones y diseños](https://www.fnmt.es/emisiones-detalles?p_r_p_categoryId=11069365&p_r_p_resetCur=true), [producción ordinaria 2001–2025](https://www.fnmt.es/documents/d/fnmt/20260826-fecha-de-cuno-2025-1-) y [producción conmemorativa 2005–2025](https://www.fnmt.es/documents/d/fnmt/20260826-2euro-conmemorativos-2025-1-), además de las tres páginas del catálogo de emisiones de 2 €.
+- BOE: [Orden EHA/1246/2005 — El Quijote](https://www.boe.es/buscar/doc.php?id=BOE-A-2005-7527), [Orden ECM/1351/2025 — Poblet](https://www.boe.es/eli/es/o/2025/11/20/ecm1351) y [Orden ECM/1257/2025 — artículo 49](https://www.boe.es/eli/es/o/2025/11/03/ecm1257).
+- Banco de España: [caras nacionales y cambio de cara común de 2007](https://www.bde.es/wbe/es/areas-actuacion/billetes-monedas/monedas-euros/contenido/serie-moneda/) y [monedas conmemorativas frente a monedas de colección](https://www.bde.es/wbe/es/areas-actuacion/billetes-monedas/monedas-euros/contenido/monedas-conmemorativas-coleccion/).
+- BCE: [marco general](https://www.ecb.europa.eu/euro/coins/comm/html/index.es.html), [emisiones de 2022](https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022.es.html) y [emisiones de 2026](https://www.ecb.europa.eu/euro/coins/comm/html/comm_2026.es.html).
+
 
 ### 1. Peseta española (ESP) — primer conjunto documentado
 
