@@ -421,3 +421,15 @@ Registro vivo de decisiones de producto. Las propuestas no aprobadas se etiqueta
 - **CI:** Frontend CI #115 (51373713387) sobre c7c2320c6dcbda55e01d5962665c1c0a6e6ea0c7, success: instalación, lint, typecheck, tests, build e integración PostgreSQL.
 - **Límites:** no se incluyen monedas de colección, metales preciosos ni acabados exclusivos de coleccionistas. No se importan imágenes. No se inventan emisiones ordinarias de 2026 sin evidencia de circulación.
 - **Siguiente fase:** F1-05, álbum y gestión manual de posesiones.
+
+
+## D-044 — Unicidad lógica y primera implementación F1-05
+
+- **Estado:** aplicada parcialmente (2026-12-23); F1-05 continúa abierta.
+- **Decisión:** una posesión se identifica lógicamente por owner_id + catalog_design_id + catalog_issue_id. Se implementan dos índices únicos parciales: (1) propietario/diseño cuando catalog_issue_id IS NULL; (2) propietario/diseño/emisión cuando no es NULL. Esto evita depender de la semántica por defecto de NULL en índices únicos y bloquea duplicados concurrentes.
+- **Comportamiento:** usuarios distintos pueden registrar el mismo diseño/emisión. Un usuario puede registrar distintas emisiones del mismo diseño, pero no duplicar una misma combinación. Cantidad sigue siendo atributo de la posesión y no altera progreso.
+- **Aplicación:** migración 20261223172616_collection_entry_logical_uniqueness desplegada en Supabase y añadida a supabase/migrations/. Auditoría previa confirmó cero filas en user_collection_entry; índices verificados después.
+- **Frontend:** capa tipada de acceso a catálogo/posesiones/preferencias, álbum y búsqueda reales, CRUD, filtros, progreso por diseños y preferencias persistentes implementados inicialmente. Tests unitarios y pruebas PostgreSQL de unicidad añadidos.
+- **Pendiente:** CI, pruebas funcionales en navegador y aislamiento real de posesiones/preferencias entre dos cuentas. La integración PostgreSQL con roles simulados no sustituye la prueba con cuentas y JWT reales. No se cierra F1-05.
+- **Límites:** no se cambia catálogo, seed ni modelo conceptual. No se añaden fotos, adquisición, ubicación, valoración ni otras funciones fuera de V1.
+- **Motivo:** la base de datos debe ser la autoridad final de integridad, también ante escrituras simultáneas; la interfaz solo presenta y valida la operación.
