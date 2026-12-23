@@ -52,13 +52,15 @@ La arquitectura es una recomendación técnica de partida, no una garantía de c
 - **Criterio de salida:** autenticación real operativa y aislamiento de perfiles probado con dos identidades reales; cumplido. No repetir auditorías generales sin un cambio concreto o incidencia.
 
 ### F1-04 — Catálogo semilla trazable (iniciado)
-- Primer lote: España (pesetas, euros estándar y monedas conmemorativas), conforme a la propuesta de `docs/SEED_SPAIN_PROPOSAL.md`.
-- Verificar por pieza diseño, emisión/año, denominación, valor facial, intención de circulación y demás atributos antes de insertar.
-- Guardar cada fuente en `catalog_source` y cada afirmación/atributo en `catalog_evidence`, con localizador, fecha y estado de revisión.
-- No inventar años, tiradas, metales ni diseños; desconocidos permanecen NULL.
-- No importar imágenes ni textos protegidos. Usar placeholders hasta verificar derechos por archivo.
+- Primer subconjunto de España importado: ocho diseños ordinarios de 2000 y dos emisiones circulantes de 2.000 pesetas (2000 y 2001), según `docs/SEED_SPAIN_PROPOSAL.md`.
+- [x] Seed reproducible en `supabase/seed.sql`, con IDs estables, seis fuentes y 155 evidencias por campo.
+- [x] Ejecutar en el proyecto Supabase existente y repetir para comprobar idempotencia: 1 emisor, 1 moneda, 1 autoridad, 20 caras, 10 diseños y 10 emisiones; recuentos estables.
+- [ ] Completar las emisiones circulantes de 2.000 pesetas de 1994–1999.
+- [ ] Cargar las ocho denominaciones estándar del euro español, diferenciando solo los cambios visuales acreditados.
+- [ ] Incorporar las dos conmemorativas de 2 € (Altamira 2015 y Poblet 2026).
+- No inventar años, tiradas, metales ni diseños; desconocidos permanecen NULL. No importar imágenes ni textos protegidos; usar placeholders hasta verificar derechos por archivo.
 - Tras validar España, continuar progresivamente con Andorra, Cuba (CUP/CUC), Ecuador (sucre/USD), XOF y XAF.
-- **Criterio de salida del primer lote:** seed reproducible, referencias estables, evidencias por afirmación y validación PostgreSQL sin alterar el modelo conceptual.
+- **Criterio de salida del primer lote completo:** seed reproducible, referencias estables, evidencias por afirmación y validación PostgreSQL sin alterar el modelo conceptual.
 
 ### F1-05 — Álbum, búsqueda y posesiones
 - Navegar emisor → moneda → diseño/emisión.
