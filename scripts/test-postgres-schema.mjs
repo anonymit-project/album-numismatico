@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { Client } from 'pg'
 
-const migration = await readFile(resolve('supabase/migrations/20261206000000_initial_catalog_schema.sql'), 'utf8')
+const migration = await readFile(resolve('supabase/migrations/20261213175511_initial_catalog_schema.sql'), 'utf8')
 const authMigration = await readFile(resolve('supabase/migrations/20261209000000_auth_rls.sql'), 'utf8')
 const client = new Client({
   host: process.env.PGHOST ?? '127.0.0.1',
