@@ -39,22 +39,26 @@ La arquitectura es una recomendación técnica de partida, no una garantía de c
 - Añadir fixtures pequeños y pruebas para los seis casos de MODEL_VALIDATION.
 - Criterio de salida: migraciones reproducibles y validación automatizada del esquema.
 
-### F1-03 — Autenticación y aislamiento privado
+### F1-03 — Autenticación y aislamiento privado (cerrado documentalmente, 2026-12-23; D-041)
 - [x] Resolver el método: Google OAuth con cuentas habituales de los usuarios (D-040).
-- [x] Vincular las tres tablas privadas a auth.users, establecer auth.uid() como owner_id por defecto y aplicar RLS CRUD por propietario.
-- [x] Restringir el catálogo a lectura autenticada y bloquear anon y escritura desde authenticated.
-- [x] Probar aislamiento de dos usuarios, owner_id falsificado, acceso anónimo, escritura del catálogo y borrado en cascada en PostgreSQL 17 CI.
-- [x] Integrar `@supabase/supabase-js@2.120.0`, cliente condicionado por variables de entorno, sesión persistente/renovable, recuperación y escucha de sesión.
-- [x] Implementar inicio Google OAuth, cierre de sesión, protección de la aplicación y estados de configuración/autenticación.
-- [x] Añadir siete pruebas unitarias de configuración y bloqueo de claves privilegiadas. Frontend CI #48 (`48292502700`) pasó `npm ci`, lint, typecheck, 9/9 tests, build y PostgreSQL 17.12.
-- [ ] Crear/configurar el proyecto Supabase solo con guía y acción del usuario; desactivar altas públicas, preaprovisionar usuarios y configurar Google OAuth.
-- [ ] Validar el flujo real con JWT/Supabase Auth en un proyecto de prueba antes de producción.
-- Storage personal no aplica a V1: fotos propias y Wishlist están fuera de alcance por D-033/D-039.
+- [x] Vincular las tres tablas privadas a `auth.users`, establecer `auth.uid()` como `owner_id` predeterminado y aplicar RLS CRUD por propietario.
+- [x] Restringir el catálogo a lectura autenticada y bloquear anon y escritura desde authenticated mediante políticas y privilegios.
+- [x] Ejecutar pruebas PostgreSQL en CI para aislamiento, propietario falsificado, acceso anónimo, escritura del catálogo y borrado en cascada.
+- [x] Integrar el SDK, sesión persistente/renovable, inicio Google OAuth, cierre de sesión y protección de la aplicación.
+- [x] Probar desde la aplicación con dos cuentas reales: perfil propio visible, perfil ajeno invisible y rechazo de INSERT con `owner_id` falsificado (HTTP 42501). Eliminar perfiles temporales.
+- [x] Desplegar y comprobar las migraciones en Supabase. Frontend CI #48 (`48292502700`) pasó instalación, lint, typecheck, 9/9 tests, build y PostgreSQL 17.12.
+- Storage de fotografías personales no aplica a V1 (D-033/D-039).
+- Las pruebas funcionales de colección y preferencias se realizarán con sus pantallas/operaciones en F1-05. Las comprobaciones de privacidad, exportación, eliminación y preparación de producción permanecen en F1-07.
+- **Criterio de salida:** autenticación real operativa y aislamiento de perfiles probado con dos identidades reales; cumplido. No repetir auditorías generales sin un cambio concreto o incidencia.
 
-### F1-04 — Catálogo semilla trazable
-- Preparar un lote pequeño, curado y versionado de España (peseta/euro), Andorra, Cuba (CUP/CUC), Ecuador (sucre/USD), XOF y XAF.
-- Cada hecho/afirmación conservará fuente, URL/identificador, fecha, precisión, estado de verificación y revisor.
-- No importar imágenes ni textos si no se ha verificado su licencia; usar placeholders.
+### F1-04 — Catálogo semilla trazable (iniciado)
+- Primer lote: España (pesetas, euros estándar y monedas conmemorativas), conforme a la propuesta de `docs/SEED_SPAIN_PROPOSAL.md`.
+- Verificar por pieza diseño, emisión/año, denominación, valor facial, intención de circulación y demás atributos antes de insertar.
+- Guardar cada fuente en `catalog_source` y cada afirmación/atributo en `catalog_evidence`, con localizador, fecha y estado de revisión.
+- No inventar años, tiradas, metales ni diseños; desconocidos permanecen NULL.
+- No importar imágenes ni textos protegidos. Usar placeholders hasta verificar derechos por archivo.
+- Tras validar España, continuar progresivamente con Andorra, Cuba (CUP/CUC), Ecuador (sucre/USD), XOF y XAF.
+- **Criterio de salida del primer lote:** seed reproducible, referencias estables, evidencias por afirmación y validación PostgreSQL sin alterar el modelo conceptual.
 
 ### F1-05 — Álbum, búsqueda y posesiones
 - Navegar emisor → moneda → diseño/emisión.
