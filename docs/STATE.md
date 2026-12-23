@@ -1,29 +1,33 @@
-## Estado vigente — F1-03: esquema y RLS desplegados; pruebas cruzadas pendientes (2026-12-13)
+## Estado vigente — F1-03: autenticación, RLS y aislamiento de lectura real verificados (2026-12-23)
 
 **Decisión vigente:** D-040 permite registro público mediante Google OAuth. No hay acceso anónimo; el catálogo es de solo lectura para usuarios autenticados y los datos privados se aíslan por propietario.
 
-**Autenticación:** Google OAuth, registro público, inicio/cierre y persistencia de sesión probados por el usuario con más de una cuenta Google. Ambas identidades aparecen en Supabase Auth Users.
+**Autenticación:** Google OAuth, registro público, inicio/cierre y persistencia de sesión probados por el usuario con dos cuentas Google reales.
 
 **Despliegue confirmado en Supabase** (proyecto `cjwbupbdwnekngbgdfok`, región `eu-west-1`):
 - Migraciones aplicadas: `20261213175511 initial_catalog_schema`, `20261213175851 auth_rls`, `20261213175925 tighten_private_table_privileges` y `20261213180012 fix_trigger_function_search_path`.
-- Los cuatro archivos versionados en `supabase/migrations/` usan ahora exactamente esas versiones, alineadas con el historial remoto de Supabase.
-- 18 tablas públicas creadas; RLS habilitado en las 18.
+- 18 tablas públicas con RLS habilitado.
 - 3 políticas de propietario para `user_collection_entry`, `user_profile` y `user_preferences`, con FK a `auth.users(id)`, `ON DELETE CASCADE` y `auth.uid()` como valor predeterminado.
 - 15 políticas de lectura autenticada para el catálogo.
-- Privilegios privados verificados: authenticated conserva SELECT/INSERT/UPDATE/DELETE; TRUNCATE, REFERENCES y TRIGGER están revocados. `anon` no tiene acceso al esquema público.
+- En tablas privadas, authenticated conserva SELECT/INSERT/UPDATE/DELETE; TRUNCATE, REFERENCES y TRIGGER están revocados. `anon` no tiene acceso al esquema público.
+- Las funciones de trigger tienen `search_path = pg_catalog, public, pg_temp`.
 
-**Corrección durante el despliegue:** la migración inicial de RLS no revocaba expresamente los privilegios preexistentes de `authenticated` en las tres tablas privadas. Se detectó que incluían TRUNCATE (no protegido por RLS), se revocaron y se registró la corrección como tercera migración. La verificación posterior confirma que TRUNCATE/REFERENCES/TRIGGER ya no están permitidos.
+**Pruebas reales de aislamiento de lectura completadas (2026-12-23):**
+- Cuenta A (`dc84dde7-81cb-4a9b-a0a9-f3e1687e57ac`): su perfil devuelve HTTP 200 y una fila; el perfil de B devuelve HTTP 200 y cero filas.
+- Cuenta B (`f45c0240-a49a-4180-9a4b-ec1d83aa4905`): su perfil devuelve HTTP 200 y una fila; el perfil de A devuelve HTTP 200 y cero filas.
+- Ambas peticiones se hicieron desde las sesiones reales de la aplicación, usando sus JWT de Supabase Auth.
+- Se eliminaron los dos perfiles temporales de prueba; consulta posterior confirmó cero registros temporales.
 
 **Pendiente antes de cerrar F1-03:**
-- Pruebas SQL con rol `authenticated` y claims `sub` de las dos identidades existentes: cada identidad ve su fila de perfil y no ve la de la otra; se ha comprobado el rechazo de `owner_id` falsificado y que las operaciones de actualización y borrado cruzadas afectan cero filas. Son pruebas de RLS con claims simulados, no peticiones con JWT reales emitidos por Supabase Auth.
-- Pendiente ejecutar pruebas de extremo a extremo desde las dos sesiones Google reales: CRUD propio, invisibilidad cruzada, rechazo de modificación/borrado cruzado y rechazo de `owner_id` falsificado.
-- Verificar catálogo: lectura autenticada y ausencia de acceso anónimo/escritura cliente.
-- El endurecimiento de `search_path` ya está aplicado y verificado en ambas funciones; el Security Advisor ya no las señala. Solo permanece el aviso de protección contra contraseñas filtradas desactivada, aplicable a autenticación por contraseña y no al flujo Google OAuth usado por la aplicación.
-- No cerrar F1-03 hasta completar pruebas reales y resolver los avisos técnicos pertinentes.
+- Probar CRUD propio con JWT real en las tres tablas privadas.
+- Probar con JWT real que UPDATE/DELETE cruzados no afectan filas y que INSERT/UPDATE con `owner_id` falsificado se rechazan.
+- Verificar con sesiones reales la lectura autenticada del catálogo y la ausencia de acceso anónimo/escritura cliente.
+- Revisar el único aviso restante del Security Advisor: protección contra contraseñas filtradas desactivada. No se usa autenticación por contraseña en el flujo Google OAuth actual, pero debe evaluarse y configurarse antes del cierre.
+- No declarar F1-03 cerrada hasta completar estas comprobaciones.
 
-**CI:** las pruebas PostgreSQL de CI simulan roles y `auth.uid()`; no sustituyen pruebas contra JWT/Supabase Auth reales.
+**CI:** las pruebas PostgreSQL de CI simulan roles y `auth.uid()`; no sustituyen las pruebas con JWT reales descritas arriba.
 
-**Siguiente paso:** ejecutar las pruebas cruzadas con las dos cuentas desde la aplicación y endurecer las funciones señaladas por el Security Advisor.
+**Siguiente paso:** completar pruebas reales de CRUD, operaciones cruzadas, falsificación de propietario y permisos del catálogo.
 
 ---
 
