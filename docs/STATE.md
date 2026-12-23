@@ -1,20 +1,18 @@
-## Estado vigente — F1-04: catálogo español de euro importado; validación final pendiente (2026-12-23)
+## Estado vigente — F1-04 cerrada: catálogo español de euro completo y validado (2026-12-23; D-043)
 
-**F1-03 cerrada documentalmente (D-041).** Google OAuth, persistencia de sesión, protección de rutas y aislamiento RLS están implementados y probados con dos cuentas reales. No se repiten pruebas generales de F1-03; CRUD de posesiones/preferencias se comprobará en F1-05.
+**F1-03 cerrada documentalmente (D-041).** Google OAuth, persistencia de sesión, protección de rutas y aislamiento RLS están implementados y probados con dos cuentas reales. Las operaciones de posesiones/preferencias se comprobarán en F1-05.
 
-**F1-04 — catálogo español ampliado en Git y Supabase.** El seed reproducible mantiene el lote de peseta y añade la moneda EUR separada de ESP. El catálogo incluye:
-- 8 denominaciones ordinarias de euro, con 15 combinaciones de diseño nacional/cara común: Catedral de Santiago, Cervantes, Juan Carlos I/Felipe VI y las dos generaciones de cara común (hasta 2006 / desde 2007).
+**F1-04 cerrada documentalmente (D-043).** El seed reproducible mantiene el lote de peseta y el catálogo de euro separado como EUR:
+- 8 denominaciones ordinarias y 15 combinaciones de diseño nacional/cara común.
 - 200 emisiones ordinarias por fecha de cuño, 2001–2025 (8 denominaciones × 25 años).
-- 29 emisiones conmemorativas de 2 € españolas, 2005–2026: 17 UNESCO, 5 conjuntas europeas y 7 diseños nacionales restantes. Incluye las dos emisiones de 2026 (Poblet y artículo 49).
-- Exclusión de plata/oro, proof y acabados exclusivos de colección. No se importan imágenes.
+- 29 emisiones conmemorativas españolas de 2 €, 2005–2026: 17 UNESCO, 5 conjuntas europeas y 7 diseños nacionales restantes. Incluye Poblet y artículo 49 en 2026.
+- Se documentan valores faciales, diámetros, composiciones, años, diseños, fuentes y evidencias. No se importan imágenes ni monedas de colección.
 
-**Recuentos Supabase tras importar y repetir el seed:** 2 monedas (ESP/EUR), 28 fuentes, 68 caras, 60 diseños, 245 emisiones y 2.007 evidencias. No hay duplicados diseño/año, evidencias sin fuente ni evidencias con sujeto inexistente. Los 2026 tienen volumen publicado de 1.500.000 por emisión; los volúmenes FNMT publicados con una decimal de millón permanecen en notas y mintage queda NULL para no presentar redondeos como enteros exactos. Los valores faciales, diámetros y composiciones metálicas de las emisiones de euro tienen evidencias específicas.
+**Recuentos Supabase tras ejecutar y repetir el seed:** 2 monedas (ESP/EUR), 28 fuentes, 68 caras, 60 diseños, 245 emisiones y 2.007 evidencias. Cero duplicados diseño/año, cero evidencias sin fuente, cero sujetos huérfanos y todas las emisiones tienen evidencia. Las tiradas redondeadas de FNMT quedan en notas y mintage NULL; para las dos emisiones de 2026 se registra el volumen publicado de 1.500.000 cada una.
 
-**Límite documental deliberado:** la tabla oficial FNMT de producción ordinaria llega hasta 2025. No se crean emisiones ordinarias 2026 sin evidencia pública de fecha de cuño y circulación; tampoco se toma un euroset de acabado no circulado como prueba de circulación.
+**CI:** GitHub Actions Frontend CI #115 (51373713387), commit c7c2320c6dcbda55e01d5962665c1c0a6e6ea0c7, resultado SUCCESS. Pasaron instalación, lint, typecheck, tests, build e integración PostgreSQL.
 
-**CI:** pendiente de resultado para el commit documental/catálogo más reciente. F1-04 permanece abierta hasta que CI y las comprobaciones finales pasen. No declarar F1-04 cerrada antes.
-
-**Fuentes euro:** FNMT (catálogo y cuadros de producción), BOE (orden 2005 y órdenes de las dos monedas de 2026), Banco de España (caras nacionales, cara común desde 2007 y clasificación de conmemorativas) y BCE (marco común y emisiones de 2022/2026).
+**Siguiente:** F1-05 — álbum, búsqueda y gestión manual de posesiones. F1-04 no requiere más trabajo para el alcance aprobado.
 ---
 
 ## Estado anterior — F1-01 completado (2026-12-06; D-038)
