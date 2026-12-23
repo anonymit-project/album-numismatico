@@ -93,17 +93,6 @@ INSERT INTO public.catalog_source (id,title,publisher,reference_uri,source_type,
 VALUES ('20000000-0000-4000-8000-000000000028','Medidas de seguridad de las monedas en euros — especificaciones técnicas','Banco de España','https://www.bde.es/wbe/es/areas-actuacion/billetes-monedas/monedas-euros/contenido/medidas-seguridad/','official_institutional','2026-12-23','es','Diámetro y composición metálica oficial de las ocho denominaciones.')
 ON CONFLICT (id) DO UPDATE SET title=EXCLUDED.title,publisher=EXCLUDED.publisher,reference_uri=EXCLUDED.reference_uri,source_type=EXCLUDED.source_type,consulted_on=EXCLUDED.consulted_on,language=EXCLUDED.language,license_notes=EXCLUDED.license_notes;
 
-UPDATE public.catalog_issue SET face_value_original='1 euro'
-WHERE id BETWEEN '50000000-0000-4000-8000-000000000017'::uuid AND '50000000-0000-4000-8000-000000000216'::uuid AND face_value_original='1 euro de euro';
-UPDATE public.catalog_issue SET face_value_original='2 euros'
-WHERE id BETWEEN '50000000-0000-4000-8000-000000000017'::uuid AND '50000000-0000-4000-8000-000000000216'::uuid AND face_value_original='2 euros de euro';
-UPDATE public.catalog_issue SET metal=CASE
- WHEN design_id BETWEEN '40000000-0000-4000-8000-000000000017'::uuid AND '40000000-0000-4000-8000-000000000019'::uuid THEN 'Acero recubierto de cobre'
- WHEN design_id BETWEEN '40000000-0000-4000-8000-000000000020'::uuid AND '40000000-0000-4000-8000-000000000022'::uuid OR design_id BETWEEN '40000000-0000-4000-8000-000000000056'::uuid AND '40000000-0000-4000-8000-000000000058'::uuid THEN 'Oro nórdico'
- WHEN design_id IN ('40000000-0000-4000-8000-000000000023','40000000-0000-4000-8000-000000000025','40000000-0000-4000-8000-000000000059') THEN 'Exterior níquel-latón; interior en tres capas: cobre-níquel, níquel y cobre-níquel'
- WHEN design_id IN ('40000000-0000-4000-8000-000000000024','40000000-0000-4000-8000-000000000026','40000000-0000-4000-8000-000000000060') OR design_id BETWEEN '40000000-0000-4000-8000-000000000027'::uuid AND '40000000-0000-4000-8000-000000000055'::uuid THEN 'Exterior cobre-níquel; interior en tres capas: níquel-latón, níquel y níquel-latón'
- ELSE metal END
-WHERE currency_id='10000000-0000-4000-8000-000000000004';
 INSERT INTO public.catalog_evidence (id,source_id,subject_type,subject_id,field_name,locator,excerpt,verification_status,reviewed_at,reviewer) VALUES
 ('60000000-0000-4000-8000-000000000001','20000000-0000-4000-8000-000000000001','design_side','30000000-0000-4000-8000-000000000001','description','Apartado tercero, moneda de 1 peseta, anverso','La disposición describe los motivos del anverso de esta emisión.','verified','2026-12-23 00:00:00+00','curación F1-04'),
 ('60000000-0000-4000-8000-000000000002','20000000-0000-4000-8000-000000000001','design_side','30000000-0000-4000-8000-000000000002','description','Apartado tercero, moneda de 1 peseta, reverso','La disposición describe los motivos del reverso de esta emisión.','verified','2026-12-23 00:00:00+00','curación F1-04'),
