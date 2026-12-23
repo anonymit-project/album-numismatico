@@ -1,3 +1,19 @@
+## Estado vigente — F1-05 en implementación (2026-12-23)
+
+**Git:** rama main; último bloque implementado desde 038005b569b2787dfedda57b1eb0fb146b888055. La referencia facilitada por el relevo sí coincide con el HEAD auditado.
+
+**Base de datos:** migración 20261223172616_collection_entry_logical_uniqueness aplicada en Supabase. Dos índices únicos parciales imponen unicidad por propietario/diseño/emisión, separando emisión NULL y no NULL. Se comprobó que la tabla estaba vacía antes del cambio y que ambos índices existen después. No se modificó ninguna tabla ni dato del catálogo.
+
+**Frontend:** capa tipada Supabase y servicios de catálogo/posesiones/preferencias añadidos; Álbum y Buscar conectados al catálogo real; CRUD manual, filtros por emisor/tipo/posesión, vistas cuadrícula/lista, progreso por diseños y persistencia de preferencias; validación de cantidad/año/conservación. Pruebas unitarias de filtros/progreso y ampliación de integración PostgreSQL para unicidad lógica.
+
+**Pendiente de verificación:** CI del último commit, revisión funcional en navegador y prueba real desde la aplicación con dos cuentas para demostrar lectura/escritura aislada de posesiones y preferencias. F1-05 no está cerrada. La prueba PostgreSQL de CI simula roles y no sustituye los JWT/cuentas reales.
+
+**Restricciones:** F1-04 permanece cerrada; catálogo y seed intactos. Sin producción, servicios de pago ni cambios de infraestructura.
+
+**Siguiente:** revisar resultado CI, corregir fallos y validar en la aplicación; después realizar prueba real de aislamiento entre dos usuarios y documentar evidencia.
+
+---
+
 ## Estado vigente — F1-05 preparada tras auditoría inicial (2026-12-23)
 
 **Auditoría GitHub/Supabase:** `main` está en `14716c34aa01f7724dcf5b1c0ba1a6a8ba27007e`. Supabase `cjwbupbdwnekngbgdfok` está operativo. El catálogo contiene 2 monedas, 28 fuentes, 68 caras, 60 diseños, 245 emisiones y 2.007 evidencias; los diseños se reparten entre España/euro (44) y España/peseta (16). `user_collection_entry` y `user_preferences` están vacías, con RLS y políticas owner-only activas. La aplicación conserva las vistas vacías de Álbum y Buscar.
