@@ -7,7 +7,7 @@
 
 ## Estado de importación — 2026-12-23
 
-El seed reproducible supabase/seed.sql se ha ejecutado y repetido. Resultado: 1 emisor, 2 monedas (ESP/EUR), 1 autoridad monetaria, 27 fuentes, 68 caras, 60 diseños, 245 emisiones y 1.320 evidencias. La peseta conserva sus 16 diseños/emisiones; el euro añade 15 diseños ordinarios, 200 emisiones anuales 2001–2025 y 29 conmemorativas 2005–2026. No hay duplicados diseño/año ni evidencias huérfanas. No se han importado imágenes ni modificado el esquema. La CI final está pendiente.
+El seed reproducible supabase/seed.sql se ha ejecutado y repetido. Resultado: 1 emisor, 2 monedas (ESP/EUR), 1 autoridad monetaria, 28 fuentes, 68 caras, 60 diseños, 245 emisiones y 2.007 evidencias. La peseta conserva sus 16 diseños/emisiones; el euro añade 15 diseños ordinarios, 200 emisiones anuales 2001–2025 y 29 conmemorativas 2005–2026. No hay duplicados diseño/año ni evidencias huérfanas. No se han importado imágenes ni modificado el esquema. La CI final está pendiente.
 
 ## Propuesta inicial (histórica; el resultado importado se detalla a continuación)
 
@@ -19,7 +19,7 @@ El seed reproducible supabase/seed.sql se ha ejecutado y repetido. Resultado: 1 
 
 - Ocho denominaciones: 1, 2 y 5 céntimos; 10, 20 y 50 céntimos; 1 y 2 euros.
 - **15 diseños visuales ordinarios:** 1/2/5 céntimos comparten la cara nacional de la Catedral de Santiago y su cara común propia; 10/20/50 céntimos tienen Cervantes y las dos generaciones de cara común; 1/2 euros tienen Juan Carlos I hasta 2014 y Felipe VI desde 2015, combinados con cara común antigua hasta 2006 y nueva desde 2007.
-- **200 emisiones ordinarias:** ocho denominaciones por cada fecha de cuño de 2001 a 2025. El cuadro FNMT informa producción en millones con una decimal. Para no convertir redondeos en cifras exactas, esos valores se conservan en notes y mintage queda NULL.
+- **200 emisiones ordinarias:** ocho denominaciones por cada fecha de cuño de 2001 a 2025. El cuadro FNMT informa producción en millones con una decimal. Para no convertir redondeos en cifras exactas, esos valores se conservan en notes y mintage queda NULL. Valor facial, diámetro y composición metálica se registran con evidencia por emisión a partir de FNMT y Banco de España.
 - No se añaden emisiones ordinarias de 2026 sin una fuente verificable de acuñación destinada a circulación. Las emisiones conmemorativas de 2026 sí están documentadas e incluidas.
 
 ### Todas las conmemorativas españolas de 2 € (29)
@@ -68,7 +68,7 @@ El seed reproducible supabase/seed.sql se ha ejecutado y repetido. Resultado: 1 
 
 - FNMT: [moneda circulante](https://www.fnmt.es/coins), [denominaciones y diseños](https://www.fnmt.es/emisiones-detalles?p_r_p_categoryId=11069365&p_r_p_resetCur=true), [producción ordinaria 2001–2025](https://www.fnmt.es/documents/d/fnmt/20260826-fecha-de-cuno-2025-1-) y [producción conmemorativa 2005–2025](https://www.fnmt.es/documents/d/fnmt/20260826-2euro-conmemorativos-2025-1-), además de las tres páginas del catálogo de emisiones de 2 €.
 - BOE: [Orden EHA/1246/2005 — El Quijote](https://www.boe.es/buscar/doc.php?id=BOE-A-2005-7527), [Orden ECM/1351/2025 — Poblet](https://www.boe.es/eli/es/o/2025/11/20/ecm1351) y [Orden ECM/1257/2025 — artículo 49](https://www.boe.es/eli/es/o/2025/11/03/ecm1257).
-- Banco de España: [caras nacionales y cambio de cara común de 2007](https://www.bde.es/wbe/es/areas-actuacion/billetes-monedas/monedas-euros/contenido/serie-moneda/) y [monedas conmemorativas frente a monedas de colección](https://www.bde.es/wbe/es/areas-actuacion/billetes-monedas/monedas-euros/contenido/monedas-conmemorativas-coleccion/).
+- Banco de España: [caras nacionales y cambio de cara común de 2007](https://www.bde.es/wbe/es/areas-actuacion/billetes-monedas/monedas-euros/contenido/serie-moneda/), [especificaciones técnicas y composición](https://www.bde.es/wbe/es/areas-actuacion/billetes-monedas/monedas-euros/contenido/medidas-seguridad/) y [monedas conmemorativas frente a monedas de colección](https://www.bde.es/wbe/es/areas-actuacion/billetes-monedas/monedas-euros/contenido/monedas-conmemorativas-coleccion/).
 - BCE: [marco general](https://www.ecb.europa.eu/euro/coins/comm/html/index.es.html), [emisiones de 2022](https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022.es.html) y [emisiones de 2026](https://www.ecb.europa.eu/euro/coins/comm/html/comm_2026.es.html).
 
 
