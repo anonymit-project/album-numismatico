@@ -1,6 +1,14 @@
 # F1-05 — Plan de implementación
 
-Fecha de auditoría: 2026-12-23. Estado: preparada; implementación funcional pendiente.
+Actualizado: 2026-12-23. Estado: implementación inicial aplicada; CI y validación real pendientes.
+
+## 0. Avance de implementación (2026-12-23)
+
+- Migración 20261223172616_collection_entry_logical_uniqueness desplegada y versionada; dos índices únicos parciales, con cero duplicados previos.
+- Capa tipada de acceso a catálogo, posesiones y preferencias añadida.
+- Álbum y Buscar conectados a los datos reales; CRUD inicial, filtros, progreso por diseños y preferencias persistentes implementados.
+- Pruebas unitarias de filtrado/progreso y pruebas PostgreSQL de unicidad parcial añadidas.
+- **Pendiente:** resultado CI, validación en navegador, comprobación del flujo completo y prueba real de aislamiento de posesiones/preferencias con dos cuentas. No declarar F1-05 cerrada.
 
 ## 1. Estado real auditado
 
@@ -43,7 +51,7 @@ No implementar fotos, adquisición, ubicación física, valoración, FX, importa
 
 ## 5. Puntos de atención detectados
 
-- `user_collection_entry` no tiene actualmente una restricción única para impedir filas duplicadas por usuario/diseño/emisión. Antes del CRUD definitivo se debe decidir e implementar una clave lógica única (preferentemente índices únicos parciales para filas sin emisión y con emisión), o demostrar que el flujo elegido no puede generar duplicados. No ocultar este riesgo solo con una comprobación visual.
+- La unicidad lógica se ha resuelto mediante D-044 e índices únicos parciales desplegados. El cliente no envía owner_id; se usa auth.uid() y RLS.
 - El catálogo euro tiene 44 diseños y 229 emisiones; peseta tiene 16 diseños y 16 emisiones. La UI debe ordenar por valor facial de forma numérica/racional, no alfabética, y no confundir emisiones con diseños.
 - La relación entre emisión y diseño ya está protegida por FK compuesta; el selector de emisiones debe limitarse al diseño activo.
 - La consulta del catálogo debe ser solo lectura para el cliente autenticado. No añadir políticas de escritura al catálogo.
@@ -61,4 +69,4 @@ No implementar fotos, adquisición, ubicación física, valoración, FX, importa
 
 ## 7. Fuera de alcance y siguiente paso
 
-No modificar el catálogo ni reabrir F1-04. No desplegar a producción ni contratar servicios. Siguiente tarea: resolver la unicidad lógica de las posesiones y construir la capa de datos tipada, con migración versionada si se confirma la necesidad del índice único.
+No modificar el catálogo ni reabrir F1-04. No desplegar a producción ni contratar servicios. Siguiente: validar CI y UI; completar pruebas reales con dos cuentas y corregir cualquier fallo antes de cerrar F1-05.
