@@ -1,4 +1,4 @@
-## Estado vigente — F1-04: propuesta de semilla española preparada (2026-12-23)
+## Estado vigente — F1-04: seed de peseta ampliado importado y validado (2026-12-23)
 
 **F1-03 cerrada documentalmente (D-041).** Google OAuth, persistencia de sesión, protección de rutas y aislamiento RLS están implementados. El usuario probó el flujo con dos cuentas Google reales desde la aplicación: cada cuenta consulta su propio perfil y no obtiene filas del perfil ajeno; el intento de insertar un perfil con propietario falsificado fue rechazado por RLS (HTTP 42501). Los perfiles temporales se eliminaron y se confirmó que no quedaban registros de prueba.
 
@@ -10,13 +10,14 @@
 
 **Límites de F1-03:** el uso de Storage para fotografías personales no aplica a V1 (D-033/D-039). El cierre no certifica seguridad ni declara la aplicación lista para producción.
 
-**F1-04 en curso — seed español ampliado en Git, pendiente de ejecución en Supabase:** `supabase/seed.sql` ahora prepara 16 diseños/emisiones: las ocho denominaciones ordinarias de 2000, la serie circulante de 2.000 pesetas de 1994–2001 (ocho emisiones). Para 1994–1999 se añadieron seis diseños, seis órdenes BOE y evidencias por campo; tiradas desconocidas siguen NULL. El lote ampliado aún no se ha ejecutado ni verificado en Supabase. Primer subconjunto previamente importado: 10 diseños/emisiones, 6 fuentes y 155 evidencias. `supabase/seed.sql` carga de forma reproducible 1 emisor, 1 moneda (ESP), 1 autoridad monetaria, 6 fuentes, 20 caras, 10 diseños, 10 emisiones y 155 evidencias. Incluye las ocho denominaciones ordinarias emitidas en 2000 y las emisiones circulantes de 2.000 pesetas de 2000 (Carlos V, tirada 1.565.400) y 2001 (Matrona Hispania). La Orden de 2001 confirma que la serie circulante de 2.000 pesetas comenzó en 1994 y terminó en 2001. Se distingue de las emisiones proof/conmemorativas de 2.000 pesetas del mismo año.
+**F1-04 — primer lote español de peseta completado y desplegado.** `supabase/seed.sql` contiene 16 diseños y 16 emisiones: las ocho denominaciones ordinarias de peseta de 2000 y las ocho emisiones circulantes de 2.000 pesetas de 1994–2001. La ampliación 1994–1999 incorpora seis diseños/emisiones, seis órdenes BOE y evidencias por campo. Las tiradas no acreditadas permanecen NULL; no se han importado imágenes ni modificado el esquema.
 
-**Validación:** seed ejecutado en Supabase `cjwbupbdwnekngbgdfok`; consulta de verificación confirma los recuentos indicados. Se volvió a ejecutar para comprobar idempotencia: los recuentos permanecen iguales. No se modificó el esquema ni se importaron imágenes.
+**Validación Supabase:** el seed se ejecutó y se volvió a ejecutar para comprobar idempotencia. Los recuentos se mantienen: 12 fuentes, 32 caras, 16 diseños, 16 emisiones y 247 evidencias. No hay evidencias sin fuente ni evidencias con destino inexistente. En las emisiones de 2.000 pesetas 1994–2001 constan los años y diseños separados; tiradas conocidas: 1995 (6.151.000), 1998 (2.324.000) y 2000 (1.565.400). Las demás siguen NULL.
 
-**Siguiente:** ejecutar y validar en Supabase el seed ampliado con las seis emisiones 1994–1999; después cargar el euro español y las dos conmemorativas elegidas. Mantener evidencia por campo y NULL para datos desconocidos.
+**CI:** GitHub Actions `Frontend CI` #99, commit `16b9fe56af0a238ed91dd050455a11ef23f7bbb3`, terminó correctamente. Se corrigió `scripts/test-postgres-schema.mjs` para descubrir y aplicar en orden todas las migraciones SQL existentes, evitando nombres de archivo obsoletos. Lint, typecheck, tests, build e integración PostgreSQL 17.12 pasaron.
 
-**Siguiente paso:** validar la ampliación del seed de 2.000 pesetas 1994–1999 en Supabase (recuentos, referencias y segunda ejecución idempotente). No modificar el modelo ni las migraciones.
+**Siguiente:** ampliar el catálogo español con el euro y las dos emisiones conmemorativas de 2 € previstas en `SEED_SPAIN_PROPOSAL.md`; mantener trazabilidad por campo, separar diseños/emisiones y no inventar tiradas ni datos desconocidos.
+
 
 ---
 
