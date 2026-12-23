@@ -8,7 +8,7 @@
 - 29 emisiones conmemorativas de 2 € españolas, 2005–2026: 17 UNESCO, 5 conjuntas europeas y 7 diseños nacionales restantes. Incluye las dos emisiones de 2026 (Poblet y artículo 49).
 - Exclusión de plata/oro, proof y acabados exclusivos de colección. No se importan imágenes.
 
-**Recuentos Supabase tras importar y repetir el seed:** 2 monedas (ESP/EUR), 27 fuentes, 68 caras, 60 diseños, 245 emisiones y 1.320 evidencias. No hay duplicados diseño/año, evidencias sin fuente ni evidencias con sujeto inexistente. Los 2026 tienen volumen publicado de 1.500.000 por emisión; los volúmenes FNMT publicados con una decimal de millón permanecen en notas y mintage queda NULL para no presentar redondeos como enteros exactos.
+**Recuentos Supabase tras importar y repetir el seed:** 2 monedas (ESP/EUR), 28 fuentes, 68 caras, 60 diseños, 245 emisiones y 2.007 evidencias. No hay duplicados diseño/año, evidencias sin fuente ni evidencias con sujeto inexistente. Los 2026 tienen volumen publicado de 1.500.000 por emisión; los volúmenes FNMT publicados con una decimal de millón permanecen en notas y mintage queda NULL para no presentar redondeos como enteros exactos. Los valores faciales, diámetros y composiciones metálicas de las emisiones de euro tienen evidencias específicas.
 
 **Límite documental deliberado:** la tabla oficial FNMT de producción ordinaria llega hasta 2025. No se crean emisiones ordinarias 2026 sin evidencia pública de fecha de cuño y circulación; tampoco se toma un euroset de acabado no circulado como prueba de circulación.
 
