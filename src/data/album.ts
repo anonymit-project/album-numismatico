@@ -34,7 +34,10 @@ function requireClient() {
   return supabase;
 }
 
-function ensureNoError(error: { message: string } | null): void {
+function ensureNoError(error: { message: string; code?: string } | null): void {
+  if (error?.code === "23505") {
+    throw new Error("Ya existe una posesión para ese diseño y emisión. Edítala desde el álbum.");
+  }
   if (error) throw new Error(error.message);
 }
 
