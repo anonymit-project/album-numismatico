@@ -411,3 +411,13 @@ Registro vivo de decisiones de producto. Las propuestas no aprobadas se etiqueta
 - **Especificaciones:** valor facial, diámetro y composición metálica se documentan con evidencias por emisión; las composiciones se toman de las fichas técnicas del Banco de España.
 - **Fuentes y límites:** FNMT como catálogo principal; contraste con BOE, Banco de España y BCE. No se importan imágenes sin licencia. No se amplía el esquema físico.
 - **Motivo:** evitar mezclar diseño, año de cuño, tirada y acabado; preservar trazabilidad y no afirmar datos con más precisión que la fuente.
+
+## D-043 — Cierre de F1-04: catálogo semilla español
+
+- **Estado:** Aplicada (2026-12-23).
+- **Decisión:** cerrar F1-04 tras completar el catálogo de euro español solicitado y sus comprobaciones. Se conserva el lote de peseta ya importado y se añade EUR como moneda independiente.
+- **Cobertura euro:** ocho denominaciones ordinarias; 15 combinaciones visuales de diseño nacional/cara común; 200 emisiones ordinarias por fecha de cuño (2001–2025); 29 emisiones conmemorativas españolas de 2 € (2005–2026), incluidas las 17 de Patrimonio Mundial UNESCO, cinco conjuntas europeas y las dos emisiones de 2026.
+- **Integridad:** seed idempotente; 28 fuentes, 68 caras, 60 diseños, 245 emisiones y 2.007 evidencias; cero duplicados diseño/año, evidencias sin fuente o sujetos huérfanos. Los volúmenes FNMT redondeados no se convierten en enteros exactos; las dos emisiones de 2026 registran 1.500.000 según BCE y el máximo BOE.
+- **CI:** Frontend CI #115 (51373713387) sobre c7c2320c6dcbda55e01d5962665c1c0a6e6ea0c7, success: instalación, lint, typecheck, tests, build e integración PostgreSQL.
+- **Límites:** no se incluyen monedas de colección, metales preciosos ni acabados exclusivos de coleccionistas. No se importan imágenes. No se inventan emisiones ordinarias de 2026 sin evidencia de circulación.
+- **Siguiente fase:** F1-05, álbum y gestión manual de posesiones.
