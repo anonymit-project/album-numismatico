@@ -23,8 +23,8 @@ Prioridad orientativa. Este bloque es la única planificación activa; las secci
 ## Condiciones activas de ejecución
 
 - [ ] Mantener gasto en 0 €; no contratar ni activar facturación.
-- [ ] No crear proyectos cloud ni desplegar sin guiar al usuario y confirmar cada paso externo.
-- [x] Método de autenticación resuelto: Google OAuth (D-040).\n- [ ] No crear/configurar proyecto Supabase ni credenciales externas hasta guiar al usuario y recibir su acción expresa.
+- [ ] No crear nuevos proyectos cloud ni desplegar a producción sin guiar al usuario y confirmar cada paso externo.
+- [x] Proyecto Supabase existente creado y configurado por el usuario; migraciones F1-03 aplicadas. No contratar planes ni activar facturación.
 - [ ] No declarar producción lista hasta completar las pruebas de seguridad, privacidad, backups, restauración y aceptación Android/escritorio.
 
 ## Aplazado / fuera de V1
