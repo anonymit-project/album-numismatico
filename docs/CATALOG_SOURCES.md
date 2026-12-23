@@ -509,3 +509,7 @@ Fuentes primarias añadidas para identificar diseños y emisiones concretos:
 - [Banco de España — Folleto de canje de monedas en pesetas](https://www.bde.es/f/webbde/INF/MenuVertical/BilletesYMonedas/ficheros/Canje_billetes_monedas_pesetas.pdf): confirma qué denominaciones estaban en circulación el 1-1-2002, describe características físicas y presenta las emisiones de 2.000 pesetas de 1994 a 2001. Advierte expresamente que los motivos de las monedas ordinarias variaban por año.
 
 **Criterio de catalogación:** la emisión ordinaria de 2000 y la moneda circulante de 2.000 pesetas de 2001 se separan de las monedas proof/conmemorativas de 2.000 pesetas emitidas en 2001. El valor facial y el año no identifican por sí solos un diseño. Estas fuentes oficiales sirven para verificar hechos y no conceden por sí mismas derechos de reproducción de imágenes.
+
+
+- [Naciones Unidas — Standard Country or Area Codes for Statistical Use](https://digitallibrary.un.org/nanna/record/286187/files/ST_ESA_STAT_SER.M_49_Rev.4-ES.pdf): tabla de códigos de país, con España identificada como ES / ESP / 724. Referencia para los códigos geográficos del emisor; no es fuente numismática.
+- [ISO 4217 Maintenance Agency — Amendment 114](https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_114.pdf): mueve la peseta española (ESP, 724) a la lista de códigos históricos con fecha 2002-03.
