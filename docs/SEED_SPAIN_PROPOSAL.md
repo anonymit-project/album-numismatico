@@ -34,7 +34,7 @@ Ambas emisiones se registrarán con valor facial original «2.000 pesetas», nor
 
 **Separación necesaria:** en 2001 también hubo monedas conmemorativas de 2.000 pesetas de plata de 40 mm y calidad proof, como las dedicadas a Clarín y a la Casa de la Moneda de Segovia. No son el mismo diseño ni la misma emisión que la moneda circulante de 2.000 pesetas de 2001; deben modelarse por separado y con `circulation_intent = not_intended_for_circulation` cuando se incorporen.
 
-###### 2. Euro español — 8 denominaciones estándar
+### 2. Euro español — 8 denominaciones estándar
 
 - **1, 2, 5, 10, 20 y 50 céntimos; 1 y 2 euros.**
 - Representar las tres familias de anverso descritas por la FNMT: Catedral de Santiago (1/2/5 céntimos), Miguel de Cervantes (10/20/50 céntimos) y efigie del monarca (1/2 euros).
