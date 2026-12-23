@@ -53,6 +53,26 @@ Ambas emisiones se registrarán con valor facial original «2.000 pesetas», nor
 
 **Tamaño orientativo:** 8 diseños ordinarios de peseta para 2000 + 2 emisiones circulantes de 2.000 pesetas (2000 y 2001), con más años pendientes de investigación + 8 denominaciones estándar euro (con las dos generaciones históricas donde corresponda) + 2 emisiones conmemorativas de 2 euros. No equivale a un total cerrado de filas: el número final de diseños/emisiones dependerá de la evidencia por pieza.
 
+
+### 1.1. Ampliación documentada — emisiones circulantes de 2.000 pesetas de 1994–1999 (2026-12-23)
+
+Se incorporan seis diseños/emisiones anuales diferenciados, con IDs estables y evidencias por campo en `supabase/seed.sql`. Las seis órdenes del BOE acuerdan la emisión y puesta en circulación; el Banco de España los recoge en su sección III de monedas de 2.000 pesetas y advierte que los motivos variaban por año.
+
+| Año | Tema y rasgo principal del reverso | Orden BOE | Tirada documentada |
+|---:|---|---|---:|
+| 1994 | Asamblea FMI-BM en Madrid; fachada del Banco de España | [BOE-A-1994-16227](https://www.boe.es/eli/es/o/1994/07/08/(2)) | NULL |
+| 1995 | Presidencia española del Consejo de la UE; Palacio Real | [BOE-A-1995-8216](https://www.boe.es/eli/es/o/1995/03/24/(2)) | 6.151.000 (confirmada por la Orden de 1996) |
+| 1996 | Francisco de Goya; fragmento de «La Maja Vestida» | [BOE-A-1996-5092](https://www.boe.es/eli/es/o/1996/02/23/(5)) | NULL |
+| 1997 | Miguel de Cervantes; Don Quijote y Sancho Panza, Cervantes y libro | [BOE-A-1997-9215](https://www.boe.es/eli/es/o/1997/04/17/(5)) | NULL |
+| 1998 | Felipe II; busto y Monasterio de El Escorial | [BOE-A-1998-2981](https://www.boe.es/eli/es/o/1998/02/03/(4)) | 2.324.000 (confirmada por la Orden de 1999) |
+| 1999 | Año Xacobeo; peregrino, botafumeiro y cruz de Santiago | [BOE-A-1999-8865](https://www.boe.es/eli/es/o/1999/04/12/(1)) | NULL |
+
+**Características legales comunes verificadas en las seis órdenes:** plata de ley mínima 925 milésimas; 18 g ±1 %; diámetro 33 mm ±0,1 mm; forma circular y canto liso. En el seed se almacena el metal y diámetro, mientras que el peso y tolerancias quedan documentados en `notes` para no ampliar el esquema. Las tiradas no acreditadas permanecen `NULL`.
+
+**Cautela 1994:** la Orden describe una finalidad numismática y dice que la pieza no tendría trascendencia significativa como medio de pago y que el volumen sería relativamente reducido; no obstante, acuerda expresamente su puesta en circulación y poder liberatorio. Se clasifica como `intended_for_circulation`, coherente con la clasificación del folleto del Banco de España. No confundirla con otras emisiones proof/conmemorativas de 2.000 pesetas de 1994 (p. ej., series de 40 mm y canto estriado), que quedan fuera de este lote.
+
+**Derechos:** las órdenes y el folleto se usan como fuentes factuales. No se copian imágenes ni textos extensos; no se incorporan imágenes.
+
 ## Fuentes y trazabilidad
 
 1. FNMT-RCM, [Historia de la peseta](https://www.fnmt.es/es/historia-de-la-peseta): origen, evolución y denominaciones de la última emisión.
@@ -60,6 +80,7 @@ Ambas emisiones se registrarán con valor facial original «2.000 pesetas», nor
 8. Banco de España, [Historia de la peseta](https://www.bde.es/wbe/es/areas-actuacion/billetes-monedas/historia-peseta/): origen normativo y primeras acuñaciones.
 9. FNMT-RCM, [Sistema monetario euro 2015](https://www.fnmt.es/coleccionista/anos-anteriores/emisiones-2015/sistema-monetario-euro-2015-no-circulado): denominaciones, medidas y transición de efigie.
 10. FNMT-RCM, [Emisiones de 2 euros](https://www.fnmt.es/productos-y-servicios/moneda-y-billetes/moneda-circulante/emisiones-de-2-euros): descripciones de conmemorativas españolas.
+12. BOE, órdenes anuales de 2.000 pesetas de 1994–1999 (referencias enlazadas en la tabla anterior): fuentes primarias para motivos, características legales y puesta en circulación.
 11. BCE, [Monedas conmemorativas de 2 euros](https://www.ecb.europa.eu/euro/coins/comm/html/index.en.html): marco de emisión y jerarquía de fuentes.
 
 Las fuentes deben añadirse a `catalog_source`; cada dato concreto se vinculará en `catalog_evidence` con `subject_type`, `subject_id`, `field_name`, `locator`, fecha y estado de verificación. No basta con asociar una fuente general a toda la ficha.
