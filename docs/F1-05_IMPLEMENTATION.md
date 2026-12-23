@@ -8,7 +8,8 @@ Actualizado: 2026-12-23. Estado: implementación inicial aplicada; CI y validaci
 - Capa tipada de acceso a catálogo, posesiones y preferencias añadida.
 - Álbum y Buscar conectados a los datos reales; CRUD inicial, filtros, progreso por diseños y preferencias persistentes implementados.
 - Pruebas unitarias de filtrado/progreso y pruebas PostgreSQL de unicidad parcial añadidas.
-- **Pendiente:** resultado CI, validación en navegador, comprobación del flujo completo y prueba real de aislamiento de posesiones/preferencias con dos cuentas. No declarar F1-05 cerrada.
+- **CI:** Frontend CI #146 SUCCESS (lint, typecheck, tests unitarios, build e integración PostgreSQL). La prueba de base de datos incluye unicidad lógica y dos identidades simuladas.
+- **Pendiente:** validación en navegador, comprobación del flujo completo y prueba real de aislamiento de posesiones/preferencias con dos cuentas. No declarar F1-05 cerrada.
 
 ## 1. Estado real auditado
 
