@@ -10,13 +10,13 @@
 
 **Límites de F1-03:** el uso de Storage para fotografías personales no aplica a V1 (D-033/D-039). El cierre no certifica seguridad ni declara la aplicación lista para producción.
 
-**F1-04 en curso — primer subconjunto de peseta importado:** `supabase/seed.sql` carga de forma reproducible 1 emisor, 1 moneda (ESP), 1 autoridad monetaria, 6 fuentes, 20 caras, 10 diseños, 10 emisiones y 155 evidencias. Incluye las ocho denominaciones ordinarias emitidas en 2000 y las emisiones circulantes de 2.000 pesetas de 2000 (Carlos V, tirada 1.565.400) y 2001 (Matrona Hispania). La Orden de 2001 confirma que la serie circulante de 2.000 pesetas comenzó en 1994 y terminó en 2001. Se distingue de las emisiones proof/conmemorativas de 2.000 pesetas del mismo año.
+**F1-04 en curso — seed español ampliado en Git, pendiente de ejecución en Supabase:** `supabase/seed.sql` ahora prepara 16 diseños/emisiones: las ocho denominaciones ordinarias de 2000, la serie circulante de 2.000 pesetas de 1994–2001 (ocho emisiones). Para 1994–1999 se añadieron seis diseños, seis órdenes BOE y evidencias por campo; tiradas desconocidas siguen NULL. El lote ampliado aún no se ha ejecutado ni verificado en Supabase. Primer subconjunto previamente importado: 10 diseños/emisiones, 6 fuentes y 155 evidencias. `supabase/seed.sql` carga de forma reproducible 1 emisor, 1 moneda (ESP), 1 autoridad monetaria, 6 fuentes, 20 caras, 10 diseños, 10 emisiones y 155 evidencias. Incluye las ocho denominaciones ordinarias emitidas en 2000 y las emisiones circulantes de 2.000 pesetas de 2000 (Carlos V, tirada 1.565.400) y 2001 (Matrona Hispania). La Orden de 2001 confirma que la serie circulante de 2.000 pesetas comenzó en 1994 y terminó en 2001. Se distingue de las emisiones proof/conmemorativas de 2.000 pesetas del mismo año.
 
 **Validación:** seed ejecutado en Supabase `cjwbupbdwnekngbgdfok`; consulta de verificación confirma los recuentos indicados. Se volvió a ejecutar para comprobar idempotencia: los recuentos permanecen iguales. No se modificó el esquema ni se importaron imágenes.
 
-**Siguiente:** ampliar la serie circulante de 2.000 pesetas de 1994–1999 y después cargar el euro español y las dos conmemorativas elegidas. Mantener evidencia por campo y NULL para datos desconocidos.
+**Siguiente:** ejecutar y validar en Supabase el seed ampliado con las seis emisiones 1994–1999; después cargar el euro español y las dos conmemorativas elegidas. Mantener evidencia por campo y NULL para datos desconocidos.
 
-**Siguiente paso:** revisar la propuesta de lote y completar la ficha documental por pieza, empezando por las monedas de peseta en circulación al final de 2001. No modificar el modelo ni las migraciones.
+**Siguiente paso:** validar la ampliación del seed de 2.000 pesetas 1994–1999 en Supabase (recuentos, referencias y segunda ejecución idempotente). No modificar el modelo ni las migraciones.
 
 ---
 
