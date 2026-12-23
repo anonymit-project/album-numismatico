@@ -142,6 +142,29 @@ try {
     [rlsDesign],
   )
   assert.equal(ownedA.rows[0].owner_id, userA, 'owner_id defaults to auth.uid()')
+  await rejected(
+    'INSERT INTO user_collection_entry (catalog_design_id) VALUES ($1)',
+    '23505',
+    [rlsDesign],
+  )
+
+  const rlsIssueA = (await client.query(
+    "INSERT INTO catalog_issue (design_id,currency_id,issuer_id,year,face_value_original) VALUES ($1,$2,$3,2025,'1 euro') RETURNING id",
+    [rlsDesign, eur, spain],
+  )).rows[0].id
+  const rlsIssueB = (await client.query(
+    "INSERT INTO catalog_issue (design_id,currency_id,issuer_id,year,face_value_original) VALUES ($1,$2,$3,2026,'1 euro') RETURNING id",
+    [rlsDesign, eur, spain],
+  )).rows[0].id
+  await client.query(
+    'INSERT INTO user_collection_entry (catalog_design_id,catalog_issue_id) VALUES ($1,$2),($1,$3)',
+    [rlsDesign, rlsIssueA, rlsIssueB],
+  )
+  await rejected(
+    'INSERT INTO user_collection_entry (catalog_design_id,catalog_issue_id) VALUES ($1,$2)',
+    '23505',
+    [rlsDesign, rlsIssueA],
+  )
   await client.query('INSERT INTO user_profile (language) VALUES ($1)', ['es'])
   await client.query("INSERT INTO user_preferences DEFAULT VALUES")
 
@@ -155,7 +178,7 @@ try {
   await client.query("INSERT INTO user_preferences DEFAULT VALUES")
 
   await setIdentity(userA)
-  assert.equal((await client.query('SELECT id FROM user_collection_entry')).rowCount, 1)
+  assert.equal((await client.query('SELECT id FROM user_collection_entry')).rowCount, 3)
   assert.equal((await client.query('SELECT owner_id FROM user_profile')).rows[0].owner_id, userA)
   assert.equal((await client.query('SELECT owner_id FROM user_preferences')).rows[0].owner_id, userA)
   assert.equal((await client.query('SELECT id FROM issuer')).rowCount > 0, true, 'authenticated users can read the shared catalogue')
@@ -167,6 +190,11 @@ try {
 
   await setIdentity(userB)
   assert.equal((await client.query('SELECT id FROM user_collection_entry')).rowCount, 1)
+  await client.query(
+    'INSERT INTO user_collection_entry (catalog_design_id,catalog_issue_id) VALUES ($1,$2)',
+    [rlsDesign, rlsIssueA],
+  )
+  assert.equal((await client.query('SELECT id FROM user_collection_entry')).rowCount, 2)
   assert.equal((await client.query('SELECT owner_id FROM user_profile')).rows[0].owner_id, userB)
   assert.equal((await client.query('SELECT owner_id FROM user_preferences')).rows[0].owner_id, userB)
 
@@ -183,7 +211,7 @@ try {
   assert.equal((await client.query('SELECT count(*)::int AS count FROM user_preferences WHERE owner_id=$1', [userA])).rows[0].count, 0)
 
   await client.query('ROLLBACK')
-  console.log('PostgreSQL schema and RLS checks passed (six conceptual cases, constraints, and two-user isolation).')
+  console.log('PostgreSQL schema, logical collection uniqueness, and two-user RLS isolation checks passed.')
 } catch (error) {
   await client.query('ROLLBACK').catch(() => {})
   throw error
