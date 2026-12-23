@@ -513,3 +513,16 @@ Fuentes primarias añadidas para identificar diseños y emisiones concretos:
 
 - [Naciones Unidas — Standard Country or Area Codes for Statistical Use](https://digitallibrary.un.org/nanna/record/286187/files/ST_ESA_STAT_SER.M_49_Rev.4-ES.pdf): tabla de códigos de país, con España identificada como ES / ESP / 724. Referencia para los códigos geográficos del emisor; no es fuente numismática.
 - [ISO 4217 Maintenance Agency — Amendment 114](https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/amendments/dl_currency_iso_amendment_114.pdf): mueve la peseta española (ESP, 724) a la lista de códigos históricos con fecha 2002-03.
+
+
+## España — órdenes BOE para la serie de 2.000 pesetas de 1994–1999 (consulta 2026-12-23)
+
+Se utilizan como fuentes primarias para la descripción de cada emisión, sus características legales y la puesta en circulación:
+- [BOE-A-1994-16227 — Orden de 8 de julio de 1994](https://www.boe.es/eli/es/o/1994/07/08/(2)).
+- [BOE-A-1995-8216 — Orden de 24 de marzo de 1995](https://www.boe.es/eli/es/o/1995/03/24/(2)). La tirada de 6.151.000 piezas para 1995 se confirma retrospectivamente en la disposición adicional de la Orden de 1996.
+- [BOE-A-1996-5092 — Orden de 23 de febrero de 1996](https://www.boe.es/eli/es/o/1996/02/23/(5)).
+- [BOE-A-1997-9215 — Orden de 17 de abril de 1997](https://www.boe.es/eli/es/o/1997/04/17/(5)).
+- [BOE-A-1998-2981 — Orden de 3 de febrero de 1998](https://www.boe.es/eli/es/o/1998/02/03/(4)). La tirada de 2.324.000 piezas para 1998 se confirma retrospectivamente en la disposición adicional de la Orden de 1999.
+- [BOE-A-1999-8865 — Orden de 12 de abril de 1999](https://www.boe.es/eli/es/o/1999/04/12/(1)).
+
+Las seis órdenes fijan plata de ley mínima 925 milésimas, peso 18 g ±1 %, diámetro 33 mm ±0,1 mm, forma circular y canto liso. No se rellenan tiradas no verificadas. La Orden de 1994 advierte que la moneda tendría una trascendencia limitada como medio de pago y volumen relativamente reducido, aunque acuerda su puesta en circulación y poder liberatorio. El folleto del Banco de España, sección III, permite contrastar los motivos anuales y la inclusión de estas piezas entre las monedas de 2.000 pesetas. No se copian imágenes ni textos de las fuentes.
