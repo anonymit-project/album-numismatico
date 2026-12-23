@@ -53,22 +53,27 @@ export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issue
   ensureNoError(currencies.error);
   ensureNoError(entries.error);
 
-  const issuerById = new Map(issuers.data.map((issuer) => [issuer.id, issuer]));
-  const currencyById = new Map(currencies.data.map((currency) => [currency.id, currency]));
+  const designRows = designs.data ?? [];
+  const issueRows = issues.data ?? [];
+  const issuerRows = issuers.data ?? [];
+  const currencyRows = currencies.data ?? [];
+  const entryRows = entries.data ?? [];
+  const issuerById = new Map(issuerRows.map((issuer) => [issuer.id, issuer]));
+  const currencyById = new Map(currencyRows.map((currency) => [currency.id, currency]));
   const issuesByDesign = new Map<string, IssueRow[]>();
-  for (const issue of issues.data) {
+  for (const issue of issueRows) {
     const current = issuesByDesign.get(issue.design_id) ?? [];
     current.push(issue);
     issuesByDesign.set(issue.design_id, current);
   }
   const entriesByDesign = new Map<string, CollectionEntry[]>();
-  for (const entry of entries.data) {
+  for (const entry of entryRows) {
     const current = entriesByDesign.get(entry.catalog_design_id) ?? [];
     current.push(entry);
     entriesByDesign.set(entry.catalog_design_id, current);
   }
 
-  const pieces = designs.data.flatMap((design): AlbumPiece[] => {
+  const pieces = designRows.flatMap((design): AlbumPiece[] => {
     const issuer = issuerById.get(design.primary_issuer_id);
     const currency = currencyById.get(design.currency_id);
     if (!issuer || !currency) return [];
@@ -81,7 +86,7 @@ export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issue
     }];
   });
   pieces.sort(comparePieces);
-  return { pieces, issuers: [...issuers.data].sort((a, b) => a.name.localeCompare(b.name, "es")) };
+  return { pieces, issuers: [...issuerRows].sort((a, b) => a.name.localeCompare(b.name, "es")) };
 }
 
 function faceValue(piece: AlbumPiece): number {
@@ -164,9 +169,11 @@ export async function updateCollectionEntry(id: string, input: {
   const client = requireClient();
   const { data: current, error: currentError } = await client.from("user_collection_entry").select("catalog_design_id").eq("id", id).single();
   ensureNoError(currentError);
+  if (!current) throw new Error("No se encontró la posesión que quieres editar.");
   if (input.issueId) {
     const { data: issue, error } = await client.from("catalog_issue").select("design_id").eq("id", input.issueId).single();
     ensureNoError(error);
+    if (!issue) throw new Error("No se encontró la emisión seleccionada.");
     if (issue.design_id !== current.catalog_design_id) throw new Error("La emisión seleccionada no pertenece a este diseño.");
   }
   const { error } = await client.from("user_collection_entry").update({
