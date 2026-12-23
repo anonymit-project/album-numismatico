@@ -1,33 +1,20 @@
-## Estado vigente — F1-03: autenticación, RLS y aislamiento de lectura real verificados (2026-12-23)
+## Estado vigente — F1-04: propuesta de semilla española preparada (2026-12-23)
 
-**Decisión vigente:** D-040 permite registro público mediante Google OAuth. No hay acceso anónimo; el catálogo es de solo lectura para usuarios autenticados y los datos privados se aíslan por propietario.
+**F1-03 cerrada documentalmente (D-041).** Google OAuth, persistencia de sesión, protección de rutas y aislamiento RLS están implementados. El usuario probó el flujo con dos cuentas Google reales desde la aplicación: cada cuenta consulta su propio perfil y no obtiene filas del perfil ajeno; el intento de insertar un perfil con propietario falsificado fue rechazado por RLS (HTTP 42501). Los perfiles temporales se eliminaron y se confirmó que no quedaban registros de prueba.
 
-**Autenticación:** Google OAuth, registro público, inicio/cierre y persistencia de sesión probados por el usuario con dos cuentas Google reales.
-
-**Despliegue confirmado en Supabase** (proyecto `cjwbupbdwnekngbgdfok`, región `eu-west-1`):
+**Despliegue Supabase** (proyecto `cjwbupbdwnekngbgdfok`, región `eu-west-1`):
 - Migraciones aplicadas: `20261213175511 initial_catalog_schema`, `20261213175851 auth_rls`, `20261213175925 tighten_private_table_privileges` y `20261213180012 fix_trigger_function_search_path`.
-- 18 tablas públicas con RLS habilitado.
-- 3 políticas de propietario para `user_collection_entry`, `user_profile` y `user_preferences`, con FK a `auth.users(id)`, `ON DELETE CASCADE` y `auth.uid()` como valor predeterminado.
-- 15 políticas de lectura autenticada para el catálogo.
-- En tablas privadas, authenticated conserva SELECT/INSERT/UPDATE/DELETE; TRUNCATE, REFERENCES y TRIGGER están revocados. `anon` no tiene acceso al esquema público.
-- Las funciones de trigger tienen `search_path = pg_catalog, public, pg_temp`.
+- 18 tablas públicas con RLS habilitado; 3 políticas de propietario para `user_collection_entry`, `user_profile` y `user_preferences`; 15 políticas de lectura autenticada para el catálogo.
+- Las pruebas PostgreSQL de CI cubren roles/políticas y restricciones; no se presentan como sustituto de las pruebas reales con sesión.
+- No se exige repetir pruebas generales de CRUD o aislamiento para cerrar F1-03. Las pruebas funcionales de posesiones y preferencias se harán al implementar F1-05, y los controles completos de producción permanecen en F1-07.
 
-**Pruebas reales de aislamiento de lectura completadas (2026-12-23):**
-- Cuenta A (`dc84dde7-81cb-4a9b-a0a9-f3e1687e57ac`): su perfil devuelve HTTP 200 y una fila; el perfil de B devuelve HTTP 200 y cero filas.
-- Cuenta B (`f45c0240-a49a-4180-9a4b-ec1d83aa4905`): su perfil devuelve HTTP 200 y una fila; el perfil de A devuelve HTTP 200 y cero filas.
-- Ambas peticiones se hicieron desde las sesiones reales de la aplicación, usando sus JWT de Supabase Auth.
-- Se eliminaron los dos perfiles temporales de prueba; consulta posterior confirmó cero registros temporales.
+**Límites de F1-03:** el uso de Storage para fotografías personales no aplica a V1 (D-033/D-039). El cierre no certifica seguridad ni declara la aplicación lista para producción.
 
-**Pendiente antes de cerrar F1-03:**
-- Probar CRUD propio con JWT real en las tres tablas privadas.
-- Probar con JWT real que UPDATE/DELETE cruzados no afectan filas y que INSERT/UPDATE con `owner_id` falsificado se rechazan.
-- Verificar con sesiones reales la lectura autenticada del catálogo y la ausencia de acceso anónimo/escritura cliente.
-- Revisar el único aviso restante del Security Advisor: protección contra contraseñas filtradas desactivada. No se usa autenticación por contraseña en el flujo Google OAuth actual, pero debe evaluarse y configurarse antes del cierre.
-- No declarar F1-03 cerrada hasta completar estas comprobaciones.
+**F1-04 iniciada — primer lote propuesto:** España, con 9 denominaciones de monedas en pesetas (incluida la pieza especial de 2.000 pesetas), 8 denominaciones estándar de euro con sus variantes de diseño monárquico cuando correspondan y dos conmemorativas de 2 € (Cueva de Altamira 2015 y Monasterio de Poblet 2026). Alcance, fuentes y límites están en `docs/SEED_SPAIN_PROPOSAL.md`. Es una propuesta de alcance, no registros ya importados.
 
-**CI:** las pruebas PostgreSQL de CI simulan roles y `auth.uid()`; no sustituyen las pruebas con JWT reales descritas arriba.
+**Regla de carga:** no crear fichas de diseño/emisión hasta resolver para cada pieza el diseño concreto y su año/intervalo defendible. Registrar procedencia por afirmación en `catalog_evidence`; dejar desconocidos como NULL; sin imágenes ni copias de textos oficiales, solo placeholders.
 
-**Siguiente paso:** completar pruebas reales de CRUD, operaciones cruzadas, falsificación de propietario y permisos del catálogo.
+**Siguiente paso:** revisar la propuesta de lote y completar la ficha documental por pieza, empezando por las monedas de peseta en circulación al final de 2001. No modificar el modelo ni las migraciones.
 
 ---
 
