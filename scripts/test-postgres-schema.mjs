@@ -133,6 +133,15 @@ try {
     ['coin', eur, spain, rlsObverse, rlsReverse],
   )).rows[0].id
 
+  const rlsIssueA = (await client.query(
+    "INSERT INTO catalog_issue (design_id,currency_id,issuer_id,year,face_value_original) VALUES ($1,$2,$3,2025,'1 euro') RETURNING id",
+    [rlsDesign, eur, spain],
+  )).rows[0].id
+  const rlsIssueB = (await client.query(
+    "INSERT INTO catalog_issue (design_id,currency_id,issuer_id,year,face_value_original) VALUES ($1,$2,$3,2026,'1 euro') RETURNING id",
+    [rlsDesign, eur, spain],
+  )).rows[0].id
+
   await client.query('SET LOCAL ROLE authenticated')
   const setIdentity = async id => client.query("SELECT set_config('request.jwt.claim.sub', $1, true)", [id])
 
@@ -148,14 +157,6 @@ try {
     [rlsDesign],
   )
 
-  const rlsIssueA = (await client.query(
-    "INSERT INTO catalog_issue (design_id,currency_id,issuer_id,year,face_value_original) VALUES ($1,$2,$3,2025,'1 euro') RETURNING id",
-    [rlsDesign, eur, spain],
-  )).rows[0].id
-  const rlsIssueB = (await client.query(
-    "INSERT INTO catalog_issue (design_id,currency_id,issuer_id,year,face_value_original) VALUES ($1,$2,$3,2026,'1 euro') RETURNING id",
-    [rlsDesign, eur, spain],
-  )).rows[0].id
   await client.query(
     'INSERT INTO user_collection_entry (catalog_design_id,catalog_issue_id) VALUES ($1,$2),($1,$3)',
     [rlsDesign, rlsIssueA, rlsIssueB],
