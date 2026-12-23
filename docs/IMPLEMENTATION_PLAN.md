@@ -78,8 +78,8 @@ La arquitectura es una recomendación técnica de partida, no una garantía de c
 
 ## Dependencias y decisiones aún abiertas
 
-- **Autenticación:** el método está resuelto por D-040; la integración frontend y la configuración externa siguen pendientes dentro de F1-03.
-- **Cuentas/proyectos externos:** requieren guía y acción del usuario; no se crean automáticamente.
+- **Autenticación:** Google OAuth y la integración real están completados y cerrados documentalmente en F1-03 (D-041).
+- **Proyecto Supabase:** el proyecto existente fue creado/configurado por el usuario y las migraciones están aplicadas. Cualquier servicio, proyecto o gasto nuevo requiere guía y acción expresa del usuario.
 - **Producción:** bloqueada hasta completar revisión jurídica, RLS/Storage, exportación/eliminación, backups/restauración y aceptación funcional.
 - **Modelo conceptual:** no se amplía por conveniencia de implementación; cualquier cambio requiere propuesta separada y aprobación.
 - **Imágenes:** D-008 prevalece; placeholders por defecto.
