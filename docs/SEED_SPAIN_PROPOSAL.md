@@ -30,7 +30,7 @@ La Orden de 26-5-2000 (BOE-A-2000-10671) acuerda la emisión, acuñación y pues
 
 Estos ocho diseños se modelarán individualmente como `catalog_design` y la acuñación de 2000 como `catalog_issue`. El BOE dice que la emisión se produciría a lo largo de 2000 y atribuye la fabricación a la FNMT-RCM y la puesta en circulación al Banco de España. No se trasladarán automáticamente a estos registros las medidas genéricas del folleto del Banco de España cuando no estén atribuidas a la emisión de 2000.
 
-**Monedas de 2.000 pesetas:** no son una única ficha genérica. La serie circulante anual comenzó en 1994 y terminó en 2001. Para el primer lote se identifican las dos últimas emisiones:
+**Monedas de 2.000 pesetas:** no son una única ficha genérica. La serie circulante anual comenzó en 1994 y terminó en 2001. El primer seed incluyó las dos últimas emisiones de la serie:
 - **2000 — V Centenario de Carlos V:** anverso con Juan Carlos I; reverso con Carlos V y escudo imperial. Plata de ley mínima 925 milésimas, 18 g y 33 mm. La Orden BOE-A-1999-23605 acuerda su emisión y puesta en circulación; la Orden BOE-A-2001-5931 confirma una tirada de 1.565.400 piezas.
 - **2001 — Última emisión de la peseta:** anverso con Juan Carlos I y Sofía; reverso con Matrona Hispania y la leyenda «ÚLTIMA EMISIÓN DE LA PESETA». Plata de ley mínima 925 milésimas, 18 g y 33 mm. La Orden BOE-A-2001-5931 la identifica expresamente como última emisión circulante de 2.000 pesetas y señala que la serie se inició en 1994. También ordena la retirada parcial de emisiones anteriores depositadas en el Banco de España, sin afectar a las piezas que seguían en poder del público, que conservaban su poder liberatorio.
 
@@ -80,8 +80,8 @@ Se incorporan seis diseños/emisiones anuales diferenciados, con IDs estables y 
 8. Banco de España, [Historia de la peseta](https://www.bde.es/wbe/es/areas-actuacion/billetes-monedas/historia-peseta/): origen normativo y primeras acuñaciones.
 9. FNMT-RCM, [Sistema monetario euro 2015](https://www.fnmt.es/coleccionista/anos-anteriores/emisiones-2015/sistema-monetario-euro-2015-no-circulado): denominaciones, medidas y transición de efigie.
 10. FNMT-RCM, [Emisiones de 2 euros](https://www.fnmt.es/productos-y-servicios/moneda-y-billetes/moneda-circulante/emisiones-de-2-euros): descripciones de conmemorativas españolas.
-12. BOE, órdenes anuales de 2.000 pesetas de 1994–1999 (referencias enlazadas en la tabla anterior): fuentes primarias para motivos, características legales y puesta en circulación.
 11. BCE, [Monedas conmemorativas de 2 euros](https://www.ecb.europa.eu/euro/coins/comm/html/index.en.html): marco de emisión y jerarquía de fuentes.
+12. BOE, órdenes anuales de 2.000 pesetas de 1994–1999 (referencias enlazadas en la tabla anterior): fuentes primarias para motivos, características legales y puesta en circulación.
 
 Las fuentes deben añadirse a `catalog_source`; cada dato concreto se vinculará en `catalog_evidence` con `subject_type`, `subject_id`, `field_name`, `locator`, fecha y estado de verificación. No basta con asociar una fuente general a toda la ficha.
 
