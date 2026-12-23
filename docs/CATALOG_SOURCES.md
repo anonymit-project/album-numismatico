@@ -482,3 +482,18 @@ Se revisaron las licencias declaradas y muestras representativas de los reposito
 - Para Cuba CUP/CUC, peseta histórica y monedas/billetes XOF/XAF persisten lagunas de catálogo estructurado abierto. Se documentan como cobertura pendiente; no se rellenarán con fuentes secundarias sin trazabilidad suficiente.
 
 **Conclusión F0-01:** el alcance semilla está delimitado y los candidatos principales han sido auditados documentalmente a nivel de licencia declarada, estructura y muestras. La salida viable es un catálogo curado con fuentes institucionales y Wikidata como apoyo, más complementos muy acotados de Open Coin Data y Banknote Dimensions tras validación individual. No se descargó ni importó contenido, no se aprobaron imágenes, no se contactó con proveedores y no se implementó automatización.
+
+
+## España — fuentes primarias para el primer lote (revisión 2026-12-23)
+
+Fuentes consultadas para preparar la semilla inicial; se usan como referencia factual, no como permiso para copiar sus imágenes o textos:
+
+- **FNMT-RCM, Historia de la peseta** — origen y evolución de la unidad, primera acuñación en 1869 y denominaciones de la última emisión circulante (1, 5, 10, 25, 50, 100, 200 y 500 pesetas): https://www.fnmt.es/es/historia-de-la-peseta
+- **Banco de España, folleto de canje de monedas en pesetas** — identifica las monedas que estaban en circulación al inicio del euro y muestra 1, 5, 10, 25, 50, 100, 200, 500 y la pieza de 2.000 pesetas; advierte que los motivos podían variar: https://www.bde.es/f/webbde/INF/MenuVertical/BilletesYMonedas/ficheros/Canje_billetes_monedas_pesetas.pdf
+- **Banco de España, Historia de la peseta** — establece el origen normativo de la peseta en 1868 y la acuñación inicial de 1869: https://www.bde.es/wbe/es/areas-actuacion/billetes-monedas/historia-peseta/
+- **Banco de España, normativa de retirada de monedas** — retirada desde 1-1-2002 y pérdida de poder liberatorio desde 1-3-2002: https://app.bde.es/clf_www/leyes.jsp?id=24453
+- **FNMT-RCM, sistema monetario euro 2015** — confirma las ocho denominaciones estándar, sus características físicas y el cambio de efigie de Juan Carlos I a Felipe VI en la emisión de 2015: https://www.fnmt.es/coleccionista/anos-anteriores/emisiones-2015/sistema-monetario-euro-2015-no-circulado
+- **FNMT-RCM, emisiones de 2 euros** — fuente institucional de descripción de las emisiones conmemorativas españolas; incluye la Cueva de Altamira (2015) y el Monasterio de Poblet (2026): https://www.fnmt.es/productos-y-servicios/moneda-y-billetes/moneda-circulante/emisiones-de-2-euros
+- **BCE, monedas conmemorativas de 2 euros** — confirma que las monedas de 2 euros conmemorativas son competencia nacional y que el Diario Oficial de la UE es la fuente multilingüe autorizada para los anuncios de nuevas emisiones: https://www.ecb.europa.eu/euro/coins/comm/html/index.en.html
+
+**Cautelas:** la documentación del Banco de España sobre monedas de peseta indica que los motivos de anverso/reverso variaban entre emisiones; una denominación no basta para crear una ficha de diseño. La FNMT documenta un cambio de efigie en las monedas de 1 y 2 euros desde 2015, que debe representarse como diseño/emisión diferenciado sin duplicar automáticamente los otros seis valores. Los datos de tirada, metal, diámetro y año solo se incorporarán cuando la fuente los atribuya a la emisión concreta. No se reutilizan las imágenes de estas páginas: se aplican D-008 y las restricciones específicas de reproducción monetaria; placeholder por defecto.
