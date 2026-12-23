@@ -398,3 +398,15 @@ Registro vivo de decisiones de producto. Las propuestas no aprobadas se etiqueta
 - **Storage:** no se crea bucket ni se prueba almacenamiento de fotografías personales, fuera de V1 por D-033/D-039.
 - **Siguiente paso:** F1-04, catálogo semilla trazable comenzando por España, sin ampliar el modelo ni incorporar imágenes sin derechos verificados.
 - **Motivo:** la autenticación real y el aislamiento de perfiles están suficientemente demostrados para avanzar; no convertir comprobaciones futuras de otras funcionalidades en bloqueos artificiales.
+
+
+## D-042 — Criterios de catálogo para el euro español
+
+- **Estado:** Aplicada (2026-12-23); F1-04 sigue abierta hasta CI y validación final.
+- **Decisión:** separar ESP y EUR como monedas distintas; representar cada combinación visual de cara nacional y cara común como diseño, y cada fecha de cuño/emisión como registro de emisión. Para el euro español se incluyen las ocho denominaciones, 15 combinaciones ordinarias de diseño, 200 emisiones ordinarias con fecha de cuño 2001–2025 y las 29 emisiones españolas conmemorativas de 2 € de 2005–2026.
+- **Generaciones:** 1, 2 y 5 céntimos conservan su cara común; las denominaciones de 10 céntimos a 2 € usan la cara común antigua hasta 2006 y la actualizada desde 2007. Las monedas de 1 y 2 € muestran a Juan Carlos I hasta 2014 y a Felipe VI desde 2015.
+- **Conmemorativas:** se incluyen 17 entregas UNESCO, cinco emisiones conjuntas europeas (Tratado de Roma 2007, UEM 2009, décimo aniversario del euro 2012, bandera europea 2015 y Erasmus 2022) y las demás emisiones nacionales. Se excluyen monedas de colección y acabados destinados exclusivamente a coleccionistas.
+- **Tiradas:** los cuadros FNMT de producción publicados con una decimal de millón se registran en notes; mintage permanece NULL si la fuente no da un entero exacto. Los volúmenes BCE de 2026 se registran como 1.500.000 por emisión y se conserva la referencia al volumen máximo del BOE.
+- **Cobertura 2026:** se incorporan las dos conmemorativas de 2 €. No se inventan emisiones ordinarias de 2026: el cuadro oficial de producción ordinaria consultado termina en 2025 y no se usa un set de acabado no circulado como prueba de circulación.
+- **Fuentes y límites:** FNMT como catálogo principal; contraste con BOE, Banco de España y BCE. No se importan imágenes sin licencia. No se amplía el esquema físico.
+- **Motivo:** evitar mezclar diseño, año de cuño, tirada y acabado; preservar trazabilidad y no afirmar datos con más precisión que la fuente.
