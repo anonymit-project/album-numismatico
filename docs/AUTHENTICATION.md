@@ -72,7 +72,7 @@ Se añaden pruebas unitarias de configuración para ausencia de variables, confi
 
 La suite PostgreSQL existente prepara roles anon/authenticated y una implementación mínima de prueba de auth.uid() sobre PostgreSQL 17. Comprueba dos usuarios, CRUD propio, invisibilidad y no modificación cruzada, rechazo de owner_id falsificado, lectura autenticada del catálogo, denegación de escritura/lectura anónima y cascada al borrar un usuario.
 
-**Límite importante:** las pruebas PostgreSQL simulan roles y auth.uid(); no ejecutan Supabase Auth, Google OAuth ni JWT reales. Antes de producción habrá que ejecutar pruebas adicionales contra una instancia local/de prueba de Supabase y validar el flujo OAuth real.
+**Límite importante:** las pruebas PostgreSQL simulan roles y auth.uid(); no ejecutan Supabase Auth, Google OAuth ni JWT reales. Como complemento, el 2026-12-23 se verificó con JWT reales emitidos por Supabase Auth el aislamiento bidireccional de lectura en `user_profile`: cada una de las dos cuentas obtuvo HTTP 200 y una fila para su propio perfil, y HTTP 200 con cero filas para el perfil ajeno. Los perfiles temporales de prueba se eliminaron y se confirmó que no quedaban registros. Esto no demuestra todavía el CRUD completo ni el rechazo real de escrituras cruzadas o de `owner_id` falsificado.
 
 ## Costes y dependencias
 
@@ -80,7 +80,7 @@ El SDK es MIT y no implica coste de licencia. Google OAuth y Supabase Auth está
 
 ## Estado
 
-F1-03 sigue abierto hasta completar pruebas reales de aislamiento entre las dos cuentas. Google OAuth, registro público y persistencia de sesión están probados. Las tres migraciones están desplegadas en el proyecto Supabase: esquema inicial, RLS/Auth y endurecimiento de privilegios. Se verificaron 18 tablas con RLS, 3 políticas privadas, 15 políticas de catálogo y revocación de TRUNCATE/REFERENCES/TRIGGER a authenticated en las tablas privadas. Estas comprobaciones estructurales no sustituyen las pruebas bidireccionales con JWT reales.
+F1-03 continúa abierto. Google OAuth, registro público y persistencia de sesión están probados. Las cuatro migraciones están desplegadas en el proyecto Supabase. Se verificaron 18 tablas con RLS, 3 políticas privadas, 15 políticas de catálogo y revocación de TRUNCATE/REFERENCES/TRIGGER a authenticated en las tablas privadas. El 2026-12-23 quedó probado con JWT reales el aislamiento bidireccional de lectura de perfiles entre las dos cuentas: cada una ve una fila propia y cero filas ajenas. Los perfiles temporales se limpiaron y se verificó que no quedaban. Aún faltan pruebas reales de CRUD, escrituras cruzadas, falsificación de owner_id y permisos del catálogo.
 
 Durante el despliegue se detectó y corrigió un privilegio TRUNCATE heredado por authenticated, que habría permitido vaciar tablas privadas sin quedar limitado por RLS. La tercera migración revoca todos los privilegios previos y concede únicamente SELECT/INSERT/UPDATE/DELETE.
 
