@@ -10,9 +10,9 @@
 
 **Límites de F1-03:** el uso de Storage para fotografías personales no aplica a V1 (D-033/D-039). El cierre no certifica seguridad ni declara la aplicación lista para producción.
 
-**F1-04 iniciada — primer lote propuesto:** España, con 9 denominaciones de monedas en pesetas (incluida la pieza especial de 2.000 pesetas), 8 denominaciones estándar de euro con sus variantes de diseño monárquico cuando correspondan y dos conmemorativas de 2 € (Cueva de Altamira 2015 y Monasterio de Poblet 2026). Alcance, fuentes y límites están en `docs/SEED_SPAIN_PROPOSAL.md`. Es una propuesta de alcance, no registros ya importados.
+**F1-04 en curso — peseta española investigada parcialmente:** se han identificado documentalmente los ocho diseños ordinarios de 2000 mediante la Orden BOE-A-2000-10671 y las emisiones circulantes de 2.000 pesetas de 2000 (Carlos V) y 2001 (Matrona Hispania) mediante sus órdenes oficiales. La Orden de 2001 confirma que la serie circulante de 2.000 pesetas comenzó en 1994 y terminó en 2001. Se ha distinguido expresamente la moneda circulante de 2.000 pesetas de 2001 de las emisiones proof/conmemorativas del mismo año. Aún no se han importado filas en PostgreSQL.
 
-**Regla de carga:** no crear fichas de diseño/emisión hasta resolver para cada pieza el diseño concreto y su año/intervalo defendible. Registrar procedencia por afirmación en `catalog_evidence`; dejar desconocidos como NULL; sin imágenes ni copias de textos oficiales, solo placeholders.
+**Regla de carga:** crear cada diseño/emisión con su pareja concreta de caras y evidencia atribuida; registrar procedencia por afirmación en `catalog_evidence`; dejar desconocidos como NULL; sin imágenes ni copias de textos oficiales, solo placeholders. El siguiente paso es preparar un seed reproducible y probarlo antes de aplicarlo al proyecto Supabase.
 
 **Siguiente paso:** revisar la propuesta de lote y completar la ficha documental por pieza, empezando por las monedas de peseta en circulación al final de 2001. No modificar el modelo ni las migraciones.
 
