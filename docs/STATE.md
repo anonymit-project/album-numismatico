@@ -1,3 +1,13 @@
+## Estado vigente — F1-05 preparada tras auditoría inicial (2026-12-23)
+
+**Auditoría GitHub/Supabase:** `main` está en `14716c34aa01f7724dcf5b1c0ba1a6a8ba27007e`. Supabase `cjwbupbdwnekngbgdfok` está operativo. El catálogo contiene 2 monedas, 28 fuentes, 68 caras, 60 diseños, 245 emisiones y 2.007 evidencias; los diseños se reparten entre España/euro (44) y España/peseta (16). `user_collection_entry` y `user_preferences` están vacías, con RLS y políticas owner-only activas. La aplicación conserva las vistas vacías de Álbum y Buscar.
+
+**Preparación F1-05:** alcance, modelo de interacción, secuencia técnica, riesgos y criterios de aceptación registrados en `docs/F1-05_IMPLEMENTATION.md`. Riesgo detectado: `user_collection_entry` no tiene restricción única para evitar posesiones duplicadas por usuario/diseño/emisión; resolver antes del CRUD. No se ha modificado esquema, catálogo ni frontend en esta auditoría.
+
+**Siguiente:** implementar F1-05 empezando por la unicidad lógica de posesiones y la capa de datos tipada. F1-04 permanece cerrada.
+
+---
+
 ## Estado vigente — F1-04 cerrada: catálogo español de euro completo y validado (2026-12-23; D-043)
 
 **F1-03 cerrada documentalmente (D-041).** Google OAuth, persistencia de sesión, protección de rutas y aislamiento RLS están implementados y probados con dos cuentas reales. Las operaciones de posesiones/preferencias se comprobarán en F1-05.
