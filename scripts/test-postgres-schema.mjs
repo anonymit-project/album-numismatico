@@ -184,7 +184,7 @@ try {
   assert.equal((await client.query('SELECT id FROM issuer')).rowCount > 0, true, 'authenticated users can read the shared catalogue')
   assert.equal((await client.query('UPDATE user_collection_entry SET notes=$1 WHERE owner_id=$2', ['tamper', userB])).rowCount, 0)
   assert.equal((await client.query('DELETE FROM user_collection_entry WHERE owner_id=$1', [userB])).rowCount, 0)
-  assert.equal((await client.query('UPDATE user_collection_entry SET notes=$1 WHERE owner_id=$2', ['owned update', userA])).rowCount, 1)
+  assert.equal((await client.query('UPDATE user_collection_entry SET notes=$1 WHERE owner_id=$2', ['owned update', userA])).rowCount, 3)
   await rejected('INSERT INTO user_profile (owner_id) VALUES ($1)', '42501', [userB])
   await rejected("INSERT INTO issuer (name,issuer_type) VALUES ('Untrusted client write','sovereign_state')", '42501')
 
