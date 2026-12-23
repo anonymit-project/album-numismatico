@@ -1,13 +1,13 @@
 # Propuesta de catálogo semilla — España
 
-**Estado:** primer subconjunto de peseta importado; euro y conmemorativas pendientes.  
+**Estado:** semilla de peseta ampliada importada y validada; euro y conmemorativas pendientes.  
 **Fecha de revisión de fuentes:** 2026-12-23.  
 **Alcance:** monedas, sin billetes en este primer lote.  
 **Modelo vinculante:** `docs/DATA_MODEL.md`, `docs/VALIDATION_RULES.md` y migraciones F1-02. No se modifica el esquema.
 
 ## Estado de importación — 2026-12-23
 
-El seed reproducible `supabase/seed.sql` se ha ejecutado en el proyecto Supabase existente y repetido para comprobar idempotencia. Resultado: 1 emisor, 1 moneda, 1 autoridad monetaria, 6 fuentes, 20 caras, 10 diseños, 10 emisiones y 155 evidencias. No se han importado imágenes. La tirada de la emisión de 2.000 pesetas de 2000 se registra como 1.565.400, confirmada por la Orden BOE-A-2001-5931.
+El seed reproducible `supabase/seed.sql` se ejecutó y se repitió para comprobar idempotencia. Resultado actual: 1 emisor, 1 moneda, 1 autoridad monetaria, 12 fuentes, 32 caras, 16 diseños, 16 emisiones y 247 evidencias. No hay evidencias sin fuente ni referencias a entidades inexistentes. No se han importado imágenes ni modificado el esquema. Las seis emisiones de 2.000 pesetas de 1994–1999 se han incorporado junto a las de 2000 y 2001; tiradas desconocidas siguen NULL. La CI #99 pasó todas las comprobaciones, incluida la integración PostgreSQL 17.12.
 
 ## Lote propuesto
 
