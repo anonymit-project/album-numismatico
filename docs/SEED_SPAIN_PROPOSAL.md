@@ -7,14 +7,34 @@
 
 ## Lote propuesto
 
-### 1. Peseta española (ESP) — 9 tipos denominacionales candidatos
+### 1. Peseta española (ESP) — primer conjunto documentado
 
-- Monedas de circulación: **1, 5, 10, 25, 50, 100, 200 y 500 pesetas**.
-- Pieza especial/conmemorativa: **2.000 pesetas**, separada de las denominaciones ordinarias y con su intención de circulación pendiente de verificar.
-- La FNMT confirma las denominaciones de la última emisión circulante de 1 a 500 pesetas. El folleto del Banco de España identifica las ocho denominaciones y la pieza de 2.000 pesetas en el conjunto de monedas que podían canjearse.
-- **No se crearán todavía nueve diseños genéricos.** El Banco de España advierte que los motivos de anverso y reverso variaban. Cada ficha de diseño/emisión exige identificar una pareja concreta de caras y un año/periodo defendible. Si no se puede determinar, el registro queda fuera del seed inicial hasta completar la investigación.
+**Ocho denominaciones ordinarias en circulación al inicio del euro:** 1, 5, 10, 25, 50, 100, 200 y 500 pesetas. El Banco de España confirma que estaban en circulación el 1-1-2002, pero advierte que los motivos de las caras cambiaban con frecuencia. Para evitar fichas genéricas, el primer seed toma como referencia las emisiones legalmente descritas para 2000.
 
-### 2. Euro español — 8 denominaciones estándar
+La Orden de 26-5-2000 (BOE-A-2000-10671) acuerda la emisión, acuñación y puesta en circulación de las ocho denominaciones para ese año y describe sus caras. Se pueden identificar así ocho diseños concretos:
+
+| Valor | Anverso de la emisión 2000 | Reverso de la emisión 2000 |
+|---:|---|---|
+| 1 PTA | Juan Carlos I y valor facial | Escudo Nacional esquematizado y año |
+| 5 PTA | Iniciales entrelazadas del rey, ESPAÑA y 2000 | Velero de tres velas junto al valor |
+| 10 PTA | Efigie de Juan Carlos I | Escudo de España y valor |
+| 25 PTA | Juan Carlos I en tres cuartos | Corona, collar del Toisón y vellocino |
+| 50 PTA | Juan Carlos I, ESPAÑA y 2000 | Escudo Real y valor |
+| 100 PTA | Efigie de Juan Carlos I | Escudo de España y valor |
+| 200 PTA | Juan Carlos I y el príncipe Felipe | Valor y eslabones del Toisón |
+| 500 PTA | Juan Carlos I y la reina Sofía | Escudo Nacional, imagen latente y valor |
+
+Estos ocho diseños se modelarán individualmente como `catalog_design` y la acuñación de 2000 como `catalog_issue`. El BOE dice que la emisión se produciría a lo largo de 2000 y atribuye la fabricación a la FNMT-RCM y la puesta en circulación al Banco de España. No se trasladarán automáticamente a estos registros las medidas genéricas del folleto del Banco de España cuando no estén atribuidas a la emisión de 2000.
+
+**Monedas de 2.000 pesetas:** no son una única ficha genérica. La serie circulante anual comenzó en 1994 y terminó en 2001. Para el primer lote se identifican las dos últimas emisiones:
+- **2000 — V Centenario de Carlos V:** anverso con Juan Carlos I; reverso con Carlos V y escudo imperial. Plata de ley mínima 925 milésimas, 18 g y 33 mm. La Orden BOE-A-1999-23605 acuerda su emisión y puesta en circulación.
+- **2001 — Última emisión de la peseta:** anverso con Juan Carlos I y Sofía; reverso con Matrona Hispania y la leyenda «ÚLTIMA EMISIÓN DE LA PESETA». Plata de ley mínima 925 milésimas, 18 g y 33 mm. La Orden BOE-A-2001-5931 la identifica expresamente como última emisión circulante de 2.000 pesetas y señala que la serie se inició en 1994.
+
+Ambas emisiones se registrarán con valor facial original «2.000 pesetas», normalizado como 2000/1 ESP, y `circulation_intent = intended_for_circulation`. La denominación y el año no bastan para identificar otras monedas de 2.000 pesetas: se investigarán sus diseños anuales antes de ampliar el catálogo.
+
+**Separación necesaria:** en 2001 también hubo monedas conmemorativas de 2.000 pesetas de plata de 40 mm y calidad proof, como las dedicadas a Clarín y a la Casa de la Moneda de Segovia. No son el mismo diseño ni la misma emisión que la moneda circulante de 2.000 pesetas de 2001; deben modelarse por separado y con `circulation_intent = not_intended_for_circulation` cuando se incorporen.
+
+###### 2. Euro español — 8 denominaciones estándar
 
 - **1, 2, 5, 10, 20 y 50 céntimos; 1 y 2 euros.**
 - Representar las tres familias de anverso descritas por la FNMT: Catedral de Santiago (1/2/5 céntimos), Miguel de Cervantes (10/20/50 céntimos) y efigie del monarca (1/2 euros).
@@ -27,16 +47,16 @@
 - **2026 — Monasterio de Poblet:** emisión conmemorativa española; diseño nacional dedicado al monasterio.
 - Son emisiones distintas de la moneda estándar de 2 euros. Se registrará cada una como `catalog_design` + `catalog_issue`, con valor facial 2/1 EUR, año y serie descriptiva. Tirada y otros atributos quedan NULL hasta verificarlos para la emisión concreta.
 
-**Tamaño orientativo:** 9 tipos de peseta pendientes de identificación de diseño + 8 denominaciones estándar euro (con las dos generaciones históricas donde corresponda) + 2 emisiones conmemorativas. No equivale a un total cerrado de filas: el número final de diseños/emisiones dependerá de la evidencia por pieza.
+**Tamaño orientativo:** 8 diseños ordinarios de peseta para 2000 + 2 emisiones circulantes de 2.000 pesetas (2000 y 2001), con más años pendientes de investigación + 8 denominaciones estándar euro (con las dos generaciones históricas donde corresponda) + 2 emisiones conmemorativas de 2 euros. No equivale a un total cerrado de filas: el número final de diseños/emisiones dependerá de la evidencia por pieza.
 
 ## Fuentes y trazabilidad
 
 1. FNMT-RCM, [Historia de la peseta](https://www.fnmt.es/es/historia-de-la-peseta): origen, evolución y denominaciones de la última emisión.
-2. Banco de España, [folleto de canje de monedas en pesetas](https://www.bde.es/f/webbde/INF/MenuVertical/BilletesYMonedas/ficheros/Canje_billetes_monedas_pesetas.pdf): denominaciones de monedas en circulación al inicio del euro y características físicas; indica que los motivos podían variar.
-3. Banco de España, [Historia de la peseta](https://www.bde.es/wbe/es/areas-actuacion/billetes-monedas/historia-peseta/): origen normativo y primeras acuñaciones.
-4. FNMT-RCM, [Sistema monetario euro 2015](https://www.fnmt.es/coleccionista/anos-anteriores/emisiones-2015/sistema-monetario-euro-2015-no-circulado): denominaciones, medidas y transición de efigie.
-5. FNMT-RCM, [Emisiones de 2 euros](https://www.fnmt.es/productos-y-servicios/moneda-y-billetes/moneda-circulante/emisiones-de-2-euros): descripciones de conmemorativas españolas.
-6. BCE, [Monedas conmemorativas de 2 euros](https://www.ecb.europa.eu/euro/coins/comm/html/index.en.html): marco de emisión y jerarquía de fuentes.
+2. Banco de España, [folleto de canje de monedas en pesetas](https://www.bde.es/f/webbde/INF/MenuVertical/BilletesYMonedas/ficheros/Canje_billetes_monedas_pesetas.pdf): monedas en circulación el 1-1-2002, serie de 2.000 pesetas de 1994 a 2001, características y advertencia de variación anual de motivos.\n3. BOE, [Orden de 26-5-2000, BOE-A-2000-10671](https://www.boe.es/eli/es/o/2000/05/26/%282%29): diseños completos de las ocho denominaciones ordinarias y emisión/puesta en circulación durante 2000.\n4. BOE, [Orden de 30-11-1999, BOE-A-1999-23605](https://www.boe.es/diario_boe/txt.php?id=BOE-A-1999-23605): emisión de 2.000 pesetas de 2000, motivos de Carlos V, plata y dimensiones.\n5. BOE, [Orden de 22-3-2001, BOE-A-2001-5931](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2001-5931): última emisión circulante de 2.000 pesetas, Matrona Hispania y características físicas.
+6. Banco de España, [Historia de la peseta](https://www.bde.es/wbe/es/areas-actuacion/billetes-monedas/historia-peseta/): origen normativo y primeras acuñaciones.
+7. FNMT-RCM, [Sistema monetario euro 2015](https://www.fnmt.es/coleccionista/anos-anteriores/emisiones-2015/sistema-monetario-euro-2015-no-circulado): denominaciones, medidas y transición de efigie.
+8. FNMT-RCM, [Emisiones de 2 euros](https://www.fnmt.es/productos-y-servicios/moneda-y-billetes/moneda-circulante/emisiones-de-2-euros): descripciones de conmemorativas españolas.
+9. BCE, [Monedas conmemorativas de 2 euros](https://www.ecb.europa.eu/euro/coins/comm/html/index.en.html): marco de emisión y jerarquía de fuentes.
 
 Las fuentes deben añadirse a `catalog_source`; cada dato concreto se vinculará en `catalog_evidence` con `subject_type`, `subject_id`, `field_name`, `locator`, fecha y estado de verificación. No basta con asociar una fuente general a toda la ficha.
 
@@ -56,7 +76,7 @@ No copiar imágenes ni textos de FNMT/Banco de España. Una página oficial es f
 ## Orden de trabajo
 
 1. Crear las fuentes documentales y verificar los atributos comunes de emisor/monedas/eventos.
-2. Resolver individualmente los diseños de las monedas peseta candidatas, empezando por el conjunto de circulación de 2001.
+2. Cargar los ocho diseños ordinarios descritos en el BOE para 2000 y las emisiones circulantes de 2.000 pesetas de 2000 y 2001; investigar después 1994–1999.
 3. Cargar el conjunto estándar de euro con la transición de diseño de 2015.
 4. Incorporar las dos conmemorativas elegidas.
 5. Validar el seed en PostgreSQL y revisar duplicidades diseño/emisión antes de ampliar a Andorra, Cuba, Ecuador, XOF y XAF.
