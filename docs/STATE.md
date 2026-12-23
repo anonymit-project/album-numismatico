@@ -6,7 +6,7 @@
 
 **Frontend:** capa tipada Supabase y servicios de catálogo/posesiones/preferencias añadidos; Álbum y Buscar conectados al catálogo real; CRUD manual, filtros por emisor/tipo/posesión, vistas cuadrícula/lista, progreso por diseños y persistencia de preferencias; validación de cantidad/año/conservación. Pruebas unitarias de filtros/progreso y ampliación de integración PostgreSQL para unicidad lógica.
 
-**CI:** Frontend CI #146 (run 51395006317), commit fbfad4590226b79135bebbef2e3f329607229f08, SUCCESS: instalación reproducible, lint, typecheck, tests unitarios, build e integración PostgreSQL. La integración prueba unicidad parcial y aislamiento de dos identidades simuladas.
+**CI:** Frontend CI #150 (run 51395441485), commit 7f27141281b31242359356e737b9e24c54ed7e30, SUCCESS: instalación reproducible, lint, typecheck, tests unitarios, build e integración PostgreSQL. La integración prueba unicidad parcial y aislamiento de dos identidades simuladas.
 
 **Pendiente de verificación:** revisión funcional en navegador y prueba real desde la aplicación con dos cuentas para demostrar lectura/escritura aislada de posesiones y preferencias. F1-05 no está cerrada. La prueba PostgreSQL de CI simula roles y no sustituye los JWT/cuentas reales.
 
