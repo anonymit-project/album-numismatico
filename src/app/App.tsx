@@ -103,7 +103,7 @@ export function App() {
           <ActiveView />
           <footer className="app-footer">
             <span>Álbum numismático</span>
-            <span>Acceso autenticado · Sin datos de catálogo todavía</span>
+            <span>Acceso autenticado · Colección privada</span>
           </footer>
         </main>
       </div>
