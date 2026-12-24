@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateProgress, filterAlbumPieces, getPieceFaceValues, sortAlbumPieces } from "./album";
+import { calculateProgress, filterAlbumPieces, getPieceFaceValues, isCatalogImageDisplayable, sortAlbumPieces } from "./album";
 import type { AlbumPiece } from "./album";
 
 function piece({
@@ -84,4 +84,19 @@ describe("album catalogue logic", () => {
     const annualDesign = piece({ id: "annual", issueYears: [2001, 2002, 2025] });
     expect(getPieceFaceValues(annualDesign)).toEqual(["1 euro"]);
   });
+  it("only displays catalogue images with complete provenance and no unresolved restrictions", () => {
+    const candidate = {
+      design_side_id: "obverse", catalog_issue_id: null, storage_uri: "https://cdn.example/coin.jpg",
+      author: "Photographer", reference_uri: "https://commons.wikimedia.org/wiki/File:Coin.jpg",
+      license: "CC BY 4.0", attribution: "Photographer / CC BY 4.0",
+      restrictions: "none", license_verified_on: "2026-12-24",
+    };
+    expect(isCatalogImageDisplayable(candidate, "obverse")).toBe(true);
+    expect(isCatalogImageDisplayable({ ...candidate, author: null }, "obverse")).toBe(false);
+    expect(isCatalogImageDisplayable({ ...candidate, attribution: "" }, "obverse")).toBe(false);
+    expect(isCatalogImageDisplayable({ ...candidate, restrictions: "personal use only" }, "obverse")).toBe(false);
+    expect(isCatalogImageDisplayable({ ...candidate, catalog_issue_id: "issue-2007" }, "obverse")).toBe(false);
+    expect(isCatalogImageDisplayable(candidate, "reverse")).toBe(false);
+  });
+
 });
