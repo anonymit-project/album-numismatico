@@ -471,7 +471,7 @@ Registro vivo de decisiones de producto. Las propuestas no aprobadas se etiqueta
 
 ## D-048 — Clasificación y prioridad de imágenes del álbum (2026-12-24)
 
-- **Estado:** criterio de producto confirmado en el prompt de relevo; ampliación física pendiente.
+- **Estado:** implementado mediante `catalog_evidence`; no requiere migración.
 - **Decisión:** priorizar imágenes oficiales y fotografías reales que coincidan exactamente con diseño y cara. Para uso doméstico no se exige una auditoría jurídica/editorial desproporcionada ni que toda imagen tenga licencia abierta perfecta; sí se registra fuente, autor/titular cuando conste, referencia, condiciones conocidas, atribución, restricciones y fecha. No afirmar que un activo es libre si no consta.
 - **Tipos que deben distinguirse:** fotografía real; imagen oficial; dibujo/reproducción digital; recreación generada por IA. La IA solo se permite como último recurso, tras no encontrar una referencia adecuada, debe aproximarse fielmente al diseño catalogado y mostrarse identificada inequívocamente como «recreación IA». Nunca etiquetarla como fotografía.
 - **Asociación:** una imagen debe vincularse a la cara exacta. Una imagen ligada a `catalog_issue_id` no se muestra como imagen general del diseño si su año/variante no corresponde.
