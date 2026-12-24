@@ -603,3 +603,14 @@ Trabajar en este orden, cerrando un bloque antes de pasar al siguiente. Las esti
 - [ ] Fotografías personales de piezas conseguidas: diseñar carga y almacenamiento privado, permisos/RLS, límites de tamaño/formato, borrado y pruebas de aislamiento con dos cuentas. No reutilizar `catalog_image` para fotos privadas.
 - [ ] India como primer emisor internacional: verificar y documentar fuentes oficiales, añadir catálogo inicial pequeño pero real de monedas y billetes, con denominaciones, diseños, periodos y evidencias; no usar imágenes sin licencia compatible.
 - [ ] Validar que el orden natural por denominación y primer año funciona en monedas y billetes de distintas monedas/emisores.
+
+## Actualización — Álbum visual (2026-12-24)
+
+- [x] Añadir filtro cruzado país/emisor + moneda, con persistencia por usuario y pruebas unitarias.
+- [ ] Ejecutar CI sobre el commit actualizado de PR #7 y corregir cualquier fallo.
+- [ ] Endurecer la admisión de `catalog_image`: exigir autor/titular, referencia, licencia, atribución y fecha verificable; interpretar restricciones; comprobar la correspondencia exacta de cara/diseño y, cuando aplique, de emisión.
+- [ ] Resolver y registrar por separado los derechos de la fotografía y del diseño monetario. No basta con que la fotografía tenga licencia abierta.
+- [ ] Preparar matriz de curación para las 120 caras potenciales de los 60 diseños actuales; incorporar solo imágenes aprobadas.
+- [ ] Mantener placeholders neutros cuando no exista una imagen reutilizable; no generar ilustraciones sustitutivas.
+- [ ] Añadir catálogo de billetes solo en una fase documental posterior; no afirmar que el catálogo español está completo mientras siga sin billetes.
+- [ ] Validar el álbum responsive con pruebas automatizadas y comprobaciones de navegador disponibles; no depender de capturas del usuario.
