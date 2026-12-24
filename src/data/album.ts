@@ -32,6 +32,30 @@ export type AlbumPreferences = {
   layout: "grid" | "list";
 };
 
+export function isCatalogImageDisplayable(image: {
+  design_side_id: string | null;
+  catalog_issue_id: string | null;
+  storage_uri: string | null;
+  author: string | null;
+  reference_uri: string | null;
+  license: string | null;
+  attribution: string | null;
+  restrictions: string | null;
+  license_verified_on: string | null;
+}, sideId: string): boolean {
+  const restriction = image.restrictions?.trim().toLocaleLowerCase("es") ?? "";
+  const restrictionsCleared = ["", "none", "no known restrictions", "sin restricciones", "ninguna"].includes(restriction);
+  return image.design_side_id === sideId
+    && image.catalog_issue_id === null
+    && Boolean(image.storage_uri?.startsWith("https://"))
+    && Boolean(image.author?.trim())
+    && Boolean(image.reference_uri?.startsWith("https://"))
+    && Boolean(image.license?.trim())
+    && Boolean(image.attribution?.trim())
+    && restrictionsCleared
+    && image.license_verified_on !== null;
+}
+
 function requireClient() {
   if (!supabase) throw new Error("Supabase no está configurado.");
   return supabase;
@@ -52,7 +76,7 @@ export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issue
     client.from("issuer").select("id,name"),
     client.from("currency").select("id,name,symbol,iso4217_code"),
     client.from("user_collection_entry").select("*"),
-    client.from("catalog_image").select("id,design_side_id,catalog_issue_id,storage_uri,reference_uri,license,attribution,restrictions,license_verified_on"),
+    client.from("catalog_image").select("id,design_side_id,catalog_issue_id,storage_uri,author,reference_uri,license,attribution,restrictions,license_verified_on"),
   ]);
   ensureNoError(designs.error);
   ensureNoError(issues.error);
@@ -87,12 +111,7 @@ export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issue
     const currency = currencyById.get(design.currency_id);
     if (!issuer || !currency) return [];
     const verifiedImageUrl = (sideId: string): string | null => {
-      const image = imageRows.find((candidate) =>
-        candidate.design_side_id === sideId
-        && candidate.license_verified_on !== null
-        && Boolean(candidate.license?.trim())
-        && Boolean(candidate.storage_uri && candidate.storage_uri.startsWith("https://"))
-      );
+      const image = imageRows.find((candidate) => isCatalogImageDisplayable(candidate, sideId));
       return image?.storage_uri ?? null;
     };
     return [{
