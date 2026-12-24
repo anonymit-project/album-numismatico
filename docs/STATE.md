@@ -927,3 +927,12 @@ Solicitar revisión del usuario sobre [VALIDATION_RULES.md](VALIDATION_RULES.md)
 ### Pendiente / siguiente paso exacto
 Iniciar únicamente F0-05: definir escala de conservación y tratamiento de monedas sin cotización o equivalencia histórica, leyendo los documentos obligatorios indicados en el prompt de relevo. No iniciar F0-06 ni tareas posteriores en paralelo.
 
+## Estado vigente — filtros cruzados del álbum (2026-12-24)
+
+- PR #7 continúa abierta, en borrador, sin fusionar; rama `feature/visual-album-first-pass`, base `main`.
+- Incorporado filtro de moneda independiente y combinado con país/emisor. Ambos valores se aplican conjuntamente a `filterAlbumPieces`.
+- El filtro de moneda se obtiene del catálogo y se persiste dentro de `user_preferences.active_filters.currencyId`, sin migración.
+- Añadidas pruebas unitarias para moneda aislada y combinaciones incompatibles emisor/moneda. CI del último commit pendiente de confirmación.
+- La auditoría de imágenes confirma que `catalog_image` dispone de autor, referencia, atribución y restricciones, pero la lectura actual no exige esos campos ni resuelve la elegibilidad de derechos del diseño. No importar imágenes todavía.
+- Inventario documentado: 60 diseños españoles (44 euro, 16 peseta), todos monedas; 0 billetes y 0 imágenes.
+- Siguiente paso: endurecer la admisión de imágenes con comprobación explícita de procedencia de la fotografía y derechos del diseño, y diseñar/ejecutar una matriz de curación por cara. Para billetes euro, respetar reproducciones oficiales SPECIMEN del BCE; para monedas euro españolas, mantener el criterio conservador de la auditoría hasta resolver autorización.
