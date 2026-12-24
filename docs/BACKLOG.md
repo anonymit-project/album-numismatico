@@ -17,7 +17,7 @@ Prioridad orientativa. Este bloque es la única planificación activa; las secci
 - [x] F1-03 Autenticación y aislamiento cerrado documentalmente (2026-12-23; D-041): Supabase desplegado, Google OAuth y sesión persistente probados con dos cuentas reales; aislamiento de perfiles en ambos sentidos y rechazo de `owner_id` falsificado comprobados desde la aplicación. Perfiles temporales eliminados. CI #48 y migraciones desplegadas. No ampliar la auditoría por rutina; CRUD de posesiones/preferencias se validará al implementar F1-05. Storage personal no aplica a V1.
 - [x] F1-04 Catálogo semilla curado y trazable completado (2026-12-23; D-043): catálogo español de peseta existente y catálogo euro ampliado en Git/Supabase. 8 denominaciones, 15 diseños ordinarios, 200 emisiones ordinarias 2001–2025 y 29 conmemorativas de 2 € 2005–2026 (17 UNESCO, 5 conjuntas, 7 nacionales). Recuentos: 28 fuentes, 68 caras, 60 diseños, 245 emisiones y 2.007 evidencias. Seed repetido; cero duplicados y referencias huérfanas. Frontend CI #115 pasó lint, typecheck, tests, build e integración PostgreSQL. Sin imágenes no autorizadas ni metales/acabados exclusivos de colección.
 - [ ] F1-05 Álbum, búsqueda y gestión manual de posesiones; progreso por piezas distintas. **En validación funcional:** PR #6 fusionada en `main` (squash `0f88b5a3f12a01dec330a05aaf4ee5b1a342c7f9`); CI #153 SUCCESS. D-045 aplicada: una posesión por diseño visual, sin fichas por año/emisión. Migración `20261224101324_collection_entry_visual_design_uniqueness` aplicada y verificada en Supabase. Pendiente validar en navegador y probar CRUD/aislamiento real con dos cuentas. No cerrar hasta completar.
-- [ ] F1-06 Globo ortográfico simplificado con D3-geo/Natural Earth y fallback.
+- [ ] F1-05b Rediseño visual, fotografías personales e India (nuevo bloque; véase sección inferior).\n- [ ] F1-06 Globo ortográfico simplificado con D3-geo/Natural Earth y fallback.
 - [ ] F1-07 Exportación, eliminación, backups/restauración, privacidad y preparación de producción.
 
 ## Condiciones activas de ejecución
@@ -594,3 +594,11 @@ Trabajar en este orden, cerrando un bloque antes de pasar al siguiente. Las esti
 **Resultado:** F0-07 completado documentalmente tras aprobación expresa del usuario. No se ha programado el MVP, ejecutado pruebas en dispositivos físicos, creado cuentas, contratado servicios, desplegado infraestructura ni modificado el modelo de datos. El prototipo sigue siendo una demo ficticia y no persistente; requiere correcciones antes de reutilizarlo. Fase 0 permanece abierta y V1 bloqueada.
 
 **Siguiente tarea única:** F0-08 — auditoría final de requisitos, decisiones, riesgos críticos, dependencias, derechos, privacidad, costes y tareas aplazadas; presentar propuesta razonada de cierre de Fase 0. No iniciar programación ni despliegue.
+
+
+## Rediseño visual y expansión internacional — nuevo bloque
+
+- [ ] Primera iteración visual del Álbum: tarjetas ilustradas, jerarquía por denominación/cronología, distinción visual entre faltantes y conseguidas, responsive. Rama `feature/visual-album-first-pass`; pendiente CI y revisión local.
+- [ ] Fotografías personales de piezas conseguidas: diseñar carga y almacenamiento privado, permisos/RLS, límites de tamaño/formato, borrado y pruebas de aislamiento con dos cuentas. No reutilizar `catalog_image` para fotos privadas.
+- [ ] India como primer emisor internacional: verificar y documentar fuentes oficiales, añadir catálogo inicial pequeño pero real de monedas y billetes, con denominaciones, diseños, periodos y evidencias; no usar imágenes sin licencia compatible.
+- [ ] Validar que el orden natural por denominación y primer año funciona en monedas y billetes de distintas monedas/emisores.
