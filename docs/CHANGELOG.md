@@ -63,3 +63,10 @@
 - El álbum reutiliza imágenes BCE de caras comunes en diseños con el mismo design_side_id; las imágenes ligadas a emisión siguen restringidas por defecto.
 - 9 evidencias de ámbito añadidas en Supabase; 18 imágenes se mantienen, 54 evidencias verificadas de imagen, 47/120 posiciones cubiertas y 73 pendientes.
 - La cara común actualizada de 2 € cubre el reverso compartido de 28 diseños conmemorativos y ordinarios; no se contabiliza como cobertura de sus caras nacionales ni como foto de cada emisión.
+
+
+## 2026-12-24 — Deduplicación de imagen común de 1 €
+
+- Eliminada una fila redundante de catalog_image que reutilizaba la misma URL BCE y la misma cara común de 1 € para la emisión 2015; se conserva una única imagen con ámbito compartido.
+- Eliminadas las cuatro evidencias asociadas al registro duplicado; la emisión y el diseño de 2015 permanecen intactos.
+- Inventario final: 17 imágenes, 17 URL, 50 evidencias verificadas de imagen, 2.057 evidencias totales, 47/120 posiciones cubiertas y 73 pendientes.
