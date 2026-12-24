@@ -18,3 +18,13 @@
 
 
 **Actualización de imágenes (2026-12-24):** se añaden nueve imágenes BCE de caras comunes del euro, vinculadas a emisiones concretas de 1, 2 y 5 céntimos; 10, 20 y 50 céntimos; 1 euro (diseños Juan Carlos I y Felipe VI) y 2 euros. La fuente oficial no declara licencia abierta específica ni autor fotográfico individual. Cobertura: 18/120, quedan 102 posiciones pendientes. La CI del código previo terminó SUCCESS (run 51575987537); los commits de esta tanda no modifican código ni esquema.
+
+
+## Actualización — curación visual y caras compartidas (2026-12-24)
+
+- PR #7 continúa abierta como Draft en feature/visual-album-first-pass; main no se modifica.
+- Estado Supabase verificado: 60 diseños, 245 emisiones, 18 imágenes, 45 evidencias verificadas de imagen antes de esta tanda; 9 evidencias nuevas image_scope dejan 54 evidencias verificadas de imagen. Total de catalog_evidence: 2.061.
+- Las 9 imágenes BCE de caras comunes se clasifican con ámbito compartido por design_side_id exacto. No se generalizan imágenes nacionales ni fotos ligadas a una emisión.
+- Cobertura recalculada: 47/120 posiciones visuales; 73 pendientes. No equivale a 47 fotografías independientes ni a cobertura fotográfica por emisión.
+- Imágenes antiguas UE-15 localizadas en la Comisión Europea, pero no importadas por el requisito de autorización de reproducción del Banco de España/Tesoro.
+- Posesiones, emisiones, diseños y esquema permanecen intactos; no hay migraciones.
