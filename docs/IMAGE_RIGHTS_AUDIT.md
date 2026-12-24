@@ -138,3 +138,14 @@ Se incorporaron 9 imágenes de referencia en `catalog_image`, cada una asociada 
 Las fichas no publican una licencia abierta explícita para todos estos activos. Se registran titular/autor no indicado cuando corresponda, URL, fuente, atribución, condiciones no especificadas, uso doméstico privado y fecha de revisión. No se afirma que sean libres ni se redistribuyen.
 
 Cobertura: 9/120 posiciones visuales (todas anversos/caras nacionales); 111 siguen pendientes. No se ha incorporado ninguna recreación IA ni fotografía personal.
+
+
+## Segunda incorporación — caras comunes del euro (2026-12-24)
+
+Se incorporan nueve imágenes oficiales publicadas por el BCE para las caras comunes de 1, 2, 5, 10, 20 y 50 céntimos, 1 euro y 2 euros. Incluye las dos variantes de 1 euro vinculadas a los diseños nacionales españoles de Juan Carlos I y Felipe VI. La imagen de 10 céntimos enlazada por el BCE es GIF; las restantes son JPG.
+
+La página oficial identifica a Luc Luycx como diseñador de las caras comunes y publica los archivos de imagen, pero no identifica un fotógrafo individual ni declara una licencia abierta específica para las fotografías. Se registra explícitamente esa limitación: `author` indica que el autor fotográfico no consta, `license` indica copyright BCE y ausencia de licencia abierta declarada, y `restrictions` señala que no se ha verificado autorización específica y que el uso previsto es doméstico privado sin redistribución. No se afirma que los activos sean libres.
+
+Cada imagen está vinculada a un `catalog_issue_id` español concreto; la cara se documenta mediante evidencia verificada `field_name='design_side_id'`, y el tipo mediante `field_name='image_type'` con `official_image`. No se ha modificado el esquema.
+
+**Cobertura:** 18/120 posiciones visuales cubiertas (9 nacionales y 9 comunes); 102 pendientes. Quedan fuera deliberadamente las caras comunes antiguas de mapa UE-15 y las caras comunes de las demás emisiones conmemorativas de 2 euros hasta disponer de imágenes exactas y específicas.
