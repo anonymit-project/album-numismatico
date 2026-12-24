@@ -116,7 +116,7 @@ Son candidatos de cara nacional y no deben asignarse a la cara común. Tampoco s
 
 El frontend ya exige autor, referencia HTTPS, licencia/condiciones documentadas, atribución y fecha de verificación. Acepta que `restrictions` registre «uso personal» u otras condiciones conocidas, sin interpretarlas como licencia libre. Las imágenes vinculadas a una emisión concreta no se muestran como imagen general del diseño.
 
-La tabla `catalog_image` carece de un campo para clasificar el activo como fotografía, imagen oficial, reproducción/dibujo o recreación IA. Es necesario añadir un campo nullable con vocabulario controlado antes de admitir recreaciones IA; no se ha aplicado migración. La recreación IA queda como último recurso, identificada visiblemente como tal y nunca presentada como fotografía real.
+La tabla `catalog_image` no contiene una columna de tipo de activo, pero el esquema actual de `catalog_evidence` sí admite `subject_type='catalog_image'`. Se utilizará `field_name='image_type'` y `excerpt` con los valores controlados `photograph`, `official_image`, `digital_reproduction` o `ai_recreation`. La aplicación solo mostrará una imagen si esta clasificación tiene evidencia `verified`. No se necesita migración.
 
 
 ### Candidatos específicos adicionales inspeccionados (2026-12-24)
