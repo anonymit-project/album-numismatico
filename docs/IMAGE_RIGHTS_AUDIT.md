@@ -1,0 +1,88 @@
+# Auditoría de imágenes del catálogo español
+
+**Fecha de consulta:** 2026-12-24  
+**Alcance:** preparación documental; no se han descargado ni incorporado imágenes, no se han modificado datos ni esquema de Supabase y no se ha solicitado permiso a titulares.
+
+## Inventario actual
+
+Consulta de solo lectura al proyecto Supabase `cjwbupbdwnekngbgdfok`:
+
+| Moneda | Diseños | Monedas | Billetes | Diseños con imágenes |
+|---|---:|---:|---:|---:|
+| Euro español | 44 | 44 | 0 | 0 |
+| Peseta española | 16 | 16 | 0 | 0 |
+| **Total** | **60** | **60** | **0** | **0** |
+
+La tabla `catalog_image` existe, tiene RLS habilitado y está vacía. El esquema ya ofrece `design_side_id`, `catalog_issue_id`, `storage_uri`, `author`, `reference_uri`, `license`, `attribution`, `restrictions` y `license_verified_on`. No se justifica una migración para iniciar la curación.
+
+## Hallazgos sobre derechos
+
+### Monedas euro
+
+- La Comisión Europea establece que la cara común está protegida por derechos de la UE, con derechos cedidos a los Estados de la zona euro para su territorio. Permite reproducciones planas (sin relieve) fieles y que no perjudiquen la imagen del euro. Las caras nacionales se rigen por la legislación del Estado emisor; para la cara nacional de una conmemorativa remite a la autoridad nacional competente.
+- El Banco de España indica que, para reproducir cualquier moneda euro, debe solicitarse autorización a la Dirección General del Tesoro y Política Financiera, conforme a los artículos 9 y 10 de la Ley 10/1975.
+- Estas páginas oficiales deben leerse conjuntamente. La indicación española es más estricta que la regla general de reproducción plana de la cara común. No se presume que una licencia CC0/CC BY de la fotografía resuelva los derechos del diseño monetario subyacente.
+- **Criterio provisional conservador:** no incorporar fotografías de monedas euro españolas hasta que el material concreto tenga una base de reutilización suficientemente clara bajo D-008. Las imágenes de Commons pueden servir como candidatos de investigación, nunca como autorización automática. No contactar con titulares o proveedores para solicitar excepciones.
+
+Fuentes:
+- Comisión Europea, reglas de copyright y reproducción de monedas y billetes: https://economy-finance.ec.europa.eu/euro/euro-coins-and-notes/copyright-and-reproduction-rules-euro-coins-and-notes_en
+- Banco de España, preguntas frecuentes sobre billetes y monedas euro (apartado «Necesito reproducir una moneda de euro»): https://www.bde.es/wbe/es/areas-actuacion/billetes-monedas/monedas-euros/preguntas-frecuentes-sobre-billetes-y-monedas-en-euros.html
+- Comisión Europea, documento sobre derechos de las caras nacionales (XLSX enlazado desde la página anterior): https://economy-finance.ec.europa.eu/document/download/2d5c4f98-07e0-450c-995a-d1655af47c72_en?filename=copyright_national_sides_euro_coins_info_for_europa_website.xlsx
+
+### Billetes euro
+
+- Los diseños de los billetes euro pertenecen al BCE. La Decisión BCE/2013/10 define cuándo una reproducción es lícita.
+- Para reproducciones digitales completas se exige la palabra «SPECIMEN» en diagonal (longitud mínima 75 % de la longitud de la reproducción y altura mínima 15 % de su anchura) y resolución máxima de 72 dpi al 100 % del tamaño original.
+- El BCE ofrece descargas oficiales de baja resolución ya marcadas «SPECIMEN». Es la vía preferente si se incorpora en el futuro un billete euro completo; no eliminar la marca ni sustituirla por una fotografía limpia.
+- El Banco de España publica también su página de requisitos y autorización. Antes de importar una imagen concreta se verificará el encaje exacto con BCE/2013/10 y con el uso digital previsto.
+
+Fuentes:
+- BCE, imágenes y normas de reproducción: https://www.ecb.europa.eu/euro/banknotes/images/html/index.es.html
+- BCE, preguntas frecuentes: https://www.ecb.europa.eu/euro/banknotes/images/html/ecb.faq_reproduction_rules_euro_banknotes.es.html
+- Banco de España, normas de reproducción: https://www.bde.es/wbe/es/areas-actuacion/billetes-monedas/billetes-euros/contenido/normas-reproduccion/
+
+### Peseta española
+
+- Las condiciones del sitio de FNMT-RCM reservan a la entidad los derechos sobre los contenidos de su web y limitan la descarga/visualización/impresión a fines personales y no comerciales. Por tanto, las imágenes alojadas en FNMT no se copiarán al álbum por el mero hecho de estar publicadas allí.
+- La ficha de una fotografía en Wikimedia Commons puede declarar CC0, CC BY u otra licencia para la fotografía del usuario que la subió. Esa licencia no demuestra por sí sola que el diseño monetario fotografiado esté libre de derechos.
+- Cada candidato deberá superar dos comprobaciones independientes: (1) licencia de la fotografía; (2) situación de derechos y condiciones de reproducción del diseño de la moneda concreta. Si cualquiera queda ambigua, se descarta.
+
+Fuente:
+- FNMT-RCM, aviso legal: https://www.fnmt.es/aviso-legal
+
+### Ejemplos de candidatos en Commons (no aprobados)
+
+Estos ejemplos demuestran que existen fotografías con licencias abiertas declaradas, pero no se incorporan hasta resolver también los derechos del diseño monetario:
+
+- 1 euro español 2020, CC0 declarado por el fotógrafo: https://commons.wikimedia.org/wiki/File:Espagne_-_Pi%C3%A8ce_de_1_euro_2020.jpg
+- 2 euros España 2015, CC BY 4.0 declarado por el fotógrafo: https://commons.wikimedia.org/wiki/File:Moneda_2_euros_Espa%C3%B1a_2015.jpg
+- 1 euro español 2019, CC0 declarado por el fotógrafo: https://commons.wikimedia.org/wiki/File:Espagne_-_Pi%C3%A8ce_de_1_euro_-_2019.jpg
+
+## Revisión estática de PR #7
+
+El código consulta `catalog_image` y exige URL HTTPS, `license` no vacía y `license_verified_on`. Sin embargo, antes de poblar datos debe reforzarse la admisión:
+
+- La consulta no selecciona `author`, pese a que el esquema lo contiene.
+- La lógica no exige autor/titular, atribución ni `reference_uri`; tampoco interpreta `restrictions`.
+- Una licencia no vacía y una fecha no prueban por sí solas que los derechos del diseño subyacente estén cubiertos.
+- Debe definirse explícitamente cómo se tratan imágenes ligadas a una emisión concreta mediante `catalog_issue_id`, para impedir que una fotografía anual se use como imagen común de un diseño si no representa exactamente esa cara.
+
+No insertar datos de imagen hasta corregir y probar estos criterios. No requiere migración: los campos necesarios ya existen.
+
+## Plan de curación para los 60 diseños
+
+1. Exportar el inventario exacto de 60 diseños y sus dos caras desde el catálogo actual, conservando IDs y descripciones; no crear fichas por año.
+2. Crear una matriz por cara (hasta 120 posiciones), con columnas: diseño, denominación, cara, candidato, URL original, autor/titular de la fotografía, licencia de la fotografía, titular/derechos del diseño, condiciones de reproducción, atribución, URL de referencia, decisión, fecha de verificación.
+3. Priorizar fuentes institucionales para identificar exactamente el diseño y sus caras. Separar siempre «fuente de identificación» de «fuente de imagen» y «prueba de permiso».
+4. Evaluar Commons solo archivo por archivo y licencia por licencia; descartar imágenes que no coincidan exactamente con la cara y variante del catálogo o que no permitan la reutilización prevista.
+5. Registrar solo imágenes con derechos claros para fotografía y diseño, atribución y restricciones documentadas. Guardar la imagen en una ubicación estable y completar todos los metadatos de `catalog_image`.
+6. Ejecutar una revisión visual de cada pareja anverso/reverso y validar la URL antes de publicar. Las caras sin imagen válida permanecen con el placeholder neutro previsto en D-047.
+
+## Orden de trabajo propuesto
+
+- **Bloque A:** completar la matriz de las 120 caras e investigar primero las 16 monedas de peseta y las 44 de euro por separado.
+- **Bloque B:** implementar validación estricta de metadatos en el frontend y tests unitarios para imágenes incompletas, restricciones y asociación a emisión.
+- **Bloque C:** incorporar únicamente el subconjunto de imágenes aprobado documentalmente; el resto mantiene placeholder.
+- **Bloque D:** India se investigará después como catálogo separado de monedas y billetes, con normas RBI/legislación india específicas. No extrapolar las reglas europeas.
+
+**Estado:** investigación inicial completada; matriz exhaustiva y selección de archivos pendientes. No se ha aprobado ni importado ninguna imagen.
