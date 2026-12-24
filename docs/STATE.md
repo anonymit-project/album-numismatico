@@ -1,3 +1,21 @@
+## Estado vigente — auditoría visual e imágenes del catálogo (2026-12-24)
+
+**Git:** PR #7 abierta, en borrador, sin fusionar. Rama `feature/visual-album-first-pass`, HEAD `bce0e1ae56ed6bab2f88a010e2440b722d3e7eab`, base `main`. No se ha modificado `main`.
+
+**CI:** la revisión anterior `08e7cc8` falló en typecheck porque `SearchView` no enviaba el nuevo filtro `currencyId`. Corregido en la rama. CI de la revisión actual en ejecución; no declarar validación hasta que finalice.
+
+**Catálogo real (lectura Supabase):** 60 diseños: 44 EUR y 16 ESP, todos monedas; 245 emisiones; 68 caras de catálogo (incluidas las caras compartidas); cero billetes y cero filas en `catalog_image`. La matriz `docs/IMAGE_CURATION_MATRIX.md` enumera las 120 posiciones anverso/reverso de los 60 diseños.
+
+**Cambios de código en PR #7:** filtros cruzados emisor/moneda; corrección de `SearchView` para el filtro `currencyId`; validación de procedencia de imágenes más estricta (autor, referencia, licencia/condiciones, atribución, fecha, URL HTTPS y asociación a cara; las imágenes ligadas a una emisión no se reutilizan como imagen genérica). Se conserva el registro de restricciones sin exigir que el material se declare libre de derechos.
+
+**Investigación de imágenes:** fuente oficial BDE con imágenes candidatas inspeccionadas para 1, 2, 5 y 10 céntimos y algunos anversos de 1/2 euros. Commons aporta candidatos puntuales, pero algunos no coinciden con el diseño concreto y se descartan. No se ha incorporado ninguna imagen; derechos/condiciones de los candidatos oficiales requieren anotación transparente.
+
+**Modelo:** no se ha modificado Supabase ni aplicado migración. `catalog_image` no dispone de campo para tipo de activo (fotografía, oficial, reproducción/dibujo, IA). Se ha identificado como ampliación aditiva necesaria para etiquetar correctamente recreaciones IA; pendiente autorización antes de migrar.
+
+**Pendiente:** completar búsqueda por cada una de las 120 caras, clasificar cada candidato y su correspondencia exacta; añadir clasificación de imagen tras aprobación de migración; integrar el subconjunto seleccionado; validar UI responsive y CI verde. India sigue aplazada; fotos personales siguen fuera de alcance.
+
+---
+
 ## Validación PR #7 e investigación de derechos de imagen (2026-12-24)
 
 **PR #7:** sigue abierta, en borrador, sin fusionar y mergeable. Rama `feature/visual-album-first-pass`, HEAD `08adf505cdbc4c7f8a3314f508ab7957e4f35c20`. GitHub Actions Frontend CI #172 (run `51570950643`) terminó SUCCESS: lint, typecheck, tests, build e integración PostgreSQL. La validación CI no sustituye la revisión visual en navegador.
