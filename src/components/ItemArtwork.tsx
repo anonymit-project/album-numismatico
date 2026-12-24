@@ -20,7 +20,7 @@ export function ItemArtwork({ itemType, denomination, owned, images }: ItemArtwo
         </div>
       )}
       <span className="artwork-caption">
-        {owned ? "En tu colección · imagen de catálogo" : "Diseño pendiente · imagen de catálogo"}
+        {available.length ? (owned ? "En tu colección · imagen de catálogo" : "Pendiente · imagen de referencia") : (owned ? "En tu colección · imagen pendiente" : "Pendiente · imagen no localizada")}
       </span>
     </div>
   );
