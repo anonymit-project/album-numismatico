@@ -634,6 +634,6 @@ Trabajar en este orden, cerrando un bloque antes de pasar al siguiente. Las esti
 
 - [x] Incorporar 9 imágenes oficiales con asociación exacta a emisión y cara verificada.
 - [x] Mostrar tipo de imagen y año de la emisión fotografiada.
-- [ ] Completar las 111 posiciones visuales pendientes; priorizar caras comunes/reversos y diseños de peseta.
+- [ ] Completar las 102 posiciones visuales pendientes (18/120 cubiertas tras el segundo lote BCE); priorizar mapa UE-15 antiguo, caras comunes de las demás conmemorativas y diseños de peseta.
 - [ ] Ampliar la búsqueda de imágenes de las 29 conmemorativas y diseños ordinarios restantes.
 - [x] CI verde en HEAD `3c88fe3`.
