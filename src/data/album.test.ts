@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateProgress, filterAlbumPieces, getPieceFaceValues } from "./album";
+import { calculateProgress, filterAlbumPieces, getPieceFaceValues, sortAlbumPieces } from "./album";
 import type { AlbumPiece } from "./album";
 
 function piece({
@@ -11,6 +11,7 @@ function piece({
   owned = false,
   quantity = 1,
   issueYears = [],
+  faceValueAmount = 1,
 }: {
   id: string;
   issuerId?: string;
@@ -20,6 +21,7 @@ function piece({
   owned?: boolean;
   quantity?: number;
   issueYears?: number[];
+  faceValueAmount?: number;
 }): AlbumPiece {
   return {
     design: {
@@ -31,7 +33,7 @@ function piece({
     issues: issueYears.map((year) => ({
       id: `issue-${id}-${year}`, design_id: id, currency_id: currencyId, issuer_id: issuerId,
       year, series: null, mintage: null, circulation_intent: "intended_for_circulation",
-      face_value_original: "1 euro", face_value_numerator: 1, face_value_denominator: 1,
+      face_value_original: faceValueAmount < 1 ? `${Math.round(faceValueAmount * 100)} céntimos` : `${faceValueAmount} euro`, face_value_numerator: Math.round(faceValueAmount * 100), face_value_denominator: 100,
       metal: null, diameter_mm: null, notes: null,
     })),
     entries: owned ? [{
@@ -65,6 +67,14 @@ describe("album catalogue logic", () => {
     const annualDesign = piece({ id: "annual", owned: true, issueYears: [2001, 2002, 2025] });
     expect(calculateProgress([annualDesign])[0]).toMatchObject({ total: 1, owned: 1 });
     expect(getPieceFaceValues(annualDesign)).toEqual(["1 euro"]);
+  });
+
+  it("sorts by denomination and then by the first year of each visual design", () => {
+    const laterSmall = piece({ id: "later-small", issueYears: [2007, 2008], faceValueAmount: 0.1 });
+    const earlierSmall = piece({ id: "earlier-small", issueYears: [2002, 2003], faceValueAmount: 0.1 });
+    const larger = piece({ id: "larger", issueYears: [1999], faceValueAmount: 1 });
+    expect(sortAlbumPieces([larger, laterSmall, earlierSmall]).map((item) => item.design.id))
+      .toEqual(["earlier-small", "later-small", "larger"]);
   });
 
   it("does not expose annual issue years as separate album labels", () => {
