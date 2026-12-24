@@ -46,7 +46,7 @@
 
 **Límite conocido:** el requisito de fotografía real para piezas conseguidas necesita carga y almacenamiento privado por usuario; D-033 lo había aplazado y esta iteración solo incorpora el espacio visual. No marcarlo como completado hasta implementar Storage/RLS y probar dos cuentas reales.
 
-**Validación:** pendiente de CI de la rama y revisión del usuario en navegador local. F1-05 continúa abierta; no se ha fusionado ninguna PR.
+**Validación:** CI #172 SUCCESS; pendiente revisión del usuario en navegador local. F1-05 continúa abierta; PR #7 no se ha fusionado.
 
 ---
 
