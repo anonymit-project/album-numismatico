@@ -624,7 +624,7 @@ Trabajar en este orden, cerrando un bloque antes de pasar al siguiente. Las esti
 - [x] Endurecer la procedencia mínima y evitar que imágenes ligadas a una emisión se utilicen como imagen genérica del diseño.
 - [x] Localizar e inspeccionar primeros candidatos oficiales del Banco de España y Commons; registrar descartes por discrepancia de diseño.
 - [ ] Completar candidatos exactos y revisión por cara, incluidas las 29 conmemorativas y las 16 monedas de peseta.
-- [ ] Añadir `image_type` nullable/controlado a `catalog_image` para diferenciar fotografía, imagen oficial, reproducción/dibujo y recreación IA. Requiere autorización para migración; no aplicar todavía.
+- [x] Resolver la clasificación del tipo de imagen sin migración: usar `catalog_evidence` (`subject_type='catalog_image'`, `field_name='image_type'`, valor controlado en `excerpt`).
 - [ ] Integrar imágenes seleccionadas con procedencia y restricciones documentadas.
 - [ ] Ejecutar CI final y revisar responsive.
 - India y fotos personales continúan aplazadas.
