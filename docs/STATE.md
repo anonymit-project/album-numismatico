@@ -2,13 +2,15 @@
 
 **Git:** rama main; último bloque implementado desde 038005b569b2787dfedda57b1eb0fb146b888055. La referencia facilitada por el relevo sí coincide con el HEAD auditado.
 
-**Base de datos:** migración 20261223172616_collection_entry_logical_uniqueness aplicada en Supabase. Dos índices únicos parciales imponen unicidad por propietario/diseño/emisión, separando emisión NULL y no NULL. Se comprobó que la tabla estaba vacía antes del cambio y que ambos índices existen después. No se modificó ninguna tabla ni dato del catálogo.
+**Criterio de colección (D-045, 2026-12-24):** una posesión por usuario/diseño visual (anverso + reverso); el año, tirada y emisión no crean fichas adicionales. El año puede conservarse solo como dato opcional del ejemplar. El catálogo y sus emisiones históricas no se modifican.
 
-**Frontend:** capa tipada Supabase y servicios de catálogo/posesiones/preferencias añadidos; Álbum y Buscar conectados al catálogo real; CRUD manual, filtros por emisor/tipo/posesión, vistas cuadrícula/lista, progreso por diseños y persistencia de preferencias; validación de cantidad/año/conservación. Pruebas unitarias de filtros/progreso y ampliación de integración PostgreSQL para unicidad lógica.
+**Base de datos:** migración correctiva `20261224105000_collection_entry_visual_design_uniqueness` preparada para sustituir los índices parciales de D-044 por unicidad estricta propietario/diseño. CI #152 SUCCESS, incluida integración PostgreSQL. Supabase tenía cero posesiones registradas; aplicar la migración después de fusionar PR #6.
+
+**Frontend:** capa tipada Supabase, Álbum, Buscar y CRUD conectados al catálogo real. Las vistas agrupan por diseño visual y muestran denominaciones sin años ni listados de emisiones. El editor ya no permite elegir una emisión anual; el año del ejemplar sigue siendo un metadato opcional. Pruebas unitarias verifican que varios años de un mismo diseño producen una sola ficha y un solo progreso.
 
 **CI:** Frontend CI #150 (run 51395441485), commit 7f27141281b31242359356e737b9e24c54ed7e30, SUCCESS: instalación reproducible, lint, typecheck, tests unitarios, build e integración PostgreSQL. La integración prueba unicidad parcial y aislamiento de dos identidades simuladas.
 
-**Pendiente de verificación:** revisión funcional en navegador y prueba real desde la aplicación con dos cuentas para demostrar lectura/escritura aislada de posesiones y preferencias. F1-05 no está cerrada. La prueba PostgreSQL de CI simula roles y no sustituye los JWT/cuentas reales.
+**Pendiente de verificación:** fusionar PR #6 con autorización, aplicar migración en Supabase y revisar funcionalmente el navegador; después probar aislamiento real de posesiones/preferencias con dos cuentas. F1-05 no está cerrada. La prueba PostgreSQL de CI simula roles y no sustituye los JWT/cuentas reales.
 
 **Restricciones:** F1-04 permanece cerrada; catálogo y seed intactos. Sin producción, servicios de pago ni cambios de infraestructura.
 

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { CollectionEntryEditor } from "../components/CollectionEntryEditor";
 import { useAuth } from "../auth/AuthProvider";
 import {
-  calculateProgress, createCollectionEntry, deleteCollectionEntry,
+  calculateProgress, createCollectionEntry, deleteCollectionEntry, getPieceFaceValues,
   filterAlbumPieces, loadAlbumSnapshot, updateCollectionEntry,
 } from "../data/album";
 import type { AlbumPiece, AlbumPreferences, CollectionEntry } from "../data/album";
@@ -53,7 +53,7 @@ export function AlbumView() {
     }
   }
 
-  async function save(values: { issueId: string | null; quantity: number; specificYear: number | null; conditionGrade: number | null; notes: string | null }) {
+  async function save(values: { quantity: number; specificYear: number | null; conditionGrade: number | null; notes: string | null }) {
     if (!selected) return;
     if (selected.entry) await updateCollectionEntry(selected.entry.id, values);
     else await createCollectionEntry({ designId: selected.pieceId, ...values });
@@ -84,7 +84,7 @@ export function AlbumView() {
       </div>)}
     </section>
     <section className="album-toolbar" aria-label="Filtros del álbum">
-      <input aria-label="Buscar en el álbum" placeholder="Buscar moneda, emisión o año…" value={query} onChange={(event) => setQuery(event.target.value)} />
+      <input aria-label="Buscar en el álbum" placeholder="Buscar emisor, moneda o diseño…" value={query} onChange={(event) => setQuery(event.target.value)} />
       <select aria-label="Emisor" value={preferences.issuerId} onChange={(event) => void changePreferences({ ...preferences, issuerId: event.target.value })}>
         <option value="">Todos los emisores</option>{issuers.map((issuer) => <option key={issuer.id} value={issuer.id}>{issuer.name}</option>)}
       </select>
@@ -103,8 +103,8 @@ export function AlbumView() {
           <div className="coin-card-top"><span>{piece.design.item_type === "coin" ? "Moneda" : "Billete"}</span><span>{piece.issuer.name}</span></div>
           <h2>{piece.design.description || piece.issues[0]?.face_value_original || piece.currency.name}</h2>
           <p>{piece.currency.name}{piece.currency.iso4217_code ? ` · ${piece.currency.iso4217_code}` : ""}</p>
-          <div className="issue-summary">{piece.issues.slice(0, 4).map((issue) => <span key={issue.id}>{issue.face_value_original}{issue.year ? ` · ${issue.year}` : ""}</span>)}{piece.issues.length > 4 ? <span>+{piece.issues.length - 4} emisiones</span> : null}</div>
-          {piece.entries.length ? <div className="entry-list">{piece.entries.map((entry) => <div className="entry-row" key={entry.id}><span>{entry.quantity} ejemplar(es){entry.catalog_issue_id ? ` · ${piece.issues.find((issue) => issue.id === entry.catalog_issue_id)?.year ?? "emisión"}` : ""}</span><button type="button" className="text-button" onClick={() => setSelected({ pieceId: piece.design.id, entry })}>Editar</button></div>)}</div> : <p className="missing-label">Sin registrar</p>}
+          <div className="issue-summary">{getPieceFaceValues(piece).map((value) => <span key={value}>{value}</span>)}</div>
+          {piece.entries.length ? <div className="entry-list">{piece.entries.map((entry) => <div className="entry-row" key={entry.id}><span>{entry.quantity} ejemplar(es)</span><button type="button" className="text-button" onClick={() => setSelected({ pieceId: piece.design.id, entry })}>Editar</button></div>)}</div> : <p className="missing-label">Sin registrar</p>}
           <button type="button" className="card-action" onClick={() => setSelected({ pieceId: piece.design.id, entry: null })}>Registrar posesión</button>
         </article>)}
       </section>}

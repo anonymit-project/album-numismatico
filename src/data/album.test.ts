@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateProgress, filterAlbumPieces } from "./album";
+import { calculateProgress, filterAlbumPieces, getPieceFaceValues } from "./album";
 import type { AlbumPiece } from "./album";
 
 function piece({
@@ -10,6 +10,7 @@ function piece({
   currency = "Euro",
   owned = false,
   quantity = 1,
+  issueYears = [],
 }: {
   id: string;
   issuerId?: string;
@@ -18,6 +19,7 @@ function piece({
   currency?: string;
   owned?: boolean;
   quantity?: number;
+  issueYears?: number[];
 }): AlbumPiece {
   return {
     design: {
@@ -26,7 +28,12 @@ function piece({
     },
     issuer: { id: issuerId, name: issuer },
     currency: { id: currencyId, name: currency, symbol: "€", iso4217_code: "EUR" },
-    issues: [],
+    issues: issueYears.map((year) => ({
+      id: `issue-${id}-${year}`, design_id: id, currency_id: currencyId, issuer_id: issuerId,
+      year, series: null, mintage: null, circulation_intent: "intended_for_circulation",
+      face_value_original: "1 euro", face_value_numerator: 1, face_value_denominator: 1,
+      metal: null, diameter_mm: null, notes: null,
+    })),
     entries: owned ? [{
       id: `entry-${id}`, owner_id: "owner", catalog_design_id: id, catalog_issue_id: null,
       quantity, specific_year: null, condition_grade: null, acquired_on: null, notes: null,
@@ -54,7 +61,14 @@ describe("album catalogue logic", () => {
     expect(filterAlbumPieces(pieces, { issuerId: "", itemType: "all", ownership: "all", query: "francia" })).toHaveLength(1);
   });
 
-  it("counts designs once even when the quantity is greater than one", () => {
-    expect(calculateProgress(pieces).find((item) => item.issuer === "España")).toMatchObject({ total: 2, owned: 1 });
+  it("counts one visual design once regardless of how many annual issues exist", () => {
+    const annualDesign = piece({ id: "annual", owned: true, issueYears: [2001, 2002, 2025] });
+    expect(calculateProgress([annualDesign])[0]).toMatchObject({ total: 1, owned: 1 });
+    expect(getPieceFaceValues(annualDesign)).toEqual(["1 euro"]);
+  });
+
+  it("does not expose annual issue years as separate album labels", () => {
+    const annualDesign = piece({ id: "annual", issueYears: [2001, 2002, 2025] });
+    expect(getPieceFaceValues(annualDesign)).toEqual(["1 euro"]);
   });
 });

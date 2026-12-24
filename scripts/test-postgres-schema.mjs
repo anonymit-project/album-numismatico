@@ -157,14 +157,15 @@ try {
     [rlsDesign],
   )
 
-  await client.query(
-    'INSERT INTO user_collection_entry (catalog_design_id,catalog_issue_id) VALUES ($1,$2),($1,$3)',
-    [rlsDesign, rlsIssueA, rlsIssueB],
-  )
   await rejected(
     'INSERT INTO user_collection_entry (catalog_design_id,catalog_issue_id) VALUES ($1,$2)',
     '23505',
     [rlsDesign, rlsIssueA],
+  )
+  await rejected(
+    'INSERT INTO user_collection_entry (catalog_design_id,catalog_issue_id) VALUES ($1,$2)',
+    '23505',
+    [rlsDesign, rlsIssueB],
   )
   await client.query('INSERT INTO user_profile (language) VALUES ($1)', ['es'])
   await client.query("INSERT INTO user_preferences DEFAULT VALUES")
@@ -179,23 +180,24 @@ try {
   await client.query("INSERT INTO user_preferences DEFAULT VALUES")
 
   await setIdentity(userA)
-  assert.equal((await client.query('SELECT id FROM user_collection_entry')).rowCount, 3)
+  assert.equal((await client.query('SELECT id FROM user_collection_entry')).rowCount, 1)
   assert.equal((await client.query('SELECT owner_id FROM user_profile')).rows[0].owner_id, userA)
   assert.equal((await client.query('SELECT owner_id FROM user_preferences')).rows[0].owner_id, userA)
   assert.equal((await client.query('SELECT id FROM issuer')).rowCount > 0, true, 'authenticated users can read the shared catalogue')
   assert.equal((await client.query('UPDATE user_collection_entry SET notes=$1 WHERE owner_id=$2', ['tamper', userB])).rowCount, 0)
   assert.equal((await client.query('DELETE FROM user_collection_entry WHERE owner_id=$1', [userB])).rowCount, 0)
-  assert.equal((await client.query('UPDATE user_collection_entry SET notes=$1 WHERE owner_id=$2', ['owned update', userA])).rowCount, 3)
+  assert.equal((await client.query('UPDATE user_collection_entry SET notes=$1 WHERE owner_id=$2', ['owned update', userA])).rowCount, 1)
   await rejected('INSERT INTO user_profile (owner_id) VALUES ($1)', '42501', [userB])
   await rejected("INSERT INTO issuer (name,issuer_type) VALUES ('Untrusted client write','sovereign_state')", '42501')
 
   await setIdentity(userB)
   assert.equal((await client.query('SELECT id FROM user_collection_entry')).rowCount, 1)
-  await client.query(
+  await rejected(
     'INSERT INTO user_collection_entry (catalog_design_id,catalog_issue_id) VALUES ($1,$2)',
-    [rlsDesign, rlsIssueA],
+    '23505',
+    [rlsDesign, rlsIssueB],
   )
-  assert.equal((await client.query('SELECT id FROM user_collection_entry')).rowCount, 2)
+  assert.equal((await client.query('SELECT id FROM user_collection_entry')).rowCount, 1)
   assert.equal((await client.query('SELECT owner_id FROM user_profile')).rows[0].owner_id, userB)
   assert.equal((await client.query('SELECT owner_id FROM user_preferences')).rows[0].owner_id, userB)
 
