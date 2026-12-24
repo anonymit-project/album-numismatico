@@ -634,7 +634,7 @@ Trabajar en este orden, cerrando un bloque antes de pasar al siguiente. Las esti
 
 - [x] Incorporar 9 imágenes oficiales con asociación exacta a emisión y cara verificada.
 - [x] Mostrar tipo de imagen y año de la emisión fotografiada.
-- [ ] Completar las 102 posiciones visuales pendientes (18/120 cubiertas tras el segundo lote BCE); priorizar mapa UE-15 antiguo, caras comunes de las demás conmemorativas y diseños de peseta.
+- [ ] Completar las 73 posiciones visuales pendientes (47/120 cubiertas tras la reutilización verificada de caras comunes); priorizar mapa UE-15 antiguo, caras comunes de las demás conmemorativas y diseños de peseta.
 - [ ] Ampliar la búsqueda de imágenes de las 29 conmemorativas y diseños ordinarios restantes.
 - [x] CI verde en HEAD `3c88fe3`.
 
@@ -649,3 +649,7 @@ Trabajar en este orden, cerrando un bloque antes de pasar al siguiente. Las esti
 - [ ] Obtener autorización de reproducción adecuada o una fuente con permiso aplicable antes de incorporar las cinco caras comunes antiguas UE-15.
 - [ ] Completar imágenes de las caras nacionales de las restantes conmemorativas españolas de 2 €; conservar la distinción entre reverso común compartido y anverso específico de cada emisión.
 - [ ] Validar en navegador que el álbum muestra las caras comunes compartidas sin mostrar años de fotografía engañosos.
+
+
+- [x] Deduplicar la URL repetida de la cara común BCE de 1 €: conservar una sola imagen compartida para ambos diseños nacionales españoles; eliminar registro/evidencias redundantes sin tocar emisiones ni diseños.
+- [x] Recalcular inventario final: 17 imágenes / 17 URL, 50 evidencias verificadas de imagen, 47/120 posiciones cubiertas y 73 pendientes.
