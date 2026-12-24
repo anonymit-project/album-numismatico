@@ -38,6 +38,7 @@ function piece({
     })),
     images: { obverse: null, reverse: null },
     imageKinds: { obverse: null, reverse: null },
+    imageYears: { obverse: null, reverse: null },
     entries: owned ? [{
       id: `entry-${id}`, owner_id: "owner", catalog_design_id: id, catalog_issue_id: null,
       quantity, specific_year: null, condition_grade: null, acquired_on: null, notes: null,
@@ -97,6 +98,8 @@ describe("album catalogue logic", () => {
     expect(isCatalogImageDisplayable({ ...candidate, attribution: "" }, "obverse", "photograph")).toBe(false);
     expect(isCatalogImageDisplayable({ ...candidate, restrictions: "personal use only" }, "obverse", "photograph")).toBe(true);
     expect(isCatalogImageDisplayable({ ...candidate, catalog_issue_id: "issue-2007" }, "obverse", "photograph")).toBe(false);
+    expect(isCatalogImageDisplayable({ ...candidate, catalog_issue_id: "issue-2007" }, "obverse", "photograph", ["issue-2007"])).toBe(true);
+    expect(isCatalogImageDisplayable({ ...candidate, catalog_issue_id: "issue-2007" }, "obverse", "photograph", ["another-issue"])).toBe(false);
     expect(isCatalogImageDisplayable(candidate, "reverse", "photograph")).toBe(false);
     expect(isCatalogImageDisplayable(candidate, "obverse", null)).toBe(false);
   });
