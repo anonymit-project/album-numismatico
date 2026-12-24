@@ -1,15 +1,15 @@
 # F1-05 — Plan de implementación
 
-Actualizado: 2026-12-23. Estado: implementación inicial aplicada; CI y validación real pendientes.
+Actualizado: 2026-12-24. Estado: implementación fusionada y migración aplicada; validación funcional y aislamiento real pendientes.
 
 ## 0. Avance de implementación (2026-12-23)
 
-- La migración inicial de D-044 desplegó unicidad propietario/diseño/emisión. D-045 la sustituye por unicidad estricta propietario/diseño; la migración correctiva está preparada en `fix/design-based-collection`; CI #152 SUCCESS. Pendiente fusionar la PR y aplicar en Supabase.
+- La migración inicial de D-044 desplegó unicidad propietario/diseño/emisión. PR #6 fusionada (`0f88b5a3f12a01dec330a05aaf4ee5b1a342c7f9`) y migración `20261224101324_collection_entry_visual_design_uniqueness` aplicada en Supabase. Verificado índice único propietario/diseño y retirada de los índices D-044.
 - Capa tipada de acceso a catálogo, posesiones y preferencias añadida.
 - Álbum y Buscar conectados a los datos reales; CRUD inicial, filtros, progreso por diseños y preferencias persistentes implementados. Corrección D-045 elimina la selección/listado de emisiones anuales y permite una sola posesión por diseño visual.
 - Pruebas unitarias de filtrado/progreso y pruebas PostgreSQL de unicidad parcial añadidas.
-- **CI:** Frontend CI #150 SUCCESS (lint, typecheck, tests unitarios, build e integración PostgreSQL). La prueba de base de datos incluye unicidad lógica y dos identidades simuladas.
-- **Pendiente:** fusionar PR #6 con autorización, aplicar migración en Supabase, validar en navegador y probar aislamiento real de posesiones/preferencias con dos cuentas. No declarar F1-05 cerrada.
+- **CI:** Frontend CI #153 SUCCESS (lint, typecheck, tests unitarios, build e integración PostgreSQL). La prueba de base de datos incluye unicidad visual y dos identidades simuladas.
+- **Pendiente:** validar en navegador y probar aislamiento real de posesiones/preferencias con dos cuentas. No declarar F1-05 cerrada.
 
 ## 1. Estado real auditado
 
@@ -52,9 +52,9 @@ No implementar fotos, adquisición, ubicación física, valoración, FX, importa
 
 ## 5. Puntos de atención detectados
 
-- La unicidad lógica se ha resuelto mediante D-044 e índices únicos parciales desplegados. El cliente no envía owner_id; se usa auth.uid() y RLS.
+- La unicidad lógica se ha resuelto mediante D-045 e índice único estricto por propietario/diseño desplegado. El cliente no envía owner_id; se usa auth.uid() y RLS.
 - El catálogo euro tiene 44 diseños y 229 emisiones; peseta tiene 16 diseños y 16 emisiones. La UI debe ordenar por valor facial de forma numérica/racional, no alfabética, y no confundir emisiones con diseños.
-- La relación entre emisión y diseño ya está protegida por FK compuesta; el selector de emisiones debe limitarse al diseño activo.
+- Las emisiones se conservan como documentación histórica del catálogo, pero no se exponen como unidades coleccionables ni se seleccionan al registrar una posesión.
 - La consulta del catálogo debe ser solo lectura para el cliente autenticado. No añadir políticas de escritura al catálogo.
 - Verificar comportamiento real de RLS de posesiones y preferencias con dos usuarios durante F1-05; no basta con que las políticas existan.
 
@@ -62,7 +62,7 @@ No implementar fotos, adquisición, ubicación física, valoración, FX, importa
 
 - Álbum y Buscar muestran registros reales del catálogo español sin datos ficticios.
 - Filtros, orden y búsqueda producen resultados coherentes y conservan sus preferencias al cerrar sesión y volver a entrar.
-- Se puede añadir, editar y eliminar una posesión; cantidad, año/emisión, conservación y notas persisten.
+- Se puede añadir, editar y eliminar una posesión; cantidad, año específico opcional, conservación y notas persisten.
 - El progreso cuenta diseños visuales distintos, nunca cantidad de ejemplares ni emisiones/años como diseños separados.
 - Un usuario no puede leer ni modificar posesiones o preferencias de otro; se comprueba desde la aplicación con dos cuentas.
 - Se muestran correctamente carga, error, catálogo vacío y colección vacía.
