@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateProgress, filterAlbumPieces, getCatalogImageKind, getPieceFaceValues, isCatalogImageDisplayable, sortAlbumPieces } from "./album";
+import { calculateProgress, filterAlbumPieces, getCatalogImageKind, getCatalogImageSideId, getPieceFaceValues, isCatalogImageDisplayable, sortAlbumPieces } from "./album";
 import type { AlbumPiece } from "./album";
 
 function piece({
@@ -98,8 +98,9 @@ describe("album catalogue logic", () => {
     expect(isCatalogImageDisplayable({ ...candidate, attribution: "" }, "obverse", "photograph")).toBe(false);
     expect(isCatalogImageDisplayable({ ...candidate, restrictions: "personal use only" }, "obverse", "photograph")).toBe(true);
     expect(isCatalogImageDisplayable({ ...candidate, catalog_issue_id: "issue-2007" }, "obverse", "photograph")).toBe(false);
-    expect(isCatalogImageDisplayable({ ...candidate, catalog_issue_id: "issue-2007" }, "obverse", "photograph", ["issue-2007"])).toBe(true);
-    expect(isCatalogImageDisplayable({ ...candidate, catalog_issue_id: "issue-2007" }, "obverse", "photograph", ["another-issue"])).toBe(false);
+    expect(isCatalogImageDisplayable({ ...candidate, design_side_id: null, catalog_issue_id: "issue-2007" }, "obverse", "photograph", ["issue-2007"], "obverse")).toBe(true);
+    expect(isCatalogImageDisplayable({ ...candidate, design_side_id: null, catalog_issue_id: "issue-2007" }, "obverse", "photograph", ["another-issue"], "obverse")).toBe(false);
+    expect(isCatalogImageDisplayable({ ...candidate, design_side_id: null, catalog_issue_id: "issue-2007" }, "obverse", "photograph", ["issue-2007"])).toBe(false);
     expect(isCatalogImageDisplayable(candidate, "reverse", "photograph")).toBe(false);
     expect(isCatalogImageDisplayable(candidate, "obverse", null)).toBe(false);
   });
@@ -112,6 +113,9 @@ describe("album catalogue logic", () => {
     expect(getCatalogImageKind("image-1", evidence)).toBe("ai_recreation");
     expect(getCatalogImageKind("image-2", evidence)).toBeNull();
     expect(getCatalogImageKind("image-3", evidence)).toBeNull();
+    const sideEvidence = [{ subject_type: "catalog_image", subject_id: "image-1", field_name: "design_side_id", excerpt: "obverse", verification_status: "verified" as const }];
+    expect(getCatalogImageSideId("image-1", sideEvidence)).toBe("obverse");
+    expect(getCatalogImageSideId("image-2", sideEvidence)).toBeNull();
   });
 
 });
