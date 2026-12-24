@@ -43,8 +43,6 @@ export function isCatalogImageDisplayable(image: {
   restrictions: string | null;
   license_verified_on: string | null;
 }, sideId: string): boolean {
-  const restriction = image.restrictions?.trim().toLocaleLowerCase("es") ?? "";
-  const restrictionsCleared = ["", "none", "no known restrictions", "sin restricciones", "ninguna"].includes(restriction);
   return image.design_side_id === sideId
     && image.catalog_issue_id === null
     && Boolean(image.storage_uri?.startsWith("https://"))
@@ -52,7 +50,6 @@ export function isCatalogImageDisplayable(image: {
     && Boolean(image.reference_uri?.startsWith("https://"))
     && Boolean(image.license?.trim())
     && Boolean(image.attribution?.trim())
-    && restrictionsCleared
     && image.license_verified_on !== null;
 }
 
