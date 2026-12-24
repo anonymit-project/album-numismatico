@@ -4,15 +4,15 @@
 
 **CI:** SUCCESS en el código `3c88fe3` (run 51575725480) y en el commit documental previo (run 51575987537). Los cambios posteriores de esta tanda son exclusivamente documentales y han disparado nuevas ejecuciones automáticas; el estado del último run se consulta en la PR #7.
 
-**Catálogo Supabase:** 60 diseños españoles (44 EUR, 16 ESP), 245 emisiones, 68 registros de cara compartidos, 0 billetes, 18 imágenes y 36 evidencias de imagen.
+**Catálogo Supabase:** 60 diseños españoles (44 EUR, 16 ESP), 245 emisiones, 68 registros de cara compartidos, 0 billetes, 18 imágenes y 45 evidencias de imagen.
 
 **Cobertura visual:** matriz de 120 posiciones en `docs/IMAGE_CURATION_MATRIX.md`. Hay 18 imágenes oficiales incorporadas (9 caras nacionales y 9 caras comunes) y 102 posiciones pendientes. Las imágenes nacionales son de 2 c 2002, 10 c 2002, 20 c 2002, 50 c 2003, 1 € 2010, 2 € 2002, 2 € Quijote 2005, 2 € Poblet 2026 y 2 € artículo 49 2026. Las nueve nuevas imágenes comunes cubren 1, 2 y 5 c; 10, 20 y 50 c; 1 € (Juan Carlos I y Felipe VI) y 2 €. No hay fotografías personales ni recreaciones IA.
 
 **Código:** filtros cruzados emisor/moneda y persistencia mantenidos; error de `SearchView` corregido. Admisión de imágenes con procedencia documentada y clasificación verificada por `catalog_evidence`. Se distingue fotografía, imagen oficial, reproducción digital y recreación IA. Las imágenes específicas de emisión solo se muestran en el diseño exacto y con el año visible; la cara se vincula mediante evidencia porque `catalog_image` permite emisión o cara, pero no ambas columnas a la vez.
 
-**Derechos:** las 18 imágenes se registran como oficiales BDE/BCE. Las condiciones de reutilización no se declaran abiertas en las páginas consultadas; se anota esta limitación y el uso doméstico privado, sin afirmar que sean libres.
+**Derechos:** las 18 imágenes se registran como oficiales BDE/BCE. Para las nueve imágenes comunes BCE, el aviso legal general permite el uso gratuito de información obtenida directamente del sitio si se reproduce con exactitud y se cita al BCE; no es una licencia Creative Commons. Para el resto se mantienen las condiciones documentadas en la auditoría, sin afirmar que sean libres.
 
-**Supabase:** no se han aplicado migraciones ni alterado el esquema. Se han insertado 9 imágenes adicionales y 18 evidencias adicionales; no se han modificado emisiones, diseños ni posesiones.
+**Supabase:** no se han aplicado migraciones ni alterado el esquema. Se han insertado 9 imágenes adicionales y 27 evidencias adicionales; no se han modificado emisiones, diseños ni posesiones.
 
 **Pendiente:** completar búsqueda y admisión de las 102 posiciones restantes, priorizando caras comunes/reversos, pesetas y conmemorativas; validar visualmente en navegador cuando esté disponible. India y fotografías personales siguen aplazadas.
 

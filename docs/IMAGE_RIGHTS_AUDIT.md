@@ -149,3 +149,10 @@ La página oficial identifica a Luc Luycx como diseñador de las caras comunes y
 Cada imagen está vinculada a un `catalog_issue_id` español concreto; la cara se documenta mediante evidencia verificada `field_name='design_side_id'`, y el tipo mediante `field_name='image_type'` con `official_image`. No se ha modificado el esquema.
 
 **Cobertura:** 18/120 posiciones visuales cubiertas (9 nacionales y 9 comunes); 102 pendientes. Quedan fuera deliberadamente las caras comunes antiguas de mapa UE-15 y las caras comunes de las demás emisiones conmemorativas de 2 euros hasta disponer de imágenes exactas y específicas.
+
+
+## Aclaración sobre las condiciones generales de reutilización del BCE (2026-12-24)
+
+Se ha revisado además el aviso legal y de copyright del BCE: https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html. Su apartado de copyright indica que se puede hacer uso gratuito de la información obtenida directamente del sitio, siempre que se reproduzca con exactitud y se cite al BCE como fuente. Si esa información se incorpora a documentos vendidos, deben comunicarse a los compradores las condiciones indicadas por el BCE.
+
+Esta condición general del sitio **no es una licencia Creative Commons ni una declaración de dominio público**. La página de caras comunes publica directamente los archivos y no muestra un crédito fotográfico individual ni una condición específica adicional. Por ello, las nueve imágenes comunes se han actualizado en Supabase para registrar la base de reutilización general, las condiciones de reproducción exacta y atribución, y una evidencia verificable por imagen que enlaza al aviso legal. Si posteriormente aparece un crédito o condición particular asociado a un archivo, deberá revisarse individualmente.

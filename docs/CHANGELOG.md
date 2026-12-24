@@ -51,3 +51,6 @@
 - Se documenta que el BCE no identifica fotógrafo individual ni declara licencia abierta específica para estas fotografías; no se afirma que sean libres.
 - Supabase queda con 18 imágenes y 36 evidencias verificadas de imagen; sin migraciones ni cambios de esquema.
 - Cobertura visual documental: 18/120 posiciones; 102 pendientes. Se mantienen pendientes el mapa UE-15 antiguo y las asociaciones específicas para las restantes conmemorativas.
+
+
+- Aclaradas las condiciones generales de copyright del BCE para las nueve imágenes comunes: uso gratuito de información del sitio con reproducción exacta y cita del BCE; no se presenta como licencia CC. Añadidas nueve evidencias de condiciones de reutilización en Supabase.
