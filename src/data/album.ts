@@ -17,6 +17,7 @@ export type AlbumPiece = {
   entries: CollectionEntry[];
   images: { obverse: string | null; reverse: string | null };
   imageKinds: { obverse: CatalogImageKind | null; reverse: CatalogImageKind | null };
+  imageYears: { obverse: number | null; reverse: number | null };
 };
 
 export type AlbumFilters = {
@@ -45,10 +46,10 @@ export function isCatalogImageDisplayable(image: {
   attribution: string | null;
   restrictions: string | null;
   license_verified_on: string | null;
-}, sideId: string, imageKind: CatalogImageKind | null): boolean {
+}, sideId: string, imageKind: CatalogImageKind | null, allowedIssueIds: string[] = []): boolean {
   return imageKind !== null
     && image.design_side_id === sideId
-    && image.catalog_issue_id === null
+    && (image.catalog_issue_id === null || allowedIssueIds.includes(image.catalog_issue_id))
     && Boolean(image.storage_uri?.startsWith("https://"))
     && Boolean(image.author?.trim())
     && Boolean(image.reference_uri?.startsWith("https://"))
@@ -127,14 +128,18 @@ export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issue
     const issuer = issuerById.get(design.primary_issuer_id);
     const currency = currencyById.get(design.currency_id);
     if (!issuer || !currency) return [];
-    const verifiedImage = (sideId: string): { url: string; kind: CatalogImageKind } | null => {
+    const pieceIssues = (issuesByDesign.get(design.id) ?? []).sort((a, b) => (a.year ?? 0) - (b.year ?? 0));
+    const allowedIssueIds = pieceIssues.map((issue) => issue.id);
+    const issueById = new Map(pieceIssues.map((issue) => [issue.id, issue]));
+    const verifiedImage = (sideId: string): { url: string; kind: CatalogImageKind; year: number | null } | null => {
       const image = imageRows.find((candidate) => {
         const kind = getCatalogImageKind(candidate.id, imageEvidenceRows);
-        return isCatalogImageDisplayable(candidate, sideId, kind);
+        return isCatalogImageDisplayable(candidate, sideId, kind, allowedIssueIds);
       });
       if (!image?.storage_uri) return null;
       const kind = getCatalogImageKind(image.id, imageEvidenceRows);
-      return kind ? { url: image.storage_uri, kind } : null;
+      const year = image.catalog_issue_id ? issueById.get(image.catalog_issue_id)?.year ?? null : null;
+      return kind ? { url: image.storage_uri, kind, year } : null;
     };
     const obverseImage = verifiedImage(design.obverse_side_id);
     const reverseImage = verifiedImage(design.reverse_side_id);
@@ -142,7 +147,7 @@ export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issue
       design,
       issuer,
       currency,
-      issues: (issuesByDesign.get(design.id) ?? []).sort((a, b) => (a.year ?? 0) - (b.year ?? 0)),
+      issues: pieceIssues,
       entries: entriesByDesign.get(design.id) ?? [],
       images: {
         obverse: obverseImage?.url ?? null,
@@ -151,6 +156,10 @@ export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issue
       imageKinds: {
         obverse: obverseImage?.kind ?? null,
         reverse: reverseImage?.kind ?? null,
+      },
+      imageYears: {
+        obverse: obverseImage?.year ?? null,
+        reverse: reverseImage?.year ?? null,
       },
     }];
   });
