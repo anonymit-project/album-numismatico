@@ -53,13 +53,15 @@ describe("album catalogue logic", () => {
   ];
 
   it("filters by ownership without counting individual quantity", () => {
-    expect(filterAlbumPieces(pieces, { issuerId: "", itemType: "all", ownership: "owned", query: "" })).toHaveLength(1);
+    expect(filterAlbumPieces(pieces, { issuerId: "", currencyId: "", itemType: "all", ownership: "owned", query: "" })).toHaveLength(1);
     expect(filterAlbumPieces(pieces, { issuerId: "", itemType: "all", ownership: "missing", query: "" })).toHaveLength(2);
     expect(calculateProgress(pieces)[0]).toMatchObject({ total: 2, owned: 1 });
   });
 
   it("filters by issuer, type and global text query", () => {
-    expect(filterAlbumPieces(pieces, { issuerId: "issuer-b", itemType: "coin", ownership: "all", query: "" })).toHaveLength(1);
+    expect(filterAlbumPieces(pieces, { issuerId: "issuer-b", currencyId: "", itemType: "coin", ownership: "all", query: "" })).toHaveLength(1);
+    expect(filterAlbumPieces(pieces, { issuerId: "issuer-a", currencyId: "frf", itemType: "all", ownership: "all", query: "" })).toHaveLength(0);
+    expect(filterAlbumPieces(pieces, { issuerId: "", currencyId: "frf", itemType: "all", ownership: "all", query: "" })).toHaveLength(1);
     expect(filterAlbumPieces(pieces, { issuerId: "", itemType: "banknote", ownership: "all", query: "" })).toHaveLength(0);
     expect(filterAlbumPieces(pieces, { issuerId: "", itemType: "all", ownership: "all", query: "francia" })).toHaveLength(1);
   });
