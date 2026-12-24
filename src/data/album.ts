@@ -5,6 +5,8 @@ type DesignRow = Database["public"]["Tables"]["catalog_design"]["Row"];
 type IssueRow = Database["public"]["Tables"]["catalog_issue"]["Row"];
 type IssuerRow = Database["public"]["Tables"]["issuer"]["Row"];
 type CurrencyRow = Database["public"]["Tables"]["currency"]["Row"];
+type EvidenceRow = Database["public"]["Tables"]["catalog_evidence"]["Row"];
+export type CatalogImageKind = "photograph" | "official_image" | "digital_reproduction" | "ai_recreation";
 export type CollectionEntry = Database["public"]["Tables"]["user_collection_entry"]["Row"];
 
 export type AlbumPiece = {
@@ -14,6 +16,7 @@ export type AlbumPiece = {
   issues: IssueRow[];
   entries: CollectionEntry[];
   images: { obverse: string | null; reverse: string | null };
+  imageKinds: { obverse: CatalogImageKind | null; reverse: CatalogImageKind | null };
 };
 
 export type AlbumFilters = {
@@ -42,8 +45,9 @@ export function isCatalogImageDisplayable(image: {
   attribution: string | null;
   restrictions: string | null;
   license_verified_on: string | null;
-}, sideId: string): boolean {
-  return image.design_side_id === sideId
+}, sideId: string, imageKind: CatalogImageKind | null): boolean {
+  return imageKind !== null
+    && image.design_side_id === sideId
     && image.catalog_issue_id === null
     && Boolean(image.storage_uri?.startsWith("https://"))
     && Boolean(image.author?.trim())
@@ -51,6 +55,19 @@ export function isCatalogImageDisplayable(image: {
     && Boolean(image.license?.trim())
     && Boolean(image.attribution?.trim())
     && image.license_verified_on !== null;
+}
+
+export function getCatalogImageKind(imageId: string, evidenceRows: Pick<EvidenceRow, "subject_type" | "subject_id" | "field_name" | "excerpt" | "verification_status">[]): CatalogImageKind | null {
+  const evidence = evidenceRows.find((row) =>
+    row.subject_type === "catalog_image"
+    && row.subject_id === imageId
+    && row.field_name === "image_type"
+    && row.verification_status === "verified"
+  );
+  const kind = evidence?.excerpt;
+  return kind === "photograph" || kind === "official_image" || kind === "digital_reproduction" || kind === "ai_recreation"
+    ? kind
+    : null;
 }
 
 function requireClient() {
@@ -67,13 +84,14 @@ function ensureNoError(error: { message: string; code?: string } | null): void {
 
 export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issuers: Pick<IssuerRow, "id" | "name">[]; currencies: Pick<CurrencyRow, "id" | "name">[] }> {
   const client = requireClient();
-  const [designs, issues, issuers, currencies, entries, images] = await Promise.all([
+  const [designs, issues, issuers, currencies, entries, images, imageEvidence] = await Promise.all([
     client.from("catalog_design").select("*"),
     client.from("catalog_issue").select("*"),
     client.from("issuer").select("id,name"),
     client.from("currency").select("id,name,symbol,iso4217_code"),
     client.from("user_collection_entry").select("*"),
     client.from("catalog_image").select("id,design_side_id,catalog_issue_id,storage_uri,author,reference_uri,license,attribution,restrictions,license_verified_on"),
+    client.from("catalog_evidence").select("subject_type,subject_id,field_name,excerpt,verification_status").eq("subject_type", "catalog_image").eq("field_name", "image_type"),
   ]);
   ensureNoError(designs.error);
   ensureNoError(issues.error);
@@ -81,6 +99,7 @@ export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issue
   ensureNoError(currencies.error);
   ensureNoError(entries.error);
   ensureNoError(images.error);
+  ensureNoError(imageEvidence.error);
 
   const designRows = designs.data ?? [];
   const issueRows = issues.data ?? [];
@@ -88,6 +107,7 @@ export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issue
   const currencyRows = currencies.data ?? [];
   const entryRows = entries.data ?? [];
   const imageRows = images.data ?? [];
+  const imageEvidenceRows = imageEvidence.data ?? [];
   const issuerById = new Map(issuerRows.map((issuer) => [issuer.id, issuer]));
   const currencyById = new Map(currencyRows.map((currency) => [currency.id, currency]));
   const issuesByDesign = new Map<string, IssueRow[]>();
@@ -107,10 +127,17 @@ export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issue
     const issuer = issuerById.get(design.primary_issuer_id);
     const currency = currencyById.get(design.currency_id);
     if (!issuer || !currency) return [];
-    const verifiedImageUrl = (sideId: string): string | null => {
-      const image = imageRows.find((candidate) => isCatalogImageDisplayable(candidate, sideId));
-      return image?.storage_uri ?? null;
+    const verifiedImage = (sideId: string): { url: string; kind: CatalogImageKind } | null => {
+      const image = imageRows.find((candidate) => {
+        const kind = getCatalogImageKind(candidate.id, imageEvidenceRows);
+        return isCatalogImageDisplayable(candidate, sideId, kind);
+      });
+      if (!image?.storage_uri) return null;
+      const kind = getCatalogImageKind(image.id, imageEvidenceRows);
+      return kind ? { url: image.storage_uri, kind } : null;
     };
+    const obverseImage = verifiedImage(design.obverse_side_id);
+    const reverseImage = verifiedImage(design.reverse_side_id);
     return [{
       design,
       issuer,
@@ -118,8 +145,12 @@ export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issue
       issues: (issuesByDesign.get(design.id) ?? []).sort((a, b) => (a.year ?? 0) - (b.year ?? 0)),
       entries: entriesByDesign.get(design.id) ?? [],
       images: {
-        obverse: verifiedImageUrl(design.obverse_side_id),
-        reverse: verifiedImageUrl(design.reverse_side_id),
+        obverse: obverseImage?.url ?? null,
+        reverse: reverseImage?.url ?? null,
+      },
+      imageKinds: {
+        obverse: obverseImage?.kind ?? null,
+        reverse: reverseImage?.kind ?? null,
       },
     }];
   });
