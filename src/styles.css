@@ -156,12 +156,7 @@ button { cursor: pointer; }
 .coin-card.is-owned { border-color: #b8c8bc; }
 .piece-artwork { position: relative; display: grid; min-height: 188px; place-items: center; overflow: hidden; padding: 22px; background: radial-gradient(ellipse at 50% 35%, #fffefa 0, #f1eee6 75%); }
 .piece-artwork::after { position: absolute; inset: 12px; border: 1px solid rgb(169 130 72 / 18%); border-radius: 8px; content: ""; pointer-events: none; }
-.piece-artwork svg { display: block; width: min(100%, 190px); height: 145px; overflow: visible; }
-.piece-artwork.is-banknote svg { width: min(100%, 260px); height: auto; }
 .artwork-caption { position: absolute; z-index: 1; right: 18px; bottom: 14px; color: #77766f; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
-.artwork-owned { width: 100%; max-width: 260px; display: grid; min-height: 132px; place-content: center; justify-items: center; gap: 8px; border: 1px dashed #aab9ae; border-radius: 9px; color: #526e5d; background: rgb(255 254 250 / 65%); text-align: center; }
-.artwork-owned strong { font: 500 16px Georgia, serif; }
-.artwork-owned span { color: var(--muted); font-size: 10px; }
 .piece-content { display: flex; flex: 1; flex-direction: column; padding: 17px; }
 .piece-content h2 { margin: 11px 0 4px; color: var(--ink); font: 600 25px/1.1 Georgia, serif; letter-spacing: -.025em; }
 .piece-description { min-height: 34px; margin: 0 !important; color: #596873 !important; font-size: 12px !important; }
@@ -187,3 +182,12 @@ button { cursor: pointer; }
   .coin-card { transition: none; }
   .coin-card:hover { transform: none; }
 }
+
+/* Album images: the same verified catalogue photograph represents owned and missing designs. */
+.catalog-artwork-images { display: flex; width: 100%; align-items: center; justify-content: center; gap: 12px; }
+.catalog-artwork-images img { display: block; max-width: 47%; max-height: 154px; object-fit: contain; }
+.catalog-artwork-images.is-banknote img { max-width: 48%; max-height: 132px; }
+.artwork-missing-state .catalog-artwork-images img { opacity: .43; filter: grayscale(.72); }
+.artwork-owned-state .catalog-artwork-images img { opacity: 1; filter: none; }
+.artwork-image-pending { display: grid; width: min(100%, 280px); min-height: 132px; place-items: center; border: 1px dashed #b9b6aa; border-radius: 9px; color: #77766f; background: rgb(255 254 250 / 65%); text-align: center; font-size: 11px; }
+.artwork-owned-state .artwork-image-pending { border-color: #aab9ae; color: #526e5d; }
