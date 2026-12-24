@@ -38,3 +38,14 @@
 - Cobertura: 47/120 posiciones; 73 pendientes.
 - CI run 51578455496 (run #205) SUCCESS: lint, typecheck, tests, build e integración PostgreSQL. Se ejecutó sobre el commit de código eed942e/d9d1af2 (HEAD a7edeb3); los commits posteriores solo ajustaron documentación y añadieron un comentario explicativo al código.
 - PR #7 permanece Draft y abierta; main intacta.
+
+
+## Revisión de relevo — 2026-12-24 (segunda comprobación)
+
+- GitHub confirma PR #7 abierta, Draft, sin fusionar; base `main` en `680e428ac46c60e823c8a0e2ee9d99b18d18ed95`; HEAD de PR `e0354813fbac63775e782e64ac5a06fc01a9baa8`. No hay cambios nuevos en el HEAD de la rama.
+- CI adicional asociado al HEAD: run #210 (`51578940801`) SUCCESS. Job completo: lint, typecheck, tests, build e integración PostgreSQL.
+- Supabase releído en solo lectura: 60 diseños, 245 emisiones, 17 imágenes; 2 posesiones. Sin migraciones ni escrituras en esta revisión.
+- Recuento de conmemorativas españolas de 2 € contrastado con el catálogo Supabase: 29 diseños/emisiones de diseño (2005–2026), desglosados según D-043 en 17 UNESCO, 5 emisiones conjuntas y 7 nacionales. Las 5 conjuntas no tienen un motivo nacional español propio; no deben mezclarse con los 24 diseños de cara nacional española.
+- En los 24 diseños con cara nacional española hay 3 imágenes nacionales actualmente vinculadas (Quijote 2005 y las dos emisiones 2026); quedan 21 caras nacionales sin imagen. Las caras comunes no cuentan como cobertura de anverso.
+- Las fuentes BCE/FNMT identifican imágenes y descripciones oficiales, pero no aportan permiso de reproducción suficiente para copiar/redistribuir las caras nacionales. El criterio conservador del Banco de España/Tesoro se mantiene; no se han importado imágenes.
+- Validación visual en navegador no ejecutada: las herramientas conectadas disponibles permiten inspeccionar GitHub/Supabase, pero no abrir la aplicación ni operar un navegador gráfico. No se declara validado el aspecto responsive.
