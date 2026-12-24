@@ -183,7 +183,7 @@ button { cursor: pointer; }
   .coin-card:hover { transform: none; }
 }
 
-/* Album images: the same verified catalogue photograph represents owned and missing designs. */
+/* Verified reference images are shared by owned and missing designs; ownership is a separate state. */
 .catalog-artwork-images { display: flex; width: 100%; align-items: center; justify-content: center; gap: 12px; }
 .catalog-artwork-side { display: flex; max-width: 47%; flex-direction: column; align-items: center; gap: 4px; }
 .catalog-artwork-side img { display: block; max-width: 100%; max-height: 154px; object-fit: contain; }
