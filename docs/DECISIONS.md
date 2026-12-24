@@ -434,3 +434,14 @@ Registro vivo de decisiones de producto. Las propuestas no aprobadas se etiqueta
 - **Pendiente:** pruebas funcionales en navegador y aislamiento real de posesiones/preferencias entre dos cuentas. La integración PostgreSQL con roles simulados no sustituye la prueba con cuentas y JWT reales. No se cierra F1-05.
 - **Límites:** no se cambia catálogo, seed ni modelo conceptual. No se añaden fotos, adquisición, ubicación, valoración ni otras funciones fuera de V1.
 - **Motivo:** la base de datos debe ser la autoridad final de integridad, también ante escrituras simultáneas; la interfaz solo presenta y valida la operación.
+
+
+## D-045 — La posesión del álbum se identifica por diseño visual
+
+- **Estado:** aprobada por aclaración expresa del usuario (2026-12-24); sustituye el criterio de unicidad de D-044 en lo relativo a la identidad de una posesión.
+- **Decisión:** cada usuario registra una única posesión por `catalog_design`, cuya identidad visual base viene dada por la combinación de anverso y reverso (D-002). Las emisiones anuales, fechas de cuño, tiradas, cecas o cambios técnicos que no alteren visualmente la pieza no crean fichas ni posesiones adicionales.
+- **Variantes:** cuando cambia el anverso o el reverso de forma visualmente apreciable, se representa mediante otro diseño y, por tanto, otra ficha. No se crean fichas por año.
+- **Datos secundarios:** el año concreto de un ejemplar puede anotarse opcionalmente como metadato, pero nunca interviene en la identidad, unicidad ni progreso. Las emisiones siguen en el catálogo para documentar datos históricos y técnicos; no se ofrecen como unidades coleccionables separadas.
+- **Posesión y progreso:** una fila por propietario/diseño; cantidad indica ejemplares físicos de ese diseño. El progreso cuenta diseños distintos poseídos, sin multiplicar por años ni cantidad.
+- **Implementación:** sustituir los índices únicos parciales de D-044 por un índice único `(owner_id, catalog_design_id)`; la migración conserva el año enlazado como dato opcional cuando sea posible y elimina el vínculo de emisión de la posesión. El catálogo y sus 245 emisiones permanecen intactos.
+- **Motivo:** el objetivo del álbum es completar una colección de diseños visuales diferentes, no registrar cada fecha de acuñación.

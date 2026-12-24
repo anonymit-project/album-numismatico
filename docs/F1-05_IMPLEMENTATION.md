@@ -4,9 +4,9 @@ Actualizado: 2026-12-23. Estado: implementación inicial aplicada; CI y validaci
 
 ## 0. Avance de implementación (2026-12-23)
 
-- Migración 20261223172616_collection_entry_logical_uniqueness desplegada y versionada; dos índices únicos parciales, con cero duplicados previos.
+- La migración inicial de D-044 desplegó unicidad propietario/diseño/emisión. D-045 la sustituye por unicidad estricta propietario/diseño; la migración correctiva está preparada en `fix/design-based-collection` y pendiente de CI/aplicación.
 - Capa tipada de acceso a catálogo, posesiones y preferencias añadida.
-- Álbum y Buscar conectados a los datos reales; CRUD inicial, filtros, progreso por diseños y preferencias persistentes implementados.
+- Álbum y Buscar conectados a los datos reales; CRUD inicial, filtros, progreso por diseños y preferencias persistentes implementados. Corrección D-045 elimina la selección/listado de emisiones anuales y permite una sola posesión por diseño visual.
 - Pruebas unitarias de filtrado/progreso y pruebas PostgreSQL de unicidad parcial añadidas.
 - **CI:** Frontend CI #150 SUCCESS (lint, typecheck, tests unitarios, build e integración PostgreSQL). La prueba de base de datos incluye unicidad lógica y dos identidades simuladas.
 - **Pendiente:** validación en navegador, comprobación del flujo completo y prueba real de aislamiento de posesiones/preferencias con dos cuentas. No declarar F1-05 cerrada.
@@ -26,7 +26,7 @@ Actualizado: 2026-12-23. Estado: implementación inicial aplicada; CI y validaci
 Implementar exclusivamente:
 1. Consulta del catálogo disponible y búsqueda global básica.
 2. Álbum en cuadrícula/lista con selector de emisor, filtros de tipo y posesión y orden natural por denominación.
-3. Alta, edición y eliminación de posesiones; cantidad, emisión/año, conservación opcional y notas privadas.
+3. Alta, edición y eliminación de posesiones; cantidad, año concreto opcional como dato secundario, conservación opcional y notas privadas. No se registra una emisión anual como posesión independiente.
 4. Indicadores por emisor y moneda, contando diseños distintos poseídos y mostrando el denominador del catálogo conocido.
 5. Persistencia sincronizada de filtros/preferencias por usuario.
 
@@ -34,8 +34,8 @@ No implementar fotos, adquisición, ubicación física, valoración, FX, importa
 
 ## 3. Modelo de interacción y datos
 
-- El diseño (`catalog_design`) es la unidad visual y de progreso; la emisión (`catalog_issue`) es opcional y añade año/serie/valor facial.
-- Una posesión es una fila privada de `user_collection_entry`; `quantity` no incrementa el progreso de diseños distintos.
+- El diseño (`catalog_design`) es la unidad visual y de progreso, definida por anverso y reverso (D-002). La emisión (`catalog_issue`) documenta año/serie/valor facial y otros datos históricos, pero no es una unidad coleccionable ni se selecciona al registrar una posesión.
+- Una posesión es una única fila privada por propietario/diseño visual en `user_collection_entry`; `quantity` no incrementa el progreso. El año específico es metadato opcional y no crea otra ficha.
 - Un diseño sin posesión se presenta como «Sin registrar» o «Me falta» en el contexto del álbum, pero la interfaz debe dejar claro que solo describe el inventario registrado frente al catálogo incorporado, no una afirmación sobre la colección mundial.
 - Los diseños sin fotografía usan una ficha neutra; no se incorporan imágenes sin licencia.
 - Las consultas de datos privados no pasan `owner_id` desde el cliente: se usa el valor por defecto `auth.uid()` y RLS.
@@ -45,7 +45,7 @@ No implementar fotos, adquisición, ubicación física, valoración, FX, importa
 
 1. Crear una capa tipada de acceso a catálogo/colección/preferencias con consultas Supabase y estados de carga/error/vacío.
 2. Implementar Álbum conectado a datos reales: selector de emisor, filtros, cuadrícula/lista y progreso.
-3. Implementar CRUD de posesiones, con validación de cantidad, emisión perteneciente al diseño, conservación 1–5 y notas.
+3. Implementar CRUD de posesiones, con validación de cantidad, año opcional, conservación 1–5 y notas. La base de datos impone unicidad por propietario/diseño.
 4. Implementar Buscar reutilizando la misma capa de catálogo y abrir/gestionar la ficha de pieza desde los resultados.
 5. Persistir preferencias y filtros; recuperar valores al iniciar sesión y sincronizarlos mediante Supabase.
 6. Añadir tests unitarios de lógica de filtrado/progreso/validación y pruebas de integración PostgreSQL/RLS; ejecutar lint, typecheck, tests, build y CI.
@@ -63,7 +63,7 @@ No implementar fotos, adquisición, ubicación física, valoración, FX, importa
 - Álbum y Buscar muestran registros reales del catálogo español sin datos ficticios.
 - Filtros, orden y búsqueda producen resultados coherentes y conservan sus preferencias al cerrar sesión y volver a entrar.
 - Se puede añadir, editar y eliminar una posesión; cantidad, año/emisión, conservación y notas persisten.
-- El progreso cuenta diseños distintos, nunca cantidad de ejemplares ni emisiones como diseños separados.
+- El progreso cuenta diseños visuales distintos, nunca cantidad de ejemplares ni emisiones/años como diseños separados.
 - Un usuario no puede leer ni modificar posesiones o preferencias de otro; se comprueba desde la aplicación con dos cuentas.
 - Se muestran correctamente carga, error, catálogo vacío y colección vacía.
 - CI pasa lint, typecheck, tests, build e integración PostgreSQL. F1-05 solo se cierra tras actualizar documentación y verificar el flujo en la aplicación.
