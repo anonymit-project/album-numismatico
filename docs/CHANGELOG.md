@@ -34,3 +34,11 @@
 - Añadida clasificación verificada de imágenes mediante `catalog_evidence` y etiquetas visibles para fotografía, imagen oficial, reproducción digital y recreación IA.
 - Las recreaciones IA quedan permitidas únicamente como último recurso y siempre identificadas.
 - La ausencia de una licencia abierta perfecta no bloquea por sí sola el uso doméstico; se documentan las condiciones conocidas sin afirmar derechos inexistentes.
+
+
+## 2026-12-24 — Primer lote de imágenes oficiales
+
+- Incorporadas 9 imágenes oficiales del Banco de España y del BCE, vinculadas a emisiones concretas.
+- Registradas 18 evidencias verificadas por imagen: clasificación `official_image` y cara exacta.
+- La interfaz etiqueta el año fotografiado y evita reutilizar imágenes de una emisión en otros diseños.
+- Cobertura visual inicial: 9/120 posiciones; 111 pendientes.
