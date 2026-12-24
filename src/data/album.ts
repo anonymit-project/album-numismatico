@@ -18,6 +18,7 @@ export type AlbumPiece = {
 
 export type AlbumFilters = {
   issuerId: string;
+  currencyId: string;
   itemType: "all" | "coin" | "banknote";
   ownership: "all" | "owned" | "missing";
   query: string;
@@ -25,6 +26,7 @@ export type AlbumFilters = {
 
 export type AlbumPreferences = {
   issuerId: string;
+  currencyId: string;
   itemType: "all" | "coin" | "banknote";
   ownership: "all" | "owned" | "missing";
   layout: "grid" | "list";
@@ -42,7 +44,7 @@ function ensureNoError(error: { message: string; code?: string } | null): void {
   if (error) throw new Error(error.message);
 }
 
-export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issuers: Pick<IssuerRow, "id" | "name">[] }> {
+export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issuers: Pick<IssuerRow, "id" | "name">[]; currencies: Pick<CurrencyRow, "id" | "name">[] }> {
   const client = requireClient();
   const [designs, issues, issuers, currencies, entries, images] = await Promise.all([
     client.from("catalog_design").select("*"),
@@ -105,7 +107,7 @@ export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issue
       },
     }];
   });
-  return { pieces: sortAlbumPieces(pieces), issuers: [...issuerRows].sort((a, b) => a.name.localeCompare(b.name, "es")) };
+  return { pieces: sortAlbumPieces(pieces), issuers: [...issuerRows].sort((a, b) => a.name.localeCompare(b.name, "es")), currencies: [...currencyRows].sort((a, b) => a.name.localeCompare(b.name, "es")) };
 }
 
 function faceValue(piece: AlbumPiece): number {
@@ -136,6 +138,7 @@ export function filterAlbumPieces(pieces: AlbumPiece[], filters: AlbumFilters): 
   const query = filters.query.trim().toLocaleLowerCase("es");
   return pieces.filter((piece) => {
     if (filters.issuerId && piece.issuer.id !== filters.issuerId) return false;
+    if (filters.currencyId && piece.currency.id !== filters.currencyId) return false;
     if (filters.itemType !== "all" && piece.design.item_type !== filters.itemType) return false;
     if (filters.ownership === "owned" && piece.entries.length === 0) return false;
     if (filters.ownership === "missing" && piece.entries.length > 0) return false;
