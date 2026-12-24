@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateProgress, filterAlbumPieces, getPieceFaceValues, isCatalogImageDisplayable, sortAlbumPieces } from "./album";
+import { calculateProgress, filterAlbumPieces, getCatalogImageKind, getPieceFaceValues, isCatalogImageDisplayable, sortAlbumPieces } from "./album";
 import type { AlbumPiece } from "./album";
 
 function piece({
@@ -37,6 +37,7 @@ function piece({
       metal: null, diameter_mm: null, notes: null,
     })),
     images: { obverse: null, reverse: null },
+    imageKinds: { obverse: null, reverse: null },
     entries: owned ? [{
       id: `entry-${id}`, owner_id: "owner", catalog_design_id: id, catalog_issue_id: null,
       quantity, specific_year: null, condition_grade: null, acquired_on: null, notes: null,
@@ -91,12 +92,23 @@ describe("album catalogue logic", () => {
       license: "CC BY 4.0", attribution: "Photographer / CC BY 4.0",
       restrictions: "none", license_verified_on: "2026-12-24",
     };
-    expect(isCatalogImageDisplayable(candidate, "obverse")).toBe(true);
-    expect(isCatalogImageDisplayable({ ...candidate, author: null }, "obverse")).toBe(false);
-    expect(isCatalogImageDisplayable({ ...candidate, attribution: "" }, "obverse")).toBe(false);
-    expect(isCatalogImageDisplayable({ ...candidate, restrictions: "personal use only" }, "obverse")).toBe(true);
-    expect(isCatalogImageDisplayable({ ...candidate, catalog_issue_id: "issue-2007" }, "obverse")).toBe(false);
-    expect(isCatalogImageDisplayable(candidate, "reverse")).toBe(false);
+    expect(isCatalogImageDisplayable(candidate, "obverse", "photograph")).toBe(true);
+    expect(isCatalogImageDisplayable({ ...candidate, author: null }, "obverse", "photograph")).toBe(false);
+    expect(isCatalogImageDisplayable({ ...candidate, attribution: "" }, "obverse", "photograph")).toBe(false);
+    expect(isCatalogImageDisplayable({ ...candidate, restrictions: "personal use only" }, "obverse", "photograph")).toBe(true);
+    expect(isCatalogImageDisplayable({ ...candidate, catalog_issue_id: "issue-2007" }, "obverse", "photograph")).toBe(false);
+    expect(isCatalogImageDisplayable(candidate, "reverse", "photograph")).toBe(false);
+    expect(isCatalogImageDisplayable(candidate, "obverse", null)).toBe(false);
+  });
+
+  it("uses verified catalogue evidence to classify image types", () => {
+    const evidence = [
+      { subject_type: "catalog_image", subject_id: "image-1", field_name: "image_type", excerpt: "ai_recreation", verification_status: "verified" as const },
+      { subject_type: "catalog_image", subject_id: "image-2", field_name: "image_type", excerpt: "official_image", verification_status: "unverified" as const },
+    ];
+    expect(getCatalogImageKind("image-1", evidence)).toBe("ai_recreation");
+    expect(getCatalogImageKind("image-2", evidence)).toBeNull();
+    expect(getCatalogImageKind("image-3", evidence)).toBeNull();
   });
 
 });
