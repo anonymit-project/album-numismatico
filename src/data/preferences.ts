@@ -12,9 +12,11 @@ export async function loadAlbumPreferences(ownerId: string): Promise<AlbumPrefer
     ? data.active_filters as Record<string, unknown>
     : {};
   const itemType = data?.album_item_type_filter;
+  const currencyId = typeof filters.currencyId === "string" ? filters.currencyId : "";
   const ownership = filters.ownership;
   return {
     issuerId: data?.album_issuer_filter ?? "",
+    currencyId,
     itemType: itemType === "coin" || itemType === "banknote" ? itemType : "all",
     ownership: ownership === "owned" || ownership === "missing" ? ownership : "all",
     layout: data?.album_order === "list" ? "list" : "grid",
@@ -27,7 +29,7 @@ export async function saveAlbumPreferences(ownerId: string, preferences: AlbumPr
     album_issuer_filter: preferences.issuerId || null,
     album_item_type_filter: preferences.itemType === "all" ? null : preferences.itemType,
     album_order: preferences.layout,
-    active_filters: { ownership: preferences.ownership },
+    active_filters: { ownership: preferences.ownership, currencyId: preferences.currencyId },
   };
   const { data, error } = await supabase.from("user_preferences")
     .update(payload)
