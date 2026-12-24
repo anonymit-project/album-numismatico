@@ -1,9 +1,9 @@
 # Matriz de curación de imágenes — catálogo español
 
-Generada desde Supabase el 2026-12-24. Cada fila representa una cara de un diseño, no una emisión. No se han importado imágenes.
+Generada desde Supabase el 2026-12-24. Cada fila representa una cara de un diseño, no una emisión. Se han incorporado 18 imágenes oficiales (9 caras nacionales y 9 caras comunes), con procedencia y evidencias verificadas.
 
 - Diseños: 60 (EUR: 44; ESP: 16).
-- Caras: 120. Imágenes admitidas actualmente: 0 (`catalog_image` está vacía).
+- Caras: 120. Imágenes admitidas actualmente: 18; posiciones visuales cubiertas: 18/120; pendientes: 102.
 - Las fuentes generales identifican diseños, pero no implican permiso de reproducción ni prueban coincidencia de cada imagen.
 
 | ID diseño | Moneda | Denominación | Año inicial | Cara | ID cara | Descripción catalogada | Candidato / decisión |
@@ -41,29 +41,29 @@ Generada desde Supabase el 2026-12-24. Cada fila representa una cara de un dise�
 | `40000000-0000-4000-8000-000000000010` | ESP | 2.000 pesetas | 2001 | Anverso | `30000000-0000-4000-8000-000000000019` | Efigies superpuestas de Juan Carlos y Sofía, texto JUAN CARLOS I Y SOFÍA y año 2001; gráfila de perlas. | Pendiente de búsqueda específica |
 | `40000000-0000-4000-8000-000000000010` | ESP | 2.000 pesetas | 2001 | Reverso | `30000000-0000-4000-8000-000000000020` | Matrona Hispania; leyendas ÚLTIMA EMISIÓN DE LA PESETA y ESPAÑA, valor 2000 PTAS e imagen latente. | Pendiente de búsqueda específica |
 | `40000000-0000-4000-8000-000000000017` | EUR | 1 céntimo de euro | 2001 | Anverso | `30000000-0000-4000-8000-000000000033` | Catedral de Santiago de Compostela, motivo nacional común a 1, 2 y 5 céntimos. | Banco de España: serie oficial; validar cara y derechos |
-| `40000000-0000-4000-8000-000000000017` | EUR | 1 céntimo de euro | 2001 | Reverso | `30000000-0000-4000-8000-000000000037` | Cara común de 1, 2 y 5 céntimos: globo que representa Europa en relación con África y Asia. | Banco de España: serie oficial; validar cara y derechos |
+| `40000000-0000-4000-8000-000000000017` | EUR | 1 céntimo de euro | 2001 | Reverso | `30000000-0000-4000-8000-000000000037` | Cara común de 1, 2 y 5 céntimos: globo que representa Europa en relación con África y Asia. | Imagen oficial BCE incorporada · cara común de 1 céntimo |
 | `40000000-0000-4000-8000-000000000018` | EUR | 2 céntimos de euro | 2001 | Anverso | `30000000-0000-4000-8000-000000000033` | Catedral de Santiago de Compostela, motivo nacional común a 1, 2 y 5 céntimos. | Imagen oficial incorporada · 2 céntimos · emisión 2002 |
-| `40000000-0000-4000-8000-000000000018` | EUR | 2 céntimos de euro | 2001 | Reverso | `30000000-0000-4000-8000-000000000037` | Cara común de 1, 2 y 5 céntimos: globo que representa Europa en relación con África y Asia. | Banco de España: serie oficial; validar cara y derechos |
+| `40000000-0000-4000-8000-000000000018` | EUR | 2 céntimos de euro | 2001 | Reverso | `30000000-0000-4000-8000-000000000037` | Cara común de 1, 2 y 5 céntimos: globo que representa Europa en relación con África y Asia. | Imagen oficial BCE incorporada · cara común de 2 céntimos |
 | `40000000-0000-4000-8000-000000000019` | EUR | 5 céntimos de euro | 2001 | Anverso | `30000000-0000-4000-8000-000000000033` | Catedral de Santiago de Compostela, motivo nacional común a 1, 2 y 5 céntimos. | Banco de España: serie oficial; validar cara y derechos |
-| `40000000-0000-4000-8000-000000000019` | EUR | 5 céntimos de euro | 2001 | Reverso | `30000000-0000-4000-8000-000000000037` | Cara común de 1, 2 y 5 céntimos: globo que representa Europa en relación con África y Asia. | Banco de España: serie oficial; validar cara y derechos |
+| `40000000-0000-4000-8000-000000000019` | EUR | 5 céntimos de euro | 2001 | Reverso | `30000000-0000-4000-8000-000000000037` | Cara común de 1, 2 y 5 céntimos: globo que representa Europa en relación con África y Asia. | Imagen oficial BCE incorporada · cara común de 5 céntimos |
 | `40000000-0000-4000-8000-000000000020` | EUR | 10 céntimos de euro | 2001 | Anverso | `30000000-0000-4000-8000-000000000034` | Busto de Miguel de Cervantes, motivo nacional común a 10, 20 y 50 céntimos. | Imagen oficial incorporada · 10 céntimos · emisión 2002 |
 | `40000000-0000-4000-8000-000000000020` | EUR | 10 céntimos de euro | 2001 | Reverso | `30000000-0000-4000-8000-000000000067` | Cara común antigua de 10 céntimos a 2 euros: mapa de los 15 Estados miembros de la Unión Europea, utilizada hasta 2006. | Banco de España: serie oficial; validar cara y derechos |
 | `40000000-0000-4000-8000-000000000056` | EUR | 10 céntimos de euro | 2007 | Anverso | `30000000-0000-4000-8000-000000000034` | Busto de Miguel de Cervantes, motivo nacional común a 10, 20 y 50 céntimos. | Banco de España: serie oficial; validar cara y derechos |
-| `40000000-0000-4000-8000-000000000056` | EUR | 10 céntimos de euro | 2007 | Reverso | `30000000-0000-4000-8000-000000000068` | Cara común actualizada de 10 céntimos a 2 euros: mapa geográfico de Europa completa, utilizada desde 2007. | Banco de España: serie oficial; validar cara y derechos |
+| `40000000-0000-4000-8000-000000000056` | EUR | 10 céntimos de euro | 2007 | Reverso | `30000000-0000-4000-8000-000000000068` | Cara común actualizada de 10 céntimos a 2 euros: mapa geográfico de Europa completa, utilizada desde 2007. | Imagen oficial BCE incorporada · cara común de 10 céntimos (desde 2007) |
 | `40000000-0000-4000-8000-000000000021` | EUR | 20 céntimos de euro | 2001 | Anverso | `30000000-0000-4000-8000-000000000034` | Busto de Miguel de Cervantes, motivo nacional común a 10, 20 y 50 céntimos. | Imagen oficial incorporada · 20 céntimos · emisión 2002 |
 | `40000000-0000-4000-8000-000000000021` | EUR | 20 céntimos de euro | 2001 | Reverso | `30000000-0000-4000-8000-000000000067` | Cara común antigua de 10 céntimos a 2 euros: mapa de los 15 Estados miembros de la Unión Europea, utilizada hasta 2006. | Banco de España: serie oficial; validar cara y derechos |
 | `40000000-0000-4000-8000-000000000057` | EUR | 20 céntimos de euro | 2007 | Anverso | `30000000-0000-4000-8000-000000000034` | Busto de Miguel de Cervantes, motivo nacional común a 10, 20 y 50 céntimos. | Banco de España: serie oficial; validar cara y derechos |
-| `40000000-0000-4000-8000-000000000057` | EUR | 20 céntimos de euro | 2007 | Reverso | `30000000-0000-4000-8000-000000000068` | Cara común actualizada de 10 céntimos a 2 euros: mapa geográfico de Europa completa, utilizada desde 2007. | Banco de España: serie oficial; validar cara y derechos |
+| `40000000-0000-4000-8000-000000000057` | EUR | 20 céntimos de euro | 2007 | Reverso | `30000000-0000-4000-8000-000000000068` | Cara común actualizada de 10 céntimos a 2 euros: mapa geográfico de Europa completa, utilizada desde 2007. | Imagen oficial BCE incorporada · cara común de 20 céntimos (desde 2007) |
 | `40000000-0000-4000-8000-000000000022` | EUR | 50 céntimos de euro | 2001 | Anverso | `30000000-0000-4000-8000-000000000034` | Busto de Miguel de Cervantes, motivo nacional común a 10, 20 y 50 céntimos. | Imagen oficial incorporada · 50 céntimos · emisión 2003 |
 | `40000000-0000-4000-8000-000000000022` | EUR | 50 céntimos de euro | 2001 | Reverso | `30000000-0000-4000-8000-000000000067` | Cara común antigua de 10 céntimos a 2 euros: mapa de los 15 Estados miembros de la Unión Europea, utilizada hasta 2006. | Banco de España: serie oficial; validar cara y derechos |
 | `40000000-0000-4000-8000-000000000058` | EUR | 50 céntimos de euro | 2007 | Anverso | `30000000-0000-4000-8000-000000000034` | Busto de Miguel de Cervantes, motivo nacional común a 10, 20 y 50 céntimos. | Banco de España: serie oficial; validar cara y derechos |
-| `40000000-0000-4000-8000-000000000058` | EUR | 50 céntimos de euro | 2007 | Reverso | `30000000-0000-4000-8000-000000000068` | Cara común actualizada de 10 céntimos a 2 euros: mapa geográfico de Europa completa, utilizada desde 2007. | Banco de España: serie oficial; validar cara y derechos |
+| `40000000-0000-4000-8000-000000000058` | EUR | 50 céntimos de euro | 2007 | Reverso | `30000000-0000-4000-8000-000000000068` | Cara común actualizada de 10 céntimos a 2 euros: mapa geográfico de Europa completa, utilizada desde 2007. | Imagen oficial BCE incorporada · cara común de 50 céntimos (desde 2007) |
 | `40000000-0000-4000-8000-000000000023` | EUR | 1 euro | 2001 | Anverso | `30000000-0000-4000-8000-000000000035` | Efigie del rey Juan Carlos I, diseño nacional de 1 y 2 euros de primera generación. | Banco de España: serie oficial; validar cara y derechos |
 | `40000000-0000-4000-8000-000000000023` | EUR | 1 euro | 2001 | Reverso | `30000000-0000-4000-8000-000000000067` | Cara común antigua de 10 céntimos a 2 euros: mapa de los 15 Estados miembros de la Unión Europea, utilizada hasta 2006. | Banco de España: serie oficial; validar cara y derechos |
 | `40000000-0000-4000-8000-000000000059` | EUR | 1 euro | 2007 | Anverso | `30000000-0000-4000-8000-000000000035` | Efigie del rey Juan Carlos I, diseño nacional de 1 y 2 euros de primera generación. | Imagen oficial incorporada · 1 euro · emisión 2010 |
-| `40000000-0000-4000-8000-000000000059` | EUR | 1 euro | 2007 | Reverso | `30000000-0000-4000-8000-000000000068` | Cara común actualizada de 10 céntimos a 2 euros: mapa geográfico de Europa completa, utilizada desde 2007. | Banco de España: serie oficial; validar cara y derechos |
+| `40000000-0000-4000-8000-000000000059` | EUR | 1 euro | 2007 | Reverso | `30000000-0000-4000-8000-000000000068` | Cara común actualizada de 10 céntimos a 2 euros: mapa geográfico de Europa completa, utilizada desde 2007. | Imagen oficial BCE incorporada · cara común de 1 euro (desde 2007) |
 | `40000000-0000-4000-8000-000000000025` | EUR | 1 euro | 2015 | Anverso | `30000000-0000-4000-8000-000000000036` | Efigie del rey Felipe VI, diseño nacional de 1 y 2 euros desde 2015. | Banco de España: serie oficial; validar cara y derechos |
-| `40000000-0000-4000-8000-000000000025` | EUR | 1 euro | 2015 | Reverso | `30000000-0000-4000-8000-000000000068` | Cara común actualizada de 10 céntimos a 2 euros: mapa geográfico de Europa completa, utilizada desde 2007. | Banco de España: serie oficial; validar cara y derechos |
+| `40000000-0000-4000-8000-000000000025` | EUR | 1 euro | 2015 | Reverso | `30000000-0000-4000-8000-000000000068` | Cara común actualizada de 10 céntimos a 2 euros: mapa geográfico de Europa completa, utilizada desde 2007. | Imagen oficial BCE incorporada · cara común de 1 euro (diseño Felipe VI) |
 | `40000000-0000-4000-8000-000000000024` | EUR | 2 euros | 2001 | Anverso | `30000000-0000-4000-8000-000000000035` | Efigie del rey Juan Carlos I, diseño nacional de 1 y 2 euros de primera generación. | Imagen oficial incorporada · 2 euros · emisión 2002 |
 | `40000000-0000-4000-8000-000000000024` | EUR | 2 euros | 2001 | Reverso | `30000000-0000-4000-8000-000000000067` | Cara común antigua de 10 céntimos a 2 euros: mapa de los 15 Estados miembros de la Unión Europea, utilizada hasta 2006. | Banco de España: serie oficial; validar cara y derechos |
 | `40000000-0000-4000-8000-000000000027` | EUR | 2 euros | 2005 | Anverso | `30000000-0000-4000-8000-000000000038` | 400 aniversario de la publicación de El ingenioso hidalgo Don Quijote de la Mancha; figura de Don Quijote. | Imagen oficial BCE incorporada · 2 euros · emisión 2005 |
@@ -71,7 +71,7 @@ Generada desde Supabase el 2026-12-24. Cada fila representa una cara de un dise�
 | `40000000-0000-4000-8000-000000000028` | EUR | 2 euros | 2007 | Anverso | `30000000-0000-4000-8000-000000000039` | Diseño común de la zona euro para conmemorar el 50 aniversario del Tratado de Roma. | Banco de España: serie oficial; validar cara y derechos |
 | `40000000-0000-4000-8000-000000000028` | EUR | 2 euros | 2007 | Reverso | `30000000-0000-4000-8000-000000000068` | Cara común actualizada de 10 céntimos a 2 euros: mapa geográfico de Europa completa, utilizada desde 2007. | Banco de España: serie oficial; validar cara y derechos |
 | `40000000-0000-4000-8000-000000000060` | EUR | 2 euros | 2007 | Anverso | `30000000-0000-4000-8000-000000000035` | Efigie del rey Juan Carlos I, diseño nacional de 1 y 2 euros de primera generación. | Banco de España: serie oficial; validar cara y derechos |
-| `40000000-0000-4000-8000-000000000060` | EUR | 2 euros | 2007 | Reverso | `30000000-0000-4000-8000-000000000068` | Cara común actualizada de 10 céntimos a 2 euros: mapa geográfico de Europa completa, utilizada desde 2007. | Banco de España: serie oficial; validar cara y derechos |
+| `40000000-0000-4000-8000-000000000060` | EUR | 2 euros | 2007 | Reverso | `30000000-0000-4000-8000-000000000068` | Cara común actualizada de 10 céntimos a 2 euros: mapa geográfico de Europa completa, utilizada desde 2007. | Imagen oficial BCE incorporada · cara común de 2 euros (desde 2007) |
 | `40000000-0000-4000-8000-000000000029` | EUR | 2 euros | 2009 | Anverso | `30000000-0000-4000-8000-000000000040` | Diseño común de la zona euro elegido por votación ciudadana; figura humana estilizada junto al euro. | Banco de España: serie oficial; validar cara y derechos |
 | `40000000-0000-4000-8000-000000000029` | EUR | 2 euros | 2009 | Reverso | `30000000-0000-4000-8000-000000000068` | Cara común actualizada de 10 céntimos a 2 euros: mapa geográfico de Europa completa, utilizada desde 2007. | Banco de España: serie oficial; validar cara y derechos |
 | `40000000-0000-4000-8000-000000000030` | EUR | 2 euros | 2010 | Anverso | `30000000-0000-4000-8000-000000000041` | Interior de la Mezquita-Catedral de Córdoba. Primera emisión de la serie UNESCO. | Banco de España: serie oficial; validar cara y derechos |
@@ -193,3 +193,22 @@ Se han insertado 9 imágenes oficiales, todas asociadas a una emisión concreta 
 - BCE: 2 euros Quijote (2005), Poblet (2026) y artículo 49 (2026).
 
 Cobertura actual: 9 de 120 posiciones visuales; las 9 son anversos/caras nacionales. Quedan 111 posiciones sin imagen admitida, incluidas todas las caras comunes/reversos. Las imágenes BDE/BCE se registran como `official_image`; sus condiciones de reutilización no se han declarado abiertas y quedan anotadas como no especificadas/uso doméstico, sin afirmar que sean libres.
+
+
+## Incorporación — caras comunes del euro (2026-12-24)
+
+Se han añadido nueve imágenes oficiales publicadas por el BCE, enlazadas a emisiones españolas representativas y a la cara común exacta mediante evidencias verificadas. Las imágenes son fotografías oficiales de monedas, no ilustraciones. El BCE acredita a Luc Luycx como diseñador de los motivos comunes; la página no identifica autor fotográfico individual ni declara licencia abierta específica para las fotografías.
+
+| Denominación / diseño | URL de imagen |
+|---|---|
+| 1 céntimo | https://www.ecb.europa.eu/euro/coins/common/shared/img/common_1cent_800.jpg |
+| 2 céntimos | https://www.ecb.europa.eu/euro/coins/common/shared/img/common_2cent_800.jpg |
+| 5 céntimos | https://www.ecb.europa.eu/euro/coins/common/shared/img/common_5cent_800.jpg |
+| 10 céntimos (mapa Europa completa, desde 2007) | https://www.ecb.europa.eu/euro/coins/common/shared/img/common_10cent.gif |
+| 20 céntimos (mapa Europa completa, desde 2007) | https://www.ecb.europa.eu/euro/coins/common/shared/img/common_20cent_800.jpg |
+| 50 céntimos (mapa Europa completa, desde 2007) | https://www.ecb.europa.eu/euro/coins/common/shared/img/common_50cent_800.jpg |
+| 1 euro (Juan Carlos I, diseño de cara común desde 2007) | https://www.ecb.europa.eu/euro/coins/common/shared/img/common_1euro_800.jpg |
+| 1 euro (Felipe VI) | https://www.ecb.europa.eu/euro/coins/common/shared/img/common_1euro_800.jpg |
+| 2 euros (diseño de cara común desde 2007) | https://www.ecb.europa.eu/euro/coins/common/shared/img/common_2euro_800.jpg |
+
+Las imágenes se asocian mediante `catalog_issue_id` a una emisión española concreta y mediante `catalog_evidence.field_name='design_side_id'` a la cara común. No se han añadido imágenes del mapa antiguo de la UE-15 (utilizado hasta 2006), porque el recurso actual del BCE no representa esa variante. Tampoco se ha completado todavía la cara común de todas las emisiones conmemorativas de 2 euros.
