@@ -10,7 +10,7 @@
 
 **Investigación de imágenes:** fuente oficial BDE con imágenes candidatas inspeccionadas para 1, 2, 5 y 10 céntimos y algunos anversos de 1/2 euros. Commons aporta candidatos puntuales, pero algunos no coinciden con el diseño concreto y se descartan. No se ha incorporado ninguna imagen; derechos/condiciones de los candidatos oficiales requieren anotación transparente.
 
-**Modelo:** no se ha modificado Supabase ni aplicado migración. `catalog_image` no dispone de campo para tipo de activo (fotografía, oficial, reproducción/dibujo, IA). Se ha identificado como ampliación aditiva necesaria para etiquetar correctamente recreaciones IA; pendiente autorización antes de migrar.
+**Modelo:** no se ha modificado Supabase ni aplicado migración. Aunque `catalog_image` no tiene columna de tipo, `catalog_evidence` admite `subject_type='catalog_image'`; se usa `field_name='image_type'` y un valor controlado en `excerpt`. La aplicación exige evidencia verificada para mostrar la imagen y etiqueta cada tipo visualmente. No se requiere migración.
 
 **Pendiente:** completar búsqueda por cada una de las 120 caras, clasificar cada candidato y su correspondencia exacta; añadir clasificación de imagen tras aprobación de migración; integrar el subconjunto seleccionado; validar UI responsive y CI verde. India sigue aplazada; fotos personales siguen fuera de alcance.
 
