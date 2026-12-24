@@ -114,7 +114,7 @@ export function AlbumView() {
           const values = getPieceFaceValues(piece);
           const period = issuePeriod(piece);
           return <article className={`coin-card ${owned ? "is-owned" : "is-missing"}`} key={piece.design.id}>
-            <ItemArtwork itemType={piece.design.item_type} denomination={values[0] ?? "—"} owned={owned} />
+            <ItemArtwork itemType={piece.design.item_type} denomination={values[0] ?? "—"} owned={owned} images={piece.images} />
             <div className="piece-content">
               <div className="coin-card-top"><span>{piece.design.item_type === "coin" ? "Moneda" : "Billete"}</span><span>{piece.issuer.name}</span></div>
               <h2>{values[0] ?? piece.currency.name}</h2>
