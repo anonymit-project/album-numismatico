@@ -36,7 +36,7 @@ function requireClient() {
 
 function ensureNoError(error: { message: string; code?: string } | null): void {
   if (error?.code === "23505") {
-    throw new Error("Ya existe una posesión para ese diseño y emisión. Edítala desde el álbum.");
+    throw new Error("Ya tienes registrada esta variante visual. Edita la posesión existente.");
   }
   if (error) throw new Error(error.message);
 }
@@ -119,10 +119,14 @@ export function filterAlbumPieces(pieces: AlbumPiece[], filters: AlbumFilters): 
       piece.currency.name,
       piece.currency.iso4217_code ?? "",
       piece.design.description ?? "",
-      ...piece.issues.flatMap((issue) => [issue.face_value_original, issue.year?.toString() ?? "", issue.series ?? ""]),
+      ...getPieceFaceValues(piece),
     ].join(" ").toLocaleLowerCase("es");
     return searchable.includes(query);
   });
+}
+
+export function getPieceFaceValues(piece: AlbumPiece): string[] {
+  return [...new Set(piece.issues.map((issue) => issue.face_value_original.trim()).filter(Boolean))];
 }
 
 export function calculateProgress(pieces: AlbumPiece[]) {
@@ -139,21 +143,14 @@ export function calculateProgress(pieces: AlbumPiece[]) {
 
 export async function createCollectionEntry(input: {
   designId: string;
-  issueId: string | null;
   quantity: number;
   specificYear: number | null;
   conditionGrade: number | null;
   notes: string | null;
 }): Promise<void> {
-  const client = requireClient();
-  const { data: issue, error: issueError } = input.issueId
-    ? await client.from("catalog_issue").select("id,design_id").eq("id", input.issueId).maybeSingle()
-    : { data: null, error: null };
-  ensureNoError(issueError);
-  if (input.issueId && issue?.design_id !== input.designId) throw new Error("La emisión seleccionada no pertenece a este diseño.");
-  const { error } = await client.from("user_collection_entry").insert({
+  const { error } = await requireClient().from("user_collection_entry").insert({
     catalog_design_id: input.designId,
-    catalog_issue_id: input.issueId,
+    catalog_issue_id: null,
     quantity: input.quantity,
     specific_year: input.specificYear,
     condition_grade: input.conditionGrade,
@@ -163,24 +160,13 @@ export async function createCollectionEntry(input: {
 }
 
 export async function updateCollectionEntry(id: string, input: {
-  issueId: string | null;
   quantity: number;
   specificYear: number | null;
   conditionGrade: number | null;
   notes: string | null;
 }): Promise<void> {
-  const client = requireClient();
-  const { data: current, error: currentError } = await client.from("user_collection_entry").select("catalog_design_id").eq("id", id).single();
-  ensureNoError(currentError);
-  if (!current) throw new Error("No se encontró la posesión que quieres editar.");
-  if (input.issueId) {
-    const { data: issue, error } = await client.from("catalog_issue").select("design_id").eq("id", input.issueId).single();
-    ensureNoError(error);
-    if (!issue) throw new Error("No se encontró la emisión seleccionada.");
-    if (issue.design_id !== current.catalog_design_id) throw new Error("La emisión seleccionada no pertenece a este diseño.");
-  }
-  const { error } = await client.from("user_collection_entry").update({
-    catalog_issue_id: input.issueId,
+  const { error } = await requireClient().from("user_collection_entry").update({
+    catalog_issue_id: null,
     quantity: input.quantity,
     specific_year: input.specificYear,
     condition_grade: input.conditionGrade,
