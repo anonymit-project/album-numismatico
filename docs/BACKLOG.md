@@ -637,3 +637,15 @@ Trabajar en este orden, cerrando un bloque antes de pasar al siguiente. Las esti
 - [ ] Completar las 102 posiciones visuales pendientes (18/120 cubiertas tras el segundo lote BCE); priorizar mapa UE-15 antiguo, caras comunes de las demás conmemorativas y diseños de peseta.
 - [ ] Ampliar la búsqueda de imágenes de las 29 conmemorativas y diseños ordinarios restantes.
 - [x] CI verde en HEAD `3c88fe3`.
+
+
+## Seguimiento — imágenes euro y mapa UE-15 (2026-12-24)
+
+- [x] Localizar fuente institucional de ambos diseños de cara común (Comisión Europea/Banco de España) y verificar denominaciones y cronología.
+- [x] Documentar candidatos oficiales de mapa UE-15 para 10 c, 20 c, 50 c, 1 € y 2 €.
+- [x] Confirmar que Banco de España exige autorización del Tesoro para reproducir cualquier moneda euro.
+- [x] Corregir el ámbito de las imágenes BCE comunes: reutilización solo por coincidencia exacta de design_side_id, con evidencia verificada image_scope=shared_design_side.
+- [x] Asociar técnicamente la imagen común nueva de 2 € a todos los diseños que comparten ese reverso (28 diseños conmemorativos y ordinarios); no confundirlo con imágenes nacionales ni fotos por emisión.
+- [ ] Obtener autorización de reproducción adecuada o una fuente con permiso aplicable antes de incorporar las cinco caras comunes antiguas UE-15.
+- [ ] Completar imágenes de las caras nacionales de las restantes conmemorativas españolas de 2 €; conservar la distinción entre reverso común compartido y anverso específico de cada emisión.
+- [ ] Validar en navegador que el álbum muestra las caras comunes compartidas sin mostrar años de fotografía engañosos.
