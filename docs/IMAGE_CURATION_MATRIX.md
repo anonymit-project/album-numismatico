@@ -165,3 +165,22 @@ Los siguientes archivos son imágenes oficiales alojadas por el Banco de España
 
 **Límite:** estas imágenes muestran la cara nacional, no resuelven las imágenes de la cara común ni cubren todas las variantes. La página del Banco de España no muestra en la ficha consultada una licencia abierta explícita. Para el uso doméstico se puede conservar la procedencia y anotar «condiciones no especificadas / uso personal» sin afirmar que el activo sea libre; no redistribuirlo ni etiquetarlo como CC.
 
+
+
+## Candidatos específicos adicionales — Commons y BCE
+
+### Pesetas
+
+- **1 peseta 2000:** https://commons.wikimedia.org/wiki/File:1peseta-1992-95-96-97-99-2000-01.jpg — montaje de emisiones que incluye 2000 y 2001; licencia CC BY-SA 3.0 indicada en Commons. Es candidato, pero requiere separar/identificar caras y comprobar que el reverso coincide con el diseño catalogado.
+- **10 pesetas 2000:** https://commons.wikimedia.org/wiki/File:ESP-10ptas6.jpg — ficha identifica 2000; fotografía de moneda atribuida a Mvllez y diseño FNMT.
+- **25 pesetas 2000:** https://commons.wikimedia.org/wiki/File:ESP-25ptas15.jpg — ficha identifica 2000; fotografía de moneda atribuida a Mvllez y diseño FNMT.
+- **2.000 pesetas 1994–2001:** Commons contiene archivos por año (1994, 1995, 1996, 1997, 1998, 1999, 2000 y 2001) en https://commons.wikimedia.org/wiki/Category:2000_peseta_coins. Varias fichas identifican autor y CC0; cada imagen es candidata para su diseño/año, pero hay que comprobar si el archivo muestra ambas caras en una composición y recortar cada cara sin alterarla.
+- **10 pesetas 2000**, **25 pesetas 2000** y **1 peseta 2000** son coincidencias de fecha/diseño más precisas que las imágenes genéricas de otras décadas. No reutilizar las imágenes de 1 peseta 1986 ni de 500 pesetas 2001 para diseños distintos sin comprobar identidad de relieve.
+
+### Monedas conmemorativas de 2 euros
+
+- **2005 — IV Centenario de El Quijote:** imagen BCE inspeccionada: https://www.ecb.europa.eu/euro/coins/comm/html/comm_2005/comm_2005_sp.jpg. Coincide con el diseño de 2005 del catálogo.
+- **2026 — Monasterio de Poblet:** imagen BCE inspeccionada: https://www.ecb.europa.eu/euro/coins/comm/html/comm_2026/Spain_01_resize540p.jpg. Coincide con el diseño 2026 del catálogo.
+- **2026 — Artículo 49 / inclusión:** imagen BCE inspeccionada: https://www.ecb.europa.eu/euro/coins/comm/html/comm_2026/Spain_02_resize540p.jpg. Coincide con el diseño 2026 del catálogo.
+- El BCE mantiene páginas anuales para las monedas conmemorativas de 2004–2026; es la fuente prioritaria para localizar los diseños españoles restantes. Las imágenes están acreditadas en la página, pero se deben conservar sus créditos y condiciones de uso; no asumir que son de dominio público.
+
