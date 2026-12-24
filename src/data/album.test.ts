@@ -85,7 +85,7 @@ describe("album catalogue logic", () => {
     const annualDesign = piece({ id: "annual", issueYears: [2001, 2002, 2025] });
     expect(getPieceFaceValues(annualDesign)).toEqual(["1 euro"]);
   });
-  it("only displays catalogue images with complete provenance and no unresolved restrictions", () => {
+  it("only displays catalogue images with complete provenance and exact face association", () => {
     const candidate = {
       design_side_id: "obverse", catalog_issue_id: null, storage_uri: "https://cdn.example/coin.jpg",
       author: "Photographer", reference_uri: "https://commons.wikimedia.org/wiki/File:Coin.jpg",
