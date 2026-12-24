@@ -467,3 +467,13 @@ Registro vivo de decisiones de producto. Las propuestas no aprobadas se etiqueta
 - **Procedencia y derechos:** cada imagen debe tener URL/ubicación, autoría o titular, atribución, licencia/condiciones y fecha de verificación. Solo se mostrarán imágenes cuya licencia/condiciones hayan sido verificadas y cuya ubicación de imagen sea utilizable directamente. La mera disponibilidad pública en Internet no acredita permiso de reutilización. Aplicar las reglas específicas de cada emisor y jurisdicción; por ejemplo, las reproducciones digitales completas de billetes euro están sujetas a las reglas del BCE y deben llevar «SPECIMEN».
 - **Modelo existente:** reutilizar `catalog_image` y su vínculo a `design_side`; no crear un sistema paralelo. Las imágenes de catálogo son compartidas. Las fotos personales serán privadas, separadas del catálogo y protegidas por Storage/RLS.
 - **Motivo:** el álbum debe funcionar como una colección de cromos: misma pieza exacta en pendiente y conseguida, diferenciada únicamente por su estado y, si existe, por la foto personal.
+
+
+## D-048 — Clasificación y prioridad de imágenes del álbum (2026-12-24)
+
+- **Estado:** criterio de producto confirmado en el prompt de relevo; ampliación física pendiente.
+- **Decisión:** priorizar imágenes oficiales y fotografías reales que coincidan exactamente con diseño y cara. Para uso doméstico no se exige una auditoría jurídica/editorial desproporcionada ni que toda imagen tenga licencia abierta perfecta; sí se registra fuente, autor/titular cuando conste, referencia, condiciones conocidas, atribución, restricciones y fecha. No afirmar que un activo es libre si no consta.
+- **Tipos que deben distinguirse:** fotografía real; imagen oficial; dibujo/reproducción digital; recreación generada por IA. La IA solo se permite como último recurso, tras no encontrar una referencia adecuada, debe aproximarse fielmente al diseño catalogado y mostrarse identificada inequívocamente como «recreación IA». Nunca etiquetarla como fotografía.
+- **Asociación:** una imagen debe vincularse a la cara exacta. Una imagen ligada a `catalog_issue_id` no se muestra como imagen general del diseño si su año/variante no corresponde.
+- **Modelo:** `catalog_image` carece actualmente de una columna de tipo de activo. Se propone añadir `image_type` nullable con vocabulario controlado; no se ha aplicado migración. La necesidad se limita a evitar confusión visual y clasificar correctamente recreaciones.
+- **Motivo:** permitir una colección visual reconocible y trazable, adecuada al uso personal, sin convertir la disponibilidad de imágenes en un bloqueo artificial ni inducir a error sobre su naturaleza.
