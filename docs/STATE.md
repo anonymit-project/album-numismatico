@@ -1,4 +1,4 @@
-## Estado vigente — F1-05 en validación funcional (2026-12-24)
+## Estado vigente — F1-05 en validación funcional y rediseño visual iniciado (2026-12-24)
 
 **Git:** PR #6 fusionada en `main` (squash commit `0f88b5a3f12a01dec330a05aaf4ee5b1a342c7f9`). CI del commit de PR `93ec86238131962881e8db95170d63f0bdfa8e88`: SUCCESS.
 
@@ -894,3 +894,14 @@ Solicitar revisión del usuario sobre [VALIDATION_RULES.md](VALIDATION_RULES.md)
 
 ### Pendiente / siguiente paso exacto
 Iniciar únicamente F0-05: definir escala de conservación y tratamiento de monedas sin cotización o equivalencia histórica, leyendo los documentos obligatorios indicados en el prompt de relevo. No iniciar F0-06 ni tareas posteriores en paralelo.
+
+
+## Estado vigente — primera iteración del rediseño visual (2026-12-24)
+
+**Auditoría de alcance:** el esquema físico ya contempla `catalog_design.item_type` (`coin`/`banknote`), emisores genéricos y monedas ISO/históricas; no necesita una tabla exclusiva para India. La aplicación carga esos tipos, pero el catálogo real en Supabase contiene únicamente 60 diseños españoles de moneda y ningún diseño de billete. `catalog_image` no contiene imágenes. Por tanto, India y los billetes están soportados por la forma del modelo, pero aún no están presentes en el catálogo de datos.
+
+**Rediseño iniciado en rama `feature/visual-album-first-pass`:** primera propuesta de tarjetas centradas en la pieza, ilustraciones vectoriales neutras para faltantes, hueco explícito de fotografía personal para piezas conseguidas, periodo histórico visible y orden por denominación/primer año del diseño. No se han importado imágenes, añadido países ni cambiado Supabase.
+
+**Límite conocido:** el requisito de fotografía real para piezas conseguidas necesita carga y almacenamiento privado por usuario; D-033 lo había aplazado y esta iteración solo incorpora el espacio visual. No marcarlo como completado hasta implementar Storage/RLS y probar dos cuentas reales.
+
+**Validación:** pendiente de CI de la rama y revisión del usuario en navegador local. F1-05 continúa abierta; no se ha fusionado ninguna PR.
