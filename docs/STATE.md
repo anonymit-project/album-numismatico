@@ -1,3 +1,17 @@
+## Validación PR #7 e investigación de derechos de imagen (2026-12-24)
+
+**PR #7:** sigue abierta, en borrador, sin fusionar y mergeable. Rama `feature/visual-album-first-pass`, HEAD `08adf505cdbc4c7f8a3314f508ab7957e4f35c20`. GitHub Actions Frontend CI #172 (run `51570950643`) terminó SUCCESS: lint, typecheck, tests, build e integración PostgreSQL. La validación CI no sustituye la revisión visual en navegador.
+
+**Auditoría de Supabase de solo lectura:** 60 diseños: 44 monedas euro y 16 monedas de peseta; cero billetes y cero imágenes en `catalog_image`. La tabla existe, RLS está habilitado y dispone de metadatos de autor, referencia, licencia, atribución, restricciones y fecha de verificación. No se ha modificado Supabase ni aplicado migración.
+
+**Revisión estática de PR #7:** el renderizado respeta la misma imagen para poseídas/pendientes y usa placeholder neutro cuando falta. Antes de importar activos hay que endurecer la validación: el frontend no selecciona `author` ni exige autor/titular, atribución o referencia; tampoco evalúa `restrictions` ni aclara la asociación a una emisión concreta. Detalle y plan en [IMAGE_RIGHTS_AUDIT.md](IMAGE_RIGHTS_AUDIT.md).
+
+**Derechos:** la Comisión Europea distingue cara común y cara nacional de monedas euro; el Banco de España indica que para reproducir monedas euro se solicite autorización a la Dirección General del Tesoro. El BCE exige «SPECIMEN» y máximo 72 dpi para reproducciones digitales completas de billetes euro. FNMT reserva los derechos de los contenidos de su web. Las licencias de fotógrafos de Commons no resuelven automáticamente los derechos del diseño monetario. No se ha incorporado ninguna imagen; D-008 sigue vigente.
+
+**Siguiente:** revisión local de PR #7 por el usuario; después, completar la matriz documental de las 120 caras del catálogo actual y corregir el filtro de admisión antes de importar cualquier imagen. India queda para el bloque posterior. Fotografías personales siguen aplazadas y no bloquean esta fase.
+
+---
+
 ## Actualización — criterio de imagen documental D-047 (2026-12-24)
 
 **Criterio visual aprobado:** fotografías/reproducciones documentales reales del diseño exacto, por cara. Las piezas pendientes usan la imagen de catálogo atenuada; las conseguidas usan la misma imagen a color. La fotografía personal sustituirá a la de catálogo cuando exista. No se permiten dibujos genéricos ni diseños aproximados.
