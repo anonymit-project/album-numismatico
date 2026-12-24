@@ -118,3 +118,11 @@ El frontend ya exige autor, referencia HTTPS, licencia/condiciones documentadas,
 
 La tabla `catalog_image` carece de un campo para clasificar el activo como fotografía, imagen oficial, reproducción/dibujo o recreación IA. Es necesario añadir un campo nullable con vocabulario controlado antes de admitir recreaciones IA; no se ha aplicado migración. La recreación IA queda como último recurso, identificada visiblemente como tal y nunca presentada como fotografía real.
 
+
+### Candidatos específicos adicionales inspeccionados (2026-12-24)
+
+- Commons: existe una categoría específica para las 2.000 pesetas con imágenes de 1994 a 2001; varias fichas incluyen licencia CC0 del fotógrafo. Los archivos se deben revisar individualmente y dividir por cara si vienen como montaje.
+- Commons: 1 peseta 2000–2001 en montaje CC BY-SA 3.0; 10 pesetas 2000 y 25 pesetas 2000 con fotografías identificadas por año y atribuidas a Mvllez. Se consideran candidatos de coincidencia más exacta, pendientes de revisión de cara.
+- BCE: imagen oficial de 2 € España 2005 (Quijote), 2 € Poblet 2026 y 2 € artículo 49 2026 inspeccionadas visualmente y coincidentes con los diseños de catálogo.
+- El índice anual del BCE cubre las páginas 2004–2026 y debe usarse para completar las conmemorativas españolas. Sus páginas incluyen créditos fotográficos; conservarlos y no asumir licencia abierta.
+
