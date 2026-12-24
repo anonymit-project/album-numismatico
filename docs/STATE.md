@@ -49,3 +49,5 @@
 - En los 24 diseños con cara nacional española hay 3 imágenes nacionales actualmente vinculadas (Quijote 2005 y las dos emisiones 2026); quedan 21 caras nacionales sin imagen. Las caras comunes no cuentan como cobertura de anverso.
 - Las fuentes BCE/FNMT identifican imágenes y descripciones oficiales, pero no aportan permiso de reproducción suficiente para copiar/redistribuir las caras nacionales. El criterio conservador del Banco de España/Tesoro se mantiene; no se han importado imágenes.
 - Validación visual en navegador no ejecutada: las herramientas conectadas disponibles permiten inspeccionar GitHub/Supabase, pero no abrir la aplicación ni operar un navegador gráfico. No se declara validado el aspecto responsive.
+
+- Los cambios de documentación de esta revisión dejan la rama en `5a16031456b29bf0182e20e28037ef6bac921e5d`; son exclusivamente documentales. No hay un run CI asociado a ese último commit; el último CI ejecutado sobre el código funcional sin cambios es #210 SUCCESS en el HEAD funcional `e0354813fbac63775e782e64ac5a06fc01a9baa8`.
