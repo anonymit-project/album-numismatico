@@ -156,3 +156,50 @@ Cada imagen está vinculada a un `catalog_issue_id` español concreto; la cara s
 Se ha revisado además el aviso legal y de copyright del BCE: https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html. Su apartado de copyright indica que se puede hacer uso gratuito de la información obtenida directamente del sitio, siempre que se reproduzca con exactitud y se cite al BCE como fuente. Si esa información se incorpora a documentos vendidos, deben comunicarse a los compradores las condiciones indicadas por el BCE.
 
 Esta condición general del sitio **no es una licencia Creative Commons ni una declaración de dominio público**. La página de caras comunes publica directamente los archivos y no muestra un crédito fotográfico individual ni una condición específica adicional. Por ello, las nueve imágenes comunes se han actualizado en Supabase para registrar la base de reutilización general, las condiciones de reproducción exacta y atribución, y una evidencia verificable por imagen que enlaza al aviso legal. Si posteriormente aparece un crédito o condición particular asociado a un archivo, deberá revisarse individualmente.
+
+
+## Actualización de auditoría — estado real y mapa antiguo UE-15 (2026-12-24)
+
+Esta sección sustituye los recuentos del inventario inicial y documenta el estado después de la incorporación de 18 imágenes en Supabase.
+
+### Inventario comprobado
+
+Consulta directa de solo lectura y comprobación posterior de asociaciones:
+
+- catalog_image: 18 registros, 17 URL distintas (la URL de la cara común de 1 € aparece en dos registros vinculados a emisiones de 2010 y 2015).
+- Evidencias verificadas de imagen: 18 image_type, 18 design_side_id, 9 reuse_conditions; se añaden 9 image_scope para las caras comunes compartidas.
+- Posiciones visuales con imagen: 47/120; pendientes: 73. El recuento cuenta cada posición de cara de cada diseño y permite reutilizar una imagen solo cuando la evidencia acredita que el design_side_id es idéntico. No equivale a 47 fotografías independientes ni a cobertura fotográfica por emisión.
+- Sin migraciones ni cambios de esquema. Posesiones y emisiones no modificadas.
+
+### Mapa antiguo de la UE-15: cinco denominaciones
+
+La Comisión Europea ofrece una página oficial comparativa con las imágenes de primer diseño y nuevo diseño para €2, €1, 50, 20 y 10 céntimos. La página del Banco de España confirma que el primer diseño muestra los 15 Estados miembros y corresponde a monedas acuñadas hasta 2006; el diseño actualizado representa Europa geográfica y se introduce desde 2007. El DOUE 2006/C 225/05 describe la decisión y las nuevas caras comunes.
+
+Candidatos oficiales localizados (imágenes pequeñas del primer diseño en la página de la Comisión Europea):
+
+- 10 céntimos: https://economy-finance.ec.europa.eu/sites/default/files/styles/oe_theme_medium_no_crop/public/2017-01/common_side_cent10.png?itok=QOHeyqxo
+- 20 céntimos: https://economy-finance.ec.europa.eu/sites/default/files/styles/oe_theme_medium_no_crop/public/2017-01/common_side_cent20.png?itok=1Ezs_HFi
+- 50 céntimos: https://economy-finance.ec.europa.eu/sites/default/files/styles/oe_theme_medium_no_crop/public/2017-01/common_side_cent50.png?itok=TfhtVdwK
+- 1 euro: https://economy-finance.ec.europa.eu/sites/default/files/styles/oe_theme_medium_no_crop/public/2017-01/common_side_euro1.png?itok=lQT7CIlf
+- 2 euros: https://economy-finance.ec.europa.eu/sites/default/files/styles/oe_theme_medium_no_crop/public/2017-01/common_side_euro2.png?itok=-FUXuqcF
+
+Las miniaturas se han localizado en la página institucional y se identifican como primer diseño, pero son pequeñas y no se han importado ni asociado a diseños. El Banco de España indica expresamente que para reproducir cualquier moneda euro debe solicitarse autorización a la Dirección General del Tesoro y Política Financiera (FAQ «Necesito reproducir una moneda de euro»). Por tanto, las cinco posiciones antiguas siguen pendientes de imagen reutilizable. La localización de un archivo oficial no se interpreta como permiso de reproducción. No se ha solicitado autorización.
+
+Fuentes de verificación:
+- Comisión Europea, caras comunes (comparativa de primer y nuevo diseño): https://economy-finance.ec.europa.eu/euro/euro-coins-and-notes/euro-coins/common-sides-euro-coins_en
+- Banco de España, aspecto de las monedas y cronología del mapa UE-15: https://www.bde.es/wbe/es/areas-actuacion/billetes-monedas/monedas-euros/contenido/serie-moneda/
+- Banco de España, FAQ sobre autorización de reproducción: https://www.bde.es/wbe/es/areas-actuacion/billetes-monedas/monedas-euros/preguntas-frecuentes-sobre-billetes-y-monedas-en-euros.html
+- DOUE 2006/C 225/05, nueva cara común: https://www.bde.es/f/webbde/EYC/billemone/euro/monedas/ficheros/es/Nuevas_caras_comunes_monedas.pdf
+
+### Asociaciones de caras comunes de las conmemorativas de 2 €
+
+La base de datos contiene 32 diseños de 2 € (30 con cara común nueva y 2 con cara común antigua) y 54 emisiones. El reverso común actualizado tiene un único design_side_id compartido por 28 diseños conmemorativos y los diseños ordinarios correspondientes. La imagen BCE de 2 € ya catalogada se marca como shared_design_side y la aplicación la reutiliza en todos los diseños que referencian exactamente ese lado. Esto solo cubre el reverso común: no significa que las 28 caras nacionales conmemorativas tengan imagen ni que cada emisión tenga una fotografía individual.
+
+Un diseño conmemorativo que conserva el reverso UE-15 no queda cubierto por la imagen nueva. La cara común antigua sigue pendiente por el bloqueo de autorización indicado arriba.
+
+### Reglas de derechos — conclusión operativa
+
+- La página BCE de caras comunes y su aviso legal registran condiciones generales de uso gratuito de información del sitio con reproducción exacta y atribución al BCE; no es una licencia Creative Commons ni una declaración de dominio público.
+- Esa condición general no resuelve por sí sola el requisito español de autorización del Tesoro para reproducir monedas euro. No se incorporarán más imágenes de monedas euro al catálogo mientras la autorización no esté acreditada para el uso previsto.
+- Las 18 imágenes existentes siguen catalogadas y visibles según la decisión de producto anterior, pero no se consideran jurídicamente autorizadas por esta auditoría: sus metadatos describen procedencia y condiciones conocidas, no una autorización del Tesoro. No se han retirado ni alterado.
+- No se ha descargado ni incorporado ninguna imagen del mapa UE-15. No se ha creado ninguna recreación ni fotografía sintética.
