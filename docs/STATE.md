@@ -8,7 +8,7 @@
 
 **Frontend:** capa tipada Supabase, Álbum, Buscar y CRUD conectados al catálogo real. Las vistas agrupan por diseño visual y muestran denominaciones sin años ni listados de emisiones. El editor ya no permite elegir una emisión anual; el año del ejemplar sigue siendo un metadato opcional. Pruebas unitarias verifican que varios años de un mismo diseño producen una sola ficha y un solo progreso.
 
-**CI:** Frontend CI #150 (run 51395441485), commit 7f27141281b31242359356e737b9e24c54ed7e30, SUCCESS: instalación reproducible, lint, typecheck, tests unitarios, build e integración PostgreSQL. La integración prueba unicidad parcial y aislamiento de dos identidades simuladas.
+**CI:** Frontend CI #153, commit `93ec86238131962881e8db95170d63f0bdfa8e88`, SUCCESS: lint, typecheck, tests unitarios, build e integración PostgreSQL. La integración prueba unicidad por diseño visual y dos identidades simuladas.
 
 **Pendiente de verificación:** revisar funcionalmente el navegador y probar aislamiento real de posesiones/preferencias con dos cuentas. F1-05 no está cerrada. La prueba PostgreSQL de CI simula roles y no sustituye los JWT/cuentas reales.
 
