@@ -203,3 +203,15 @@ Un diseño conmemorativo que conserva el reverso UE-15 no queda cubierto por la 
 - Esa condición general no resuelve por sí sola el requisito español de autorización del Tesoro para reproducir monedas euro. No se incorporarán más imágenes de monedas euro al catálogo mientras la autorización no esté acreditada para el uso previsto.
 - Las 18 imágenes existentes siguen catalogadas y visibles según la decisión de producto anterior, pero no se consideran jurídicamente autorizadas por esta auditoría: sus metadatos describen procedencia y condiciones conocidas, no una autorización del Tesoro. No se han retirado ni alterado.
 - No se ha descargado ni incorporado ninguna imagen del mapa UE-15. No se ha creado ninguna recreación ni fotografía sintética.
+
+
+## Corrección de duplicado — cara común de 1 euro (2026-12-24)
+
+Se detectaron dos filas de catalog_image que apuntaban a la misma URL BCE de 1 euro, la misma cara común y los mismos metadatos, vinculadas a emisiones españolas de 2010 y 2015. Como ambas representan exactamente el mismo design_side_id y el ámbito compartido permite reutilizar una sola imagen en ambos diseños, se eliminó la fila redundante de 2015 y sus cuatro evidencias. No se eliminó ni modificó la emisión de 2015 ni su diseño; la cara común se resuelve por el lado compartido.
+
+**Inventario final tras deduplicación:**
+- 17 imágenes y 17 URL distintas: 9 imágenes de caras nacionales y 8 imágenes de caras comunes.
+- Evidencias verificadas de imagen: 17 image_type, 17 design_side_id, 8 reuse_conditions y 8 image_scope (50 en total).
+- Total de catalog_evidence: 2.057.
+- Cobertura visual: 47/120 posiciones; 73 pendientes.
+- Dos registros de posesión intactos; sin migraciones ni cambios de esquema.
