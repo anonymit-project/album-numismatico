@@ -54,3 +54,12 @@
 
 
 - Aclaradas las condiciones generales de copyright del BCE para las nueve imágenes comunes: uso gratuito de información del sitio con reproducción exacta y cita del BCE; no se presenta como licencia CC. Añadidas nueve evidencias de condiciones de reutilización en Supabase.
+
+
+## 2026-12-24 — Reutilización controlada de caras comunes
+
+- Localizadas las cinco imágenes institucionales del diseño antiguo UE-15 en la página de la Comisión Europea; no incorporadas por requerir autorización de reproducción conforme a la FAQ del Banco de España.
+- Añadido ámbito de imagen shared_design_side mediante evidencia verificada en catalog_evidence, sin migración.
+- El álbum reutiliza imágenes BCE de caras comunes en diseños con el mismo design_side_id; las imágenes ligadas a emisión siguen restringidas por defecto.
+- 9 evidencias de ámbito añadidas en Supabase; 18 imágenes se mantienen, 54 evidencias verificadas de imagen, 47/120 posiciones cubiertas y 73 pendientes.
+- La cara común actualizada de 2 € cubre el reverso compartido de 28 diseños conmemorativos y ordinarios; no se contabiliza como cobertura de sus caras nacionales ni como foto de cada emisión.
