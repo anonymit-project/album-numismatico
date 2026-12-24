@@ -86,3 +86,35 @@ No insertar datos de imagen hasta corregir y probar estos criterios. No requiere
 - **Bloque D:** India se investigará después como catálogo separado de monedas y billetes, con normas RBI/legislación india específicas. No extrapolar las reglas europeas.
 
 **Estado:** investigación inicial completada; matriz exhaustiva y selección de archivos pendientes. No se ha aprobado ni importado ninguna imagen.
+
+
+## Actualización — criterio doméstico y primera búsqueda visual (2026-12-24)
+
+El usuario confirma que el álbum tendrá un uso personal/doméstico. Se elimina el requisito de una auditoría jurídica desproporcionada o de licencia abierta perfecta como condición previa para investigar y documentar candidatos. **No se debe afirmar que un archivo es libre de derechos cuando no consta.** Para cada candidato basta con conservar una trazabilidad razonable: origen, autor/titular si aparece, URL de referencia, condiciones/licencia conocidas, atribución, restricciones y fecha de consulta. Cuando las condiciones no estén especificadas, indicarlo expresamente; no inventar una licencia.
+
+### Candidatos oficiales inspeccionados
+
+La página oficial del Banco de España presenta imágenes actuales y anteriores de las ocho caras nacionales y confirma el cambio de la cara común en las denominaciones de 10 céntimos a 2 euros desde 2007. Se inspeccionaron imágenes concretas:
+
+- 1 céntimo (Catedral de Santiago, moneda fechada 2000): https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/moneda1c_esp_n.jpg
+- 2 céntimos (Catedral de Santiago, 2002): https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/moneda2c_esp_n.jpg
+- 5 céntimos (Catedral de Santiago, 1999): https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/moneda5c_esp_n.jpg
+- 10 céntimos (Cervantes, 2002): https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/moneda10c_esp_n.jpg
+- 1 euro Juan Carlos I (2010–2014): https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/moneda1e_b_n.jpg
+- 2 euros Juan Carlos I (1999–2009): https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/moneda2e2_esp_n.jpg
+- 2 euros generación posterior, pendiente de inspección: https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/moneda2e2b_esp_n.jpg
+
+Son candidatos de cara nacional y no deben asignarse a la cara común. Tampoco se deben generalizar a diseños con retrato o generación diferente. La página institucional es fuente de identificación, pero no declara en la ficha consultada una licencia abierta específica.
+
+### Commons: coincidencias y descartes
+
+- `ESP-1pta4.jpg` es una fotografía de una moneda de 1 peseta fechada en 1986, atribuida al fotógrafo Mvllez y con declaración de dominio público para la fotografía. **No coincide con el diseño catalogado de 1 peseta de 2000**; se descarta para ese registro.
+- La categoría de monedas conmemorativas españolas de 2 € consultada solo contiene seis archivos; es un punto de partida, no una cobertura suficiente de los 29 diseños.
+- El archivo «Moneda de 2000 pesetas España 1998» es un candidato nominal para el diseño de 2.000 pesetas de 1998, pero debe inspeccionarse cada cara y su ficha de derechos antes de asignarlo.
+
+### Implementación
+
+El frontend ya exige autor, referencia HTTPS, licencia/condiciones documentadas, atribución y fecha de verificación. Acepta que `restrictions` registre «uso personal» u otras condiciones conocidas, sin interpretarlas como licencia libre. Las imágenes vinculadas a una emisión concreta no se muestran como imagen general del diseño.
+
+La tabla `catalog_image` carece de un campo para clasificar el activo como fotografía, imagen oficial, reproducción/dibujo o recreación IA. Es necesario añadir un campo nullable con vocabulario controlado antes de admitir recreaciones IA; no se ha aplicado migración. La recreación IA queda como último recurso, identificada visiblemente como tal y nunca presentada como fotografía real.
+
