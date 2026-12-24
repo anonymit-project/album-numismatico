@@ -9,7 +9,7 @@ import {
 import type { AlbumPiece, AlbumPreferences, CollectionEntry } from "../data/album";
 import { loadAlbumPreferences, saveAlbumPreferences } from "../data/preferences";
 
-const defaults: AlbumPreferences = { issuerId: "", itemType: "all", ownership: "all", layout: "grid" };
+const defaults: AlbumPreferences = { issuerId: "", currencyId: "", itemType: "all", ownership: "all", layout: "grid" };
 
 function issuePeriod(piece: AlbumPiece): string | null {
   const years = piece.issues.map((issue) => issue.year).filter((year): year is number => year !== null);
@@ -23,6 +23,7 @@ export function AlbumView() {
   const { session } = useAuth();
   const [pieces, setPieces] = useState<AlbumPiece[]>([]);
   const [issuers, setIssuers] = useState<{ id: string; name: string }[]>([]);
+  const [currencies, setCurrencies] = useState<{ id: string; name: string }[]>([]);
   const [preferences, setPreferences] = useState(defaults);
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<{ pieceId: string; entry: CollectionEntry | null } | null>(null);
@@ -33,6 +34,7 @@ export function AlbumView() {
     const snapshot = await loadAlbumSnapshot();
     setPieces(snapshot.pieces);
     setIssuers(snapshot.issuers);
+    setCurrencies(snapshot.currencies);
   }
 
   useEffect(() => {
@@ -42,6 +44,7 @@ export function AlbumView() {
         if (!active) return;
         setPieces(snapshot.pieces);
         setIssuers(snapshot.issuers);
+        setCurrencies(snapshot.currencies);
         setPreferences(saved);
       })
       .catch((cause: unknown) => { if (active) setError(cause instanceof Error ? cause.message : "No se pudo cargar el álbum."); })
@@ -96,6 +99,9 @@ export function AlbumView() {
       <input aria-label="Buscar en el álbum" placeholder="Buscar país, moneda o denominación…" value={query} onChange={(event) => setQuery(event.target.value)} />
       <select aria-label="País o emisor" value={preferences.issuerId} onChange={(event) => void changePreferences({ ...preferences, issuerId: event.target.value })}>
         <option value="">Todos los países y emisores</option>{issuers.map((issuer) => <option key={issuer.id} value={issuer.id}>{issuer.name}</option>)}
+      </select>
+      <select aria-label="Moneda" value={preferences.currencyId} onChange={(event) => void changePreferences({ ...preferences, currencyId: event.target.value })}>
+        <option value="">Todas las monedas</option>{currencies.map((currency) => <option key={currency.id} value={currency.id}>{currency.name}</option>)}
       </select>
       <select aria-label="Tipo de pieza" value={preferences.itemType} onChange={(event) => void changePreferences({ ...preferences, itemType: event.target.value as AlbumPreferences["itemType"] })}>
         <option value="all">Monedas y billetes</option><option value="coin">Monedas</option><option value="banknote">Billetes</option>
