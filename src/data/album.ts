@@ -36,6 +36,18 @@ export type AlbumPreferences = {
   layout: "grid" | "list";
 };
 
+export type CatalogImageScope = "issue_specific" | "shared_design_side";
+
+export function getCatalogImageScope(imageId: string, evidenceRows: Pick<EvidenceRow, "subject_type" | "subject_id" | "field_name" | "excerpt" | "verification_status">[]): CatalogImageScope {
+  const evidence = evidenceRows.find((row) =>
+    row.subject_type === "catalog_image"
+    && row.subject_id === imageId
+    && row.field_name === "image_scope"
+    && row.verification_status === "verified"
+  );
+  return evidence?.excerpt === "shared_design_side" ? "shared_design_side" : "issue_specific";
+}
+
 export function isCatalogImageDisplayable(image: {
   design_side_id: string | null;
   catalog_issue_id: string | null;
@@ -46,10 +58,10 @@ export function isCatalogImageDisplayable(image: {
   attribution: string | null;
   restrictions: string | null;
   license_verified_on: string | null;
-}, sideId: string, imageKind: CatalogImageKind | null, allowedIssueIds: string[] = [], evidenceSideId: string | null = null): boolean {
+}, sideId: string, imageKind: CatalogImageKind | null, allowedIssueIds: string[] = [], evidenceSideId: string | null = null, imageScope: CatalogImageScope = "issue_specific"): boolean {
   return imageKind !== null
     && (image.design_side_id ?? evidenceSideId) === sideId
-    && (image.catalog_issue_id === null || allowedIssueIds.includes(image.catalog_issue_id))
+    && (imageScope === "shared_design_side" || image.catalog_issue_id === null || allowedIssueIds.includes(image.catalog_issue_id))
     && Boolean(image.storage_uri?.startsWith("https://"))
     && Boolean(image.author?.trim())
     && Boolean(image.reference_uri?.startsWith("https://"))
@@ -145,11 +157,13 @@ export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issue
       const image = imageRows.find((candidate) => {
         const kind = getCatalogImageKind(candidate.id, imageEvidenceRows);
         const evidenceSideId = getCatalogImageSideId(candidate.id, imageEvidenceRows);
-        return isCatalogImageDisplayable(candidate, sideId, kind, allowedIssueIds, evidenceSideId);
+        const scope = getCatalogImageScope(candidate.id, imageEvidenceRows);
+        return isCatalogImageDisplayable(candidate, sideId, kind, allowedIssueIds, evidenceSideId, scope);
       });
       if (!image?.storage_uri) return null;
       const kind = getCatalogImageKind(image.id, imageEvidenceRows);
-      const year = image.catalog_issue_id ? issueById.get(image.catalog_issue_id)?.year ?? null : null;
+      const scope = getCatalogImageScope(image.id, imageEvidenceRows);
+      const year = scope === "shared_design_side" ? null : image.catalog_issue_id ? issueById.get(image.catalog_issue_id)?.year ?? null : null;
       return kind ? { url: image.storage_uri, kind, year } : null;
     };
     const obverseImage = verifiedImage(design.obverse_side_id);
