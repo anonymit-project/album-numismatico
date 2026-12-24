@@ -126,3 +126,15 @@ La tabla `catalog_image` no contiene una columna de tipo de activo, pero el esqu
 - BCE: imagen oficial de 2 € España 2005 (Quijote), 2 € Poblet 2026 y 2 € artículo 49 2026 inspeccionadas visualmente y coincidentes con los diseños de catálogo.
 - El índice anual del BCE cubre las páginas 2004–2026 y debe usarse para completar las conmemorativas españolas. Sus páginas incluyen créditos fotográficos; conservarlos y no asumir licencia abierta.
 
+
+
+## Incorporación inicial de imágenes oficiales (2026-12-24)
+
+Se incorporaron 9 imágenes de referencia en `catalog_image`, cada una asociada a un `catalog_issue_id` concreto. Como el esquema impone que `design_side_id` y `catalog_issue_id` sean excluyentes, la cara exacta se registra mediante evidencia `catalog_evidence.field_name='design_side_id'`; el tipo se registra como `image_type='official_image'`. La UI valida ambos datos antes de mostrar la imagen y muestra el año de la emisión fotografiada.
+
+**Banco de España (6):** 2 c 2002, 10 c 2002, 20 c 2002, 50 c 2003, 1 € 2010 y 2 € 2002.
+**BCE (3):** 2 € Quijote 2005, 2 € Poblet 2026 y 2 € artículo 49 2026.
+
+Las fichas no publican una licencia abierta explícita para todos estos activos. Se registran titular/autor no indicado cuando corresponda, URL, fuente, atribución, condiciones no especificadas, uso doméstico privado y fecha de revisión. No se afirma que sean libres ni se redistribuyen.
+
+Cobertura: 9/120 posiciones visuales (todas anversos/caras nacionales); 111 siguen pendientes. No se ha incorporado ninguna recreación IA ni fotografía personal.
