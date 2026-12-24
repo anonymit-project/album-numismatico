@@ -15,6 +15,7 @@
 **Restricciones:** F1-04 permanece cerrada; catálogo y seed intactos. Sin producción, servicios de pago ni cambios de infraestructura.
 
 **Siguiente:** validar el flujo en navegador y realizar prueba real de aislamiento entre dos usuarios; documentar evidencia antes del cierre de F1-05.
+
 **Auditoría de alcance:** el esquema físico ya contempla `catalog_design.item_type` (`coin`/`banknote`), emisores genéricos y monedas ISO/históricas; no necesita una tabla exclusiva para India. La aplicación carga esos tipos, pero el catálogo real en Supabase contiene únicamente 60 diseños españoles de moneda y ningún diseño de billete. `catalog_image` no contiene imágenes. Por tanto, India y los billetes están soportados por la forma del modelo, pero aún no están presentes en el catálogo de datos.
 
 **Rediseño iniciado en rama `feature/visual-album-first-pass`:** primera propuesta de tarjetas centradas en la pieza, ilustraciones vectoriales neutras para faltantes, hueco explícito de fotografía personal para piezas conseguidas, periodo histórico visible y orden por denominación/primer año del diseño. No se han importado imágenes, añadido países ni cambiado Supabase.
