@@ -148,3 +148,20 @@ Generada desde Supabase el 2026-12-24. Cada fila representa una cara de un dise�
 ## Estado
 
 Inventario completo de las 120 caras del catálogo vigente; la búsqueda exhaustiva y la selección de archivos continúan. Se han localizado fuentes institucionales generales y candidatos puntuales en Commons, pero todavía no hay imágenes aprobadas e incorporadas.
+
+## Candidatos oficiales localizados — Banco de España
+
+Los siguientes archivos son imágenes oficiales alojadas por el Banco de España. Se han inspeccionado visualmente y muestran caras nacionales auténticas; sus leyendas de año/periodo deben respetarse. Se registran como candidatos, no como permiso de reutilización confirmado.
+
+| Archivo | Cara / diseño visible | Observación de coincidencia |
+|---|---|---|
+| https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/moneda1c_esp_n.jpg | 1 céntimo, Catedral de Santiago | Imagen de moneda fechada 2000; motivo nacional coincide con el diseño de 1 céntimo catalogado. |
+| https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/moneda2c_esp_n.jpg | 2 céntimos, Catedral de Santiago | Imagen fechada 2002; motivo nacional coincide con el diseño de 2 céntimos catalogado. |
+| https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/moneda5c_esp_n.jpg | 5 céntimos, Catedral de Santiago | Imagen fechada 1999; motivo nacional coincide con el diseño de 5 céntimos catalogado. |
+| https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/moneda10c_esp_n.jpg | 10 céntimos, Miguel de Cervantes | Imagen fechada 2002; motivo nacional coincide con el diseño de 10 céntimos catalogado. |
+| https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/moneda1e_b_n.jpg | 1 euro, Juan Carlos I | La imagen muestra explícitamente 2010–2014; solo candidata para el anverso de ese diseño, no para el de Felipe VI. |
+| https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/moneda2e2_esp_n.jpg | 2 euros, Juan Carlos I | La imagen muestra explícitamente 1999–2009; candidata para el anverso de esa generación. |
+| https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/moneda2e2b_esp_n.jpg | 2 euros, generación posterior | URL enlazada por el Banco de España; pendiente de inspección visual directa y delimitación exacta de años. |
+
+**Límite:** estas imágenes muestran la cara nacional, no resuelven las imágenes de la cara común ni cubren todas las variantes. La página del Banco de España no muestra en la ficha consultada una licencia abierta explícita. Para el uso doméstico se puede conservar la procedencia y anotar «condiciones no especificadas / uso personal» sin afirmar que el activo sea libre; no redistribuirlo ni etiquetarlo como CC.
+
