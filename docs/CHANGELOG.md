@@ -20,3 +20,12 @@
 - Añadidas pruebas unitarias para combinaciones de filtros.
 - Sin cambios de esquema ni operaciones en Supabase.
 - Pendiente CI del último commit y endurecimiento de admisión de imágenes antes de importar material.
+
+
+## 2026-12-24 — Auditoría de imágenes y correcciones PR #7
+
+- Añadida matriz documental de las 120 caras de los 60 diseños españoles.
+- Corregido el filtro `currencyId` ausente en la vista Buscar, que rompía el typecheck.
+- Reforzada la validación de procedencia de imágenes y el aislamiento de imágenes específicas de emisión.
+- Registrados primeros candidatos oficiales del Banco de España y Commons, sin incorporar archivos ni modificar Supabase.
+- Identificada la necesidad de un campo controlado para clasificar el tipo de imagen; migración pendiente de autorización.
