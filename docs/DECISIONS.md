@@ -445,3 +445,14 @@ Registro vivo de decisiones de producto. Las propuestas no aprobadas se etiqueta
 - **Posesión y progreso:** una fila por propietario/diseño; cantidad indica ejemplares físicos de ese diseño. El progreso cuenta diseños distintos poseídos, sin multiplicar por años ni cantidad.
 - **Implementación:** sustituir los índices únicos parciales de D-044 por un índice único `(owner_id, catalog_design_id)`; la migración conserva el año enlazado como dato opcional cuando sea posible y elimina el vínculo de emisión de la posesión. El catálogo y sus 245 emisiones permanecen intactos.
 - **Motivo:** el objetivo del álbum es completar una colección de diseños visuales diferentes, no registrar cada fecha de acuñación.
+
+
+## D-046 — Representación visual del álbum
+
+- **Estado:** aprobada por solicitud expresa del usuario (2026-12-24).
+- **Decisión:** las fichas pendientes de colección deben usar ilustraciones esquemáticas claramente identificadas como tales; nunca deben parecer fotografías auténticas ni reproducir diseños monetarios concretos sin derechos verificados. Las fichas conseguidas deben reservar la representación principal para una fotografía del ejemplar real del usuario.
+- **Transición de implementación:** mientras no exista almacenamiento privado de fotografías personales, una ficha conseguida mostrará un espacio explícito de «Fotografía personal pendiente», no una ilustración que pueda confundirse con el ejemplar.
+- **Orden:** denominación ascendente y, dentro de cada denominación, primer año documentado del diseño ascendente. Los años siguen siendo metadatos de emisiones, no fichas independientes (D-002, D-003 y D-045).
+- **Ámbito:** la presentación debe funcionar de forma uniforme para monedas y billetes y para emisores/monedas internacionales. D-008 sigue gobernando imágenes de catálogo de terceros.
+- **Límite:** esta decisión no introduce todavía carga de fotografías, Storage privado ni una migración de base de datos. Se planifican como bloque técnico separado, con RLS y pruebas de aislamiento antes de habilitarlo.
+- **Motivo:** dar prioridad a la pieza física, mantener honestidad visual y no comprometer derechos ni privacidad.
