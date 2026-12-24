@@ -621,7 +621,7 @@ Trabajar en este orden, cerrando un bloque antes de pasar al siguiente. Las esti
 - [x] Auditar rama, PR, último commit, CI, documentación y esquema real de Supabase.
 - [x] Generar matriz de las 120 caras correspondientes a los 60 diseños españoles actuales.
 - [x] Corregir error de typecheck en `SearchView` por el filtro obligatorio `currencyId`.
-- [x] Endurecer la procedencia mínima y evitar que imágenes ligadas a una emisión se utilicen como imagen genérica del diseño.
+- [x] Permitir imágenes específicas de emisión solo dentro del diseño exacto y mostrar el año de la fotografía; impedir reutilización en otros diseños.
 - [x] Localizar e inspeccionar primeros candidatos oficiales del Banco de España y Commons; registrar descartes por discrepancia de diseño.
 - [ ] Completar candidatos exactos y revisión por cara, incluidas las 29 conmemorativas y las 16 monedas de peseta.
 - [x] Resolver la clasificación del tipo de imagen sin migración: usar `catalog_evidence` (`subject_type='catalog_image'`, `field_name='image_type'`, valor controlado en `excerpt`).
