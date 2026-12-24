@@ -2,7 +2,7 @@
 
 **Git:** PR #7 abierta y en borrador, sin fusionar. Rama `feature/visual-album-first-pass`, base `main`. La rama contiene el código auditado y cinco commits documentales de curación de imágenes; `main` no se ha modificado.
 
-**CI:** SUCCESS en el código `3c88fe3` (run 51575725480) y en el commit documental previo (run 51575987537). Los cambios posteriores de esta tanda son exclusivamente documentales y han disparado nuevas ejecuciones automáticas; el estado del último run se consulta en la PR #7.
+**CI:** SUCCESS en run #205 (51578455496), que validó lint, typecheck, tests, build e integración PostgreSQL sobre el código funcional de esta tanda. Los commits posteriores solo ajustaron documentación y un comentario explicativo.
 
 **Catálogo Supabase:** 60 diseños españoles (44 EUR, 16 ESP), 245 emisiones, 68 registros de cara compartidos, 0 billetes, 17 imágenes y 50 evidencias verificadas de imagen (2.057 evidencias totales).
 
@@ -12,7 +12,7 @@
 
 **Derechos:** las 17 imágenes se registran como oficiales BDE/BCE. Para las ocho imágenes comunes BCE, el aviso legal general permite el uso gratuito de información obtenida directamente del sitio si se reproduce con exactitud y se cita al BCE; no es una licencia Creative Commons. Para el resto se mantienen las condiciones documentadas en la auditoría, sin afirmar que sean libres.
 
-**Supabase:** no se han aplicado migraciones ni alterado el esquema. Se han insertado 9 imágenes adicionales y 27 evidencias adicionales; no se han modificado emisiones, diseños ni posesiones.
+**Supabase:** no se han aplicado migraciones ni alterado el esquema. Se incorporaron 9 imágenes nuevas en la tanda nacional inicial y 9 registros comunes en la tanda BCE; después se deduplicó una URL común de 1 €, quedando 17 imágenes. Se añadieron evidencias de tipo, cara, reutilización y ámbito compartido; no se han modificado emisiones, diseños ni posesiones.
 
 **Pendiente:** completar búsqueda y admisión de las 102 posiciones restantes, priorizando caras comunes/reversos, pesetas y conmemorativas; validar visualmente en navegador cuando esté disponible. India y fotografías personales siguen aplazadas.
 
