@@ -215,3 +215,33 @@ Se detectaron dos filas de catalog_image que apuntaban a la misma URL BCE de 1 e
 - Total de catalog_evidence: 2.057.
 - Cobertura visual: 47/120 posiciones; 73 pendientes.
 - Dos registros de posesión intactos; sin migraciones ni cambios de esquema.
+
+
+## Revisión específica — caras nacionales de conmemorativas españolas de 2 € (2026-12-24)
+
+### Comprobación de integridad del catálogo
+
+La consulta directa a Supabase confirma 29 diseños conmemorativos españoles de 2 € entre 2005 y 2026. El desglose de F1-04/D-043 es coherente: 17 emisiones de la serie UNESCO, 5 diseños conjuntos de la zona euro y 7 diseños nacionales especiales. Las cinco emisiones conjuntas (Tratado de Roma 2007, UEM 2009, 10.º aniversario del euro 2012, bandera europea 2015 y Erasmus 2022) tienen un motivo común, no una cara nacional exclusiva de España. Por tanto, la curación de caras nacionales españolas debe abarcar 24 diseños, no 29.
+
+### Cobertura real en Supabase
+
+- 24 diseños con motivo nacional español.
+- 3 imágenes nacionales vinculadas y verificadas: Don Quijote 2005, Monasterio de Poblet 2026 y artículo 49 de la Constitución 2026.
+- 21 caras nacionales pendientes.
+- La imagen de cara común de 2 € reutilizada por `design_side_id` no cubre ninguno de esos 21 anversos.
+- No se ha modificado el catálogo ni las posesiones durante esta revisión.
+
+### Fuentes primarias de identificación y candidatos
+
+- BCE, índice anual de monedas conmemorativas y fichas por año (2005–2026): https://www.ecb.europa.eu/euro/coins/comm/html/index.es.html
+- BCE 2025 — Salamanca: https://www.ecb.europa.eu/euro/coins/comm/html/comm_2025.es.html
+- BCE 2026 — Poblet y artículo 49: https://www.ecb.europa.eu/euro/coins/comm/html/comm_2026.es.html
+- FNMT, catálogo de emisiones españolas de 2 € (paginado; incluye descripción de anversos y referencias BOE): https://www.fnmt.es/productos-y-servicios/moneda-y-billetes/moneda-circulante/emisiones-de-2-euros
+- Banco de España, serie de monedas euro: https://www.bde.es/wbe/es/areas-actuacion/billetes-monedas/monedas-euros/contenido/serie-moneda/
+- Banco de España, FAQ sobre reproducción de monedas euro: https://www.bde.es/wbe/es/areas-actuacion/billetes-monedas/monedas-euros/preguntas-frecuentes-sobre-billetes-y-monedas-en-euros.html
+
+Las páginas BCE muestran imágenes de los motivos y créditos fotográficos (por ejemplo, créditos anuales a colecciones numismáticas de Bundesbank y fotógrafos). FNMT ofrece imágenes y descripciones oficiales. Son fuentes adecuadas para identificar el diseño exacto, pero la publicación en esas webs no equivale a una licencia de reproducción. El Banco de España indica que para reproducir monedas euro debe solicitarse autorización a la Dirección General del Tesoro y Política Financiera. No se encontró una autorización pública aplicable a estas 21 caras.
+
+### Decisión
+
+No copiar ni insertar los 21 candidatos en `catalog_image` hasta disponer de autorización o de una licencia/permiso inequívoco que cubra también el diseño monetario. No utilizar recreaciones IA para imitar una cara oficial. Mantener el placeholder neutro y la trazabilidad de fuente. Las fichas oficiales enlazadas pueden utilizarse como referencia externa, sin presentarlas como imágenes integradas en el álbum.
