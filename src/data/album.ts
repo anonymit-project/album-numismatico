@@ -88,8 +88,7 @@ export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issue
       entries: entriesByDesign.get(design.id) ?? [],
     }];
   });
-  pieces.sort(comparePieces);
-  return { pieces, issuers: [...issuerRows].sort((a, b) => a.name.localeCompare(b.name, "es")) };
+  return { pieces: sortAlbumPieces(pieces), issuers: [...issuerRows].sort((a, b) => a.name.localeCompare(b.name, "es")) };
 }
 
 function faceValue(piece: AlbumPiece): number {
@@ -99,11 +98,21 @@ function faceValue(piece: AlbumPiece): number {
   return values.length ? Math.min(...values) : Number.POSITIVE_INFINITY;
 }
 
+function firstIssueYear(piece: AlbumPiece): number {
+  const years = piece.issues.map((issue) => issue.year).filter((year): year is number => year !== null);
+  return years.length ? Math.min(...years) : Number.POSITIVE_INFINITY;
+}
+
 function comparePieces(a: AlbumPiece, b: AlbumPiece): number {
   return a.currency.name.localeCompare(b.currency.name, "es")
     || faceValue(a) - faceValue(b)
+    || firstIssueYear(a) - firstIssueYear(b)
     || a.issuer.name.localeCompare(b.issuer.name, "es")
     || (a.design.description ?? "").localeCompare(b.design.description ?? "", "es");
+}
+
+export function sortAlbumPieces(pieces: AlbumPiece[]): AlbumPiece[] {
+  return [...pieces].sort(comparePieces);
 }
 
 export function filterAlbumPieces(pieces: AlbumPiece[], filters: AlbumFilters): AlbumPiece[] {
