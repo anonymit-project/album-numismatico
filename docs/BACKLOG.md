@@ -614,3 +614,17 @@ Trabajar en este orden, cerrando un bloque antes de pasar al siguiente. Las esti
 - [ ] Mantener placeholders neutros cuando no exista una imagen reutilizable; no generar ilustraciones sustitutivas.
 - [ ] Añadir catálogo de billetes solo en una fase documental posterior; no afirmar que el catálogo español está completo mientras siga sin billetes.
 - [ ] Validar el álbum responsive con pruebas automatizadas y comprobaciones de navegador disponibles; no depender de capturas del usuario.
+
+
+## Actualización — imágenes del catálogo español (2026-12-24)
+
+- [x] Auditar rama, PR, último commit, CI, documentación y esquema real de Supabase.
+- [x] Generar matriz de las 120 caras correspondientes a los 60 diseños españoles actuales.
+- [x] Corregir error de typecheck en `SearchView` por el filtro obligatorio `currencyId`.
+- [x] Endurecer la procedencia mínima y evitar que imágenes ligadas a una emisión se utilicen como imagen genérica del diseño.
+- [x] Localizar e inspeccionar primeros candidatos oficiales del Banco de España y Commons; registrar descartes por discrepancia de diseño.
+- [ ] Completar candidatos exactos y revisión por cara, incluidas las 29 conmemorativas y las 16 monedas de peseta.
+- [ ] Añadir `image_type` nullable/controlado a `catalog_image` para diferenciar fotografía, imagen oficial, reproducción/dibujo y recreación IA. Requiere autorización para migración; no aplicar todavía.
+- [ ] Integrar imágenes seleccionadas con procedencia y restricciones documentadas.
+- [ ] Ejecutar CI final y revisar responsive.
+- India y fotos personales continúan aplazadas.
