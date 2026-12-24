@@ -42,3 +42,12 @@
 - Registradas 18 evidencias verificadas por imagen: clasificación `official_image` y cara exacta.
 - La interfaz etiqueta el año fotografiado y evita reutilizar imágenes de una emisión en otros diseños.
 - Cobertura visual inicial: 9/120 posiciones; 111 pendientes.
+
+
+## 2026-12-24 — Segundo lote de imágenes oficiales (caras comunes)
+
+- Incorporadas 9 imágenes oficiales del BCE para las caras comunes de las ocho denominaciones euro, con una segunda asociación para el diseño de 1 euro de Felipe VI.
+- Cada imagen queda vinculada a una emisión española representativa y a su cara común mediante evidencias verificadas: 9 evidencias de tipo y 9 evidencias de cara.
+- Se documenta que el BCE no identifica fotógrafo individual ni declara licencia abierta específica para estas fotografías; no se afirma que sean libres.
+- Supabase queda con 18 imágenes y 36 evidencias verificadas de imagen; sin migraciones ni cambios de esquema.
+- Cobertura visual documental: 18/120 posiciones; 102 pendientes. Se mantienen pendientes el mapa UE-15 antiguo y las asociaciones específicas para las restantes conmemorativas.
