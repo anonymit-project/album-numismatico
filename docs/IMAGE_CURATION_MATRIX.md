@@ -221,3 +221,8 @@ Las imágenes se asocian mediante `catalog_issue_id` a una emisión española co
 - No se importan estos candidatos: Banco de España indica que para reproducir cualquier moneda euro se debe solicitar autorización al Tesoro. La presencia del archivo en una web oficial no acredita autorización de reutilización en esta aplicación.
 - Se ha corregido el ámbito de las ocho imágenes comunes BCE existentes: evidencia image_scope=shared_design_side verificada en las ocho imágenes comunes. La aplicación puede reutilizar la imagen solo en diseños que comparten exactamente el mismo design_side_id; no se presenta como fotografía individual de cada emisión.
 - Cobertura recalculada en Supabase: 47/120 posiciones (73 pendientes). En 2 € hay 32 diseños y 54 emisiones; 28 diseños comparten el reverso común actualizado y uno de los diseños conmemorativos conserva el mapa antiguo. La imagen común nueva cubre la cara compartida de esos 28 diseños; no cubre sus caras nacionales.
+
+
+## Revisión de conmemorativas españolas de 2 € — 2026-12-24
+
+La consulta de catálogo distingue 29 diseños conmemorativos: 17 UNESCO, 5 emisiones conjuntas y 7 nacionales especiales. Las cinco emisiones conjuntas no tienen anverso nacional español exclusivo; el conjunto de caras nacionales españolas es de 24 diseños. Supabase tiene imagen nacional verificada en 3/24 (Don Quijote 2005, Poblet 2026 y artículo 49 2026); quedan 21 caras nacionales pendientes. Las caras comunes compartidas se contabilizan aparte y nunca como cobertura del anverso. Fuentes de identificación: índice anual BCE y catálogo FNMT, enlazados en IMAGE_RIGHTS_AUDIT.md. No se incorporan candidatos nuevos sin permiso de reproducción suficiente.
