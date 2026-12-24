@@ -4,12 +4,12 @@ Actualizado: 2026-12-23. Estado: implementación inicial aplicada; CI y validaci
 
 ## 0. Avance de implementación (2026-12-23)
 
-- La migración inicial de D-044 desplegó unicidad propietario/diseño/emisión. D-045 la sustituye por unicidad estricta propietario/diseño; la migración correctiva está preparada en `fix/design-based-collection` y pendiente de CI/aplicación.
+- La migración inicial de D-044 desplegó unicidad propietario/diseño/emisión. D-045 la sustituye por unicidad estricta propietario/diseño; la migración correctiva está preparada en `fix/design-based-collection`; CI #152 SUCCESS. Pendiente fusionar la PR y aplicar en Supabase.
 - Capa tipada de acceso a catálogo, posesiones y preferencias añadida.
 - Álbum y Buscar conectados a los datos reales; CRUD inicial, filtros, progreso por diseños y preferencias persistentes implementados. Corrección D-045 elimina la selección/listado de emisiones anuales y permite una sola posesión por diseño visual.
 - Pruebas unitarias de filtrado/progreso y pruebas PostgreSQL de unicidad parcial añadidas.
 - **CI:** Frontend CI #150 SUCCESS (lint, typecheck, tests unitarios, build e integración PostgreSQL). La prueba de base de datos incluye unicidad lógica y dos identidades simuladas.
-- **Pendiente:** validación en navegador, comprobación del flujo completo y prueba real de aislamiento de posesiones/preferencias con dos cuentas. No declarar F1-05 cerrada.
+- **Pendiente:** fusionar PR #6 con autorización, aplicar migración en Supabase, validar en navegador y probar aislamiento real de posesiones/preferencias con dos cuentas. No declarar F1-05 cerrada.
 
 ## 1. Estado real auditado
 
