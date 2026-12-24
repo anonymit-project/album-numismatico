@@ -608,10 +608,10 @@ Trabajar en este orden, cerrando un bloque antes de pasar al siguiente. Las esti
 
 - [x] Añadir filtro cruzado país/emisor + moneda, con persistencia por usuario y pruebas unitarias.
 - [ ] Ejecutar CI sobre el commit actualizado de PR #7 y corregir cualquier fallo.
-- [ ] Endurecer la admisión de `catalog_image`: exigir autor/titular, referencia, licencia, atribución y fecha verificable; interpretar restricciones; comprobar la correspondencia exacta de cara/diseño y, cuando aplique, de emisión.
-- [ ] Resolver y registrar por separado los derechos de la fotografía y del diseño monetario. No basta con que la fotografía tenga licencia abierta.
-- [ ] Preparar matriz de curación para las 120 caras potenciales de los 60 diseños actuales; incorporar solo imágenes aprobadas.
-- [ ] Mantener placeholders neutros cuando no exista una imagen reutilizable; no generar ilustraciones sustitutivas.
+- [x] Endurecer la admisión de `catalog_image`: exigir autor/titular, referencia, condiciones documentadas, atribución y fecha; comprobar cara/diseño/emisión y clasificar mediante evidencia.
+- [ ] Registrar por separado la procedencia de la imagen y las condiciones conocidas del diseño monetario, sin bloquear el álbum por no disponer de una licencia abierta perfecta.
+- [x] Preparar matriz de curación para las 120 caras potenciales de los 60 diseños actuales; incorporar solo imágenes aprobadas.
+- [ ] Mantener placeholders neutros cuando no exista una referencia adecuada; solo generar recreaciones IA como último recurso, identificadas visiblemente y nunca como fotografías.
 - [ ] Añadir catálogo de billetes solo en una fase documental posterior; no afirmar que el catálogo español está completo mientras siga sin billetes.
 - [ ] Validar el álbum responsive con pruebas automatizadas y comprobaciones de navegador disponibles; no depender de capturas del usuario.
 
