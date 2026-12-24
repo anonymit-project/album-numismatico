@@ -13,3 +13,10 @@
 - Publicación del prototipo mediante GitHub Pages y envío a un revisor externo, según confirmación del usuario; feedback y pruebas propias en Android/escritorio pendientes.
 
 - Reordenada la Fase 0: el feedback UX se difiere y deja de bloquear; prioridad inmediata pasa a validar el modelo de datos con Andorra, Cuba, Ecuador, euro, XOF/XAF y peseta. CELLAR queda aparcado salvo petición expresa. Fase 0 sigue abierta y el MVP no está autorizado.
+
+## 2026-12-24 — PR #7
+
+- Añadido filtro de moneda combinado con país/emisor y persistencia de preferencias.
+- Añadidas pruebas unitarias para combinaciones de filtros.
+- Sin cambios de esquema ni operaciones en Supabase.
+- Pendiente CI del último commit y endurecimiento de admisión de imágenes antes de importar material.
