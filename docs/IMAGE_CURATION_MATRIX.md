@@ -140,7 +140,7 @@ Generada desde Supabase el 2026-12-24. Cada fila representa una cara de un dise�
 1. Coincidencia exacta de diseño, cara, denominación, generación y, cuando corresponda, emisión.
 2. Separar fuente de identificación, archivo y fundamento de reutilización del diseño monetario.
 3. Registrar autor/titular, referencia, licencia, atribución, restricciones y fecha de verificación.
-4. No usar una imagen ligada a `catalog_issue_id` como imagen general del diseño.
+4. Una imagen ligada a `catalog_issue_id` solo se admite si esa emisión pertenece exactamente al diseño que se muestra y la cara coincide. La interfaz identifica el año fotografiado; nunca se reutiliza en otro diseño.
 5. Clasificar fotografía, imagen oficial, dibujo/reproducción o recreación IA. El esquema actual carece de un campo específico para este tipo; requiere una ampliación aditiva antes de admitir imágenes tipadas.
 6. Una recreación IA nunca se presentará como fotografía; debe identificarse visiblemente y verificarse contra el diseño.
 7. Mantener placeholder neutro si no hay coincidencia o reutilización documentada.
