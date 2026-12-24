@@ -70,3 +70,11 @@
 - Eliminada una fila redundante de catalog_image que reutilizaba la misma URL BCE y la misma cara común de 1 € para la emisión 2015; se conserva una única imagen con ámbito compartido.
 - Eliminadas las cuatro evidencias asociadas al registro duplicado; la emisión y el diseño de 2015 permanecen intactos.
 - Inventario final: 17 imágenes, 17 URL, 50 evidencias verificadas de imagen, 2.057 evidencias totales, 47/120 posiciones cubiertas y 73 pendientes.
+
+
+## 2026-12-24 — Revisión de conmemorativas españolas y estado real
+
+- Confirmado mediante consulta Supabase: 29 diseños de 2 € conmemorativos entre 2005 y 2026; 17 UNESCO, 5 conjuntos y 7 nacionales especiales.
+- Separadas 24 caras nacionales españolas: 3 imágenes vinculadas (2005 y dos de 2026), 21 pendientes. Los reversos comunes no se contabilizan como anversos cubiertos.
+- Identificados el índice anual BCE y el catálogo FNMT como fuentes primarias de diseño. No se incorporan nuevas imágenes al no constar autorización de reproducción para las caras nacionales.
+- CI #210 SUCCESS sobre HEAD de PR #7. Sin escrituras ni migraciones en Supabase.
