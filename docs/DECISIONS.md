@@ -456,3 +456,14 @@ Registro vivo de decisiones de producto. Las propuestas no aprobadas se etiqueta
 - **Ámbito:** la presentación debe funcionar de forma uniforme para monedas y billetes y para emisores/monedas internacionales. D-008 sigue gobernando imágenes de catálogo de terceros.
 - **Límite:** esta decisión no introduce todavía carga de fotografías, Storage privado ni una migración de base de datos. Se planifican como bloque técnico separado, con RLS y pruebas de aislamiento antes de habilitarlo.
 - **Motivo:** dar prioridad a la pieza física, mantener honestidad visual y no comprometer derechos ni privacidad.
+
+
+## D-047 — Fotografías documentales reales como imagen predeterminada del álbum
+
+- **Estado:** aprobada por aclaración expresa del usuario (2026-12-24); modifica D-046 en lo relativo a la representación de las piezas.
+- **Decisión:** queda prohibido usar ilustraciones genéricas, siluetas que simulen el diseño o recreaciones aproximadas. Cada cara del álbum debe mostrar una fotografía o reproducción documental real del diseño exacto, correspondiente al anverso/reverso del diseño catalogado.
+- **Pendientes:** la imagen de catálogo se muestra atenuada/desaturada, como un cromo sin conseguir. Si no existe una imagen real verificada, se muestra un espacio neutro indicando que falta la imagen; nunca se inventa una sustitución.
+- **Conseguidas:** por defecto muestran la misma imagen documental de catálogo, a color. La fotografía personal del ejemplar, cuando se implemente, tendrá prioridad sobre la imagen de catálogo.
+- **Procedencia y derechos:** cada imagen debe tener URL/ubicación, autoría o titular, atribución, licencia/condiciones y fecha de verificación. Solo se mostrarán imágenes cuya licencia/condiciones hayan sido verificadas y cuya ubicación de imagen sea utilizable directamente. La mera disponibilidad pública en Internet no acredita permiso de reutilización. Aplicar las reglas específicas de cada emisor y jurisdicción; por ejemplo, las reproducciones digitales completas de billetes euro están sujetas a las reglas del BCE y deben llevar «SPECIMEN».
+- **Modelo existente:** reutilizar `catalog_image` y su vínculo a `design_side`; no crear un sistema paralelo. Las imágenes de catálogo son compartidas. Las fotos personales serán privadas, separadas del catálogo y protegidas por Storage/RLS.
+- **Motivo:** el álbum debe funcionar como una colección de cromos: misma pieza exacta en pendiente y conseguida, diferenciada únicamente por su estado y, si existe, por la foto personal.
