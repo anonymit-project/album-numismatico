@@ -1,3 +1,13 @@
+## Actualización — criterio de imagen documental D-047 (2026-12-24)
+
+**Criterio visual aprobado:** fotografías/reproducciones documentales reales del diseño exacto, por cara. Las piezas pendientes usan la imagen de catálogo atenuada; las conseguidas usan la misma imagen a color. La fotografía personal sustituirá a la de catálogo cuando exista. No se permiten dibujos genéricos ni diseños aproximados.
+
+**Código en PR #7:** `ItemArtwork` ya no genera SVG genéricos. `loadAlbumSnapshot` consulta `catalog_image` y solo incorpora imágenes ligadas a la cara del diseño con licencia y fecha de verificación, y una URL HTTPS directa en `storage_uri`. La interfaz muestra anverso/reverso cuando existen y un espacio neutro cuando falta una imagen válida. Se mantiene la misma imagen de catálogo para piezas poseídas y pendientes.
+
+**Datos actuales:** `catalog_image` estaba vacío en la auditoría previa; por tanto, el cambio elimina las ilustraciones pero todavía no puede mostrar fotos hasta curar e importar las imágenes reales. No se han importado activos ni cambiado Supabase.
+
+**Pendiente:** poblar el catálogo con imágenes exactas y derechos comprobados; después implementar prioridad de foto personal y Storage privado con RLS. No aplicar migraciones ni declarar la funcionalidad completa hasta validar el esquema y CI.
+ 
 ## Estado vigente — F1-05 en validación funcional y rediseño visual iniciado (2026-12-24)
 
 **Git:** PR #6 fusionada en `main` (squash commit `0f88b5a3f12a01dec330a05aaf4ee5b1a342c7f9`). CI del commit de PR `93ec86238131962881e8db95170d63f0bdfa8e88`: SUCCESS.
