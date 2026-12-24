@@ -4,27 +4,37 @@
 
 **CI:** SUCCESS en el código `3c88fe3` (run 51575725480) y en el commit documental previo (run 51575987537). Los cambios posteriores de esta tanda son exclusivamente documentales y han disparado nuevas ejecuciones automáticas; el estado del último run se consulta en la PR #7.
 
-**Catálogo Supabase:** 60 diseños españoles (44 EUR, 16 ESP), 245 emisiones, 68 registros de cara compartidos, 0 billetes, 18 imágenes y 45 evidencias de imagen.
+**Catálogo Supabase:** 60 diseños españoles (44 EUR, 16 ESP), 245 emisiones, 68 registros de cara compartidos, 0 billetes, 17 imágenes y 50 evidencias verificadas de imagen (2.057 evidencias totales).
 
-**Cobertura visual:** matriz de 120 posiciones en `docs/IMAGE_CURATION_MATRIX.md`. Hay 18 imágenes oficiales incorporadas (9 caras nacionales y 9 caras comunes) y 102 posiciones pendientes. Las imágenes nacionales son de 2 c 2002, 10 c 2002, 20 c 2002, 50 c 2003, 1 € 2010, 2 € 2002, 2 € Quijote 2005, 2 € Poblet 2026 y 2 € artículo 49 2026. Las nueve nuevas imágenes comunes cubren 1, 2 y 5 c; 10, 20 y 50 c; 1 € (Juan Carlos I y Felipe VI) y 2 €. No hay fotografías personales ni recreaciones IA.
+**Cobertura visual:** matriz de 120 posiciones en `docs/IMAGE_CURATION_MATRIX.md`. Hay 17 imágenes oficiales catalogadas (9 caras nacionales y 8 caras comunes) y 73 posiciones pendientes de 120. Las imágenes nacionales son de 2 c 2002, 10 c 2002, 20 c 2002, 50 c 2003, 1 € 2010, 2 € 2002, 2 € Quijote 2005, 2 € Poblet 2026 y 2 € artículo 49 2026. Las ocho imágenes comunes cubren 1, 2 y 5 c; 10, 20 y 50 c; 1 € (Juan Carlos I y Felipe VI) y 2 €. No hay fotografías personales ni recreaciones IA.
 
 **Código:** filtros cruzados emisor/moneda y persistencia mantenidos; error de `SearchView` corregido. Admisión de imágenes con procedencia documentada y clasificación verificada por `catalog_evidence`. Se distingue fotografía, imagen oficial, reproducción digital y recreación IA. Las imágenes específicas de emisión solo se muestran en el diseño exacto y con el año visible; la cara se vincula mediante evidencia porque `catalog_image` permite emisión o cara, pero no ambas columnas a la vez.
 
-**Derechos:** las 18 imágenes se registran como oficiales BDE/BCE. Para las nueve imágenes comunes BCE, el aviso legal general permite el uso gratuito de información obtenida directamente del sitio si se reproduce con exactitud y se cita al BCE; no es una licencia Creative Commons. Para el resto se mantienen las condiciones documentadas en la auditoría, sin afirmar que sean libres.
+**Derechos:** las 17 imágenes se registran como oficiales BDE/BCE. Para las ocho imágenes comunes BCE, el aviso legal general permite el uso gratuito de información obtenida directamente del sitio si se reproduce con exactitud y se cita al BCE; no es una licencia Creative Commons. Para el resto se mantienen las condiciones documentadas en la auditoría, sin afirmar que sean libres.
 
 **Supabase:** no se han aplicado migraciones ni alterado el esquema. Se han insertado 9 imágenes adicionales y 27 evidencias adicionales; no se han modificado emisiones, diseños ni posesiones.
 
 **Pendiente:** completar búsqueda y admisión de las 102 posiciones restantes, priorizando caras comunes/reversos, pesetas y conmemorativas; validar visualmente en navegador cuando esté disponible. India y fotografías personales siguen aplazadas.
 
 
-**Actualización de imágenes (2026-12-24):** se añaden nueve imágenes BCE de caras comunes del euro, vinculadas a emisiones concretas de 1, 2 y 5 céntimos; 10, 20 y 50 céntimos; 1 euro (diseños Juan Carlos I y Felipe VI) y 2 euros. La fuente oficial no declara licencia abierta específica ni autor fotográfico individual. Cobertura: 18/120, quedan 102 posiciones pendientes. La CI del código previo terminó SUCCESS (run 51575987537); los commits de esta tanda no modifican código ni esquema.
+**Actualización de imágenes (2026-12-24):** se añaden ocho imágenes BCE de caras comunes tras deduplicar la URL de 1 euro del euro, vinculadas a emisiones concretas de 1, 2 y 5 céntimos; 10, 20 y 50 céntimos; 1 euro (diseños Juan Carlos I y Felipe VI) y 2 euros. La fuente oficial no declara licencia abierta específica ni autor fotográfico individual. Cobertura actualizada: 47/120 posiciones, quedan 73 pendientes. La CI del código previo terminó SUCCESS (run 51575987537); los commits de esta tanda no modifican código ni esquema.
 
 
 ## Actualización — curación visual y caras compartidas (2026-12-24)
 
 - PR #7 continúa abierta como Draft en feature/visual-album-first-pass; main no se modifica.
-- Estado Supabase verificado: 60 diseños, 245 emisiones, 18 imágenes, 45 evidencias verificadas de imagen antes de esta tanda; 9 evidencias nuevas image_scope dejan 54 evidencias verificadas de imagen. Total de catalog_evidence: 2.061.
-- Las 9 imágenes BCE de caras comunes se clasifican con ámbito compartido por design_side_id exacto. No se generalizan imágenes nacionales ni fotos ligadas a una emisión.
+- Estado Supabase verificado: 60 diseños, 245 emisiones, 17 imágenes y 50 evidencias verificadas de imagen; total de catalog_evidence: 2.057. Se eliminó una fila duplicada de la misma URL BCE de 1 euro y sus cuatro evidencias.
+- Las 8 imágenes BCE de caras comunes se clasifican con ámbito compartido por design_side_id exacto. No se generalizan imágenes nacionales ni fotos ligadas a una emisión.
 - Cobertura recalculada: 47/120 posiciones visuales; 73 pendientes. No equivale a 47 fotografías independientes ni a cobertura fotográfica por emisión.
 - Imágenes antiguas UE-15 localizadas en la Comisión Europea, pero no importadas por el requisito de autorización de reproducción del Banco de España/Tesoro.
 - Posesiones, emisiones, diseños y esquema permanecen intactos; no hay migraciones.
+
+
+## Actualización final — deduplicación y CI (2026-12-24)
+
+- Inventario final Supabase: 17 imágenes y 17 URL distintas (9 nacionales y 8 comunes); 50 evidencias verificadas de imagen y 2.057 evidencias totales.
+- Eliminada una fila redundante de la imagen común de 1 € vinculada a la emisión de 2015; la imagen de 1 € existente se reutiliza por coincidencia exacta del design_side_id. Eliminadas sus cuatro evidencias redundantes. No se modificó la emisión, el diseño ni la posesión.
+- Las ocho imágenes comunes BCE tienen ámbito shared_design_side verificado.
+- Cobertura: 47/120 posiciones; 73 pendientes.
+- CI run 51578455496 (run #205) SUCCESS: lint, typecheck, tests, build e integración PostgreSQL. Se ejecutó sobre el commit de código eed942e/d9d1af2 (HEAD a7edeb3); los commits posteriores solo ajustaron documentación y añadieron un comentario explicativo al código.
+- PR #7 permanece Draft y abierta; main intacta.
