@@ -653,3 +653,13 @@ Trabajar en este orden, cerrando un bloque antes de pasar al siguiente. Las esti
 
 - [x] Deduplicar la URL repetida de la cara común BCE de 1 €: conservar una sola imagen compartida para ambos diseños nacionales españoles; eliminar registro/evidencias redundantes sin tocar emisiones ni diseños.
 - [x] Recalcular inventario final: 17 imágenes / 17 URL, 50 evidencias verificadas de imagen, 47/120 posiciones cubiertas y 73 pendientes.
+
+
+## Revisión — conmemorativas españolas de 2 € (2026-12-24)
+
+- [x] Reconciliar catálogo Supabase con la clasificación de F1-04: 29 diseños (17 UNESCO, 5 conjuntos, 7 nacionales especiales).
+- [x] Separar las 24 caras nacionales españolas de los 5 motivos conjuntos de la zona euro.
+- [x] Verificar cobertura actual: 3/24 caras nacionales con imagen (Quijote 2005, Poblet 2026, artículo 49 2026); 21 pendientes.
+- [x] Localizar índice BCE 2005–2026 y catálogo FNMT como fuentes primarias de identificación/descripción.
+- [ ] Obtener permiso de reproducción aplicable a los 21 anversos nacionales pendientes antes de incorporarlos.
+- [ ] Validar en navegador la visualización y el comportamiento responsive; no hay navegador gráfico disponible en la sesión actual.
