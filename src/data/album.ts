@@ -36,6 +36,7 @@ export type AlbumPreferences = {
   layout: "grid" | "list";
 };
 
+// Shared scope is explicit, verified evidence; issue-linked national photographs remain issue-specific by default.
 export type CatalogImageScope = "issue_specific" | "shared_design_side";
 
 export function getCatalogImageScope(imageId: string, evidenceRows: Pick<EvidenceRow, "subject_type" | "subject_id" | "field_name" | "excerpt" | "verification_status">[]): CatalogImageScope {
