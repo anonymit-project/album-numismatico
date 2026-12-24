@@ -1,6 +1,6 @@
 ## Estado vigente — Álbum numismático (2026-12-24)
 
-**Git:** PR #7 abierta y en borrador, sin fusionar. Rama `feature/visual-album-first-pass`, base `main`. La rama contiene el código auditado y cinco commits documentales de curación de imágenes; `main` no se ha modificado.
+**Git:** PR #7 abierta y en borrador, sin fusionar. Rama `feature/visual-album-first-pass`, base `main`. La rama contiene el código auditado y las actualizaciones documentales de curación de imágenes; `main` no se ha modificado.
 
 **CI:** SUCCESS en run #205 (51578455496), que validó lint, typecheck, tests, build e integración PostgreSQL sobre el código funcional de esta tanda. Los commits posteriores solo ajustaron documentación y un comentario explicativo.
 
@@ -14,7 +14,7 @@
 
 **Supabase:** no se han aplicado migraciones ni alterado el esquema. Se incorporaron 9 imágenes nuevas en la tanda nacional inicial y 9 registros comunes en la tanda BCE; después se deduplicó una URL común de 1 €, quedando 17 imágenes. Se añadieron evidencias de tipo, cara, reutilización y ámbito compartido; no se han modificado emisiones, diseños ni posesiones.
 
-**Pendiente:** completar búsqueda y admisión de las 102 posiciones restantes, priorizando caras comunes/reversos, pesetas y conmemorativas; validar visualmente en navegador cuando esté disponible. India y fotografías personales siguen aplazadas.
+**Pendiente:** completar búsqueda y admisión de las 73 posiciones restantes, priorizando caras comunes/reversos, pesetas y conmemorativas; validar visualmente en navegador cuando esté disponible. India y fotografías personales siguen aplazadas.
 
 
 **Actualización de imágenes (2026-12-24):** se añaden ocho imágenes BCE de caras comunes tras deduplicar la URL de 1 euro del euro, vinculadas a emisiones concretas de 1, 2 y 5 céntimos; 10, 20 y 50 céntimos; 1 euro (diseños Juan Carlos I y Felipe VI) y 2 euros. La fuente oficial no declara licencia abierta específica ni autor fotográfico individual. Cobertura actualizada: 47/120 posiciones, quedan 73 pendientes. La CI del código previo terminó SUCCESS (run 51575987537); los commits de esta tanda no modifican código ni esquema.
