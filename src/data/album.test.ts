@@ -36,6 +36,7 @@ function piece({
       face_value_original: faceValueAmount < 1 ? `${Math.round(faceValueAmount * 100)} céntimos` : `${faceValueAmount} euro`, face_value_numerator: Math.round(faceValueAmount * 100), face_value_denominator: 100,
       metal: null, diameter_mm: null, notes: null,
     })),
+    images: { obverse: null, reverse: null },
     entries: owned ? [{
       id: `entry-${id}`, owner_id: "owner", catalog_design_id: id, catalog_issue_id: null,
       quantity, specific_year: null, condition_grade: null, acquired_on: null, notes: null,
