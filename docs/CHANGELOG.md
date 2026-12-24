@@ -28,4 +28,4 @@
 - Corregido el filtro `currencyId` ausente en la vista Buscar, que rompía el typecheck.
 - Reforzada la validación de procedencia de imágenes y el aislamiento de imágenes específicas de emisión.
 - Registrados primeros candidatos oficiales del Banco de España y Commons, sin incorporar archivos ni modificar Supabase.
-- Identificada la necesidad de un campo controlado para clasificar el tipo de imagen; migración pendiente de autorización.
+- Añadida clasificación de imágenes mediante el modelo existente `catalog_evidence`; no requiere migración. La UI muestra etiquetas de fotografía, imagen oficial, reproducción digital o recreación IA.
