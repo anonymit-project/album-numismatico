@@ -46,9 +46,9 @@ export function isCatalogImageDisplayable(image: {
   attribution: string | null;
   restrictions: string | null;
   license_verified_on: string | null;
-}, sideId: string, imageKind: CatalogImageKind | null, allowedIssueIds: string[] = []): boolean {
+}, sideId: string, imageKind: CatalogImageKind | null, allowedIssueIds: string[] = [], evidenceSideId: string | null = null): boolean {
   return imageKind !== null
-    && image.design_side_id === sideId
+    && (image.design_side_id ?? evidenceSideId) === sideId
     && (image.catalog_issue_id === null || allowedIssueIds.includes(image.catalog_issue_id))
     && Boolean(image.storage_uri?.startsWith("https://"))
     && Boolean(image.author?.trim())
@@ -56,6 +56,16 @@ export function isCatalogImageDisplayable(image: {
     && Boolean(image.license?.trim())
     && Boolean(image.attribution?.trim())
     && image.license_verified_on !== null;
+}
+
+export function getCatalogImageSideId(imageId: string, evidenceRows: Pick<EvidenceRow, "subject_type" | "subject_id" | "field_name" | "excerpt" | "verification_status">[]): string | null {
+  const evidence = evidenceRows.find((row) =>
+    row.subject_type === "catalog_image"
+    && row.subject_id === imageId
+    && row.field_name === "design_side_id"
+    && row.verification_status === "verified"
+  );
+  return evidence?.excerpt ?? null;
 }
 
 export function getCatalogImageKind(imageId: string, evidenceRows: Pick<EvidenceRow, "subject_type" | "subject_id" | "field_name" | "excerpt" | "verification_status">[]): CatalogImageKind | null {
@@ -92,7 +102,7 @@ export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issue
     client.from("currency").select("id,name,symbol,iso4217_code"),
     client.from("user_collection_entry").select("*"),
     client.from("catalog_image").select("id,design_side_id,catalog_issue_id,storage_uri,author,reference_uri,license,attribution,restrictions,license_verified_on"),
-    client.from("catalog_evidence").select("subject_type,subject_id,field_name,excerpt,verification_status").eq("subject_type", "catalog_image").eq("field_name", "image_type"),
+    client.from("catalog_evidence").select("subject_type,subject_id,field_name,excerpt,verification_status").eq("subject_type", "catalog_image"),
   ]);
   ensureNoError(designs.error);
   ensureNoError(issues.error);
@@ -134,7 +144,8 @@ export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issue
     const verifiedImage = (sideId: string): { url: string; kind: CatalogImageKind; year: number | null } | null => {
       const image = imageRows.find((candidate) => {
         const kind = getCatalogImageKind(candidate.id, imageEvidenceRows);
-        return isCatalogImageDisplayable(candidate, sideId, kind, allowedIssueIds);
+        const evidenceSideId = getCatalogImageSideId(candidate.id, imageEvidenceRows);
+        return isCatalogImageDisplayable(candidate, sideId, kind, allowedIssueIds, evidenceSideId);
       });
       if (!image?.storage_uri) return null;
       const kind = getCatalogImageKind(image.id, imageEvidenceRows);
