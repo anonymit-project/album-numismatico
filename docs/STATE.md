@@ -1,8 +1,8 @@
 ## Estado vigente — Álbum numismático (2026-12-24)
 
-**Git:** PR #7 abierta y en borrador, sin fusionar. Rama `feature/visual-album-first-pass`, base `main`. La rama contiene el código auditado y cuatro commits documentales de curación de imágenes; `main` no se ha modificado. No se ha modificado `main`.
+**Git:** PR #7 abierta y en borrador, sin fusionar. Rama `feature/visual-album-first-pass`, base `main`. La rama contiene el código auditado y cinco commits documentales de curación de imágenes; `main` no se ha modificado.
 
-**CI:** SUCCESS en el código `3c88fe3` (run 51575725480) y en el commit documental anterior (run 51575987537). La validación del HEAD documental más reciente está en curso: run 51576981464.
+**CI:** SUCCESS en el código `3c88fe3` (run 51575725480) y en el commit documental previo (run 51575987537). Los cambios posteriores de esta tanda son exclusivamente documentales y han disparado nuevas ejecuciones automáticas; el estado del último run se consulta en la PR #7.
 
 **Catálogo Supabase:** 60 diseños españoles (44 EUR, 16 ESP), 245 emisiones, 68 registros de cara compartidos, 0 billetes, 18 imágenes y 36 evidencias de imagen.
 
@@ -17,4 +17,4 @@
 **Pendiente:** completar búsqueda y admisión de las 102 posiciones restantes, priorizando caras comunes/reversos, pesetas y conmemorativas; validar visualmente en navegador cuando esté disponible. India y fotografías personales siguen aplazadas.
 
 
-**Actualización de imágenes (2026-12-24):** se añaden nueve imágenes BCE de caras comunes del euro, vinculadas a emisiones concretas de 1, 2 y 5 céntimos; 10, 20 y 50 céntimos; 1 euro (diseños Juan Carlos I y Felipe VI) y 2 euros. La fuente oficial no declara licencia abierta específica ni autor fotográfico individual. Cobertura: 18/120, quedan 102 posiciones pendientes. La CI del commit previo a esta actualización documental terminó SUCCESS (run 51575987537); se debe validar la CI del HEAD documental final.
+**Actualización de imágenes (2026-12-24):** se añaden nueve imágenes BCE de caras comunes del euro, vinculadas a emisiones concretas de 1, 2 y 5 céntimos; 10, 20 y 50 céntimos; 1 euro (diseños Juan Carlos I y Felipe VI) y 2 euros. La fuente oficial no declara licencia abierta específica ni autor fotográfico individual. Cobertura: 18/120, quedan 102 posiciones pendientes. La CI del código previo terminó SUCCESS (run 51575987537); los commits de esta tanda no modifican código ni esquema.
