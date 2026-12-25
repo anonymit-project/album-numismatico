@@ -142,7 +142,7 @@ describe("album catalogue logic", () => {
   it("uses safe, source-specific framing and defaults to complete images", () => {
     expect(getCatalogImageFrameClass("https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/moneda1e_b_n.jpg")).toBe("is-bde-wide-left");
     expect(getCatalogImageFrameClass("https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/moneda2e2_esp_n.jpg")).toBe("is-bde-wide-left");
-    for (const filename of ["moneda2c_esp_n.jpg", "moneda10c_esp_n.jpg", "moneda20c_esp_n.jpg", "moneda50c_esp_n.jpg"]) {
+    for (const filename of ["moneda1c_esp_n.jpg", "moneda2c_esp_n.jpg", "moneda5c_esp_n.jpg", "moneda10c_esp_n.jpg", "moneda20c_esp_n.jpg", "moneda50c_esp_n.jpg"]) {
       expect(getCatalogImageFrameClass(`https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/${filename}`)).toBe("is-bde-tall-top");
     }
     expect(getCatalogImageFrameClass("https://www.ecb.europa.eu/euro/coins/common/shared/img/common_1euro_800.jpg")).toBe("is-contained");
