@@ -294,3 +294,10 @@ El Banco de España indica que para reproducir cualquier moneda en euros debe so
 - La calidad visual sigue siendo desigual: seis imágenes BDE de la generación nacional actual tienen 208×208 px y el Quijote 2005 270×270 px. Están verificadas en correspondencia, pero se deben mejorar por resolución cuando se encuentre una fuente institucional mejor.
 
 - La resolución exacta no se ha medido todavía en 18 recursos secundarios/FNMT; están visualmente inspeccionados y su correspondencia está verificada. Se mantiene la mejora de resolución como tarea separada.
+
+
+## Revisión de clasificación de procedencia — 2026-12-25 (auditoría directa)
+
+La consulta de evidencias verificadas encontró seis imágenes con tipo `official_image` cuyo autor registrado era un catálogo o comercio secundario: Coin Database (2), Florinus (1), K-Colección (1), Münzenversandhaus Reppa GmbH (1) y Worbes-Verlag (1). Se corrigió el campo de clasificación a `photograph` en `catalog_evidence`. Esta corrección no concede derechos de reproducción ni modifica la atribución, titularidad o restricciones: siguen siendo recursos de terceros sin licencia abierta identificada. La clasificación fotográfica describe la naturaleza del archivo, no su autorización de uso.
+
+La consulta también confirma 60 registros de imagen y 60 URL. El estado `verification_status='verified'` no debe interpretarse como licencia autorizada: significa que la evidencia registrada fue revisada, no que exista permiso de reproducción. La revisión de dimensiones y visualización directa de los 60 archivos sigue pendiente.
