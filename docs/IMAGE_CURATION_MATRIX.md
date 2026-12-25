@@ -243,3 +243,17 @@ La consulta de catálogo distingue 29 diseños conmemorativos: 17 UNESCO, 5 emis
 - 1 euro: añadido el anverso BDE `1E_3_104.jpg` (moneda española fechada en 2019, Felipe VI) para el diseño nacional introducido en 2015. La fotografía 2010–2014 de Juan Carlos I se mantiene separada y ahora se encuadra recortando el margen blanco.
 - El frontend mantiene el valor facial y la emisión como restricciones de correspondencia; no se reutilizan fotografías completas entre denominaciones.
 - Inventario actualizado: 20 imágenes/20 URL y 50/120 posiciones visuales cubiertas; 70 pendientes. Los reversos comunes no cubren anversos nacionales.
+
+
+## Auditoría de cobertura verificada — 2026-12-25, 11:32 CET
+
+Consulta directa de solo lectura sobre Supabase (60 diseños, 245 emisiones, 68 caras de diseño, 20 imágenes y 2.063 evidencias):
+
+- Posiciones visuales: 120 (60 diseños × anverso/reverso).
+- Cubiertas: 50 posiciones.
+- Pendientes: 70 posiciones.
+- Inventario: 20 registros de imagen y 20 URL distintas.
+- La cobertura se cuenta por posición diseño/cara, no por número de archivos. Una cara común compartida solo cubre la posición cuando su evidencia de design_side_id coincide y la emisión de referencia coincide en emisor, moneda y valor facial exacto.
+- Las imágenes con procedencia incompleta, cara no verificada o denominación incompatible no se cuentan como cubiertas.
+
+La matriz detallada anterior conserva el desglose por diseño y cara. La inspección visual de resolución y correspondencia individual de los 20 archivos debe completarse antes de marcar una imagen como validada visualmente; esta auditoría de base de datos no sustituye esa comprobación.
