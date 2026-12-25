@@ -234,3 +234,12 @@ La consulta de catálogo distingue 29 diseños conmemorativos: 17 UNESCO, 5 emis
 - Para 1/2/5 céntimos españoles: las tres caras nacionales representan la Catedral de Santiago; cada imagen de moneda completa debe ser de su denominación concreta. El reverso común debe ser igualmente específico: 1, 2 o 5 céntimos. BCE verificado visualmente: `common_1cent_800.jpg`, `common_2cent_800.jpg`, `common_5cent_800.jpg`.
 - Banco de España publica las imágenes nacionales de 1, 2 y 5 céntimos: `moneda1c_esp_n.jpg`, `moneda2c_esp_n.jpg`, `moneda5c_esp_n.jpg`. Son referencias verificadas visualmente, no se importan hasta obtener autorización de reproducción.
 - Por tanto, 1 c y 5 c deben mostrar el anverso pendiente mientras no exista una imagen de su propia denominación autorizada; nunca reutilizar el anverso de 2 c. El anverso de 2 c dispone de una imagen BDE específica.
+
+
+## Corrección de caras comunes y 1 euro — 2026-12-25
+
+- 10 céntimos: BCE `common_10cent.gif` corresponde al reverso UE-15 (hasta 2006); `newcommon_10cent.gif` corresponde al reverso actualizado desde 2007. Se han asociado a emisiones españolas de 2002 y 2007, respectivamente.
+- 50 céntimos: BCE `common_50cent_800.jpg` corresponde al reverso UE-15; `newcommon_50cent_800.jpg` al reverso actualizado. Se han asociado a emisiones españolas de 2002 y 2007, respectivamente.
+- 1 euro: añadido el anverso BDE `1E_3_104.jpg` (moneda española fechada en 2019, Felipe VI) para el diseño nacional introducido en 2015. La fotografía 2010–2014 de Juan Carlos I se mantiene separada y ahora se encuadra recortando el margen blanco.
+- El frontend mantiene el valor facial y la emisión como restricciones de correspondencia; no se reutilizan fotografías completas entre denominaciones.
+- Inventario actualizado: 20 imágenes/20 URL y 50/120 posiciones visuales cubiertas; 70 pendientes. Los reversos comunes no cubren anversos nacionales.
