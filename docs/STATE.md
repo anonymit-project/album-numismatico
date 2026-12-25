@@ -1,20 +1,20 @@
-## Estado vigente — Álbum numismático (2026-12-24)
+## Estado vigente — Álbum numismático (2026-12-25)
 
-**Git:** PR #7 abierta y en borrador, sin fusionar. Rama `feature/visual-album-first-pass`, base `main`. La rama contiene el código auditado y las actualizaciones documentales de curación de imágenes; `main` no se ha modificado.
+**Git:** PR #7 abierta como Draft en `feature/visual-album-first-pass`; no fusionada. `main` permanece intacta.
 
-**CI:** SUCCESS en run #205 (51578455496), que validó lint, typecheck, tests, build e integración PostgreSQL sobre el código funcional de esta tanda. Los commits posteriores solo ajustaron documentación y un comentario explicativo.
+**CI:** SUCCESS en run #243: lint, typecheck, tests, build e integración PostgreSQL. Run #244 también terminó SUCCESS sobre el HEAD documental anterior. El último commit actualiza únicamente la matriz documental; queda pendiente su run asociado.
 
-**Catálogo Supabase:** 60 diseños españoles (44 EUR, 16 ESP), 245 emisiones, 68 registros de cara compartidos, 0 billetes, 17 imágenes y 50 evidencias verificadas de imagen (2.057 evidencias totales).
+**Supabase:** 68 diseños españoles (52 EUR, 16 ESP), 245 emisiones, 71 caras de diseño, 31 imágenes/31 URL, 35 fuentes y 2.175 evidencias. No se han ejecutado migraciones ni alterado el esquema.
 
-**Cobertura visual:** matriz de 120 posiciones en `docs/IMAGE_CURATION_MATRIX.md`. Hay 17 imágenes oficiales catalogadas (9 caras nacionales y 8 caras comunes) y 73 posiciones pendientes de 120. Las imágenes nacionales son de 2 c 2002, 10 c 2002, 20 c 2002, 50 c 2003, 1 € 2010, 2 € 2002, 2 € Quijote 2005, 2 € Poblet 2026 y 2 € artículo 49 2026. Las ocho imágenes comunes cubren 1, 2 y 5 c; 10, 20 y 50 c; 1 € (Juan Carlos I y Felipe VI) y 2 €. No hay fotografías personales ni recreaciones IA.
+**Cobertura visual:** 136 posiciones de anverso/reverso; 70 cubiertas y 66 pendientes. De las 31 imágenes, 28 tienen tipo verificado y 3 están parcialmente verificadas y no se muestran. Las dos imágenes PNG de 10 céntimos y la fotografía BDE de 2 € Felipe VI permanecen fuera del álbum hasta inspección visual directa.
 
-**Código:** filtros cruzados emisor/moneda y persistencia mantenidos; error de `SearchView` corregido. Admisión de imágenes con procedencia documentada y clasificación verificada por `catalog_evidence`. Se distingue fotografía, imagen oficial, reproducción digital y recreación IA. Las imágenes específicas de emisión solo se muestran en el diseño exacto y con el año visible; la cara se vincula mediante evidencia porque `catalog_image` permite emisión o cara, pero no ambas columnas a la vez.
+**Generaciones numismáticas:** separadas las ocho denominaciones españolas en el cambio nacional de 2010. 1/2/5 céntimos: diseño anterior y posterior a 2010; 10/20/50 céntimos: 2001–2006, 2007–2009 y 2010+; 1/2 euros: 2001–2006, 2007–2009, 2010–2014 y 2015+. Los tres reversos comunes de 20 c, 1 € y 2 € posteriores a 2007 usan ya los archivos BCE newcommon correctos.
 
-**Derechos:** las 17 imágenes se registran como oficiales BDE/BCE. Para las ocho imágenes comunes BCE, el aviso legal general permite el uso gratuito de información obtenida directamente del sitio si se reproduce con exactitud y se cita al BCE; no es una licencia Creative Commons. Para el resto se mantienen las condiciones documentadas en la auditoría, sin afirmar que sean libres.
+**Código:** asociación estricta por emisión, emisor, moneda, denominación y cara; guardia contra mezclar los mapas comunes anterior/posterior a 2007; encuadre específico solo para fotografías BDE verticales/panorámicas. El ajuste predeterminado conserva la imagen completa. Añadidas pruebas de regresión.
 
-**Supabase:** no se han aplicado migraciones ni alterado el esquema. Se incorporaron 9 imágenes nuevas en la tanda nacional inicial y 9 registros comunes en la tanda BCE; después se deduplicó una URL común de 1 €, quedando 17 imágenes. Se añadieron evidencias de tipo, cara, reutilización y ámbito compartido; no se han modificado emisiones, diseños ni posesiones.
+**Derechos:** las imágenes oficiales no se consideran de licencia abierta. El Banco de España indica que para reproducir cualquier moneda euro se debe solicitar autorización al Tesoro; no se presume excepción por uso doméstico. No redistribuir las imágenes ni presentar su incorporación como autorización.
 
-**Pendiente:** completar búsqueda y admisión de las 73 posiciones restantes, priorizando caras comunes/reversos, pesetas y conmemorativas; validar visualmente en navegador cuando esté disponible. India y fotografías personales siguen aplazadas.
+**Pendiente:** inspección directa de los tres recursos parcialmente verificados; sustituir imágenes BDE de 208×208 y Quijote 2005 de 270×270 por fuentes de mayor resolución; completar 66 caras; validar la aplicación en navegador y responsive. No se ha realizado validación visual real del navegador.
 
 
 **Actualización de imágenes (2026-12-24):** se añaden ocho imágenes BCE de caras comunes tras deduplicar la URL de 1 euro del euro, vinculadas a emisiones concretas de 1, 2 y 5 céntimos; 10, 20 y 50 céntimos; 1 euro (diseños Juan Carlos I y Felipe VI) y 2 euros. La fuente oficial no declara licencia abierta específica ni autor fotográfico individual. Cobertura actualizada: 47/120 posiciones, quedan 73 pendientes. La CI del código previo terminó SUCCESS (run 51575987537); los commits de esta tanda no modifican código ni esquema.
@@ -93,17 +93,12 @@
 - Se mantiene PR #7 como Draft, sin merge; main intacta. No se han modificado datos, diseños, emisiones, posesiones ni esquema de Supabase.
 
 
-## Actualización de curación visual — 2026-12-25 (auditoría continuada)
+## Actualización de ejecución — 2026-12-25
 
-- Se mantiene el inventario en 20 imágenes y 20 URL únicas; 60 diseños, 245 emisiones, 68 design_side, 2.063 evidencias y 31 fuentes en Supabase. Cobertura: 50/120 posiciones, 70 pendientes.
-- Sustituida la imagen BDE de 1 € Felipe VI de 208×208 px por la imagen institucional BCE de 2015 de 540×540 px. Se enlaza con la emisión de 2015 (no con 2019), que es el año que aparece en la imagen. Evidencias verificadas y fuente ECB añadida.
-- Sustituidos los dos GIF de 10 céntimos por PNG de la Comisión Europea: diseño UE-15 y mapa geográfico actualizado. Fuente, atribución y restricciones registradas; el archivo directo no pudo abrirse con el visor disponible, por lo que su inspección visual/resolución sigue pendiente.
-- ItemArtwork incorpora encuadres por URL solo para las fotografías BDE panorámicas y verticales. El resto de imágenes utiliza ajuste completo sin recorte. Añadidas pruebas unitarias para verificar la clasificación de encuadre.
-- CI del último HEAD aún en cola al registrar esta actualización. No se declara éxito hasta conocer su resultado.
-- No se ha ejecutado validación visual en navegador; el responsive sigue sin validar. main permanece intacta y PR #7 continúa Draft.
-
-- Auditoría de código: isCatalogImageDisplayable aceptaba imágenes sin catalog_issue_id, aunque loadAlbumSnapshot ya las descartaba por no poder verificar emisor/moneda/denominación. Se ha endurecido el helper para rechazar cualquier imagen sin emisión de referencia y añadido prueba de regresión. Las imágenes compartidas siguen exigiendo emisión de referencia compatible.
-
-- Reconciliadas las 120 filas de la matriz contra las asociaciones actuales de Supabase: 50 cubiertas y 70 pendientes. Se añadió inventario individual de las 20 imágenes con URL, fuente, resolución disponible, correspondencia y calidad. Dos PNG de 10 céntimos siguen con inspección visual pendiente; la conmemorativa de 2005 necesita una fuente de mayor resolución.
-
-- Corrección numismática: tras contrastar las imágenes individuales enlazadas por el BCE, se detectó que los reversos comunes de 20 céntimos, 1 € y 2 € de 2007+ usaban archivos de la generación anterior. Sustituidos por las tres imágenes newcommon oficiales. Se añadió isCommonSideGenerationCompatible y pruebas que rechazan cruces entre mapa UE-15 y mapa geográfico posterior. Cobertura no cambia (50/120); mejora la exactitud de tres posiciones ya cubiertas.
+- La auditoría oficial ha identificado y corregido la separación de diseños nacionales de 2010 para las ocho denominaciones españolas. Se añadieron 8 registros de diseño y 3 caras nacionales compartidas; se reasignaron emisiones sin borrar ninguna.
+- Imágenes: 31 registros/URL; 28 verificadas y 3 parcialmente verificadas. Se añadieron 10 imágenes, incluyendo 1 c/5 c antiguos, seis caras nacionales 2010+, 1 € primera serie y 2 € 2014; la cara BDE de 2 € Felipe VI queda pendiente de inspección.
+- Supabase: 68 diseños, 71 caras, 245 emisiones, 35 fuentes y 2.175 evidencias. Cobertura estricta: 70/136 posiciones; 66 pendientes.
+- La matriz contiene 136 posiciones y un inventario de 31 imágenes con URL, fuente, resolución, fecha visible, correspondencia, calidad y estado.
+- Los PNG de 10 c antiguo/nuevo se han marcado parcialmente verificados y no se muestran hasta poder inspeccionar los archivos directamente.
+- CI #243 SUCCESS (lint, typecheck, tests, build e integración PostgreSQL). No hay cambios en main ni migraciones.
+- La validación visual en navegador y responsive sigue pendiente; no se declara completada.
