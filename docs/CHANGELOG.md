@@ -164,3 +164,10 @@
 - La referencia de FNMT Moneda Española 1868–2024 (1.016 tipos, 1.834 variantes/defectos/errores y 758 monedas de colección) evidencia que la cobertura actual de pesetas es muy incompleta.
 - Documentadas limitaciones del modelo para variantes tipadas, semántica de fechas y series/firmas de billetes. No se ha ejecutado DDL ni se han alterado datos.
 - PR #7 sigue Draft; CI #261 SUCCESS en el HEAD auditado. No se ha validado visualmente el navegador ni inspeccionado físicamente el conjunto de imágenes.
+
+
+## 2026-12-25 — Inventario inicial de monedas de peseta
+
+- Añadido `docs/PESETA_COIN_INVENTORY.md`, inventario de investigación sustentado en fuentes institucionales FNMT y Banco de España.
+- Se documentan los periodos históricos, denominaciones previstas/acuñadas, cambios iconográficos, metales, pruebas y ámbito de colección, así como reglas para distinguir diseño, emisión, variante y cara.
+- No se han escrito datos en Supabase ni modificado esquema, aplicación o posesiones. El documento marca expresamente lo pendiente de verificación y no declara cobertura completa.
