@@ -114,3 +114,12 @@
 - Sustituido el recorte por object-fit: contain, proporción natural y límites de altura diferenciados para monedas y billetes. No se fuerza el relleno del marco ni se recortan márgenes de fotografías oficiales.
 - Recuento Supabase actualizado por consulta de solo lectura: 20 imágenes/20 URL; 50 de 120 posiciones visuales cubiertas y 70 pendientes.
 - La validación de navegador, nitidez individual y responsive permanece pendiente. PR #7 continúa Draft; main y Supabase sin cambios.
+
+
+## 2026-12-25 — Mejora de fuentes y encuadre de imágenes
+
+- Sustituida la imagen BDE de 1 € Felipe VI de 208×208 px por imagen institucional BCE de 540×540 px, asociada a la emisión 2015 que representa.
+- Sustituidos los GIF de los reversos común antiguo y actualizado de 10 céntimos por PNG institucionales de la Comisión Europea, con las variantes UE-15 y mapa ampliado diferenciadas.
+- Añadidas fuentes, atribuciones, condiciones y restricciones a Supabase; corregida la evidencia de reutilización que aún mencionaba al BCE para la imagen de 10 céntimos de la Comisión Europea.
+- Añadido encuadre de origen para cuatro fotografías BDE verticales y dos panorámicas; el encuadre predeterminado sigue siendo completo y sin recorte.
+- Añadidas pruebas unitarias de clasificación del encuadre. Pendientes inspección directa de los PNG de 10 céntimos, resolución de la conmemorativa 2005 y validación visual en navegador.
