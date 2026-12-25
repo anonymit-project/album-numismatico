@@ -100,7 +100,7 @@ export function isImageIssueCompatible(
 export function isCommonSideGenerationCompatible(imageUrl: string, sideId: string | null, sourceYear: number | null): boolean {
   const oldMapSideId = "30000000-0000-4000-8000-000000000067";
   const newMapSideId = "30000000-0000-4000-8000-000000000068";
-  const isNewMapAsset = /newcommon_|-newdesign|euro-muenzen-\\d+-cent-2007-data/i.test(imageUrl);
+  const isNewMapAsset = /newcommon_|-newdesign|euro-muenzen-\d+-cent-2007-data/i.test(imageUrl);
   if (sideId === oldMapSideId) return sourceYear !== null && sourceYear <= 2006 && !isNewMapAsset;
   if (sideId === newMapSideId) return sourceYear !== null && sourceYear >= 2007 && isNewMapAsset;
   return true;
