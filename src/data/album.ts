@@ -84,14 +84,11 @@ export function getCatalogImageSideId(imageId: string, evidenceRows: Pick<Eviden
 export function isImageIssueCompatible(
   imageIssue: Pick<IssueRow, "currency_id" | "issuer_id" | "face_value_numerator" | "face_value_denominator">,
   targetIssues: Pick<IssueRow, "currency_id" | "issuer_id" | "face_value_numerator" | "face_value_denominator">[],
-  sideType: "obverse" | "reverse",
 ): boolean {
-  const sameIssuerAndCurrency = (issue: typeof imageIssue) =>
-    issue.currency_id === imageIssue.currency_id && issue.issuer_id === imageIssue.issuer_id;
-  if (sideType === "obverse") return targetIssues.some(sameIssuerAndCurrency);
   if (imageIssue.face_value_numerator === null || !imageIssue.face_value_denominator || imageIssue.face_value_denominator <= 0) return false;
   return targetIssues.some((issue) =>
-    sameIssuerAndCurrency(issue)
+    issue.currency_id === imageIssue.currency_id
+    && issue.issuer_id === imageIssue.issuer_id
     && issue.face_value_numerator !== null
     && Boolean(issue.face_value_denominator)
     && (imageIssue.face_value_numerator as number) * (issue.face_value_denominator as number)
@@ -179,16 +176,8 @@ export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issue
         const evidenceSideId = getCatalogImageSideId(candidate.id, imageEvidenceRows);
         const scope = getCatalogImageScope(candidate.id, imageEvidenceRows);
         const imageIssue = candidate.catalog_issue_id ? issueByIdGlobal.get(candidate.catalog_issue_id) : undefined;
-        const sameDesignSideObverse = sideType === "obverse"
-          && (candidate.design_side_id ?? evidenceSideId) === sideId
-          && Boolean(imageIssue && isImageIssueCompatible(imageIssue, pieceIssues, "obverse"));
-        if (scope === "shared_design_side") {
-          if (!imageIssue || !isImageIssueCompatible(imageIssue, pieceIssues, sideType)) return false;
-        }
-        const effectiveIssueIds = sameDesignSideObverse && candidate.catalog_issue_id
-          ? [...allowedIssueIds, candidate.catalog_issue_id]
-          : allowedIssueIds;
-        return isCatalogImageDisplayable(candidate, sideId, kind, effectiveIssueIds, evidenceSideId, scope);
+        if (!imageIssue || !isImageIssueCompatible(imageIssue, pieceIssues)) return false;
+        return isCatalogImageDisplayable(candidate, sideId, kind, allowedIssueIds, evidenceSideId, scope);
       });
       if (!image?.storage_uri) return null;
       const kind = getCatalogImageKind(image.id, imageEvidenceRows);
