@@ -1,3 +1,11 @@
+## 2026-12-25 — Estrategia de ingesta mundial escalable
+
+- Añadida `docs/GLOBAL_CATALOG_INGESTION_STRATEGY.md` para resolver la escalabilidad del catálogo mundial.
+- Se establece que la cobertura global debe construirse mediante conectores reutilizables, extracción/normalización, deduplicación con evidencia, validación automática y revisión de excepciones; no mediante investigación manual moneda por moneda.
+- Se separan circulación, colección, histórico, pruebas/ensayos, variantes/errores, medios de pago relacionados y billetes.
+- Se definen niveles de confianza, derechos de imagen independientes, métricas de cobertura con denominadores y fases de despliegue.
+- Solo documentación. Sin cambios en Supabase, esquema, aplicación o main. PR #7 sigue Draft y abierta.
+
 
 
 ## 2026-11-25
