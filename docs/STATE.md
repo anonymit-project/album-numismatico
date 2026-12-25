@@ -93,7 +93,7 @@
 - Se mantiene PR #7 como Draft, sin merge; main intacta. No se han modificado datos, diseños, emisiones, posesiones ni esquema de Supabase.
 
 
-## Actualización de curación visual — 2026-12-25 (11:32–12:xx CET)
+## Actualización de curación visual — 2026-12-25 (auditoría continuada)
 
 - Se mantiene el inventario en 20 imágenes y 20 URL únicas; 60 diseños, 245 emisiones, 68 design_side, 2.063 evidencias y 31 fuentes en Supabase. Cobertura: 50/120 posiciones, 70 pendientes.
 - Sustituida la imagen BDE de 1 € Felipe VI de 208×208 px por la imagen institucional BCE de 2015 de 540×540 px. Se enlaza con la emisión de 2015 (no con 2019), que es el año que aparece en la imagen. Evidencias verificadas y fuente ECB añadida.
@@ -103,3 +103,5 @@
 - No se ha ejecutado validación visual en navegador; el responsive sigue sin validar. main permanece intacta y PR #7 continúa Draft.
 
 - Auditoría de código: isCatalogImageDisplayable aceptaba imágenes sin catalog_issue_id, aunque loadAlbumSnapshot ya las descartaba por no poder verificar emisor/moneda/denominación. Se ha endurecido el helper para rechazar cualquier imagen sin emisión de referencia y añadido prueba de regresión. Las imágenes compartidas siguen exigiendo emisión de referencia compatible.
+
+- Reconciliadas las 120 filas de la matriz contra las asociaciones actuales de Supabase: 50 cubiertas y 70 pendientes. Se añadió inventario individual de las 20 imágenes con URL, fuente, resolución disponible, correspondencia y calidad. Dos PNG de 10 céntimos siguen con inspección visual pendiente; la conmemorativa de 2005 necesita una fuente de mayor resolución.
