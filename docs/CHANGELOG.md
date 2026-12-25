@@ -78,3 +78,12 @@
 - Separadas 24 caras nacionales españolas: 3 imágenes vinculadas (2005 y dos de 2026), 21 pendientes. Los reversos comunes no se contabilizan como anversos cubiertos.
 - Identificados el índice anual BCE y el catálogo FNMT como fuentes primarias de diseño. No se incorporan nuevas imágenes al no constar autorización de reproducción para las caras nacionales.
 - CI #210 SUCCESS sobre HEAD de PR #7. Sin escrituras ni migraciones en Supabase.
+
+
+## 2026-12-25 — Corrección de asociación visual por denominación
+
+- Corregido un defecto de selección: las caras comunes compartían identificadores de diseño entre varias denominaciones y el frontend escogía la primera imagen coincidente, pudiendo mostrar el reverso de 1 c en fichas de 2/5 c o el de 10 c en fichas de 2 €.
+- Las imágenes compartidas ahora requieren coincidencia exacta de moneda y valor facial con alguna emisión del diseño mostrado.
+- El álbum mantiene siempre dos espacios independientes (anverso y reverso); una cara sin imagen queda marcada como pendiente, sin desplazar ni ocultar la otra.
+- Añadidas pruebas de regresión para 1/2/5 c, 1/2 € y separación entre monedas.
+- La corrección no cambia emisiones, diseños, posesiones ni datos de Supabase. Sigue pendiente completar imágenes auténticas de las caras nacionales que aún no tienen fuente/derechos verificados y validar en navegador.
