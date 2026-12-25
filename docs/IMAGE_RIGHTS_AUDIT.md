@@ -1,7 +1,7 @@
 # Auditoría de derechos de las imágenes del catálogo español
 
 **Fecha de consulta:** 2026-12-25  
-**Alcance:** 52 registros de imagen (52 URL), todos con tipo y correspondencia verificados. No se han solicitado permisos a los titulares.
+**Alcance:** 60 registros de imagen (60 URL), todos con tipo y correspondencia verificados. No se han solicitado permisos a los titulares.
 
 ## Inventario actual
 
@@ -13,9 +13,9 @@ Consulta de Supabase `cjwbupbdwnekngbgdfok`:
 | Peseta española | 16 | 16 | 0 |
 | **Total** | **68** | **245** | **52 diseños con imagen** |
 
-- 71 registros de cara de diseño, 46 fuentes y 2.356 evidencias.
-- 136 posiciones visuales (anverso/reverso): 96 cubiertas y 40 pendientes (96/104 EUR; 0/32 ESP).
-- Las 52 imágenes están habilitadas por evidencia verificada. Las dos caras comunes de 10 céntimos usan fotografías Bundesbank inspeccionadas directamente; la cara nacional de 2 € Felipe VI usa imagen oficial BCE. Diez imágenes FNMT cubren emisiones 2020–2025 y ocho imágenes secundarias cubren caras nacionales 2 € 2010–2019.
+- 71 registros de cara de diseño, 54 fuentes y 2.404 evidencias.
+- 136 posiciones visuales (anverso/reverso): 104 cubiertas y 32 pendientes (104/104 EUR; 0/32 ESP).
+- Las 60 imágenes están habilitadas por evidencia verificada. Las dos caras comunes de 10 céntimos usan fotografías Bundesbank inspeccionadas directamente; la cara nacional de 2 € Felipe VI usa imagen oficial BCE. Diez imágenes FNMT cubren emisiones 2020–2025 y dieciséis imágenes secundarias cubren emisiones conmemorativas 2 € 2007–2019.
 - La separación de diseños nacionales de 2010 está respaldada por la [Orden EHA/2472/2009](https://app.bde.es/clf_www/leyes.jsp?fc=19-04-2026&id=85630&idart=85630) y por las imágenes actuales/anteriores publicadas por el Banco de España.
 - No hay imágenes generadas por IA ni fotografías personales.
 
@@ -287,9 +287,9 @@ El Banco de España indica que para reproducir cualquier moneda en euros debe so
 
 ## Actualización de inventario — 2026-12-25
 
-- 52 imágenes/52 URL; 52 con tipo y correspondencia verificados; ninguna con correspondencia parcialmente verificada.
-- Cobertura estricta: 96/136 caras (96/104 EUR; 0/32 ESP). Las 40 pendientes corresponden a posiciones sin imagen compatible verificada, no a archivos con correspondencia dudosa.
-- Se sustituyeron los recursos PNG de 10 céntimos por fotografías Bundesbank 2006/2007 inspeccionadas directamente (716×716 y 500×500), y el anverso de 2 € Felipe VI por imagen oficial BCE 2015 (540×540). Se añadieron ocho caras nacionales 2 € 2010–2019 desde catálogos secundarios y diez imágenes FNMT 2020–2025.
+- 60 imágenes/60 URL; 60 con tipo y correspondencia verificados; ninguna con correspondencia parcialmente verificada.
+- Cobertura estricta: 104/136 caras (104/104 EUR; 0/32 ESP). Las 32 pendientes son las caras de los 16 diseños de peseta, sin imágenes compatibles verificadas.
+- Se sustituyeron los recursos PNG de 10 céntimos por fotografías Bundesbank 2006/2007 inspeccionadas directamente (716×716 y 500×500), y el anverso de 2 € Felipe VI por imagen oficial BCE 2015 (540×540). Se añadieron dieciséis imágenes de emisiones conmemorativas 2 € 2007–2019 desde catálogos secundarios y diez imágenes FNMT 2020–2025.
 - Se añadieron imágenes BCE de los reversos comunes antiguos de 20 c, 1 € y 2 €. La moneda conmemorativa de 2 € de 2005 queda cubierta por ambas caras.
 - La calidad visual sigue siendo desigual: seis imágenes BDE de la generación nacional actual tienen 208×208 px y el Quijote 2005 270×270 px. Están verificadas en correspondencia, pero se deben mejorar por resolución cuando se encuentre una fuente institucional mejor.
 
