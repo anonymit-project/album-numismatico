@@ -526,3 +526,12 @@ Se utilizan como fuentes primarias para la descripción de cada emisión, sus ca
 - [BOE-A-1999-8865 — Orden de 12 de abril de 1999](https://www.boe.es/eli/es/o/1999/04/12/(1)).
 
 Las seis órdenes fijan plata de ley mínima 925 milésimas, peso 18 g ±1 %, diámetro 33 mm ±0,1 mm, forma circular y canto liso. No se rellenan tiradas no verificadas. La Orden de 1994 advierte que la moneda tendría una trascendencia limitada como medio de pago y volumen relativamente reducido, aunque acuerda su puesta en circulación y poder liberatorio. El folleto del Banco de España, sección III, permite contrastar los motivos anuales y la inclusión de estas piezas entre las monedas de 2.000 pesetas. No se copian imágenes ni textos de las fuentes.
+
+
+## Candidatos oficiales de billetes (evaluación 2026-12-25)
+
+- **Deutsche Bundesbank — billetes DEM BBK3/BBK3a:** páginas oficiales con fichas por denominación, descripciones de anverso/reverso, dimensiones y primera fecha de emisión. Las imágenes preexistentes del archivo se ofrecen sin coste, con condiciones específicas de reproducción de billetes retirados. No se ha identificado API pública estable ni descarga masiva estructurada; revisar términos de reutilización de los metadatos antes de automatizar. Estado: fuente primaria de referencia, conector no aprobado.  
+  https://www.bundesbank.de/en/tasks/cash-management/dem-banknotes-and-dem-coins/-/dem-banknotes-623628
+- **BCE — billetes de peseta española:** lista denominaciones y motivos de series antiguas y nuevas, pero no sustituye un inventario por emisión, fecha, firma y variante ni se ha verificado una API de catálogo. Estado: fuente oficial de contraste, no conector automatizado.  
+  https://www.ecb.europa.eu/euro/exchange/es/html/index.uk.html
+
