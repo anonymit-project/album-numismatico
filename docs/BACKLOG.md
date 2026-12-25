@@ -1,3 +1,16 @@
+## Catálogo mundial automatizado — estado tras primer piloto (2026-12-25)
+
+- [x] Auditoría documental y del esquema real.
+- [x] Contrato preliminar de salida normalizada y extractor conservador CELLAR/Formex con CLI.
+- [x] Pruebas unitarias sintéticas para extracción, identidad repetible, selección del XML principal ZIP y rechazo de DTD/entities.
+- [x] Integración de unittest en el workflow CI.
+- [ ] Reconciliar el contenido duplicado entre estrategia, operaciones y diseño técnico sin perder políticas aprobadas.
+- [ ] Añadir muestras Formex originales verificables y pruebas de regresión contra C/2026/406 (Lituania) y C/2026/419 (Mónaco).
+- [ ] Implementar mapeo semántico multilingüe validado; mantener staging, reconciliación e importación idempotente.
+- [ ] Encontrar y validar fuente abierta automatizable de billetes para España y un emisor extranjero.
+- [ ] Construir corpus de evaluación con inventario de referencia y medir autoaceptación, excepciones y cobertura por campo.
+- [ ] Diseñar DDL aditivo de staging/ejecuciones/IDs externos; no aplicar migraciones sin revisión explícita.
+
 ## Catálogo mundial automatizado — investigación y diseño (2026-12-25)
 
 - [x] Auditar la arquitectura documental y el esquema real existente.
