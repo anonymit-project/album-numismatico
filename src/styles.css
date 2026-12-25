@@ -215,15 +215,37 @@ button { cursor: pointer; }
 .artwork-side-pending-art.is-banknote { width: min(100%, 190px); aspect-ratio: 1.65; border-radius: 6px; }
 .artwork-owned-state .artwork-side-pending-art { border-color: #aab9ae; color: #526e5d; }
 .catalog-artwork-side img { width: 100%; }
-/* Las monedas y los billetes se muestran completos: nunca recortar ni deformar. */
-.catalog-artwork-images.is-coin .catalog-artwork-side img,
-.catalog-artwork-images.is-banknote .catalog-artwork-side img {
+/* Encuadre controlado por fuente: el valor predeterminado nunca recorta. */
+.artwork-image-frame {
+  display: grid;
+  width: min(100%, 154px);
+  aspect-ratio: 1;
+  place-items: center;
+  overflow: hidden;
+}
+.artwork-image-frame img {
+  display: block;
   width: 100%;
+  height: 100%;
   max-width: 100%;
-  height: auto;
-  max-height: 154px;
-  aspect-ratio: auto;
+  max-height: 100%;
   object-fit: contain;
   object-position: center;
 }
-.catalog-artwork-images.is-banknote .catalog-artwork-side img { max-height: 132px; }
+/* Estas dos fotos panorámicas BDE sitúan la moneda completa a la izquierda; el recorte solo elimina la leyenda editorial derecha. */
+.artwork-image-frame.is-bde-wide-left { aspect-ratio: 1.08; }
+.artwork-image-frame.is-bde-wide-left img {
+  width: auto;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+  object-position: left center;
+}
+/* Las fotos BDE verticales sitúan la moneda arriba y la leyenda fuera de la pieza; se elimina únicamente el pie inferior. */
+.artwork-image-frame.is-bde-tall-top img {
+  object-fit: cover;
+  object-position: center top;
+}
+.catalog-artwork-images.is-banknote .artwork-image-frame { aspect-ratio: 1.65; }
+.catalog-artwork-images.is-banknote .artwork-image-frame img { object-fit: contain; }
