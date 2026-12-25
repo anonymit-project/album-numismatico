@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { calculateProgress, filterAlbumPieces, getCatalogImageKind, getCatalogImageScope, getCatalogImageSideId, getPieceFaceValues, isImageIssueCompatible, isCatalogImageDisplayable, sortAlbumPieces } from "./album";
 import type { AlbumPiece } from "./album";
+import { getCatalogImageFrameClass } from "../components/ItemArtwork";
 
 function piece({
   id,
@@ -124,6 +125,13 @@ describe("album catalogue logic", () => {
     expect(isCatalogImageDisplayable({ ...candidate, design_side_id: null, catalog_issue_id: "issue-2007" }, "obverse", "photograph", ["issue-2007"])).toBe(false);
     expect(isCatalogImageDisplayable(candidate, "reverse", "photograph")).toBe(false);
     expect(isCatalogImageDisplayable(candidate, "obverse", null)).toBe(false);
+  });
+
+  it("uses safe, source-specific framing and defaults to complete images", () => {
+    expect(getCatalogImageFrameClass("https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/moneda1e_b_n.jpg")).toBe("is-bde-wide-left");
+    expect(getCatalogImageFrameClass("https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/moneda2e2_esp_n.jpg")).toBe("is-bde-wide-left");
+    expect(getCatalogImageFrameClass("https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/moneda10c_esp_n.jpg")).toBe("is-bde-tall-top");
+    expect(getCatalogImageFrameClass("https://www.ecb.europa.eu/euro/coins/common/shared/img/common_1euro_800.jpg")).toBe("is-contained");
   });
 
   it("uses verified catalogue evidence to classify image types", () => {
