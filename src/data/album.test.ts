@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateProgress, filterAlbumPieces, getCatalogImageKind, getCatalogImageScope, getCatalogImageSideId, getPieceFaceValues, isCatalogImageDisplayable, sortAlbumPieces } from "./album";
+import { calculateProgress, filterAlbumPieces, getCatalogImageKind, getCatalogImageScope, getCatalogImageSideId, getPieceFaceValues, hasMatchingImageDenomination, isCatalogImageDisplayable, sortAlbumPieces } from "./album";
 import type { AlbumPiece } from "./album";
 
 function piece({
@@ -86,6 +86,25 @@ describe("album catalogue logic", () => {
     const annualDesign = piece({ id: "annual", issueYears: [2001, 2002, 2025] });
     expect(getPieceFaceValues(annualDesign)).toEqual(["1 euro"]);
   });
+  it("never reuses a shared reverse image across different denominations", () => {
+    const issue = (currency_id: string, face_value_numerator: number, face_value_denominator: number) => ({
+      currency_id, face_value_numerator, face_value_denominator,
+    });
+    const oneCent = issue("eur", 1, 100);
+    const twoCents = issue("eur", 2, 100);
+    const fiveCents = issue("eur", 5, 100);
+    const oneEuro = issue("eur", 1, 1);
+    const twoEuro = issue("eur", 2, 1);
+    expect(hasMatchingImageDenomination(oneCent, [oneCent])).toBe(true);
+    expect(hasMatchingImageDenomination(oneCent, [twoCents])).toBe(false);
+    expect(hasMatchingImageDenomination(oneCent, [fiveCents])).toBe(false);
+    expect(hasMatchingImageDenomination(twoCents, [twoCents])).toBe(true);
+    expect(hasMatchingImageDenomination(fiveCents, [fiveCents])).toBe(true);
+    expect(hasMatchingImageDenomination(oneEuro, [twoEuro])).toBe(false);
+    expect(hasMatchingImageDenomination(twoEuro, [twoEuro])).toBe(true);
+    expect(hasMatchingImageDenomination(issue("esp", 2, 1), [twoEuro])).toBe(false);
+  });
+
   it("only displays catalogue images with complete provenance and exact face association", () => {
     const candidate = {
       design_side_id: "obverse", catalog_issue_id: null, storage_uri: "https://cdn.example/coin.jpg",
