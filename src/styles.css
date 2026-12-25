@@ -195,3 +195,23 @@ button { cursor: pointer; }
 .artwork-owned-state .catalog-artwork-images img { opacity: 1; filter: none; }
 .artwork-image-pending { display: grid; width: min(100%, 280px); min-height: 132px; place-items: center; border: 1px dashed #b9b6aa; border-radius: 9px; color: #77766f; background: rgb(255 254 250 / 65%); text-align: center; font-size: 11px; }
 .artwork-owned-state .artwork-image-pending { border-color: #aab9ae; color: #526e5d; }
+
+
+/* Reserve an explicit slot for each face; never collapse a missing side. */
+.catalog-artwork-side { flex: 1 1 0; min-width: 0; }
+.catalog-artwork-side-pending { justify-content: center; }
+.artwork-side-pending-art {
+  display: grid;
+  width: min(100%, 132px);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px dashed #b9b6aa;
+  color: #77766f;
+  background: rgb(255 254 250 / 65%);
+  text-align: center;
+  font-size: 10px;
+}
+.artwork-side-pending-art.is-coin { border-radius: 50%; }
+.artwork-side-pending-art.is-banknote { width: min(100%, 190px); aspect-ratio: 1.65; border-radius: 6px; }
+.artwork-owned-state .artwork-side-pending-art { border-color: #aab9ae; color: #526e5d; }
+.catalog-artwork-side img { width: 100%; }
