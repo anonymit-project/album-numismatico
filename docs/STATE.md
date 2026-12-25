@@ -128,3 +128,12 @@ Este bloque sustituye las cifras de inventarios/CI anteriores que aparecen en el
 - Creado docs/NUMISMATIC_COVERAGE_MATRIX.md con inventario contrastado, alcance de investigación, emisores euro, evaluación del modelo y estados conservadores. No se ha modificado Supabase, esquema, migraciones, frontend ni main.
 - Modelo: diseño/emisión/cara separados, pero faltan variantes tipadas y fechas con semántica; billetes carecen de modelo específico para series/firmas/numeración. Requiere propuesta aditiva, no DDL improvisado.
 - Pendiente: reconstruir catálogo FNMT moneda por moneda y más de 50 emisiones de billetes; reconciliar 33 diseños/54 emisiones españolas de 2 €; completar los emisores euro; inspeccionar las 60 imágenes y validar navegador. Exhaustividad no demostrada.
+
+
+## Inventario histórico de monedas de peseta — 2026-12-25
+
+- Añadido `docs/PESETA_COIN_INVENTORY.md` con un primer inventario estructurado por periodos (Gobierno Provisional, Amadeo I, Primera República, Restauración, Segunda República/Guerra Civil, Franco, Juan Carlos I y colección).
+- Contraste documental directo con la historia y el folleto institucional de FNMT. Se documentan denominaciones iniciales, valores no acuñados, tipos de Hispania/león, Saboya/Borbón, retratos, aleaciones, perforadas, tipos de la Guerra Civil, renovación de 1990 y emisiones de colección.
+- Se explicita que es una base de investigación, no un inventario exhaustivo: quedan por resolver tipos y variantes individualmente con decretos, catálogo especializado y evidencia de piezas.
+- No se han creado registros en Supabase, ni migraciones, ni cambios de esquema o frontend. PR #7 sigue Draft y sin fusionar; `main` intacta.
+- El siguiente trabajo es convertir cada periodo en una matriz de tipos por denominación/fecha/metal/cara/variante, y contrastarla por IDs con Supabase antes de cualquier inserción.
