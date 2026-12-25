@@ -215,5 +215,15 @@ button { cursor: pointer; }
 .artwork-side-pending-art.is-banknote { width: min(100%, 190px); aspect-ratio: 1.65; border-radius: 6px; }
 .artwork-owned-state .artwork-side-pending-art { border-color: #aab9ae; color: #526e5d; }
 .catalog-artwork-side img { width: 100%; }
-/* Recorta el espacio editorial de las fotos oficiales de monedas para que la pieza ocupe el mismo protagonismo que las imágenes cuadradas del BCE. */
-.catalog-artwork-images.is-coin .catalog-artwork-side img { aspect-ratio: 1; object-fit: cover; object-position: left center; }
+/* Las monedas y los billetes se muestran completos: nunca recortar ni deformar. */
+.catalog-artwork-images.is-coin .catalog-artwork-side img,
+.catalog-artwork-images.is-banknote .catalog-artwork-side img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 154px;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center;
+}
+.catalog-artwork-images.is-banknote .catalog-artwork-side img { max-height: 132px; }
