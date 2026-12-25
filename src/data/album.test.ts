@@ -116,7 +116,7 @@ describe("album catalogue logic", () => {
     expect(isCatalogImageDisplayable(candidate, "obverse", "photograph")).toBe(false);
     expect(isCatalogImageDisplayable({ ...candidate, author: null }, "obverse", "photograph")).toBe(false);
     expect(isCatalogImageDisplayable({ ...candidate, attribution: "" }, "obverse", "photograph")).toBe(false);
-    expect(isCatalogImageDisplayable({ ...candidate, restrictions: "personal use only" }, "obverse", "photograph")).toBe(true);
+    expect(isCatalogImageDisplayable({ ...candidate, restrictions: "personal use only" }, "obverse", "photograph")).toBe(false);
     expect(isCatalogImageDisplayable({ ...candidate, catalog_issue_id: "issue-2007" }, "obverse", "photograph")).toBe(false);
     expect(isCatalogImageDisplayable({ ...candidate, design_side_id: null, catalog_issue_id: "issue-2007" }, "obverse", "photograph", ["issue-2007"], "obverse")).toBe(true);
     expect(isCatalogImageDisplayable({ ...candidate, design_side_id: null, catalog_issue_id: "issue-2007" }, "obverse", "photograph", ["another-issue"], "obverse")).toBe(false);
