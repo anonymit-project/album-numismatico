@@ -97,3 +97,12 @@
 - Pruebas de regresión cubren 1/2/5 céntimos y 1/2 euros.
 - Identificadas y comprobadas visualmente las imágenes oficiales BDE de los anversos de 1, 2 y 5 céntimos. No se cargan nuevas imágenes hasta disponer de autorización de reproducción.
 - Los reversos BCE de 1, 2 y 5 céntimos se han abierto y comprobado visualmente: cada uno muestra su denominación correcta.
+
+
+## 2026-12-25 — Reversos 10/50 céntimos y encuadre de 1 euro
+
+- Corregida la correspondencia de las caras comunes de 10 y 50 céntimos: `common` representa el mapa UE-15 anterior a 2007 y `newcommon` el mapa geográfico actualizado desde 2007. Las URLs BCE ahora coinciden con el identificador de cara de cada emisión.
+- Añadidas imágenes BCE de reverso antiguo para 10 c (emisión 2002) y 50 c (emisión 2002); corregidas las URLs de los reversos actualizados de 10 c y 50 c.
+- Añadida imagen oficial BDE del anverso de 1 € Felipe VI, enlazada a la emisión de 2019 y a su cara nacional exacta.
+- Ajustado el CSS de monedas para recortar el margen editorial derecho de fotografías oficiales panorámicas y dar protagonismo a la moneda; los billetes mantienen su encuadre completo.
+- Inventario: 20 imágenes y 20 URL; cobertura estimada 50/120 posiciones (70 pendientes). Sin cambios de esquema, diseños, emisiones ni posesiones. PR #7 continúa Draft; `main` intacta.
