@@ -81,13 +81,17 @@ export function getCatalogImageSideId(imageId: string, evidenceRows: Pick<Eviden
   return evidence?.excerpt ?? null;
 }
 
-export function hasMatchingImageDenomination(
-  imageIssue: Pick<IssueRow, "currency_id" | "face_value_numerator" | "face_value_denominator">,
-  targetIssues: Pick<IssueRow, "currency_id" | "face_value_numerator" | "face_value_denominator">[],
+export function isImageIssueCompatible(
+  imageIssue: Pick<IssueRow, "currency_id" | "issuer_id" | "face_value_numerator" | "face_value_denominator">,
+  targetIssues: Pick<IssueRow, "currency_id" | "issuer_id" | "face_value_numerator" | "face_value_denominator">[],
+  sideType: "obverse" | "reverse",
 ): boolean {
+  const sameIssuerAndCurrency = (issue: typeof imageIssue) =>
+    issue.currency_id === imageIssue.currency_id && issue.issuer_id === imageIssue.issuer_id;
+  if (sideType === "obverse") return targetIssues.some(sameIssuerAndCurrency);
   if (imageIssue.face_value_numerator === null || !imageIssue.face_value_denominator || imageIssue.face_value_denominator <= 0) return false;
   return targetIssues.some((issue) =>
-    issue.currency_id === imageIssue.currency_id
+    sameIssuerAndCurrency(issue)
     && issue.face_value_numerator !== null
     && Boolean(issue.face_value_denominator)
     && (imageIssue.face_value_numerator as number) * (issue.face_value_denominator as number)
@@ -169,16 +173,22 @@ export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issue
     const pieceIssues = (issuesByDesign.get(design.id) ?? []).sort((a, b) => (a.year ?? 0) - (b.year ?? 0));
     const allowedIssueIds = pieceIssues.map((issue) => issue.id);
     const issueById = new Map(pieceIssues.map((issue) => [issue.id, issue]));
-    const verifiedImage = (sideId: string): { url: string; kind: CatalogImageKind; year: number | null } | null => {
+    const verifiedImage = (sideId: string, sideType: "obverse" | "reverse"): { url: string; kind: CatalogImageKind; year: number | null } | null => {
       const image = imageRows.find((candidate) => {
         const kind = getCatalogImageKind(candidate.id, imageEvidenceRows);
         const evidenceSideId = getCatalogImageSideId(candidate.id, imageEvidenceRows);
         const scope = getCatalogImageScope(candidate.id, imageEvidenceRows);
+        const imageIssue = candidate.catalog_issue_id ? issueByIdGlobal.get(candidate.catalog_issue_id) : undefined;
+        const sameDesignSideObverse = sideType === "obverse"
+          && (candidate.design_side_id ?? evidenceSideId) === sideId
+          && Boolean(imageIssue && isImageIssueCompatible(imageIssue, pieceIssues, "obverse"));
         if (scope === "shared_design_side") {
-          const imageIssue = candidate.catalog_issue_id ? issueByIdGlobal.get(candidate.catalog_issue_id) : undefined;
-          if (!imageIssue || !hasMatchingImageDenomination(imageIssue, pieceIssues)) return false;
+          if (!imageIssue || !isImageIssueCompatible(imageIssue, pieceIssues, sideType)) return false;
         }
-        return isCatalogImageDisplayable(candidate, sideId, kind, allowedIssueIds, evidenceSideId, scope);
+        const effectiveIssueIds = sameDesignSideObverse && candidate.catalog_issue_id
+          ? [...allowedIssueIds, candidate.catalog_issue_id]
+          : allowedIssueIds;
+        return isCatalogImageDisplayable(candidate, sideId, kind, effectiveIssueIds, evidenceSideId, scope);
       });
       if (!image?.storage_uri) return null;
       const kind = getCatalogImageKind(image.id, imageEvidenceRows);
@@ -186,8 +196,8 @@ export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issue
       const year = scope === "shared_design_side" ? null : image.catalog_issue_id ? issueById.get(image.catalog_issue_id)?.year ?? null : null;
       return kind ? { url: image.storage_uri, kind, year } : null;
     };
-    const obverseImage = verifiedImage(design.obverse_side_id);
-    const reverseImage = verifiedImage(design.reverse_side_id);
+    const obverseImage = verifiedImage(design.obverse_side_id, "obverse");
+    const reverseImage = verifiedImage(design.reverse_side_id, "reverse");
     return [{
       design,
       issuer,
