@@ -263,3 +263,11 @@ El Banco de España indica que para reproducir cualquier moneda en euros debe so
 
 - El CSS aplicaba object-fit: cover y object-position: left center a todas las monedas, lo que podía cortar el borde opuesto y elementos de los anversos. Se elimina el recorte; monedas y billetes se presentan completos mediante object-fit: contain y proporción natural.
 - Esta corrección es exclusivamente visual. No cambia la titularidad, licencia, autorización ni restricciones de ninguna imagen. Las condiciones de reproducción del BCE/Banco de España siguen siendo las descritas en esta auditoría; no se afirma que la decisión de uso doméstico constituya autorización legal.
+
+
+## Fuentes incorporadas y revisión de derechos — 2026-12-25
+
+- 1 € Felipe VI: imagen institucional del BCE de 2015 (540×540 px), publicada en la página de España. No se identifica autor individual ni licencia Creative Commons; se registra copyright BCE, atribución y uso privado sin redistribución. El cambio no constituye autorización de reproducción de moneda.
+- 10 céntimos común: dos imágenes institucionales de la Comisión Europea (primer diseño UE-15 y diseño actualizado). La página oficial enlaza ambas imágenes bajo sus respectivas etiquetas. No se identifica licencia abierta específica; la evidencia de reutilización se ha corregido para no atribuirlas al BCE.
+- El Banco de España indica que para reproducir cualquier moneda en euros debe solicitarse autorización a la Dirección General del Tesoro y Política Financiera. La utilización doméstica sin redistribución no se presenta como excepción legal ni como autorización. Mantener el aviso y no redistribuir las imágenes hasta disponer de permiso.
+- La mejora de fuente no cambia el estado de derechos de las restantes imágenes ni concede derechos sobre ellas.
