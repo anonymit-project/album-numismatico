@@ -1,3 +1,10 @@
+## 2026-12-25 — Diseño técnico de ingesta automatizada
+
+- Añadido `docs/GLOBAL_CATALOG_TECHNICAL_DESIGN.md` tras inspección detallada del esquema real de Supabase.
+- Especificadas tablas aditivas de staging, ejecuciones, registros externos, candidatos, IDs externos, variantes, caras múltiples, fechas tipadas y atributos específicos de moneda/billete.
+- Definidos contrato de importación versionado, idempotencia, reconciliación conservadora, publicación por confianza, seguridad y piloto de aceptación.
+- Solo documentación. Sin DDL, migraciones, datos ni cambios en main.
+
 ## 2026-12-25 — Estrategia de ingesta mundial escalable
 
 - Añadida `docs/GLOBAL_CATALOG_INGESTION_STRATEGY.md` para resolver la escalabilidad del catálogo mundial.
