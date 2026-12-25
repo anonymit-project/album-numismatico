@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateProgress, filterAlbumPieces, getCatalogImageKind, getCatalogImageScope, getCatalogImageSideId, getPieceFaceValues, isImageIssueCompatible, isCatalogImageDisplayable, sortAlbumPieces } from "./album";
+import { calculateProgress, filterAlbumPieces, getCatalogImageKind, getCatalogImageScope, getCatalogImageSideId, getPieceFaceValues, isImageIssueCompatible, isCatalogImageDisplayable, isCommonSideGenerationCompatible, sortAlbumPieces } from "./album";
 import type { AlbumPiece } from "./album";
 import { getCatalogImageFrameClass } from "../components/ItemArtwork";
 
@@ -106,6 +106,18 @@ describe("album catalogue logic", () => {
     expect(isImageIssueCompatible(twoEuro, [twoEuro])).toBe(true);
     expect(isImageIssueCompatible(twoEuro, [frenchTwoEuro])).toBe(false);
   });
+  it("rejects old/new common-side map mismatches by denomination generation", () => {
+    const oldMap = "30000000-0000-4000-8000-000000000067";
+    const newMap = "30000000-0000-4000-8000-000000000068";
+    expect(isCommonSideGenerationCompatible("https://www.ecb.europa.eu/euro/coins/common/shared/img/common_1euro_800.jpg", newMap, 2007)).toBe(false);
+    expect(isCommonSideGenerationCompatible("https://www.ecb.europa.eu/euro/coins/common/shared/img/newcommon_1euro_800.jpg", newMap, 2007)).toBe(true);
+    expect(isCommonSideGenerationCompatible("https://www.ecb.europa.eu/euro/coins/common/shared/img/common_2euro_800.jpg", oldMap, 2002)).toBe(true);
+    expect(isCommonSideGenerationCompatible("https://www.ecb.europa.eu/euro/coins/common/shared/img/newcommon_2euro_800.jpg", oldMap, 2002)).toBe(false);
+    expect(isCommonSideGenerationCompatible("https://economy-finance.ec.europa.eu/common_side_cent10-newdesign.png", newMap, 2007)).toBe(true);
+    expect(isCommonSideGenerationCompatible("https://economy-finance.ec.europa.eu/common_side_cent10.png", oldMap, 2002)).toBe(true);
+    expect(isCommonSideGenerationCompatible("https://www.ecb.europa.eu/euro/coins/common/shared/img/common_1cent_800.jpg", "30000000-0000-4000-8000-000000000037", 2001)).toBe(true);
+  });
+
   it("only displays catalogue images with complete provenance and exact face association", () => {
     const candidate = {
       design_side_id: "obverse", catalog_issue_id: null, storage_uri: "https://cdn.example/coin.jpg",
