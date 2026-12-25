@@ -146,3 +146,12 @@
 - Corregidos los reversos BCE de 20 c, 1 € y 2 € posteriores a 2007; guardia automática para impedir la mezcla de los mapas comunes anterior/posterior a 2007, incluidos los archivos Bundesbank 2006/2007.
 - Documentadas resolución, fecha visible, procedencia, correspondencia, calidad y restricciones. La resolución exacta sigue sin medirse en 18 imágenes.
 - CI #251 SUCCESS: lint, typecheck, tests, build e integración PostgreSQL. Sin migraciones; main intacta.
+
+
+## 2026-12-25 — Auditoría de estado real y corrección de clasificación de imágenes
+
+- Relectura directa de GitHub y Supabase: PR #7 Draft, HEAD `a35510e36cf87dd3abbb998cb6d6bf310f3932c4`; CI #260 SUCCESS (lint, typecheck, tests, build e integración PostgreSQL).
+- Inventario real: 68 diseños (52 EUR y 16 ESP), 245 emisiones, 60 imágenes/URL, 2.404 evidencias y 4 registros de colección. No existen diseños de billetes.
+- Detectadas seis imágenes de catálogos/comercios etiquetadas incorrectamente como `official_image`. Corregida su evidencia de tipo a `photograph` en Supabase. Se mantienen procedencia y restricciones; no se han declarado licencias abiertas.
+- Se mantiene pendiente recalcular independientemente la cobertura visual y auditar exhaustividad histórica, especialmente pesetas, monedas de colección y billetes. Sin migraciones ni cambios de esquema; `main` intacta.
+- Validación visual real en navegador no ejecutada.
