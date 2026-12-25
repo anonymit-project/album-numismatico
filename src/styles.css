@@ -242,7 +242,8 @@ button { cursor: pointer; }
   object-fit: contain;
   object-position: left center;
 }
-/* Las fotos BDE verticales sitúan la moneda arriba y la leyenda fuera de la pieza; se elimina únicamente el pie inferior. */
+/* Las fotos BDE verticales sitúan la moneda arriba; la ventana más alta conserva todo el borde inferior. */
+.artwork-image-frame.is-bde-tall-top { aspect-ratio: 0.95; }
 .artwork-image-frame.is-bde-tall-top img {
   object-fit: cover;
   object-position: center top;
