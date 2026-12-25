@@ -170,7 +170,7 @@ export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issue
     const pieceIssues = (issuesByDesign.get(design.id) ?? []).sort((a, b) => (a.year ?? 0) - (b.year ?? 0));
     const allowedIssueIds = pieceIssues.map((issue) => issue.id);
     const issueById = new Map(pieceIssues.map((issue) => [issue.id, issue]));
-    const verifiedImage = (sideId: string, sideType: "obverse" | "reverse"): { url: string; kind: CatalogImageKind; year: number | null } | null => {
+    const verifiedImage = (sideId: string): { url: string; kind: CatalogImageKind; year: number | null } | null => {
       const image = imageRows.find((candidate) => {
         const kind = getCatalogImageKind(candidate.id, imageEvidenceRows);
         const evidenceSideId = getCatalogImageSideId(candidate.id, imageEvidenceRows);
@@ -185,8 +185,8 @@ export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issue
       const year = scope === "shared_design_side" ? null : image.catalog_issue_id ? issueById.get(image.catalog_issue_id)?.year ?? null : null;
       return kind ? { url: image.storage_uri, kind, year } : null;
     };
-    const obverseImage = verifiedImage(design.obverse_side_id, "obverse");
-    const reverseImage = verifiedImage(design.reverse_side_id, "reverse");
+    const obverseImage = verifiedImage(design.obverse_side_id);
+    const reverseImage = verifiedImage(design.reverse_side_id);
     return [{
       design,
       issuer,
