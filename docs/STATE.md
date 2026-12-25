@@ -1,3 +1,19 @@
+## Auditoría y decisión de arquitectura mundial — 2026-12-25
+
+- PR #7 verificada directamente: abierta, Draft, sin merge, base main; HEAD `df9c1d76fea057d8312744b38e532b558f26d96a`. No se ha modificado main.
+- Supabase releído en solo lectura: 68 diseños, 245 emisiones, 60 imágenes, 71 caras, 2.404 evidencias. No hay diseños de billetes. El esquema mantiene RLS habilitado en las tablas públicas inspeccionadas.
+- Se ha añadido `docs/GLOBAL_CATALOG_INGESTION_STRATEGY.md`: arquitectura propuesta para un catálogo mundial basado en conectores, extracción/normalización, reconciliación, evidencias, confianza, cola de excepciones, métricas con denominadores y derechos de imagen separados.
+- Decisión: NO catalogar el mundo moneda por moneda a mano. La expansión debe ser un pipeline de ingesta reutilizable; la revisión humana se limita a conflictos, variantes especializadas, estatus legal y derechos.
+- No existe una fuente universal completa. ISO 4217/3166 ayudan a normalizar, pero no sustituyen catálogos de emisores, bancos centrales, casas de moneda, diarios oficiales y museos.
+- No se ha cambiado esquema ni escrito datos en Supabase. No se han ejecutado tests/CI para esta actualización documental.
+
+## Próxima prioridad
+1. Convertir la estrategia mundial en diseño técnico de entidades y contrato de importación.
+2. Auditar el esquema y el código existentes para comprobar qué partes ya soportan fuentes, fechas, variantes y emisores históricos.
+3. Construir un piloto automático pequeño con España y un emisor extranjero de fuentes oficiales estructuradas.
+4. Medir porcentaje de importación automática y carga de excepciones antes de ampliar el universo.
+5. Mantener inventario histórico español y billetes como caso de prueba de profundidad; no asumir que el modelo actual los cubre.
+
 ## Auditoría de relevo — 2026-12-25 22:27 CET (comprobación directa)
 
 Este bloque sustituye las cifras de inventarios/CI anteriores que aparecen en el historial inferior cuando entren en conflicto.
