@@ -155,3 +155,12 @@
 - Detectadas seis imágenes de catálogos/comercios etiquetadas incorrectamente como `official_image`. Corregida su evidencia de tipo a `photograph` en Supabase. Se mantienen procedencia y restricciones; no se han declarado licencias abiertas.
 - Se mantiene pendiente recalcular independientemente la cobertura visual y auditar exhaustividad histórica, especialmente pesetas, monedas de colección y billetes. Sin migraciones ni cambios de esquema; `main` intacta.
 - Validación visual real en navegador no ejecutada.
+
+
+## 2026-12-25 — Auditoría independiente de exhaustividad numismática
+
+- Añadida docs/NUMISMATIC_COVERAGE_MATRIX.md con cobertura inicial por periodo, denominación, grupo de emisión y emisor euro; estados conservadores y fuentes oficiales.
+- Contraste directo de Supabase: 68 diseños, 245 emisiones, 60 imágenes, 71 caras y 2.404 evidencias; cero diseños de billetes; 16 diseños ESP (ocho denominaciones de 2000 y ocho emisiones de 2.000 pesetas de 1994–2001).
+- La referencia de FNMT Moneda Española 1868–2024 (1.016 tipos, 1.834 variantes/defectos/errores y 758 monedas de colección) evidencia que la cobertura actual de pesetas es muy incompleta.
+- Documentadas limitaciones del modelo para variantes tipadas, semántica de fechas y series/firmas de billetes. No se ha ejecutado DDL ni se han alterado datos.
+- PR #7 sigue Draft; CI #261 SUCCESS en el HEAD auditado. No se ha validado visualmente el navegador ni inspeccionado físicamente el conjunto de imágenes.
