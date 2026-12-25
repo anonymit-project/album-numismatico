@@ -1,3 +1,26 @@
+## Catálogo mundial automatizado — estado tras primer piloto (2026-12-25)
+
+- [x] Auditoría documental y del esquema real.
+- [x] Contrato preliminar de salida normalizada y extractor conservador CELLAR/Formex con CLI.
+- [x] Pruebas unitarias sintéticas para extracción, identidad repetible, selección del XML principal ZIP y rechazo de DTD/entities.
+- [x] Integración de unittest en el workflow CI.
+- [ ] Reconciliar el contenido duplicado entre estrategia, operaciones y diseño técnico sin perder políticas aprobadas.
+- [ ] Añadir muestras Formex originales verificables y pruebas de regresión contra C/2026/406 (Lituania) y C/2026/419 (Mónaco).
+- [ ] Implementar mapeo semántico multilingüe validado; mantener staging, reconciliación e importación idempotente.
+- [ ] Encontrar y validar fuente abierta automatizable de billetes para España y un emisor extranjero.
+- [ ] Construir corpus de evaluación con inventario de referencia y medir autoaceptación, excepciones y cobertura por campo.
+- [ ] Diseñar DDL aditivo de staging/ejecuciones/IDs externos; no aplicar migraciones sin revisión explícita.
+
+## Catálogo mundial automatizado — investigación y diseño (2026-12-25)
+
+- [x] Auditar la arquitectura documental y el esquema real existente.
+- [x] Documentar estrategia mundial escalable y diseño técnico de ingesta/staging.
+- [x] Identificar límites del esquema actual: variantes, caras múltiples, fechas tipadas, atributos de billetes y ausencia de staging/ejecuciones/IDs externos.
+- [ ] Consolidar los documentos nuevos con `CATALOG_OPERATIONS.md`, `CATALOG_SOURCES.md` y `VALIDATION_RULES.md`; resolver duplicidades y mantener D-001/D-008.
+- [ ] Reutilizar la prueba CELLAR/Formex existente para definir el primer contrato de conector y fixtures reproducibles.
+- [ ] Diseñar el piloto de ingesta idempotente y medir excepciones/manualidad antes de ampliar emisores.
+- [ ] No ejecutar DDL ni activar importadores productivos hasta revisar el diseño y confirmar el alcance de implementación.
+
 # Backlog
 
 Prioridad orientativa. Este bloque es la única planificación activa; las secciones posteriores se conservan como registro histórico y no prevalecen sobre D-033/D-034.
@@ -17,6 +40,7 @@ Prioridad orientativa. Este bloque es la única planificación activa; las secci
 - [x] F1-03 Autenticación y aislamiento cerrado documentalmente (2026-12-23; D-041): Supabase desplegado, Google OAuth y sesión persistente probados con dos cuentas reales; aislamiento de perfiles en ambos sentidos y rechazo de `owner_id` falsificado comprobados desde la aplicación. Perfiles temporales eliminados. CI #48 y migraciones desplegadas. No ampliar la auditoría por rutina; CRUD de posesiones/preferencias se validará al implementar F1-05. Storage personal no aplica a V1.
 - [x] F1-04 Catálogo semilla curado y trazable completado (2026-12-23; D-043): catálogo español de peseta existente y catálogo euro ampliado en Git/Supabase. 8 denominaciones, 15 diseños ordinarios, 200 emisiones ordinarias 2001–2025 y 29 conmemorativas de 2 € 2005–2026 (17 UNESCO, 5 conjuntas, 7 nacionales). Recuentos: 28 fuentes, 68 caras, 60 diseños, 245 emisiones y 2.007 evidencias. Seed repetido; cero duplicados y referencias huérfanas. Frontend CI #115 pasó lint, typecheck, tests, build e integración PostgreSQL. Sin imágenes no autorizadas ni metales/acabados exclusivos de colección.
 - [ ] F1-05 Álbum, búsqueda y gestión manual de posesiones; progreso por piezas distintas. **En validación funcional:** PR #6 fusionada en `main` (squash `0f88b5a3f12a01dec330a05aaf4ee5b1a342c7f9`); CI #153 SUCCESS. D-045 aplicada: una posesión por diseño visual, sin fichas por año/emisión. Migración `20261224101324_collection_entry_visual_design_uniqueness` aplicada y verificada en Supabase. Pendiente validar en navegador y probar CRUD/aislamiento real con dos cuentas. No cerrar hasta completar.
+- [ ] F1-05b Álbum visual documental, fotos personales e India: PR #7 implementa la primera capa visual; CI #172 SUCCESS. Pendiente validación visual local. Inventario actual: 44 diseños EUR + 16 ESP, sin billetes ni imágenes. Antes de poblar `catalog_image`, completar auditoría de derechos y reforzar la admisión de metadatos (autor/titular, referencia, atribución, licencia, restricciones y verificación); ver `docs/IMAGE_RIGHTS_AUDIT.md`. Fotos personales privadas (Storage/RLS) siguen aplazadas; India se aborda después.
 - [ ] F1-06 Globo ortográfico simplificado con D3-geo/Natural Earth y fallback.
 - [ ] F1-07 Exportación, eliminación, backups/restauración, privacidad y preparación de producción.
 
@@ -594,3 +618,82 @@ Trabajar en este orden, cerrando un bloque antes de pasar al siguiente. Las esti
 **Resultado:** F0-07 completado documentalmente tras aprobación expresa del usuario. No se ha programado el MVP, ejecutado pruebas en dispositivos físicos, creado cuentas, contratado servicios, desplegado infraestructura ni modificado el modelo de datos. El prototipo sigue siendo una demo ficticia y no persistente; requiere correcciones antes de reutilizarlo. Fase 0 permanece abierta y V1 bloqueada.
 
 **Siguiente tarea única:** F0-08 — auditoría final de requisitos, decisiones, riesgos críticos, dependencias, derechos, privacidad, costes y tareas aplazadas; presentar propuesta razonada de cierre de Fase 0. No iniciar programación ni despliegue.
+
+
+## Rediseño visual y expansión internacional — nuevo bloque
+
+- [ ] Primera iteración visual del Álbum: tarjetas ilustradas, jerarquía por denominación/cronología, distinción visual entre faltantes y conseguidas, responsive. Rama `feature/visual-album-first-pass`; pendiente CI y revisión local.
+- [ ] Fotografías personales de piezas conseguidas: diseñar carga y almacenamiento privado, permisos/RLS, límites de tamaño/formato, borrado y pruebas de aislamiento con dos cuentas. No reutilizar `catalog_image` para fotos privadas.
+- [ ] India como primer emisor internacional: verificar y documentar fuentes oficiales, añadir catálogo inicial pequeño pero real de monedas y billetes, con denominaciones, diseños, periodos y evidencias; no usar imágenes sin licencia compatible.
+- [ ] Validar que el orden natural por denominación y primer año funciona en monedas y billetes de distintas monedas/emisores.
+
+## Actualización — Álbum visual (2026-12-24)
+
+- [x] Añadir filtro cruzado país/emisor + moneda, con persistencia por usuario y pruebas unitarias.
+- [ ] Ejecutar CI sobre el commit actualizado de PR #7 y corregir cualquier fallo.
+- [x] Endurecer la admisión de `catalog_image`: exigir autor/titular, referencia, condiciones documentadas, atribución y fecha; comprobar cara/diseño/emisión y clasificar mediante evidencia.
+- [ ] Registrar por separado la procedencia de la imagen y las condiciones conocidas del diseño monetario, sin bloquear el álbum por no disponer de una licencia abierta perfecta.
+- [x] Preparar matriz de curación para las 120 caras potenciales de los 60 diseños actuales; incorporar solo imágenes aprobadas.
+- [ ] Mantener placeholders neutros cuando no exista una referencia adecuada; solo generar recreaciones IA como último recurso, identificadas visiblemente y nunca como fotografías.
+- [ ] Añadir catálogo de billetes solo en una fase documental posterior; no afirmar que el catálogo español está completo mientras siga sin billetes.
+- [ ] Validar el álbum responsive con pruebas automatizadas y comprobaciones de navegador disponibles; no depender de capturas del usuario.
+
+
+## Actualización — imágenes del catálogo español (2026-12-24)
+
+- [x] Auditar rama, PR, último commit, CI, documentación y esquema real de Supabase.
+- [x] Generar matriz de las 120 caras correspondientes a los 60 diseños españoles actuales.
+- [x] Corregir error de typecheck en `SearchView` por el filtro obligatorio `currencyId`.
+- [x] Permitir imágenes específicas de emisión solo dentro del diseño exacto y mostrar el año de la fotografía; impedir reutilización en otros diseños.
+- [x] Localizar e inspeccionar primeros candidatos oficiales del Banco de España y Commons; registrar descartes por discrepancia de diseño.
+- [ ] Completar candidatos exactos y revisión por cara, incluidas las 29 conmemorativas y las 16 monedas de peseta.
+- [x] Resolver la clasificación del tipo de imagen sin migración: usar `catalog_evidence` (`subject_type='catalog_image'`, `field_name='image_type'`, valor controlado en `excerpt`).
+- [ ] Integrar imágenes seleccionadas con procedencia y restricciones documentadas.
+- [ ] Ejecutar CI final y revisar responsive.
+- India y fotos personales continúan aplazadas.
+
+
+## Actualización — incorporación inicial (2026-12-24)
+
+- [x] Incorporar 9 imágenes oficiales con asociación exacta a emisión y cara verificada.
+- [x] Mostrar tipo de imagen y año de la emisión fotografiada.
+- [ ] Completar las 73 posiciones visuales pendientes (47/120 cubiertas tras la reutilización verificada de caras comunes); priorizar mapa UE-15 antiguo, caras comunes de las demás conmemorativas y diseños de peseta.
+- [ ] Ampliar la búsqueda de imágenes de las 29 conmemorativas y diseños ordinarios restantes.
+- [x] CI verde en HEAD `3c88fe3`.
+
+
+## Seguimiento — imágenes euro y mapa UE-15 (2026-12-24)
+
+- [x] Localizar fuente institucional de ambos diseños de cara común (Comisión Europea/Banco de España) y verificar denominaciones y cronología.
+- [x] Documentar candidatos oficiales de mapa UE-15 para 10 c, 20 c, 50 c, 1 € y 2 €.
+- [x] Confirmar que Banco de España exige autorización del Tesoro para reproducir cualquier moneda euro.
+- [x] Corregir el ámbito de las imágenes BCE comunes: reutilización solo por coincidencia exacta de design_side_id, con evidencia verificada image_scope=shared_design_side.
+- [x] Asociar técnicamente la imagen común nueva de 2 € a todos los diseños que comparten ese reverso (28 diseños conmemorativos y ordinarios); no confundirlo con imágenes nacionales ni fotos por emisión.
+- [ ] Obtener autorización de reproducción adecuada o una fuente con permiso aplicable antes de incorporar las cinco caras comunes antiguas UE-15.
+- [ ] Completar imágenes de las caras nacionales de las restantes conmemorativas españolas de 2 €; conservar la distinción entre reverso común compartido y anverso específico de cada emisión.
+- [ ] Validar en navegador que el álbum muestra las caras comunes compartidas sin mostrar años de fotografía engañosos.
+
+
+- [x] Deduplicar la URL repetida de la cara común BCE de 1 €: conservar una sola imagen compartida para ambos diseños nacionales españoles; eliminar registro/evidencias redundantes sin tocar emisiones ni diseños.
+- [x] Recalcular inventario final: 17 imágenes / 17 URL, 50 evidencias verificadas de imagen, 47/120 posiciones cubiertas y 73 pendientes.
+
+
+## Revisión — conmemorativas españolas de 2 € (2026-12-24)
+
+- [x] Reconciliar catálogo Supabase con la clasificación de F1-04: 29 diseños (17 UNESCO, 5 conjuntos, 7 nacionales especiales).
+- [x] Separar las 24 caras nacionales españolas de los 5 motivos conjuntos de la zona euro.
+- [x] Verificar cobertura actual: 3/24 caras nacionales con imagen (Quijote 2005, Poblet 2026, artículo 49 2026); 21 pendientes.
+- [x] Localizar índice BCE 2005–2026 y catálogo FNMT como fuentes primarias de identificación/descripción.
+- [ ] Obtener permiso de reproducción aplicable a los 21 anversos nacionales pendientes antes de incorporarlos.
+- [ ] Validar en navegador la visualización y el comportamiento responsive; no hay navegador gráfico disponible en la sesión actual.
+\n\n## Catálogo mundial — importador reproducible (avance 2026-12-25)\n\n- [x] Añadir descarga reproducible de un Item CELLAR oficial con hash, límites, timeout y reintentos; excluir extracción de imágenes.\n- [x] Añadir mapeo semántico multilingüe inicial (ES/EN/DE/FR/LT), conservando literales y ambigüedades.\n- [x] Añadir pruebas sintéticas para mapeo, duplicidad de etiquetas, hash externo y rechazo DTD.\n- [x] Crear manifiesto de 14 candidatos de piloto multidominio con fuentes oficiales.\n- [ ] Resolver automáticamente Work/Expression/Manifestation/Item por ELI/CELEX mediante CELLAR SPARQL y descargar los Formex originales de España y Mónaco.\n- [ ] Añadir fixtures auténticos con URI, idioma, SHA-256, fecha y condiciones de reutilización documentadas; no incluir TIFF ni otros recursos gráficos.\n- [ ] Ejecutar regresiones reales multilingües contra esos fixtures; ampliar el parser a las estructuras reales de etiquetas HT dentro de párrafos (el mapeo actual solo acepta etiquetas como bloques explícitos).\n- [ ] Ejecutar CI del nuevo HEAD y corregir cualquier fallo.\n- [ ] Validar el catálogo DEM BBK3 por series completas y evaluar extracción automatizable del HTML/PDF oficial de Bundesbank.\n- [ ] Investigar fuente española automatizable de billetes: Gabinete Numismático y repositorio de publicaciones BDE son candidatos de referencia, no se ha probado un dataset estructurado/endpoint.\n- [ ] Etiquetar un corpus de candidatos por campo y medir auto-mapeo, no-mapeo, ambigüedad y excepciones.\n- [ ] Diseñar DDL staging aditivo y revisión de seguridad/RLS; prohibido ejecutar hasta aprobación explícita.\n
+
+## Catálogo mundial — automatización y pruebas de conectores (2026-12-25)
+
+- [x] Añadir descubrimiento de items CELLAR desde ELI mediante SPARQL y modelo WEMI oficial.
+- [x] Añadir extracción conservadora de fichas Bundesbank BBK3/BBK3a como candidatos de billete.
+- [x] Ampliar parser Formex a etiquetas embebidas en `HT TYPE="BOLD"`, sin autoclasificar contenido ambiguo.
+- [ ] Ejecutar tests locales/CI sobre el HEAD actual y resolver cualquier fallo.
+- [ ] Resolver en vivo los Items CELLAR de España y Mónaco; descargar XML/Formex originales y añadir fixtures permitidos.
+- [ ] Ejecutar el extractor Bundesbank contra HTML real y contrastar las ocho denominaciones/variantes con el archivo oficial.
+- [ ] Extender el piloto a catálogo oficial de billetes españoles; el Gabinete Numismático sigue siendo fuente de descubrimiento, no dataset validado.

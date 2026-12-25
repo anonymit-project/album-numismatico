@@ -445,3 +445,35 @@ Registro vivo de decisiones de producto. Las propuestas no aprobadas se etiqueta
 - **Posesión y progreso:** una fila por propietario/diseño; cantidad indica ejemplares físicos de ese diseño. El progreso cuenta diseños distintos poseídos, sin multiplicar por años ni cantidad.
 - **Implementación:** sustituir los índices únicos parciales de D-044 por un índice único `(owner_id, catalog_design_id)`; la migración conserva el año enlazado como dato opcional cuando sea posible y elimina el vínculo de emisión de la posesión. El catálogo y sus 245 emisiones permanecen intactos.
 - **Motivo:** el objetivo del álbum es completar una colección de diseños visuales diferentes, no registrar cada fecha de acuñación.
+
+
+## D-046 — Representación visual del álbum
+
+- **Estado:** aprobada por solicitud expresa del usuario (2026-12-24).
+- **Decisión:** las fichas pendientes de colección deben usar ilustraciones esquemáticas claramente identificadas como tales; nunca deben parecer fotografías auténticas ni reproducir diseños monetarios concretos sin derechos verificados. Las fichas conseguidas deben reservar la representación principal para una fotografía del ejemplar real del usuario.
+- **Transición de implementación:** mientras no exista almacenamiento privado de fotografías personales, una ficha conseguida mostrará un espacio explícito de «Fotografía personal pendiente», no una ilustración que pueda confundirse con el ejemplar.
+- **Orden:** denominación ascendente y, dentro de cada denominación, primer año documentado del diseño ascendente. Los años siguen siendo metadatos de emisiones, no fichas independientes (D-002, D-003 y D-045).
+- **Ámbito:** la presentación debe funcionar de forma uniforme para monedas y billetes y para emisores/monedas internacionales. D-008 sigue gobernando imágenes de catálogo de terceros.
+- **Límite:** esta decisión no introduce todavía carga de fotografías, Storage privado ni una migración de base de datos. Se planifican como bloque técnico separado, con RLS y pruebas de aislamiento antes de habilitarlo.
+- **Motivo:** dar prioridad a la pieza física, mantener honestidad visual y no comprometer derechos ni privacidad.
+
+
+## D-047 — Fotografías documentales reales como imagen predeterminada del álbum
+
+- **Estado:** aprobada por aclaración expresa del usuario (2026-12-24); modifica D-046 en lo relativo a la representación de las piezas.
+- **Decisión:** queda prohibido usar ilustraciones genéricas, siluetas que simulen el diseño o recreaciones aproximadas. Cada cara del álbum debe mostrar una fotografía o reproducción documental real del diseño exacto, correspondiente al anverso/reverso del diseño catalogado.
+- **Pendientes:** la imagen de catálogo se muestra atenuada/desaturada, como un cromo sin conseguir. Si no existe una imagen real verificada, se muestra un espacio neutro indicando que falta la imagen; nunca se inventa una sustitución.
+- **Conseguidas:** por defecto muestran la misma imagen documental de catálogo, a color. La fotografía personal del ejemplar, cuando se implemente, tendrá prioridad sobre la imagen de catálogo.
+- **Procedencia y derechos:** cada imagen debe tener URL/ubicación, autoría o titular, atribución, licencia/condiciones y fecha de verificación. Solo se mostrarán imágenes cuya licencia/condiciones hayan sido verificadas y cuya ubicación de imagen sea utilizable directamente. La mera disponibilidad pública en Internet no acredita permiso de reutilización. Aplicar las reglas específicas de cada emisor y jurisdicción; por ejemplo, las reproducciones digitales completas de billetes euro están sujetas a las reglas del BCE y deben llevar «SPECIMEN».
+- **Modelo existente:** reutilizar `catalog_image` y su vínculo a `design_side`; no crear un sistema paralelo. Las imágenes de catálogo son compartidas. Las fotos personales serán privadas, separadas del catálogo y protegidas por Storage/RLS.
+- **Motivo:** el álbum debe funcionar como una colección de cromos: misma pieza exacta en pendiente y conseguida, diferenciada únicamente por su estado y, si existe, por la foto personal.
+
+
+## D-048 — Clasificación y prioridad de imágenes del álbum (2026-12-24)
+
+- **Estado:** implementado mediante `catalog_evidence`; no requiere migración.
+- **Decisión:** priorizar imágenes oficiales y fotografías reales que coincidan exactamente con diseño y cara. Para uso doméstico no se exige una auditoría jurídica/editorial desproporcionada ni que toda imagen tenga licencia abierta perfecta; sí se registra fuente, autor/titular cuando conste, referencia, condiciones conocidas, atribución, restricciones y fecha. No afirmar que un activo es libre si no consta.
+- **Tipos que deben distinguirse:** fotografía real; imagen oficial; dibujo/reproducción digital; recreación generada por IA. La IA solo se permite como último recurso, tras no encontrar una referencia adecuada, debe aproximarse fielmente al diseño catalogado y mostrarse identificada inequívocamente como «recreación IA». Nunca etiquetarla como fotografía.
+- **Asociación:** una imagen debe vincularse a la cara exacta. Una imagen ligada a `catalog_issue_id` no se muestra como imagen general del diseño si su año/variante no corresponde.
+- **Modelo:** no requiere migración. `catalog_evidence` ya admite `subject_type='catalog_image'`; se registra `field_name='image_type'` y un valor controlado en `excerpt`. Solo se muestra una imagen si la evidencia de clasificación está verificada.
+- **Motivo:** permitir una colección visual reconocible y trazable, adecuada al uso personal, sin convertir la disponibilidad de imágenes en un bloqueo artificial ni inducir a error sobre su naturaleza.

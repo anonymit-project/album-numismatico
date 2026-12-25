@@ -30,7 +30,7 @@ export function SearchView() {
   }, [session?.user.id]);
 
   const results = useMemo(
-    () => filterAlbumPieces(pieces, { issuerId: "", itemType: "all", ownership: "all", query }),
+    () => filterAlbumPieces(pieces, { issuerId: "", currencyId: "", itemType: "all", ownership: "all", query }),
     [pieces, query],
   );
 

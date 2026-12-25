@@ -9,7 +9,7 @@
 
 Definir cómo crecerá un catálogo propio de monedas y billetes con ambición mundial progresiva, sin prometer exhaustividad ni exigir completar el mundo antes del MVP.
 
-Esta estrategia es operativa y conceptual. No define SQL, esquema físico, API, código, importadores, automatizaciones ni arquitectura de despliegue. Tampoco autoriza descargar o importar datasets ni iniciar el MVP.
+Esta estrategia fija las reglas operativas de cobertura, procedencia, verificación y revisión. El contrato técnico y los mecanismos de conectores se especifican en GLOBAL_CATALOG_TECHNICAL_DESIGN.md; este documento sigue siendo la referencia para políticas de operación y aceptación. Ninguno de ambos autoriza por sí solo cambios de esquema o publicación en producción.
 
 Principios:
 - El catálogo consolidado es propio; ninguna fuente externa tiene autoridad única.

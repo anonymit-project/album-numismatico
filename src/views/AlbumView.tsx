@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { CollectionEntryEditor } from "../components/CollectionEntryEditor";
+import { ItemArtwork } from "../components/ItemArtwork";
 import { useAuth } from "../auth/AuthProvider";
 import {
   calculateProgress, createCollectionEntry, deleteCollectionEntry, getPieceFaceValues,
@@ -8,12 +9,21 @@ import {
 import type { AlbumPiece, AlbumPreferences, CollectionEntry } from "../data/album";
 import { loadAlbumPreferences, saveAlbumPreferences } from "../data/preferences";
 
-const defaults: AlbumPreferences = { issuerId: "", itemType: "all", ownership: "all", layout: "grid" };
+const defaults: AlbumPreferences = { issuerId: "", currencyId: "", itemType: "all", ownership: "all", layout: "grid" };
+
+function issuePeriod(piece: AlbumPiece): string | null {
+  const years = piece.issues.map((issue) => issue.year).filter((year): year is number => year !== null);
+  if (!years.length) return null;
+  const first = Math.min(...years);
+  const last = Math.max(...years);
+  return first === last ? String(first) : `${first}–${last}`;
+}
 
 export function AlbumView() {
   const { session } = useAuth();
   const [pieces, setPieces] = useState<AlbumPiece[]>([]);
   const [issuers, setIssuers] = useState<{ id: string; name: string }[]>([]);
+  const [currencies, setCurrencies] = useState<{ id: string; name: string }[]>([]);
   const [preferences, setPreferences] = useState(defaults);
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<{ pieceId: string; entry: CollectionEntry | null } | null>(null);
@@ -24,6 +34,7 @@ export function AlbumView() {
     const snapshot = await loadAlbumSnapshot();
     setPieces(snapshot.pieces);
     setIssuers(snapshot.issuers);
+    setCurrencies(snapshot.currencies);
   }
 
   useEffect(() => {
@@ -33,6 +44,7 @@ export function AlbumView() {
         if (!active) return;
         setPieces(snapshot.pieces);
         setIssuers(snapshot.issuers);
+        setCurrencies(snapshot.currencies);
         setPreferences(saved);
       })
       .catch((cause: unknown) => { if (active) setError(cause instanceof Error ? cause.message : "No se pudo cargar el álbum."); })
@@ -72,9 +84,9 @@ export function AlbumView() {
   if (error && pieces.length === 0) return <div className="empty-state"><h2>No se pudo cargar el álbum</h2><p>{error}</p></div>;
 
   return <>
-    <div className="view-heading">
-      <span className="eyebrow">Colección privada</span><h1>Álbum</h1>
-      <p>Catálogo incorporado y posesiones registradas. El progreso solo mide los diseños incluidos en este catálogo.</p>
+    <div className="view-heading album-heading">
+      <span className="eyebrow">Colección privada</span><h1>Mi álbum</h1>
+      <p>Cada ficha representa un diseño visual. Los años de emisión se conservan como información histórica, sin duplicar piezas.</p>
     </div>
     <section className="progress-list" aria-label="Progreso por emisor y moneda">
       {progress.map((item) => <div className="progress-item" key={item.issuer + item.currency}>
@@ -84,29 +96,45 @@ export function AlbumView() {
       </div>)}
     </section>
     <section className="album-toolbar" aria-label="Filtros del álbum">
-      <input aria-label="Buscar en el álbum" placeholder="Buscar emisor, moneda o diseño…" value={query} onChange={(event) => setQuery(event.target.value)} />
-      <select aria-label="Emisor" value={preferences.issuerId} onChange={(event) => void changePreferences({ ...preferences, issuerId: event.target.value })}>
-        <option value="">Todos los emisores</option>{issuers.map((issuer) => <option key={issuer.id} value={issuer.id}>{issuer.name}</option>)}
+      <input aria-label="Buscar en el álbum" placeholder="Buscar país, moneda o denominación…" value={query} onChange={(event) => setQuery(event.target.value)} />
+      <select aria-label="País o emisor" value={preferences.issuerId} onChange={(event) => void changePreferences({ ...preferences, issuerId: event.target.value })}>
+        <option value="">Todos los países y emisores</option>{issuers.map((issuer) => <option key={issuer.id} value={issuer.id}>{issuer.name}</option>)}
+      </select>
+      <select aria-label="Moneda" value={preferences.currencyId} onChange={(event) => void changePreferences({ ...preferences, currencyId: event.target.value })}>
+        <option value="">Todas las monedas</option>{currencies.map((currency) => <option key={currency.id} value={currency.id}>{currency.name}</option>)}
       </select>
       <select aria-label="Tipo de pieza" value={preferences.itemType} onChange={(event) => void changePreferences({ ...preferences, itemType: event.target.value as AlbumPreferences["itemType"] })}>
         <option value="all">Monedas y billetes</option><option value="coin">Monedas</option><option value="banknote">Billetes</option>
       </select>
       <select aria-label="Estado de posesión" value={preferences.ownership} onChange={(event) => void changePreferences({ ...preferences, ownership: event.target.value as AlbumPreferences["ownership"] })}>
-        <option value="all">Todas las piezas</option><option value="owned">Registradas</option><option value="missing">Sin registrar</option>
+        <option value="all">Todas las piezas</option><option value="owned">Conseguidas</option><option value="missing">Pendientes</option>
       </select>
       <div className="layout-switch"><button type="button" aria-pressed={preferences.layout === "grid"} onClick={() => void changePreferences({ ...preferences, layout: "grid" })}>Cuadrícula</button><button type="button" aria-pressed={preferences.layout === "list"} onClick={() => void changePreferences({ ...preferences, layout: "list" })}>Lista</button></div>
     </section>
     {error ? <p className="form-error" role="alert">{error}</p> : null}
+    <div className="album-results-heading"><strong>{visible.length} diseños</strong><span>Denominación y cronología ascendente</span></div>
     {visible.length === 0 ? <div className="empty-state"><h2>{pieces.length ? "No hay piezas que coincidan" : "Catálogo vacío"}</h2><p>{pieces.length ? "Prueba a cambiar los filtros." : "Todavía no hay registros disponibles en el catálogo."}</p></div> :
       <section className={preferences.layout === "grid" ? "album-grid" : "album-list"} aria-label="Piezas del catálogo">
-        {visible.map((piece) => <article className="coin-card" key={piece.design.id}>
-          <div className="coin-card-top"><span>{piece.design.item_type === "coin" ? "Moneda" : "Billete"}</span><span>{piece.issuer.name}</span></div>
-          <h2>{piece.design.description || piece.issues[0]?.face_value_original || piece.currency.name}</h2>
-          <p>{piece.currency.name}{piece.currency.iso4217_code ? ` · ${piece.currency.iso4217_code}` : ""}</p>
-          <div className="issue-summary">{getPieceFaceValues(piece).map((value) => <span key={value}>{value}</span>)}</div>
-          {piece.entries.length ? <div className="entry-list">{piece.entries.map((entry) => <div className="entry-row" key={entry.id}><span>{entry.quantity} ejemplar(es)</span><button type="button" className="text-button" onClick={() => setSelected({ pieceId: piece.design.id, entry })}>Editar</button></div>)}</div> : <p className="missing-label">Sin registrar</p>}
-          <button type="button" className="card-action" onClick={() => setSelected({ pieceId: piece.design.id, entry: null })}>Registrar posesión</button>
-        </article>)}
+        {visible.map((piece) => {
+          const owned = piece.entries.length > 0;
+          const values = getPieceFaceValues(piece);
+          const period = issuePeriod(piece);
+          return <article className={`coin-card ${owned ? "is-owned" : "is-missing"}`} key={piece.design.id}>
+            <ItemArtwork itemType={piece.design.item_type} denomination={values[0] ?? "—"} owned={owned} images={piece.images} imageKinds={piece.imageKinds} imageYears={piece.imageYears} />
+            <div className="piece-content">
+              <div className="coin-card-top"><span>{piece.design.item_type === "coin" ? "Moneda" : "Billete"}</span><span>{piece.issuer.name}</span></div>
+              <h2>{values[0] ?? piece.currency.name}</h2>
+              <p className="piece-description">{piece.design.description || piece.currency.name}</p>
+              <div className="piece-facts">
+                <span>{piece.currency.name}{piece.currency.iso4217_code ? ` · ${piece.currency.iso4217_code}` : ""}</span>
+                {period ? <span>Emisiones: {period}</span> : null}
+              </div>
+              {owned ? <div className="entry-list">{piece.entries.map((entry) => <div className="entry-row" key={entry.id}><span>{entry.quantity} ejemplar(es)</span><button type="button" className="text-button" onClick={() => setSelected({ pieceId: piece.design.id, entry })}>Editar ficha</button></div>)}</div> :
+                <p className="missing-label">Todavía no está en tu colección</p>}
+              {owned ? null : <button type="button" className="card-action" onClick={() => setSelected({ pieceId: piece.design.id, entry: null })}>La tengo</button>}
+            </div>
+          </article>;
+        })}
       </section>}
     {selected && selectedPiece ? <div className="editor-overlay"><CollectionEntryEditor piece={selectedPiece} entry={selected.entry} onSave={save} onDelete={selected.entry ? () => remove(selected.entry as CollectionEntry) : undefined} onCancel={() => setSelected(null)} /></div> : null}
   </>;

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { calculateProgress, filterAlbumPieces, getPieceFaceValues } from "./album";
+import { calculateProgress, filterAlbumPieces, getCatalogImageKind, getCatalogImageScope, getCatalogImageSideId, getPieceFaceValues, isImageIssueCompatible, isCatalogImageDisplayable, isCommonSideGenerationCompatible, sortAlbumPieces } from "./album";
 import type { AlbumPiece } from "./album";
+import { getCatalogImageFrameClass } from "../components/ItemArtwork";
 
 function piece({
   id,
@@ -11,6 +12,7 @@ function piece({
   owned = false,
   quantity = 1,
   issueYears = [],
+  faceValueAmount = 1,
 }: {
   id: string;
   issuerId?: string;
@@ -20,6 +22,7 @@ function piece({
   owned?: boolean;
   quantity?: number;
   issueYears?: number[];
+  faceValueAmount?: number;
 }): AlbumPiece {
   return {
     design: {
@@ -31,9 +34,12 @@ function piece({
     issues: issueYears.map((year) => ({
       id: `issue-${id}-${year}`, design_id: id, currency_id: currencyId, issuer_id: issuerId,
       year, series: null, mintage: null, circulation_intent: "intended_for_circulation",
-      face_value_original: "1 euro", face_value_numerator: 1, face_value_denominator: 1,
+      face_value_original: faceValueAmount < 1 ? `${Math.round(faceValueAmount * 100)} céntimos` : `${faceValueAmount} euro`, face_value_numerator: Math.round(faceValueAmount * 100), face_value_denominator: 100,
       metal: null, diameter_mm: null, notes: null,
     })),
+    images: { obverse: null, reverse: null },
+    imageKinds: { obverse: null, reverse: null },
+    imageYears: { obverse: null, reverse: null },
     entries: owned ? [{
       id: `entry-${id}`, owner_id: "owner", catalog_design_id: id, catalog_issue_id: null,
       quantity, specific_year: null, condition_grade: null, acquired_on: null, notes: null,
@@ -50,15 +56,17 @@ describe("album catalogue logic", () => {
   ];
 
   it("filters by ownership without counting individual quantity", () => {
-    expect(filterAlbumPieces(pieces, { issuerId: "", itemType: "all", ownership: "owned", query: "" })).toHaveLength(1);
-    expect(filterAlbumPieces(pieces, { issuerId: "", itemType: "all", ownership: "missing", query: "" })).toHaveLength(2);
+    expect(filterAlbumPieces(pieces, { issuerId: "", currencyId: "", itemType: "all", ownership: "owned", query: "" })).toHaveLength(1);
+    expect(filterAlbumPieces(pieces, { issuerId: "", currencyId: "", itemType: "all", ownership: "missing", query: "" })).toHaveLength(2);
     expect(calculateProgress(pieces)[0]).toMatchObject({ total: 2, owned: 1 });
   });
 
   it("filters by issuer, type and global text query", () => {
-    expect(filterAlbumPieces(pieces, { issuerId: "issuer-b", itemType: "coin", ownership: "all", query: "" })).toHaveLength(1);
-    expect(filterAlbumPieces(pieces, { issuerId: "", itemType: "banknote", ownership: "all", query: "" })).toHaveLength(0);
-    expect(filterAlbumPieces(pieces, { issuerId: "", itemType: "all", ownership: "all", query: "francia" })).toHaveLength(1);
+    expect(filterAlbumPieces(pieces, { issuerId: "issuer-b", currencyId: "", itemType: "coin", ownership: "all", query: "" })).toHaveLength(1);
+    expect(filterAlbumPieces(pieces, { issuerId: "issuer-a", currencyId: "frf", itemType: "all", ownership: "all", query: "" })).toHaveLength(0);
+    expect(filterAlbumPieces(pieces, { issuerId: "", currencyId: "frf", itemType: "all", ownership: "all", query: "" })).toHaveLength(1);
+    expect(filterAlbumPieces(pieces, { issuerId: "", currencyId: "", itemType: "banknote", ownership: "all", query: "" })).toHaveLength(0);
+    expect(filterAlbumPieces(pieces, { issuerId: "", currencyId: "", itemType: "all", ownership: "all", query: "francia" })).toHaveLength(1);
   });
 
   it("counts one visual design once regardless of how many annual issues exist", () => {
@@ -67,8 +75,99 @@ describe("album catalogue logic", () => {
     expect(getPieceFaceValues(annualDesign)).toEqual(["1 euro"]);
   });
 
+  it("sorts by denomination and then by the first year of each visual design", () => {
+    const laterSmall = piece({ id: "later-small", issueYears: [2007, 2008], faceValueAmount: 0.1 });
+    const earlierSmall = piece({ id: "earlier-small", issueYears: [2002, 2003], faceValueAmount: 0.1 });
+    const larger = piece({ id: "larger", issueYears: [1999], faceValueAmount: 1 });
+    expect(sortAlbumPieces([larger, laterSmall, earlierSmall]).map((item) => item.design.id))
+      .toEqual(["earlier-small", "later-small", "larger"]);
+  });
+
   it("does not expose annual issue years as separate album labels", () => {
     const annualDesign = piece({ id: "annual", issueYears: [2001, 2002, 2025] });
     expect(getPieceFaceValues(annualDesign)).toEqual(["1 euro"]);
   });
+  it("never reuses full-coin photos across different denominations, even when the national motif is shared", () => {
+    const issue = (currency_id: string, issuer_id: string, face_value_numerator: number, face_value_denominator: number) => ({
+      currency_id, issuer_id, face_value_numerator, face_value_denominator,
+    });
+    const oneCent = issue("eur", "es", 1, 100);
+    const twoCents = issue("eur", "es", 2, 100);
+    const fiveCents = issue("eur", "es", 5, 100);
+    const oneEuro = issue("eur", "es", 1, 1);
+    const twoEuro = issue("eur", "es", 2, 1);
+    const frenchTwoEuro = issue("eur", "fr", 2, 1);
+    expect(isImageIssueCompatible(oneCent, [oneCent])).toBe(true);
+    expect(isImageIssueCompatible(oneCent, [twoCents])).toBe(false);
+    expect(isImageIssueCompatible(oneCent, [fiveCents])).toBe(false);
+    expect(isImageIssueCompatible(twoCents, [twoCents])).toBe(true);
+    expect(isImageIssueCompatible(fiveCents, [fiveCents])).toBe(true);
+    expect(isImageIssueCompatible(oneEuro, [twoEuro])).toBe(false);
+    expect(isImageIssueCompatible(twoEuro, [twoEuro])).toBe(true);
+    expect(isImageIssueCompatible(twoEuro, [frenchTwoEuro])).toBe(false);
+  });
+  it("rejects old/new common-side map mismatches by denomination generation", () => {
+    const oldMap = "30000000-0000-4000-8000-000000000067";
+    const newMap = "30000000-0000-4000-8000-000000000068";
+    expect(isCommonSideGenerationCompatible("https://www.ecb.europa.eu/euro/coins/common/shared/img/common_1euro_800.jpg", newMap, 2007)).toBe(false);
+    expect(isCommonSideGenerationCompatible("https://www.ecb.europa.eu/euro/coins/common/shared/img/newcommon_1euro_800.jpg", newMap, 2007)).toBe(true);
+    expect(isCommonSideGenerationCompatible("https://www.ecb.europa.eu/euro/coins/common/shared/img/common_2euro_800.jpg", oldMap, 2002)).toBe(true);
+    expect(isCommonSideGenerationCompatible("https://www.ecb.europa.eu/euro/coins/common/shared/img/newcommon_2euro_800.jpg", oldMap, 2002)).toBe(false);
+    expect(isCommonSideGenerationCompatible("https://economy-finance.ec.europa.eu/common_side_cent10-newdesign.png", newMap, 2007)).toBe(true);
+    expect(isCommonSideGenerationCompatible("https://economy-finance.ec.europa.eu/common_side_cent10.png", oldMap, 2002)).toBe(true);
+    expect(isCommonSideGenerationCompatible("https://www.bundesbank.de/resource/blob/646578/euro-muenzen-10-cent-2006-data.jpg", oldMap, 2002)).toBe(true);
+    expect(isCommonSideGenerationCompatible("https://www.bundesbank.de/resource/blob/756720/euro-muenzen-10-cent-2007-data.jpg", newMap, 2007)).toBe(true);
+    expect(isCommonSideGenerationCompatible("https://www.bundesbank.de/resource/blob/756720/euro-muenzen-10-cent-2007-data.jpg", oldMap, 2002)).toBe(false);
+    expect(isCommonSideGenerationCompatible("https://www.bundesbank.de/resource/blob/646578/euro-muenzen-10-cent-2006-data.jpg", newMap, 2007)).toBe(false);
+    expect(isCommonSideGenerationCompatible("https://www.ecb.europa.eu/euro/coins/common/shared/img/common_1cent_800.jpg", "30000000-0000-4000-8000-000000000037", 2001)).toBe(true);
+  });
+
+  it("only displays catalogue images with complete provenance and exact face association", () => {
+    const candidate = {
+      design_side_id: "obverse", catalog_issue_id: null, storage_uri: "https://cdn.example/coin.jpg",
+      author: "Photographer", reference_uri: "https://commons.wikimedia.org/wiki/File:Coin.jpg",
+      license: "CC BY 4.0", attribution: "Photographer / CC BY 4.0",
+      restrictions: "none", license_verified_on: "2026-12-24",
+    };
+    expect(isCatalogImageDisplayable(candidate, "obverse", "photograph")).toBe(false);
+    expect(isCatalogImageDisplayable({ ...candidate, author: null }, "obverse", "photograph")).toBe(false);
+    expect(isCatalogImageDisplayable({ ...candidate, attribution: "" }, "obverse", "photograph")).toBe(false);
+    expect(isCatalogImageDisplayable({ ...candidate, restrictions: "personal use only" }, "obverse", "photograph")).toBe(false);
+    expect(isCatalogImageDisplayable({ ...candidate, catalog_issue_id: "issue-2007" }, "obverse", "photograph")).toBe(false);
+    expect(isCatalogImageDisplayable({ ...candidate, design_side_id: null, catalog_issue_id: "issue-2007" }, "obverse", "photograph", ["issue-2007"], "obverse")).toBe(true);
+    expect(isCatalogImageDisplayable({ ...candidate, design_side_id: null, catalog_issue_id: "issue-2007" }, "obverse", "photograph", ["another-issue"], "obverse")).toBe(false);
+    expect(isCatalogImageDisplayable({ ...candidate, design_side_id: null, catalog_issue_id: "issue-2007" }, "obverse", "photograph", ["another-issue"], "obverse", "shared_design_side")).toBe(true);
+    expect(isCatalogImageDisplayable({ ...candidate, design_side_id: null, catalog_issue_id: "issue-2007" }, "reverse", "photograph", ["another-issue"], "obverse", "shared_design_side")).toBe(false);
+    expect(isCatalogImageDisplayable({ ...candidate, design_side_id: null, catalog_issue_id: "issue-2007" }, "obverse", "photograph", ["issue-2007"])).toBe(false);
+    expect(isCatalogImageDisplayable(candidate, "reverse", "photograph")).toBe(false);
+    expect(isCatalogImageDisplayable(candidate, "obverse", null)).toBe(false);
+  });
+
+  it("uses safe, source-specific framing and defaults to complete images", () => {
+    expect(getCatalogImageFrameClass("https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/moneda1e_b_n.jpg")).toBe("is-bde-wide-left");
+    expect(getCatalogImageFrameClass("https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/moneda2e2_esp_n.jpg")).toBe("is-bde-wide-left");
+    for (const filename of ["moneda1c_esp_n.jpg", "moneda2c_esp_n.jpg", "moneda5c_esp_n.jpg", "moneda10c_esp_n.jpg", "moneda20c_esp_n.jpg", "moneda50c_esp_n.jpg"]) {
+      expect(getCatalogImageFrameClass(`https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/${filename}`)).toBe("is-bde-tall-top");
+    }
+    expect(getCatalogImageFrameClass("https://www.ecb.europa.eu/euro/coins/common/shared/img/common_1euro_800.jpg")).toBe("is-contained");
+  });
+
+  it("uses verified catalogue evidence to classify image types", () => {
+    const evidence = [
+      { subject_type: "catalog_image", subject_id: "image-1", field_name: "image_type", excerpt: "ai_recreation", verification_status: "verified" as const },
+      { subject_type: "catalog_image", subject_id: "image-2", field_name: "image_type", excerpt: "official_image", verification_status: "unverified" as const },
+      { subject_type: "catalog_image", subject_id: "image-4", field_name: "image_type", excerpt: "photograph", verification_status: "partially_verified" as const },
+    ];
+    expect(getCatalogImageKind("image-1", evidence)).toBe("ai_recreation");
+    expect(getCatalogImageKind("image-2", evidence)).toBeNull();
+    expect(getCatalogImageKind("image-3", evidence)).toBeNull();
+    expect(getCatalogImageKind("image-4", evidence)).toBeNull();
+    const sharedScopeEvidence = [{ subject_type: "catalog_image", subject_id: "image-1", field_name: "image_scope", excerpt: "shared_design_side", verification_status: "verified" as const }];
+    expect(getCatalogImageScope("image-1", sharedScopeEvidence)).toBe("shared_design_side");
+    expect(getCatalogImageScope("image-2", sharedScopeEvidence)).toBe("issue_specific");
+    const sideEvidence = [{ subject_type: "catalog_image", subject_id: "image-1", field_name: "design_side_id", excerpt: "obverse", verification_status: "verified" as const }];
+    expect(getCatalogImageSideId("image-1", sideEvidence)).toBe("obverse");
+    expect(getCatalogImageSideId("image-2", sideEvidence)).toBeNull();
+  });
+
 });
