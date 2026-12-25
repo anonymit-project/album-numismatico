@@ -152,10 +152,12 @@ describe("album catalogue logic", () => {
     const evidence = [
       { subject_type: "catalog_image", subject_id: "image-1", field_name: "image_type", excerpt: "ai_recreation", verification_status: "verified" as const },
       { subject_type: "catalog_image", subject_id: "image-2", field_name: "image_type", excerpt: "official_image", verification_status: "unverified" as const },
+      { subject_type: "catalog_image", subject_id: "image-4", field_name: "image_type", excerpt: "photograph", verification_status: "partially_verified" as const },
     ];
     expect(getCatalogImageKind("image-1", evidence)).toBe("ai_recreation");
     expect(getCatalogImageKind("image-2", evidence)).toBeNull();
     expect(getCatalogImageKind("image-3", evidence)).toBeNull();
+    expect(getCatalogImageKind("image-4", evidence)).toBeNull();
     const sharedScopeEvidence = [{ subject_type: "catalog_image", subject_id: "image-1", field_name: "image_scope", excerpt: "shared_design_side", verification_status: "verified" as const }];
     expect(getCatalogImageScope("image-1", sharedScopeEvidence)).toBe("shared_design_side");
     expect(getCatalogImageScope("image-2", sharedScopeEvidence)).toBe("issue_specific");
