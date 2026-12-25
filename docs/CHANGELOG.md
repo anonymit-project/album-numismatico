@@ -171,3 +171,12 @@
 - Añadido `docs/PESETA_COIN_INVENTORY.md`, inventario de investigación sustentado en fuentes institucionales FNMT y Banco de España.
 - Se documentan los periodos históricos, denominaciones previstas/acuñadas, cambios iconográficos, metales, pruebas y ámbito de colección, así como reglas para distinguir diseño, emisión, variante y cara.
 - No se han escrito datos en Supabase ni modificado esquema, aplicación o posesiones. El documento marca expresamente lo pendiente de verificación y no declara cobertura completa.
+
+
+## 2026-12-25 — Contraste con el decreto monetario original de 1868
+
+- Consultada la Gaceta de Madrid núm. 294 (20-10-1868), Ministerio de Hacienda: se ha incorporado al inventario una tabla de las 14 denominaciones legalmente previstas, con metal/ley, peso y diámetro.
+- Corregida la distinción entre las cinco denominaciones de plata (5, 2 y 1 pesetas; 50 y 20 céntimos) y las cuatro de bronce (10, 5, 2 y 1 céntimos); las 5 pesetas de plata eran de 900‰ y las restantes de 835‰.
+- Documentada la diferencia entre denominación decretada y moneda efectivamente acuñada, así como los atributos exigidos por el artículo 6.
+- Auditoría de solo lectura de Supabase: se han inspeccionado los 16 diseños y sus 16 emisiones ESP por identificador. Se confirma que el catálogo actual solo contiene ocho diseños ordinarios de 2000 y ocho monedas de 2.000 pesetas de 1994–2001; no contiene tipos históricos anteriores.
+- Sin escrituras ni migraciones en Supabase. Sin cambios en la aplicación ni en `main`.
