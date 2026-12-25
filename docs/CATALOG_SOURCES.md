@@ -546,3 +546,8 @@ Las seis órdenes fijan plata de ley mínima 925 milésimas, peso 18 g ±1 %, di
 - El archivo oficial ofrece imágenes digitales gratuitas para uso publicable cuando no existan derechos de terceros, con atribución y solicitud/contacto según el caso. No se han importado imágenes. Evaluar la ficha y las condiciones por activo antes de habilitar descarga automática.
 - Fuente: https://www.bundesbank.de/en/tasks/cash-management/dem-banknotes-and-dem-coins/-/dem-banknotes-623628
 - Archivo visual: https://www.bundesbank.de/en/bundesbank/numismatics/pictures-archive/banknotes-of-the-bbk-iii-iiia-series-616554
+
+
+### Archivo de imágenes BBK III/IIIa: variantes por año
+
+La página oficial del archivo visual lista 11 combinaciones denominación/año con anverso y reverso: 5 DEM (1991), 10 DEM (1999), 20 DEM (1991), 50 DEM (1991 y 1996), 100 DEM (1989 y 1996), 200 DEM (1989 y 1996), 500 DEM (1991) y 1.000 DEM (1991). La ficha descriptiva general de BBK3/BBK3a solo presenta una entrada por cada uno de los ocho valores faciales; por tanto, no se debe deduplicar por denominación. El indexador `bundesbank_archive_index.py` empareja etiquetas de anverso/reverso por denominación y año y conserva referencias, sin descargar las imágenes. Fuente: https://www.bundesbank.de/en/bundesbank/numismatics/pictures-archive/banknotes-of-the-bbk-iii-iiia-series-616554
