@@ -6,7 +6,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 def _safe_xml(data: bytes) -> ET.Element:
-    if re.search(br"<!\\s*(DOCTYPE|ENTITY)", data, re.IGNORECASE):
+    if re.search(br"<!\s*(DOCTYPE|ENTITY)", data, re.IGNORECASE):
         raise ValueError("DTD/entity declarations are not accepted")
     return ET.fromstring(data)
 
@@ -21,7 +21,7 @@ def extract_formex(data: bytes, *, source_uri: str, external_id: str,
             if value: paragraphs.append(value)
         elif tag == "DATE":
             value = node.attrib.get("ISO")
-            if value and re.fullmatch(r"\\d{8}", value): dates.append(value)
+            if value and re.fullmatch(r"\d{8}", value): dates.append(value)
         elif tag == "FT" and node.attrib.get("TYPE") == "NUMBER":
             value = " ".join("".join(node.itertext()).split())
             if value: numbers.append(value)
