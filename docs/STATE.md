@@ -62,3 +62,11 @@
 - **No declarar el álbum completo todavía:** el catálogo solo dispone de 17 imágenes de referencia y muchas caras nacionales siguen pendientes. La corrección garantiza que no se sustituyan por una denominación distinta; no inventa imágenes ausentes. La validación visual real en navegador sigue pendiente.
 
 - Regla afinada: las imágenes de anverso con el mismo identificador exacto de cara pueden compartirse entre denominaciones del mismo emisor y moneda; los reversos exigen además igualdad exacta del valor facial. Esto permite reutilizar el retrato nacional común de 1/2 € sin cruzar los reversos de 1/2/5 c o 10 c/2 €.
+
+
+## Revisión 2026-12-25 — correspondencia exacta de imágenes
+
+- Se elimina cualquier reutilización de fotografía completa entre denominaciones, aunque el identificador de diseño de la cara nacional sea compartido. Se exige coincidencia exacta de moneda, emisor y valor facial en ambas caras.
+- En 1/2/5 céntimos: los reversos BCE están visualmente verificados como 1, 2 y 5 céntimos respectivamente. La imagen BDE nacional disponible en catálogo corresponde a 2 céntimos; no debe aparecer en 1 ni 5 céntimos.
+- Se han localizado las imágenes BDE oficiales de 1 c y 5 c y se han contrastado visualmente, pero no se importan por ahora: la reproducción de monedas en euros requiere autorización de la Dirección General del Tesoro y Política Financiera.
+- No se han alterado datos de catálogo, emisiones ni posesiones en Supabase.
