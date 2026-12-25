@@ -1,22 +1,22 @@
 ## Estado vigente — Álbum numismático (2026-12-25)
 
-**Git:** PR #7 abierta como Draft en `feature/visual-album-first-pass`; no fusionada. `main` permanece intacta. HEAD documental: `94087b0`.
+**Git:** PR #7 abierta como Draft en `feature/visual-album-first-pass`; no fusionada. `main` permanece intacta. Último código validado: `43ef...`; commits posteriores actualizan catálogo y documentación.
 
-**CI:** SUCCESS en run #251 sobre el último código: lint, typecheck, tests, build e integración PostgreSQL. El HEAD actual solo añade documentación después de ese run.
+**CI:** SUCCESS en run #251: lint, typecheck, tests, build e integración PostgreSQL. No hay cambios de código posteriores a ese run.
 
-**Supabase:** 68 diseños españoles (52 EUR, 16 ESP), 245 emisiones, 71 caras de diseño, 34 imágenes/34 URL, 37 fuentes y 2.248 evidencias. No se han ejecutado migraciones ni alterado el esquema.
+**Supabase:** 68 diseños españoles (52 EUR, 16 ESP), 245 emisiones, 71 caras de diseño, 52 imágenes/52 URL, 46 fuentes y 2.356 evidencias. No se han ejecutado migraciones ni alterado el esquema.
 
-**Cobertura visual:** 136 posiciones de anverso/reverso; 78 cubiertas y 58 pendientes. Las 34 imágenes tienen tipo y correspondencia verificados. No quedan imágenes parcialmente verificadas.
+**Cobertura visual:** 136 posiciones; 96 cubiertas y 40 pendientes. En euros: 96/104; en pesetas: 0/32. Las 52 imágenes tienen tipo y correspondencia numismática verificados. La resolución exacta sigue sin medirse en 18 recursos.
 
 **Generaciones numismáticas:** separadas las ocho denominaciones españolas en el cambio nacional de 2010. 1/2/5 céntimos: diseño anterior y posterior a 2010; 10/20/50 céntimos: 2001–2006, 2007–2009 y 2010+; 1/2 euros: 2001–2006, 2007–2009, 2010–2014 y 2015+. Los tres reversos comunes de 20 c, 1 € y 2 € posteriores a 2007 usan los archivos BCE newcommon correctos.
 
-**Imágenes recientes:** las dos caras comunes de 10 céntimos se sustituyeron por fotografías Bundesbank de 716×716 y 500×500; el anverso de 2 € Felipe VI por imagen oficial BCE de 540×540. Se añadieron también los reversos comunes antiguos de 20 c, 1 € y 2 €.
+**Imágenes recientes:** fotografías Bundesbank de 10 céntimos 2006/2007 (716×716 y 500×500); imagen oficial BCE de 2 € Felipe VI 2015 (540×540); reversos comunes antiguos de 20 c, 1 € y 2 €; diez imágenes FNMT 2020–2025 y ocho caras nacionales de 2 € 2010–2019 de catálogos numismáticos secundarios.
 
 **Código:** asociación estricta por emisión, emisor, moneda, denominación y cara; guardia contra mezclar los mapas comunes anterior/posterior a 2007, incluidos los nombres de archivo Bundesbank 2006/2007; encuadre específico solo para fotografías BDE verticales/panorámicas. El ajuste predeterminado conserva la imagen completa. Añadidas pruebas de regresión para recursos parcialmente verificados.
 
-**Derechos:** las imágenes oficiales no se consideran de licencia abierta. El Banco de España indica que para reproducir cualquier moneda euro se debe solicitar autorización al Tesoro; no se presume excepción por uso doméstico. No redistribuir las imágenes ni presentar su incorporación como autorización.
+**Derechos:** las imágenes oficiales y secundarias no se consideran de licencia abierta salvo evidencia expresa. El Banco de España indica que para reproducir cualquier moneda euro se debe solicitar autorización al Tesoro; no se presume excepción por uso doméstico. No redistribuir las imágenes ni presentar su incorporación como autorización.
 
-**Pendiente:** completar 58 caras, mejorar las imágenes BDE de 208×208 y la imagen Quijote 2005 de 270×270, validar la aplicación en navegador y responsive. No se ha realizado validación visual real del navegador.
+**Pendiente:** 8 caras de euro (principalmente conmemorativas 2007–2018) y 32 caras de peseta; medir la resolución de 18 imágenes secundarias/FNMT; mejorar las imágenes BDE de 208×208 y Quijote 2005 de 270×270; validar la aplicación en navegador y responsive. No se ha realizado validación visual real del navegador.
 
 
 **Actualización de imágenes (2026-12-24):** se añaden ocho imágenes BCE de caras comunes tras deduplicar la URL de 1 euro del euro, vinculadas a emisiones concretas de 1, 2 y 5 céntimos; 10, 20 y 50 céntimos; 1 euro (diseños Juan Carlos I y Felipe VI) y 2 euros. La fuente oficial no declara licencia abierta específica ni autor fotográfico individual. Cobertura actualizada: 47/120 posiciones, quedan 73 pendientes. La CI del código previo terminó SUCCESS (run 51575987537); los commits de esta tanda no modifican código ni esquema.
@@ -98,10 +98,10 @@
 ## Actualización de ejecución — 2026-12-25
 
 - Separación de diseños nacionales de 2010 aplicada a las ocho denominaciones españolas: 8 diseños nuevos y 3 caras nacionales compartidas. Las emisiones existentes se reasignaron sin borrar registros ni modificar el esquema.
-- Inventario: 34 imágenes/34 URL, todas con tipo y correspondencia verificados. Cobertura estricta: 78/136 caras; 58 pendientes.
-- Reemplazados los dos PNG de 10 céntimos por fotografías Bundesbank inspeccionadas directamente (716×716 y 500×500), y la cara nacional de 2 € Felipe VI por imagen oficial BCE (540×540).
-- Añadidos reversos comunes antiguos de 20 c, 1 € y 2 €. El 2 € conmemorativo de 2005 queda cubierto por ambas caras.
-- La matriz contiene 136 posiciones y el inventario de 34 imágenes con URL, fuente, resolución, fecha visible, correspondencia, calidad y estado.
-- Supabase: 68 diseños, 71 caras, 245 emisiones, 37 fuentes y 2.248 evidencias. Sin migraciones; main intacta.
-- CI #251 SUCCESS: lint, typecheck, tests, build e integración PostgreSQL. El último commit posterior actualiza solo documentación.
+- Inventario: 52 imágenes/52 URL; todas tienen tipo y correspondencia verificados. Cobertura estricta: 96/136 caras (96/104 EUR; 0/32 ESP); 40 pendientes.
+- Reemplazados los recursos de 10 c antiguos/nuevos por fotografías Bundesbank inspeccionadas directamente y 2 € Felipe VI por imagen oficial BCE.
+- Añadidos reversos comunes antiguos de 20 c, 1 € y 2 €, diez imágenes FNMT de 2 € 2020–2025 y ocho caras nacionales 2 € 2010–2019 desde catálogos numismáticos secundarios.
+- La matriz contiene 136 posiciones y el inventario de 52 imágenes con URL, fuente, resolución, fecha visible, correspondencia, calidad y estado.
+- Supabase: 68 diseños, 71 caras, 245 emisiones, 46 fuentes y 2.356 evidencias. Sin migraciones; main intacta.
+- CI #251 SUCCESS: lint, typecheck, tests, build e integración PostgreSQL. No hay cambios de código posteriores.
 - La validación visual en navegador y responsive sigue pendiente; no se declara completada.
