@@ -14,7 +14,7 @@ VERSION = "0.2.0"
 LABELS = {
     "issuer": {"país emisor", "land", "country of issue", "pays émetteur", "šalis emitentė"},
     "denomination": {"valor facial", "nennwert", "denomination", "valeur faciale", "nominalas"},
-    "issue_date": {"fecha de emisión", "ausgabedatum", "date of issue", "date d'émission", "išleidimo data"},
+    "issue_date": {"fecha de emisión", "ausgabedatum", "date of issue", "first issued", "date d'émission", "išleidimo data"},
     "mintage": {"tirada", "auflage", "mintage", "tirage", "tiražas"},
     "designer": {"diseñador", "entwurf", "designer", "graveur", "dizaineris"},
     "mint": {"ceca", "prägeanstalt", "mint", "atelier monétaire", "kalykla"},
