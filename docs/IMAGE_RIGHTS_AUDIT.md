@@ -250,3 +250,10 @@ No copiar ni insertar los 21 candidatos en `catalog_image` hasta disponer de aut
 ## Revisión de imágenes de euros — 2026-12-25
 
 El Banco de España indica que para reproducir cualquier moneda en euros debe solicitarse autorización a la Dirección General del Tesoro y Política Financiera. Las imágenes BDE de 1/2/5 céntimos se han identificado y contrastado, pero no se incorporan a Supabase ni se sirven en la aplicación hasta obtener esa autorización. Fuente: https://www.bde.es/wbe/es/areas-actuacion/billetes-monedas/monedas-euros/preguntas-frecuentes-sobre-billetes-y-monedas-en-euros.html.
+
+
+## Uso privado del álbum — actualización 2026-12-25
+
+- Por decisión expresa del usuario, el álbum doméstico continúa utilizando imágenes oficiales publicadas por BCE y Banco de España, sin tramitar una solicitud formal en esta fase.
+- Se han añadido los reversos BCE de 10 c y 50 c (diseños UE-15 y mapa actualizado) y el anverso BDE de 1 € Felipe VI (imagen fechada 2019). Se mantienen las fuentes, atribuciones y condiciones registradas en `catalog_image`.
+- Esto documenta la procedencia y la decisión de uso privado; no declara que exista autorización del Tesoro ni convierte las imágenes en material de licencia abierta. No se redistribuyen los archivos ni se presentan como dominio público.
