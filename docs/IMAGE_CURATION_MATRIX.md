@@ -3,7 +3,7 @@
 Actualizada desde Supabase el 2026-12-25. Cada fila representa una cara de un diseño y periodo de emisión. La separación 2010 está respaldada por la Orden EHA/2472/2009 y las imágenes del Banco de España.
 
 - Diseños: 68 (EUR: 52; ESP: 16).
-- Caras: 136. Imágenes catalogadas: 31 (31 URL distintas); posiciones cubiertas: 78/136; pendientes: 58. La cobertura exige emisión de referencia, denominación, emisor, moneda y cara compatibles.
+- Caras: 136. Imágenes catalogadas: 34 (34 URL distintas); posiciones cubiertas: 78/136; pendientes: 58. La cobertura exige emisión de referencia, denominación, emisor, moneda y cara compatibles.
 - Las dos caras comunes de 10 céntimos se han sustituido por fotografías Bundesbank inspeccionadas directamente (716×716 y 500×500). La cara nacional de 2 euros Felipe VI se ha sustituido por la imagen oficial BCE de 540×540. No quedan imágenes parcialmente verificadas en el catálogo.
 - Las fotografías BDE de la generación nacional 2010+ tienen 208×208 px: se consideran utilizables a tamaño de tarjeta, pero deben sustituirse si aparece una fuente oficial de mayor resolución.
 - No se presume autorización de reproducción por el hecho de que una imagen esté publicada en una web oficial.
