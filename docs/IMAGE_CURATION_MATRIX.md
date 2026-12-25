@@ -226,3 +226,11 @@ Las imágenes se asocian mediante `catalog_issue_id` a una emisión española co
 ## Revisión de conmemorativas españolas de 2 € — 2026-12-24
 
 La consulta de catálogo distingue 29 diseños conmemorativos: 17 UNESCO, 5 emisiones conjuntas y 7 nacionales especiales. Las cinco emisiones conjuntas no tienen anverso nacional español exclusivo; el conjunto de caras nacionales españolas es de 24 diseños. Supabase tiene imagen nacional verificada en 3/24 (Don Quijote 2005, Poblet 2026 y artículo 49 2026); quedan 21 caras nacionales pendientes. Las caras comunes compartidas se contabilizan aparte y nunca como cobertura del anverso. Fuentes de identificación: índice anual BCE y catálogo FNMT, enlazados en IMAGE_RIGHTS_AUDIT.md. No se incorporan candidatos nuevos sin permiso de reproducción suficiente.
+
+
+## Revisión de correspondencia exacta — 2026-12-25
+
+- Las fotografías de moneda completa no se comparten entre denominaciones, aunque el motivo nacional sea idéntico. La fotografía debe corresponder al valor facial exacto, moneda y emisor, tanto en anverso como en reverso.
+- Para 1/2/5 céntimos españoles: las tres caras nacionales representan la Catedral de Santiago; cada imagen de moneda completa debe ser de su denominación concreta. El reverso común debe ser igualmente específico: 1, 2 o 5 céntimos. BCE verificado visualmente: `common_1cent_800.jpg`, `common_2cent_800.jpg`, `common_5cent_800.jpg`.
+- Banco de España publica las imágenes nacionales de 1, 2 y 5 céntimos: `moneda1c_esp_n.jpg`, `moneda2c_esp_n.jpg`, `moneda5c_esp_n.jpg`. Son referencias verificadas visualmente, no se importan hasta obtener autorización de reproducción.
+- Por tanto, 1 c y 5 c deben mostrar el anverso pendiente mientras no exista una imagen de su propia denominación autorizada; nunca reutilizar el anverso de 2 c. El anverso de 2 c dispone de una imagen BDE específica.
