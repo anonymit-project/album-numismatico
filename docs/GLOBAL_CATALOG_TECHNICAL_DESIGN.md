@@ -29,7 +29,7 @@ No sustituir las tablas actuales. Añadir entidades y relaciones compatibles, mi
 - `catalog_connector`: identificador, nombre, ámbito, tipo de acceso, configuración no secreta, frecuencia, estado y política de uso. Los secretos van en variables seguras, nunca en tablas ni en el frontend.
 - `catalog_ingestion_run`: conector, inicio/fin, versión del parser, estado, registros leídos/creados/actualizados/ignorados, errores y log resumido.
 - `catalog_source_record`: fuente, ID externo, URI canónica, hash del contenido, fecha de captura, idioma, tipo MIME y referencia a objeto bruto cuando se pueda almacenar legalmente.
-- `catalog_candidate`: entidad propuesta, datos normalizados, referencia al registro bruto, puntuación de confianza, estado (new/validated/disputed/rejected/published) y razón de revisión.
+- `catalog_candidate`: entidad propuesta, datos normalizados, referencia al registro bruto, nivel de confianza cualitativo, estado (new/validated/disputed/rejected/published) y razón de revisión.
 - `catalog_external_identifier`: entidad canónica, sistema externo, ID externo, URI y vigencia. Índice único por sistema + ID externo cuando el ámbito sea inequívoco.
 
 Objetivo: una reejecución del mismo lote debe ser idempotente. El hash/ID externo permite detectar novedades y cambios sin duplicar registros.
@@ -89,7 +89,7 @@ La coincidencia automática puede combinar:
 - atributos físicos y leyendas;
 - caras y referencias cruzadas.
 
-La similitud textual/visual solo genera candidatos. Para auto-fusión exigir ID compartido o varias señales independientes y ausencia de contradicciones. La puntuación debe ser explicable y quedar registrada.
+La similitud textual/visual solo genera candidatos. Para auto-fusión exigir ID compartido o varias señales independientes y ausencia de contradicciones. No se define una puntuación numérica universal: usar categorías cualitativas y reglas por atributo, según CATALOG_OPERATIONS.md y VALIDATION_RULES.md. La decisión debe ser explicable y quedar registrada.
 
 Umbral de publicación propuesto:
 - Datos oficiales ordinarios con identificador externo y campos coherentes: publicación automática tras validaciones.
@@ -131,3 +131,14 @@ Un piloto se considera válido si:
 - el usuario no tiene que aportar conocimiento numismático.
 
 **No iniciar expansión masiva hasta pasar este piloto.** El objetivo es que añadir emisores sea configurar y validar conectores, no repetir investigación manual por moneda.
+
+
+## 8. Compatibilidad con decisiones y documentación vigente
+
+Este diseño complementa, no sustituye, `CATALOG_OPERATIONS.md`, `CATALOG_SOURCES.md`, `VALIDATION_RULES.md` y `DECISIONS.md`. Antes de implementar debe reconciliarse cualquier diferencia.
+
+- D-008 y la política de fuentes prevalecen: Numista no se integra; no se contacta con proveedores; no se importan materiales con derechos ambiguos.
+- No se establece una puntuación numérica universal de confianza. Se aplican categorías y reglas específicas del atributo, conforme a `CATALOG_OPERATIONS.md`.
+- El catálogo mundial es progresivo y no promete exhaustividad (D-001).
+- La ingesta automatizada sigue aplazada en el backlog y requiere una micro-tarea/alcance técnico explícito; este documento no autoriza por sí solo desplegar conectores ni modificar producción.
+- Ya existe una prueba documental/manual de CELLAR/Formex para avisos del Diario Oficial de la UE en `CELLAR_POC.md`; debe aprovecharse como primer conector candidato y no repetirse desde cero.
