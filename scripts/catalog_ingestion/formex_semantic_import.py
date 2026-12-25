@@ -38,11 +38,13 @@ def semantic_map(data: bytes) -> dict:
             value=" ".join("".join(node.itertext()).split())
             if value: blocks.append(value)
     aliases={norm(a):k for k,vals in LABELS.items() for a in vals}
-    fields, unmatched = {}, []
+    fields, unmatched, consumed = {}, [], set()
     for i, block in enumerate(blocks):
+        if i in consumed: continue
         key=aliases.get(norm(block.rstrip(":")))
         if key and i+1 < len(blocks):
             value=blocks[i+1].strip()
+            consumed.add(i+1)
             if key not in fields: fields[key]={"value_original":value,"label_original":block}
             else: fields[key]={"ambiguous":True,"observations":[fields[key],{"value_original":value,"label_original":block}]}
         elif not any(norm(block).startswith(a) for a in aliases):
