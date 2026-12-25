@@ -86,7 +86,7 @@ describe("album catalogue logic", () => {
     const annualDesign = piece({ id: "annual", issueYears: [2001, 2002, 2025] });
     expect(getPieceFaceValues(annualDesign)).toEqual(["1 euro"]);
   });
-  it("shares identical national obverses but never crosses reverse denominations", () => {
+  it("never reuses full-coin photos across different denominations, even when the national motif is shared", () => {
     const issue = (currency_id: string, issuer_id: string, face_value_numerator: number, face_value_denominator: number) => ({
       currency_id, issuer_id, face_value_numerator, face_value_denominator,
     });
@@ -96,14 +96,14 @@ describe("album catalogue logic", () => {
     const oneEuro = issue("eur", "es", 1, 1);
     const twoEuro = issue("eur", "es", 2, 1);
     const frenchTwoEuro = issue("eur", "fr", 2, 1);
-    expect(isImageIssueCompatible(oneCent, [twoCents], "reverse")).toBe(false);
-    expect(isImageIssueCompatible(oneCent, [fiveCents], "reverse")).toBe(false);
-    expect(isImageIssueCompatible(twoCents, [twoCents], "reverse")).toBe(true);
-    expect(isImageIssueCompatible(fiveCents, [fiveCents], "reverse")).toBe(true);
-    expect(isImageIssueCompatible(oneEuro, [twoEuro], "reverse")).toBe(false);
-    expect(isImageIssueCompatible(twoEuro, [twoEuro], "reverse")).toBe(true);
-    expect(isImageIssueCompatible(oneEuro, [twoEuro], "obverse")).toBe(true);
-    expect(isImageIssueCompatible(twoEuro, [frenchTwoEuro], "obverse")).toBe(false);
+    expect(isImageIssueCompatible(oneCent, [oneCent])).toBe(true);
+    expect(isImageIssueCompatible(oneCent, [twoCents])).toBe(false);
+    expect(isImageIssueCompatible(oneCent, [fiveCents])).toBe(false);
+    expect(isImageIssueCompatible(twoCents, [twoCents])).toBe(true);
+    expect(isImageIssueCompatible(fiveCents, [fiveCents])).toBe(true);
+    expect(isImageIssueCompatible(oneEuro, [twoEuro])).toBe(false);
+    expect(isImageIssueCompatible(twoEuro, [twoEuro])).toBe(true);
+    expect(isImageIssueCompatible(twoEuro, [frenchTwoEuro])).toBe(false);
   });
   it("only displays catalogue images with complete provenance and exact face association", () => {
     const candidate = {
