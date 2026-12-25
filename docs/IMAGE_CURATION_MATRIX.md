@@ -205,11 +205,11 @@ Se han añadido nueve imágenes oficiales publicadas por el BCE, enlazadas a emi
 | 2 céntimos | https://www.ecb.europa.eu/euro/coins/common/shared/img/common_2cent_800.jpg |
 | 5 céntimos | https://www.ecb.europa.eu/euro/coins/common/shared/img/common_5cent_800.jpg |
 | 10 céntimos (mapa Europa completa, desde 2007) | https://www.ecb.europa.eu/euro/coins/common/shared/img/common_10cent.gif |
-| 20 céntimos (mapa Europa completa, desde 2007) | https://www.ecb.europa.eu/euro/coins/common/shared/img/common_20cent_800.jpg |
+| 20 céntimos (mapa Europa completa, desde 2007) | https://www.ecb.europa.eu/euro/coins/common/shared/img/newcommon_20cent_800.jpg |
 | 50 céntimos (mapa Europa completa, desde 2007) | https://www.ecb.europa.eu/euro/coins/common/shared/img/common_50cent_800.jpg |
-| 1 euro (Juan Carlos I, diseño de cara común desde 2007) | https://www.ecb.europa.eu/euro/coins/common/shared/img/common_1euro_800.jpg |
-| 1 euro (Felipe VI) | https://www.ecb.europa.eu/euro/coins/common/shared/img/common_1euro_800.jpg |
-| 2 euros (diseño de cara común desde 2007) | https://www.ecb.europa.eu/euro/coins/common/shared/img/common_2euro_800.jpg |
+| 1 euro (Juan Carlos I, diseño de cara común desde 2007) | https://www.ecb.europa.eu/euro/coins/common/shared/img/newcommon_1euro_800.jpg |
+| 1 euro (Felipe VI) | https://www.ecb.europa.eu/euro/coins/common/shared/img/newcommon_1euro_800.jpg |
+| 2 euros (diseño de cara común desde 2007) | https://www.ecb.europa.eu/euro/coins/common/shared/img/newcommon_2euro_800.jpg |
 
 Las imágenes se asocian mediante `catalog_issue_id` a una emisión española concreta y mediante `catalog_evidence.field_name='design_side_id'` a la cara común. No se han añadido imágenes del mapa antiguo de la UE-15 (utilizado hasta 2006), porque el recurso actual del BCE no representa esa variante. Tampoco se ha completado todavía la cara común de todas las emisiones conmemorativas de 2 euros.
 
@@ -289,12 +289,14 @@ La resolución corresponde al tamaño del archivo/visor inspeccionado; «No medi
 | `f1c444b0` | 10 céntimos de euro | 2002 | obverse | [abrir](https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/moneda10c_esp_n.jpg) | ¿Qué aspecto tienen nuestras monedas? — cara común y caras nacionales | 833×1024 | Coincidencia visual comprobada | Nítida a tamaño de catálogo |
 | `8c78cdb7` | 50 céntimos de euro | 2003 | obverse | [abrir](https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/moneda50c_esp_n.jpg) | ¿Qué aspecto tienen nuestras monedas? — cara común y caras nacionales | 833×1024 | Coincidencia visual comprobada | Nítida a tamaño de catálogo |
 | `04d4b6a2` | 2 euros | 2005 | obverse | [abrir](https://www.ecb.europa.eu/euro/coins/comm/html/comm_2005/comm_2005_sp.jpg) | Monedas conmemorativas de 2 euros — marco general | 270×270 | Coincidencia visual correcta; resolución mejorable | Media; sustituir por fuente mayor |
-| `13bf82ee` | 1 euro | 2007 | reverse | [abrir](https://www.ecb.europa.eu/euro/coins/common/shared/img/common_1euro_800.jpg) | Caras comunes de las monedas en euros | 540×540 | Coincidencia visual comprobada | Nítida a tamaño de catálogo |
+| `13bf82ee` | 1 euro | 2007 | reverse | [abrir](https://www.ecb.europa.eu/euro/coins/common/shared/img/newcommon_1euro_800.jpg) | Caras comunes de las monedas en euros | 540×540 | Coincidencia visual comprobada | Nítida a tamaño de catálogo |
 | `252cb1dc` | 50 céntimos de euro | 2007 | reverse | [abrir](https://www.ecb.europa.eu/euro/coins/common/shared/img/newcommon_50cent_800.jpg) | Caras comunes de las monedas en euros | 540×540 | Coincidencia visual comprobada | Nítida a tamaño de catálogo |
-| `a69578d8` | 2 euros | 2007 | reverse | [abrir](https://www.ecb.europa.eu/euro/coins/common/shared/img/common_2euro_800.jpg) | Caras comunes de las monedas en euros | 540×540 | Coincidencia visual comprobada | Nítida a tamaño de catálogo |
-| `a985abf2` | 20 céntimos de euro | 2007 | reverse | [abrir](https://www.ecb.europa.eu/euro/coins/common/shared/img/common_20cent_800.jpg) | Caras comunes de las monedas en euros | 540×540 | Coincidencia visual comprobada | Nítida a tamaño de catálogo |
+| `a69578d8` | 2 euros | 2007 | reverse | [abrir](https://www.ecb.europa.eu/euro/coins/common/shared/img/newcommon_2euro_800.jpg) | Caras comunes de las monedas en euros | 540×540 | Coincidencia visual comprobada | Nítida a tamaño de catálogo |
+| `a985abf2` | 20 céntimos de euro | 2007 | reverse | [abrir](https://www.ecb.europa.eu/euro/coins/common/shared/img/newcommon_20cent_800.jpg) | Caras comunes de las monedas en euros | 540×540 | Coincidencia visual comprobada | Nítida a tamaño de catálogo |
 | `c67f831c` | 10 céntimos de euro | 2007 | reverse | [abrir](https://economy-finance.ec.europa.eu/sites/default/files/styles/oe_theme_medium_no_crop/public/2017-01/common_side_cent10-newdesign.png?itok=j1MDf1QD) | Caras comunes de las monedas en euros — 10 céntimos, primer y nuevo diseño | No medida | Fuente oficial etiqueta la variante; inspección visual pendiente | Pendiente de inspección |
 | `bd3476d8` | 1 euro | 2010 | obverse | [abrir](https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/moneda1e_b_n.jpg) | ¿Qué aspecto tienen nuestras monedas? — cara común y caras nacionales | 1000×500 | Coincidencia visual comprobada | Nítida a tamaño de catálogo |
 | `55db0dd9` | 1 euro | 2015 | obverse | [abrir](https://www.ecb.europa.eu/euro/coins/common/shared/img/es/Spain_1Euro_2015.jpg) | Monedas de España — cara nacional de 1 euro (Felipe VI, desde 2015) | 540×540 | Coincidencia visual comprobada | Nítida a tamaño de catálogo |
 | `79d7e412` | 2 euros | 2026 | obverse | [abrir](https://www.ecb.europa.eu/euro/coins/comm/html/comm_2026/Spain_02_resize540p.jpg) | Monedas conmemorativas de 2 euros — 2026 | 540×540 | Coincidencia visual comprobada | Nítida a tamaño de catálogo |
 | `9e1b4664` | 2 euros | 2026 | obverse | [abrir](https://www.ecb.europa.eu/euro/coins/comm/html/comm_2026/Spain_01_resize540p.jpg) | Monedas conmemorativas de 2 euros — 2026 | 540×540 | Coincidencia visual comprobada | Nítida a tamaño de catálogo |
+
+- Corrección crítica: el catálogo asignaba las imágenes BCE common_20cent_800.jpg, common_1euro_800.jpg y common_2euro_800.jpg (mapa anterior) a emisiones de 2007 en adelante. Se sustituyeron por newcommon_20cent_800.jpg, newcommon_1euro_800.jpg y newcommon_2euro_800.jpg, confirmadas en la página oficial del BCE como diseños posteriores a 2007. Añadida validación automática para impedir el cruce entre ambas generaciones.
