@@ -142,3 +142,11 @@ Este diseño complementa, no sustituye, `CATALOG_OPERATIONS.md`, `CATALOG_SOURCE
 - El catálogo mundial es progresivo y no promete exhaustividad (D-001).
 - La ingesta automatizada sigue aplazada en el backlog y requiere una micro-tarea/alcance técnico explícito; este documento no autoriza por sí solo desplegar conectores ni modificar producción.
 - Ya existe una prueba documental/manual de CELLAR/Formex para avisos del Diario Oficial de la UE en `CELLAR_POC.md`; debe aprovecharse como primer conector candidato y no repetirse desde cero.
+
+
+## Estado del primer extractor (2026-12-25)
+
+Se añadió en la rama de trabajo scripts/catalog_ingestion/formex_extract.py. Acepta XML Formex directo o ZIP con un único XML principal .000101.fmx.xml; rechaza DTD/entities y emite un JSON de candidato que conserva la identidad externa y los literales extraídos. No infiere semántica a partir de párrafos traducidos ni importa TIFF.
+
+Las pruebas usan XML sintético basado en los elementos descritos en CELLAR_POC.md. Son pruebas del mecanismo, no validación del parser contra paquetes originales. El pipeline todavía no cumple el piloto de aceptación del apartado 7: no hay importación automática de campos numismáticos ni deduplicación entre proveedores ni staging persistente. El porcentaje de autoimportación se mantiene como no medido.
+
