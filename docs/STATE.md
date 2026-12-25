@@ -1,3 +1,11 @@
+## Reconciliación de arquitectura y políticas existentes — 2026-12-25
+
+- Leídos `AGENTS.md`, `docs/AGENTS.md`, `PRD.md`, `DECISIONS.md`, `BACKLOG.md`, `CATALOG_OPERATIONS.md`, `CATALOG_SOURCES.md` y `DATA_MODEL.md`.
+- Hallazgo: ya existía una estrategia conceptual de ingesta/staging y una prueba manual CELLAR/Formex (Lituania y Mónaco). La automatización de importadores sigue aplazada en el backlog; no se parte de cero.
+- D-001 fija catálogo mundial progresivo, D-008 excluye Numista y materiales sin licencia compatible, y el modelo no define una puntuación universal de confianza. El diseño técnico nuevo se ha ajustado a estas políticas.
+- Los documentos nuevos `GLOBAL_CATALOG_INGESTION_STRATEGY.md` y `GLOBAL_CATALOG_TECHNICAL_DESIGN.md` son complementarios; deberán consolidarse con `CATALOG_OPERATIONS.md` para evitar tres documentos con instrucciones solapadas.
+- Sin cambios de código ni Supabase. No se ha autorizado ni iniciado una nueva migración o conector productivo.
+
 ## Diseño técnico de ingesta — 2026-12-25
 
 - Inspección detallada del esquema actual: existen emisores, monedas, autoridades, fuentes/evidencias, diseños, emisiones, imágenes y colección privada; RLS está habilitado en las tablas públicas inspeccionadas.
