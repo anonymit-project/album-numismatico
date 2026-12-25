@@ -1,3 +1,5 @@
+> **Estado documental (2026-12-25):** este documento conserva la motivación y los principios de alcance del catálogo mundial. Para evitar mantener tres especificaciones paralelas, las reglas operativas vigentes se consolidan en CATALOG_OPERATIONS.md y el contrato, conectores, staging y reconciliación técnica se especifican en GLOBAL_CATALOG_TECHNICAL_DESIGN.md. En caso de solapamiento, prevalecen esos dos documentos junto con DECISIONS.md (en particular D-001 y D-008). No tratar este texto como una especificación de implementación independiente.
+
 # Estrategia de catálogo mundial escalable y autónomo
 
 **Fecha:** 2026-12-25  
