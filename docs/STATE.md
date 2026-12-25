@@ -1,3 +1,14 @@
+## Piloto técnico inicial de ingesta — 2026-12-25 (última actualización)
+
+- Verificado que el commit de partida indicado por el usuario existe: 95caa53cec6fd143cacf336cce9aa8065ac30075. Se trabajó exclusivamente en feature/visual-album-first-pass; main y Supabase no se modificaron.
+- Añadido un extractor Python sin dependencias para paquetes CELLAR/Formex, con salida JSON versionada, trazabilidad por URI/ID externo y extracción conservadora de párrafos, fechas ISO, literales numéricos y referencias de imagen.
+- Añadidas cuatro pruebas unittest y un fixture XML sintético. Las pruebas locales equivalentes del extractor ejecutaron correctamente (3/3); todavía no hay ejecución CI confirmada para los commits nuevos.
+- Límite deliberado: el extractor NO interpreta automáticamente los párrafos como campos numismáticos, NO crea diseños/emisiones, NO fusiona registros y NO publica. El resultado permanece pendiente de mapeo y revisión. La muestra de test es sintética, no el XML original del CELLAR.
+- CELLAR/Formex continúa siendo la fuente más prometedora para monedas euro publicadas en el Diario Oficial: los casos manuales documentados incluyen Lituania y Mónaco; EUR-Lex C/2025/3839 acredita un aviso español de moneda de 2 € en circulación. No demuestra inventario de todas las monedas españolas ni billetes.
+- No se ha identificado ni verificado todavía una fuente automatizable, abierta y suficientemente completa para billetes españoles e internacionales. Wikidata CC0 sirve para descubrimiento de entidades, no como catálogo numismático completo ni evidencia primaria de emisión.
+- No se ha ejecutado DDL, migración, escritura Supabase ni importación de datos/imágenes. No hay porcentaje honesto de autoimportación publicable: falta medir sobre un corpus original etiquetado y un mapeo semántico multilingüe.
+- Bloqueo real: incorporar muestras Formex originales con derechos compatibles/checksum, validar variaciones estructurales y mapear campos en español/lituano/inglés; además seleccionar una fuente abierta verificable para billetes. No activar publicación ni afirmar piloto mundial terminado.
+
 ## Reconciliación de arquitectura y políticas existentes — 2026-12-25
 
 - Leídos `AGENTS.md`, `docs/AGENTS.md`, `PRD.md`, `DECISIONS.md`, `BACKLOG.md`, `CATALOG_OPERATIONS.md`, `CATALOG_SOURCES.md` y `DATA_MODEL.md`.
