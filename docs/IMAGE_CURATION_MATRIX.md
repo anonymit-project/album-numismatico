@@ -226,3 +226,8 @@ La resolución se registra a partir de evidencia medida o del archivo inspeccion
 | `5d9b271a` | 2 euros | 2025 | 2025 | obverse | [abrir](https://www.fnmt.es/documents/d/fnmt/2-anv-2025-salamanca-san-esteban) | Emisiones de 2 euros conmemorativas — imágenes oficiales 2020–2025 | No medida | Imagen oficial | Denominación, cara y generación comprobadas | Nítida en visor; resolución pendiente de medir | Correspondencia verificada |
 | `79d7e412` | 2 euros | 2026 | 2026 | obverse | [abrir](https://www.ecb.europa.eu/euro/coins/comm/html/comm_2026/Spain_02_resize540p.jpg) | Monedas conmemorativas de 2 euros — 2026 | 540×540 | Imagen oficial | Denominación, cara y generación comprobadas | Nítida | Correspondencia verificada |
 | `9e1b4664` | 2 euros | 2026 | 2026 | obverse | [abrir](https://www.ecb.europa.eu/euro/coins/comm/html/comm_2026/Spain_01_resize540p.jpg) | Monedas conmemorativas de 2 euros — 2026 | 540×540 | Imagen oficial | Denominación, cara y generación comprobadas | Nítida | Correspondencia verificada |
+
+
+## Revisión de alcance histórico — 2026-12-25
+
+La matriz de posiciones visuales existente está construida sobre el catálogo actual, que no es históricamente exhaustivo. No debe utilizarse como denominador definitivo hasta completar diseños y emisiones históricas. La nueva docs/NUMISMATIC_COVERAGE_MATRIX.md separa cobertura de catálogo de cobertura visual. La auditoría de hoy confirma 0 diseños de billetes y solo 16 diseños ESP (ocho denominaciones ordinarias con emisión 2000 y ocho diseños de 2.000 pesetas); por tanto, el universo visual de pesetas y billetes debe ampliarse antes de calcular porcentajes globales. No se han inspeccionado físicamente las 60 imágenes en esta revisión.
