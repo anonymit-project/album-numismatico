@@ -208,3 +208,13 @@ Este bloque sustituye las cifras de inventarios/CI anteriores que aparecen en el
 - CI ampliada para ejecutar también al hacer push a `feature/visual-album-first-pass`; no se ha podido confirmar run.
 - No hay XML CELLAR original descargado, fixture auténtico, ingesta real Bundesbank ni datos insertados en Supabase. No se ha ejecutado DDL ni se han importado imágenes.
 - HEAD de este bloque: `4bc850fa7234fb8b760f9d0758eee029a4fe3884`. PR #7 continúa abierta y Draft, sin merge. `main` no se ha modificado.
+
+
+## Extensión del piloto CELLAR y variantes DEM — 2026-12-25
+
+- Añadido `cellar_pilot.py`: orquesta descubrimiento ELI, descarga de items Formex y extracción semántica. Es un piloto de solo lectura: elimina los binarios temporales al terminar, produce candidatos `needs_review` y declara explícitamente cero escrituras Supabase/cero imágenes importadas.
+- Añadido `bundesbank_archive_index.py`: indexa referencias de imágenes del archivo BBK III/IIIa agrupándolas por denominación y año de la pieza, sin descargar las imágenes. El archivo oficial identifica 11 combinaciones denominación/año, no solo ocho valores faciales.
+- Pruebas sintéticas añadidas para orquestación CELLAR y emparejamiento de anverso/reverso del archivo DEM.
+- La ficha de Bundesbank aporta metadatos estructurados para ocho valores faciales; el archivo visual distingue emisiones/años adicionales en 50, 100 y 200 DEM. Se mantienen como emisiones/variantes separadas.
+- Pendiente ejecutar fuentes reales: el entorno actual no permite realizar POST al endpoint SPARQL ni descargar los binarios CELLAR/Bundesbank; la herramienta web puede verificar páginas, pero no sustituye una ejecución de red del pipeline. No afirmar fixtures originales ni regresiones auténticas.
+- No se ha modificado Supabase, no hay DDL, no se importaron imágenes y no se tocó `main`. Último commit de código: `439bc168ee532524cc1355b6881994590c8f4f26`; después se actualizará este estado al cerrar el bloque.
