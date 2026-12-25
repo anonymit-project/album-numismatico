@@ -70,3 +70,14 @@
 - En 1/2/5 céntimos: los reversos BCE están visualmente verificados como 1, 2 y 5 céntimos respectivamente. La imagen BDE nacional disponible en catálogo corresponde a 2 céntimos; no debe aparecer en 1 ni 5 céntimos.
 - Se han localizado las imágenes BDE oficiales de 1 c y 5 c y se han contrastado visualmente, pero no se importan por ahora: la reproducción de monedas en euros requiere autorización de la Dirección General del Tesoro y Política Financiera.
 - No se han alterado datos de catálogo, emisiones ni posesiones en Supabase.
+
+
+## Actualización visual — 2026-12-25
+
+- Corregidas las URLs de reversos BCE de 10 y 50 céntimos para separar el diseño UE-15 anterior a 2007 del mapa geográfico actualizado desde 2007.
+- Añadidas las caras comunes antiguas de 10 c y 50 c, cada una vinculada a una emisión española anterior a 2007 con evidencia verificada.
+- Añadido el anverso BDE de 1 € Felipe VI (moneda fechada 2019) con correspondencia exacta a la cara nacional y emisión de 2019.
+- El encuadre de monedas recorta el margen blanco de imágenes panorámicas BDE; billetes conservan su proporción completa.
+- Supabase: 20 imágenes/20 URL; cobertura calculada 50/120 posiciones, 70 pendientes. No se han tocado el esquema, diseños, emisiones ni posesiones.
+- CI de frontend para el commit `fa04762f2be511f8bd7ed26d2da1256e1186425e` en curso; verificar resultado antes de declarar validado.
+- PR #7 permanece Draft y sin fusionar; `main` intacta. La validación visual en navegador aún no está disponible en esta sesión.
