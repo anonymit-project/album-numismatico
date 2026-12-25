@@ -118,3 +118,13 @@ Este bloque sustituye las cifras de inventarios/CI anteriores que aparecen en el
 - Supabase: 68 diseños, 71 caras, 245 emisiones, 54 fuentes y 2.404 evidencias. Sin migraciones; main intacta.
 - CI #251 SUCCESS: lint, typecheck, tests, build e integración PostgreSQL. No hay cambios de código posteriores.
 - La validación visual en navegador y responsive sigue pendiente; no se declara completada.
+
+
+## Auditoría independiente de exhaustividad — 2026-12-25 22:47 CET
+
+- HEAD de PR #7 comprobado directamente: c6c41e405c642da38217f005cac77c246e8f1755; PR abierta, Draft, base main, sin merge. CI del HEAD: run #261 (51850605241), SUCCESS.
+- Supabase activo (PostgreSQL 17) consultado directamente: 68 diseños, 245 emisiones, 60 imágenes, 71 caras, 2.404 evidencias. No hay diseños de billetes. España: 52 EUR/229 emisiones y 16 ESP/16 emisiones.
+- Peseta: ocho denominaciones finales con una única emisión/diseño de 2000; ocho diseños adicionales de 2.000 pesetas (1994–2001). No equivale a catálogo histórico. Billetes: cero diseños. El catálogo FNMT Moneda Española 1868–2024 describe 1.016 tipos, 1.834 variantes/defectos/errores y 758 monedas de colección, entre otros conjuntos; confirma la enorme brecha de cobertura.
+- Creado docs/NUMISMATIC_COVERAGE_MATRIX.md con inventario contrastado, alcance de investigación, emisores euro, evaluación del modelo y estados conservadores. No se ha modificado Supabase, esquema, migraciones, frontend ni main.
+- Modelo: diseño/emisión/cara separados, pero faltan variantes tipadas y fechas con semántica; billetes carecen de modelo específico para series/firmas/numeración. Requiere propuesta aditiva, no DDL improvisado.
+- Pendiente: reconstruir catálogo FNMT moneda por moneda y más de 50 emisiones de billetes; reconciliar 33 diseños/54 emisiones españolas de 2 €; completar los emisores euro; inspeccionar las 60 imágenes y validar navegador. Exhaustividad no demostrada.
