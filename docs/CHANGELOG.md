@@ -127,3 +127,5 @@
 - Endurecida la validación para rechazar imágenes sin emisión de referencia; se evita que el helper acepte registros que la carga real no puede validar por denominación.
 
 - Reconciliadas las 120 posiciones de diseño/cara con Supabase y añadida una ficha de inventario para cada una de las 20 imágenes, incluyendo URL, fuente, resolución, correspondencia y calidad. Cobertura actual documentada: 50/120; 70 pendientes.
+
+- Corregidos tres reversos comunes: 20 céntimos, 1 € y 2 € posteriores a 2007 utilizaban los archivos BCE del mapa antiguo. Actualizados a los archivos newcommon oficiales y añadidas pruebas de regresión para la frontera 2007.
