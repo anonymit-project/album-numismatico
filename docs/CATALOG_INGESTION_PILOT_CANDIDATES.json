@@ -1,0 +1,333 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Evaluation corpus manifest; candidates are not catalog records and no images are included.",
+  "generated_on": "2026-12-25",
+  "candidates": [
+    {
+      "id": "ES-EUR-2-2025-SALAMANCA",
+      "domain": "coin",
+      "issuer": "Spain",
+      "currency": "EUR",
+      "denomination": "2 euro",
+      "document": "OJ C/2025/3839",
+      "url": "https://eur-lex.europa.eu/eli/C/2025/3839/oj/spa",
+      "languages": [
+        "spa",
+        "eng"
+      ],
+      "documented_fields": [
+        "issuer",
+        "commemorative_subject",
+        "design_description",
+        "estimated_mintage",
+        "issue_date"
+      ],
+      "source_kind": "official_oj",
+      "status": "candidate_only"
+    },
+    {
+      "id": "MC-EUR-1-cent-2025",
+      "domain": "coin",
+      "issuer": "Monaco",
+      "currency": "EUR",
+      "denomination": "1 cent",
+      "document": "OJ C/2026/419",
+      "url": "https://eur-lex.europa.eu/eli/C/2026/419/oj/eng",
+      "languages": [
+        "eng",
+        "spa"
+      ],
+      "documented_fields": [
+        "issuer",
+        "issue_date",
+        "design_description"
+      ],
+      "source_kind": "official_oj",
+      "status": "candidate_only"
+    },
+    {
+      "id": "MC-EUR-2-cent-2025",
+      "domain": "coin",
+      "issuer": "Monaco",
+      "currency": "EUR",
+      "denomination": "2 cent",
+      "document": "OJ C/2026/419",
+      "url": "https://eur-lex.europa.eu/eli/C/2026/419/oj/eng",
+      "languages": [
+        "eng",
+        "spa"
+      ],
+      "documented_fields": [
+        "issuer",
+        "issue_date",
+        "design_description"
+      ],
+      "source_kind": "official_oj",
+      "status": "candidate_only"
+    },
+    {
+      "id": "MC-EUR-5-cent-2025",
+      "domain": "coin",
+      "issuer": "Monaco",
+      "currency": "EUR",
+      "denomination": "5 cent",
+      "document": "OJ C/2026/419",
+      "url": "https://eur-lex.europa.eu/eli/C/2026/419/oj/eng",
+      "languages": [
+        "eng",
+        "spa"
+      ],
+      "documented_fields": [
+        "issuer",
+        "issue_date",
+        "design_description"
+      ],
+      "source_kind": "official_oj",
+      "status": "candidate_only"
+    },
+    {
+      "id": "MC-EUR-10-cent-2025",
+      "domain": "coin",
+      "issuer": "Monaco",
+      "currency": "EUR",
+      "denomination": "10 cent",
+      "document": "OJ C/2026/419",
+      "url": "https://eur-lex.europa.eu/eli/C/2026/419/oj/eng",
+      "languages": [
+        "eng",
+        "spa"
+      ],
+      "documented_fields": [
+        "issuer",
+        "issue_date",
+        "design_description"
+      ],
+      "source_kind": "official_oj",
+      "status": "candidate_only"
+    },
+    {
+      "id": "MC-EUR-20-cent-2025",
+      "domain": "coin",
+      "issuer": "Monaco",
+      "currency": "EUR",
+      "denomination": "20 cent",
+      "document": "OJ C/2026/419",
+      "url": "https://eur-lex.europa.eu/eli/C/2026/419/oj/eng",
+      "languages": [
+        "eng",
+        "spa"
+      ],
+      "documented_fields": [
+        "issuer",
+        "issue_date",
+        "design_description"
+      ],
+      "source_kind": "official_oj",
+      "status": "candidate_only"
+    },
+    {
+      "id": "MC-EUR-50-cent-2025",
+      "domain": "coin",
+      "issuer": "Monaco",
+      "currency": "EUR",
+      "denomination": "50 cent",
+      "document": "OJ C/2026/419",
+      "url": "https://eur-lex.europa.eu/eli/C/2026/419/oj/eng",
+      "languages": [
+        "eng",
+        "spa"
+      ],
+      "documented_fields": [
+        "issuer",
+        "issue_date",
+        "design_description"
+      ],
+      "source_kind": "official_oj",
+      "status": "candidate_only"
+    },
+    {
+      "id": "MC-EUR-1-euro-2025",
+      "domain": "coin",
+      "issuer": "Monaco",
+      "currency": "EUR",
+      "denomination": "1 euro",
+      "document": "OJ C/2026/419",
+      "url": "https://eur-lex.europa.eu/eli/C/2026/419/oj/eng",
+      "languages": [
+        "eng",
+        "spa"
+      ],
+      "documented_fields": [
+        "issuer",
+        "issue_date",
+        "design_description"
+      ],
+      "source_kind": "official_oj",
+      "status": "candidate_only"
+    },
+    {
+      "id": "MC-EUR-2-euro-2025",
+      "domain": "coin",
+      "issuer": "Monaco",
+      "currency": "EUR",
+      "denomination": "2 euro",
+      "document": "OJ C/2026/419",
+      "url": "https://eur-lex.europa.eu/eli/C/2026/419/oj/eng",
+      "languages": [
+        "eng",
+        "spa"
+      ],
+      "documented_fields": [
+        "issuer",
+        "issue_date",
+        "design_description"
+      ],
+      "source_kind": "official_oj",
+      "status": "candidate_only"
+    },
+    {
+      "id": "LT-EUR-2-2025-REGION",
+      "domain": "coin",
+      "issuer": "Lithuania",
+      "currency": "EUR",
+      "denomination": "2 euro",
+      "document": "OJ C/2026/406",
+      "url": "https://eur-lex.europa.eu/eli/C/2026/406/oj/spa",
+      "languages": [
+        "spa",
+        "lit"
+      ],
+      "documented_fields": [
+        "issuer",
+        "designer",
+        "regional_theme",
+        "estimated_mintage",
+        "issue_period",
+        "design_description"
+      ],
+      "source_kind": "official_oj",
+      "status": "candidate_only"
+    },
+    {
+      "id": "DE-DEM-BBK3-5-DEM",
+      "domain": "banknote",
+      "issuer": "Germany",
+      "currency": "DEM",
+      "denomination": "5 DEM",
+      "document": "Bundesbank BBK3 banknotes",
+      "url": "https://www.bundesbank.de/en/tasks/cash-management/dem-banknotes-and-dem-coins/-/dem-banknotes-623628",
+      "languages": [
+        "eng",
+        "deu"
+      ],
+      "documented_fields": [
+        "series",
+        "denomination",
+        "dimensions",
+        "colour",
+        "obverse_description",
+        "reverse_description",
+        "first_issue_date"
+      ],
+      "source_kind": "central_bank_official",
+      "status": "candidate_only"
+    },
+    {
+      "id": "DE-DEM-BBK3-10-DEM",
+      "domain": "banknote",
+      "issuer": "Germany",
+      "currency": "DEM",
+      "denomination": "10 DEM",
+      "document": "Bundesbank BBK3 banknotes",
+      "url": "https://www.bundesbank.de/en/tasks/cash-management/dem-banknotes-and-dem-coins/-/dem-banknotes-623628",
+      "languages": [
+        "eng",
+        "deu"
+      ],
+      "documented_fields": [
+        "series",
+        "denomination",
+        "dimensions",
+        "colour",
+        "obverse_description",
+        "reverse_description",
+        "first_issue_date"
+      ],
+      "source_kind": "central_bank_official",
+      "status": "candidate_only"
+    },
+    {
+      "id": "DE-DEM-BBK3-20-DEM",
+      "domain": "banknote",
+      "issuer": "Germany",
+      "currency": "DEM",
+      "denomination": "20 DEM",
+      "document": "Bundesbank BBK3 banknotes",
+      "url": "https://www.bundesbank.de/en/tasks/cash-management/dem-banknotes-and-dem-coins/-/dem-banknotes-623628",
+      "languages": [
+        "eng",
+        "deu"
+      ],
+      "documented_fields": [
+        "series",
+        "denomination",
+        "dimensions",
+        "colour",
+        "obverse_description",
+        "reverse_description",
+        "first_issue_date"
+      ],
+      "source_kind": "central_bank_official",
+      "status": "candidate_only"
+    },
+    {
+      "id": "DE-DEM-BBK3-1000-DEM",
+      "domain": "banknote",
+      "issuer": "Germany",
+      "currency": "DEM",
+      "denomination": "1000 DEM",
+      "document": "Bundesbank BBK3 banknotes",
+      "url": "https://www.bundesbank.de/en/tasks/cash-management/dem-banknotes-and-dem-coins/-/dem-banknotes-623628",
+      "languages": [
+        "eng",
+        "deu"
+      ],
+      "documented_fields": [
+        "series",
+        "denomination",
+        "dimensions",
+        "colour",
+        "obverse_description",
+        "reverse_description",
+        "first_issue_date"
+      ],
+      "source_kind": "central_bank_official",
+      "status": "candidate_only"
+    },
+    {
+      "id": "ES-ESP-BANKNOTES-HISTORICAL",
+      "domain": "banknote",
+      "issuer": "Spain",
+      "currency": "ESP",
+      "denomination": "multiple",
+      "document": "Banco de España Gabinete Numismático",
+      "url": "https://www.bde.es/wbe/es/punto-informacion/contenidos/servicios/archivo-historico/colecciones-numismaticas/",
+      "languages": [
+        "spa"
+      ],
+      "documented_fields": [
+        "issuer_history",
+        "collection_scope"
+      ],
+      "source_kind": "central_bank_collection",
+      "status": "discovery_only",
+      "limitation": "Collection landing page is not a structured, complete banknote issue dataset; source automation not established."
+    }
+  ],
+  "notes": [
+    "Official notice candidate records are not yet extracted from original Formex packages.",
+    "The Spanish and Monaco euro examples are independent official EUR-Lex documents; the previously documented Monaco notice C/2026/419 is confirmed to describe eight denominations.",
+    "Bundesbank page documents selected BBK3 denominations; it is not evidence that the full DEM banknote universe has been covered.",
+    "No images or image binaries are included."
+  ]
+}
