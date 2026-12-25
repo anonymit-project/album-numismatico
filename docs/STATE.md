@@ -101,3 +101,5 @@
 - ItemArtwork incorpora encuadres por URL solo para las fotografías BDE panorámicas y verticales. El resto de imágenes utiliza ajuste completo sin recorte. Añadidas pruebas unitarias para verificar la clasificación de encuadre.
 - CI del último HEAD aún en cola al registrar esta actualización. No se declara éxito hasta conocer su resultado.
 - No se ha ejecutado validación visual en navegador; el responsive sigue sin validar. main permanece intacta y PR #7 continúa Draft.
+
+- Auditoría de código: isCatalogImageDisplayable aceptaba imágenes sin catalog_issue_id, aunque loadAlbumSnapshot ya las descartaba por no poder verificar emisor/moneda/denominación. Se ha endurecido el helper para rechazar cualquier imagen sin emisión de referencia y añadido prueba de regresión. Las imágenes compartidas siguen exigiendo emisión de referencia compatible.
