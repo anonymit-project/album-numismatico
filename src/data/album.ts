@@ -81,6 +81,20 @@ export function getCatalogImageSideId(imageId: string, evidenceRows: Pick<Eviden
   return evidence?.excerpt ?? null;
 }
 
+export function hasMatchingImageDenomination(
+  imageIssue: Pick<IssueRow, "currency_id" | "face_value_numerator" | "face_value_denominator">,
+  targetIssues: Pick<IssueRow, "currency_id" | "face_value_numerator" | "face_value_denominator">[],
+): boolean {
+  if (imageIssue.face_value_numerator === null || !imageIssue.face_value_denominator || imageIssue.face_value_denominator <= 0) return false;
+  return targetIssues.some((issue) =>
+    issue.currency_id === imageIssue.currency_id
+    && issue.face_value_numerator !== null
+    && Boolean(issue.face_value_denominator)
+    && (imageIssue.face_value_numerator as number) * (issue.face_value_denominator as number)
+      === (issue.face_value_numerator as number) * (imageIssue.face_value_denominator as number)
+  );
+}
+
 export function getCatalogImageKind(imageId: string, evidenceRows: Pick<EvidenceRow, "subject_type" | "subject_id" | "field_name" | "excerpt" | "verification_status">[]): CatalogImageKind | null {
   const evidence = evidenceRows.find((row) =>
     row.subject_type === "catalog_image"
@@ -134,6 +148,7 @@ export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issue
   const imageEvidenceRows = imageEvidence.data ?? [];
   const issuerById = new Map(issuerRows.map((issuer) => [issuer.id, issuer]));
   const currencyById = new Map(currencyRows.map((currency) => [currency.id, currency]));
+  const issueByIdGlobal = new Map(issueRows.map((issue) => [issue.id, issue]));
   const issuesByDesign = new Map<string, IssueRow[]>();
   for (const issue of issueRows) {
     const current = issuesByDesign.get(issue.design_id) ?? [];
@@ -159,6 +174,10 @@ export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issue
         const kind = getCatalogImageKind(candidate.id, imageEvidenceRows);
         const evidenceSideId = getCatalogImageSideId(candidate.id, imageEvidenceRows);
         const scope = getCatalogImageScope(candidate.id, imageEvidenceRows);
+        if (scope === "shared_design_side") {
+          const imageIssue = candidate.catalog_issue_id ? issueByIdGlobal.get(candidate.catalog_issue_id) : undefined;
+          if (!imageIssue || !hasMatchingImageDenomination(imageIssue, pieceIssues)) return false;
+        }
         return isCatalogImageDisplayable(candidate, sideId, kind, allowedIssueIds, evidenceSideId, scope);
       });
       if (!image?.storage_uri) return null;
