@@ -16,6 +16,12 @@ const IMAGE_KIND_LABELS: Record<CatalogImageKind, string> = {
   ai_recreation: "Recreación IA",
 };
 
+export function getCatalogImageFrameClass(url: string): string {
+  if (url.endsWith("/moneda1e_b_n.jpg") || url.endsWith("/moneda2e2_esp_n.jpg")) return "is-bde-wide-left";
+  if (["/moneda2c_esp_n.jpg", "/moneda10c_esp_n.jpg", "/moneda20c_esp_n.jpg", "/moneda50c_esp_n.jpg"].some((suffix) => url.endsWith(suffix))) return "is-bde-tall-top";
+  return "is-contained";
+}
+
 export function ItemArtwork({ itemType, denomination, owned, images, imageKinds, imageYears }: ItemArtworkProps) {
   const renderSide = (side: "obverse" | "reverse", label: "Anverso" | "Reverso") => {
     const url = images[side];
@@ -25,7 +31,9 @@ export function ItemArtwork({ itemType, denomination, owned, images, imageKinds,
       <div className={`catalog-artwork-side ${url ? "" : "catalog-artwork-side-pending"}`}>
         {url ? (
           <>
-            <img src={url} alt={`${label} de ${denomination}`} loading="lazy" />
+            <div className={`artwork-image-frame ${getCatalogImageFrameClass(url)}`}>
+              <img src={url} alt={`${label} de ${denomination}`} loading="lazy" />
+            </div>
             <span className="artwork-image-kind">
               {kind ? IMAGE_KIND_LABELS[kind] : "Tipo sin verificar"}{year ? ` · emisión ${year}` : ""}
             </span>
