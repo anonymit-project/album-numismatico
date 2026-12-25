@@ -115,6 +115,10 @@ describe("album catalogue logic", () => {
     expect(isCommonSideGenerationCompatible("https://www.ecb.europa.eu/euro/coins/common/shared/img/newcommon_2euro_800.jpg", oldMap, 2002)).toBe(false);
     expect(isCommonSideGenerationCompatible("https://economy-finance.ec.europa.eu/common_side_cent10-newdesign.png", newMap, 2007)).toBe(true);
     expect(isCommonSideGenerationCompatible("https://economy-finance.ec.europa.eu/common_side_cent10.png", oldMap, 2002)).toBe(true);
+    expect(isCommonSideGenerationCompatible("https://www.bundesbank.de/resource/blob/646578/euro-muenzen-10-cent-2006-data.jpg", oldMap, 2002)).toBe(true);
+    expect(isCommonSideGenerationCompatible("https://www.bundesbank.de/resource/blob/756720/euro-muenzen-10-cent-2007-data.jpg", newMap, 2007)).toBe(true);
+    expect(isCommonSideGenerationCompatible("https://www.bundesbank.de/resource/blob/756720/euro-muenzen-10-cent-2007-data.jpg", oldMap, 2002)).toBe(false);
+    expect(isCommonSideGenerationCompatible("https://www.bundesbank.de/resource/blob/646578/euro-muenzen-10-cent-2006-data.jpg", newMap, 2007)).toBe(false);
     expect(isCommonSideGenerationCompatible("https://www.ecb.europa.eu/euro/coins/common/shared/img/common_1cent_800.jpg", "30000000-0000-4000-8000-000000000037", 2001)).toBe(true);
   });
 
