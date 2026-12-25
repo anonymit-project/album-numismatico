@@ -218,3 +218,13 @@ Este bloque sustituye las cifras de inventarios/CI anteriores que aparecen en el
 - La ficha de Bundesbank aporta metadatos estructurados para ocho valores faciales; el archivo visual distingue emisiones/años adicionales en 50, 100 y 200 DEM. Se mantienen como emisiones/variantes separadas.
 - Pendiente ejecutar fuentes reales: el entorno actual no permite realizar POST al endpoint SPARQL ni descargar los binarios CELLAR/Bundesbank; la herramienta web puede verificar páginas, pero no sustituye una ejecución de red del pipeline. No afirmar fixtures originales ni regresiones auténticas.
 - No se ha modificado Supabase, no hay DDL, no se importaron imágenes y no se tocó `main`. Último commit de código: `439bc168ee532524cc1355b6881994590c8f4f26`; después se actualizará este estado al cerrar el bloque.
+
+
+## Cierre de esta tanda — 2026-12-25
+
+- Se añadieron `cellar_pilot.py` y `bundesbank_archive_index.py` con sus pruebas; el piloto CELLAR coordina descubrimiento, descarga temporal y extracción sin publicar ni persistir datos.
+- Se corrigió el parser semántico Formex para etiquetas en negrita embebidas en párrafos y ambigüedades repetidas.
+- La fuente oficial de Mónaco es efectivamente C/2026/419 (publicado 22-01-2026; monedas emitidas septiembre de 2025). La fuente española es C/2025/3839. Los avisos describen diseños, no constituyen por sí solos un inventario completo de monedas de cada país.
+- La página Bundesbank BBK3/BBK3a describe ocho denominaciones; el archivo visual identifica once combinaciones de denominación/año. El extractor de fichas y el indexador de variantes son carriles separados.
+- El endpoint SPARQL CELLAR y el HTML Bundesbank se han documentado con fuentes oficiales, pero el entorno de esta ejecución no permite completar POST/descargas reales. Tests y CI siguen sin ejecución verificable.
+- HEAD de la rama antes de esta actualización: `55241be27992d70c2dd726e719466f8ed23eae1f`. PR #7 abierta, Draft, sin fusionar y mergeable; `main` y Supabase sin cambios.
