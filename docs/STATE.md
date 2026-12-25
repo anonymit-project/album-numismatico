@@ -60,3 +60,5 @@
 - UI corregida: anverso y reverso mantienen siempre posiciones separadas; si falta una imagen se muestra un placeholder explícito para esa cara.
 - Pruebas de regresión añadidas. No se han modificado filas ni esquema de Supabase.
 - **No declarar el álbum completo todavía:** el catálogo solo dispone de 17 imágenes de referencia y muchas caras nacionales siguen pendientes. La corrección garantiza que no se sustituyan por una denominación distinta; no inventa imágenes ausentes. La validación visual real en navegador sigue pendiente.
+
+- Regla afinada: las imágenes de anverso con el mismo identificador exacto de cara pueden compartirse entre denominaciones del mismo emisor y moneda; los reversos exigen además igualdad exacta del valor facial. Esto permite reutilizar el retrato nacional común de 1/2 € sin cruzar los reversos de 1/2/5 c o 10 c/2 €.
