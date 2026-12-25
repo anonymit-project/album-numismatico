@@ -1,18 +1,14 @@
 #!/usr/bin/env python3
-"""Conservative multilingual CELLAR/Formex semantic mapper.
-
-Maps only explicit label/value pairs. Unknown or ambiguous paragraphs remain in
-the raw extraction and are never guessed into catalog attributes.
-"""
+"""Conservative multilingual CELLAR/Formex semantic mapper."""
 from __future__ import annotations
 import hashlib, json, re, urllib.request, zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 LABELS = {
-    "issuer": {"país emisor", "land", "country of issue", "pays émetteur", "šalis emitentė"},
+    "issuer": {"país emisor", "land", "country of issue", "pays émetteur", "šalis emitentė", "issuing country"},
     "denomination": {"valor facial", "nennwert", "denomination", "valeur faciale", "nominalas"},
     "issue_date": {"fecha de emisión", "ausgabedatum", "date of issue", "first issued", "date d'émission", "išleidimo data"},
     "mintage": {"tirada", "auflage", "mintage", "tirage", "tiražas"},
@@ -21,6 +17,7 @@ LABELS = {
     "edge": {"canto", "rand", "edge", "tranche", "briauna"},
     "design_description": {"descripción del diseño", "motiv", "design description", "description du motif", "dizaino aprašymas"},
 }
+
 def norm(s: str) -> str:
     return re.sub(r"[^\w]+", " ", s.casefold(), flags=re.UNICODE).strip()
 
@@ -29,28 +26,65 @@ def read_xml(data: bytes) -> ET.Element:
         raise ValueError("DTD/entity declarations are forbidden")
     return ET.fromstring(data)
 
+def _text(node: ET.Element) -> str:
+    return " ".join("".join(node.itertext()).split())
+
+def _inline_bold_pairs(paragraph: ET.Element, aliases: dict[str, str]) -> list[tuple[str, str, str]]:
+    children = list(paragraph)
+    pairs = []
+    for index, child in enumerate(children):
+        if child.tag.rsplit("}", 1)[-1].upper() != "HT":
+            continue
+        if child.attrib.get("TYPE", "").upper() != "BOLD":
+            continue
+        label = _text(child).rstrip(":").strip()
+        key = aliases.get(norm(label))
+        if not key:
+            continue
+        trailing = [child.tail or ""]
+        for sibling in children[index + 1:]:
+            trailing.append(_text(sibling))
+            trailing.append(sibling.tail or "")
+        value = " ".join(" ".join(trailing).split()).strip(" :")
+        if value:
+            pairs.append((key, label, value))
+    return pairs
+
 def semantic_map(data: bytes) -> dict:
     root = read_xml(data)
-    blocks=[]
+    blocks = []
+    inline = []
+    aliases = {norm(a): k for k, vals in LABELS.items() for a in vals}
     for node in root.iter():
-        tag=node.tag.rsplit("}",1)[-1].upper()
-        if tag in {"P","TITLE","SUBTITLE"}:
-            value=" ".join("".join(node.itertext()).split())
-            if value: blocks.append(value)
-    aliases={norm(a):k for k,vals in LABELS.items() for a in vals}
-    fields, unmatched, consumed = {}, [], set()
+        tag = node.tag.rsplit("}", 1)[-1].upper()
+        if tag in {"P", "TITLE", "SUBTITLE"}:
+            value = _text(node)
+            if value:
+                blocks.append(value)
+            if tag == "P":
+                inline.extend(_inline_bold_pairs(node, aliases))
+    observations: dict[str, list[dict]] = {}
+    consumed = set()
+    for key, label, value in inline:
+        observations.setdefault(key, []).append({"value_original": value, "label_original": label, "mapping_method": "bold_inline"})
     for i, block in enumerate(blocks):
-        if i in consumed: continue
-        key=aliases.get(norm(block.rstrip(":")))
-        if key and i+1 < len(blocks):
-            value=blocks[i+1].strip()
-            consumed.add(i+1)
-            if key not in fields: fields[key]={"value_original":value,"label_original":block}
-            else: fields[key]={"ambiguous":True,"observations":[fields[key],{"value_original":value,"label_original":block}]}
-        elif not any(norm(block).startswith(a) for a in aliases):
-            unmatched.append(block)
-    # A label-value pair is a proposal, never a verified catalog fact.
-    return {"fields":fields,"unmapped_paragraphs":unmatched,"review_required":True}
+        if i in consumed:
+            continue
+        key = aliases.get(norm(block.rstrip(":")))
+        if not key or i + 1 >= len(blocks):
+            continue
+        next_value = blocks[i + 1].strip()
+        # Do not consume the next paragraph if it is itself another known label.
+        if norm(next_value.rstrip(":")) in aliases:
+            continue
+        observations.setdefault(key, []).append({"value_original": next_value, "label_original": block, "mapping_method": "adjacent_blocks"})
+        consumed.add(i + 1)
+    fields = {}
+    for key, values in observations.items():
+        fields[key] = values[0] if len(values) == 1 else {"ambiguous": True, "observations": values}
+    unmatched = [block for i, block in enumerate(blocks) if i not in consumed
+                 and not aliases.get(norm(block.rstrip(":")))]
+    return {"fields": fields, "unmapped_paragraphs": unmatched, "review_required": True}
 
 def candidate(data: bytes, *, source_uri: str, external_id: str, language: str|None=None) -> dict:
     return {
