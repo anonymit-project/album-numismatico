@@ -91,3 +91,13 @@
 - Corrección aplicada en src/styles.css: eliminado object-fit: cover y el recorte lateral introducido para monedas. Monedas y billetes usan object-fit: contain, proporción natural y altura máxima; nunca se amplían ni deforman para llenar el hueco.
 - La validación visual real en navegador sigue pendiente; no se declara resuelta la nitidez ni la apariencia responsive hasta inspeccionar la aplicación renderizada.
 - Se mantiene PR #7 como Draft, sin merge; main intacta. No se han modificado datos, diseños, emisiones, posesiones ni esquema de Supabase.
+
+
+## Actualización de curación visual — 2026-12-25 (11:32–12:xx CET)
+
+- Se mantiene el inventario en 20 imágenes y 20 URL únicas; 60 diseños, 245 emisiones, 68 design_side, 2.063 evidencias y 31 fuentes en Supabase. Cobertura: 50/120 posiciones, 70 pendientes.
+- Sustituida la imagen BDE de 1 € Felipe VI de 208×208 px por la imagen institucional BCE de 2015 de 540×540 px. Se enlaza con la emisión de 2015 (no con 2019), que es el año que aparece en la imagen. Evidencias verificadas y fuente ECB añadida.
+- Sustituidos los dos GIF de 10 céntimos por PNG de la Comisión Europea: diseño UE-15 y mapa geográfico actualizado. Fuente, atribución y restricciones registradas; el archivo directo no pudo abrirse con el visor disponible, por lo que su inspección visual/resolución sigue pendiente.
+- ItemArtwork incorpora encuadres por URL solo para las fotografías BDE panorámicas y verticales. El resto de imágenes utiliza ajuste completo sin recorte. Añadidas pruebas unitarias para verificar la clasificación de encuadre.
+- CI del último HEAD aún en cola al registrar esta actualización. No se declara éxito hasta conocer su resultado.
+- No se ha ejecutado validación visual en navegador; el responsive sigue sin validar. main permanece intacta y PR #7 continúa Draft.
