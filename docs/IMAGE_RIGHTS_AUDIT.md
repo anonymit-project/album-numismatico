@@ -301,3 +301,8 @@ El Banco de España indica que para reproducir cualquier moneda en euros debe so
 La consulta de evidencias verificadas encontró seis imágenes con tipo `official_image` cuyo autor registrado era un catálogo o comercio secundario: Coin Database (2), Florinus (1), K-Colección (1), Münzenversandhaus Reppa GmbH (1) y Worbes-Verlag (1). Se corrigió el campo de clasificación a `photograph` en `catalog_evidence`. Esta corrección no concede derechos de reproducción ni modifica la atribución, titularidad o restricciones: siguen siendo recursos de terceros sin licencia abierta identificada. La clasificación fotográfica describe la naturaleza del archivo, no su autorización de uso.
 
 La consulta también confirma 60 registros de imagen y 60 URL. El estado `verification_status='verified'` no debe interpretarse como licencia autorizada: significa que la evidencia registrada fue revisada, no que exista permiso de reproducción. La revisión de dimensiones y visualización directa de los 60 archivos sigue pendiente.
+
+
+## Alcance de la auditoría histórica — 2026-12-25
+
+La existencia de una fuente institucional que identifique una moneda o billete no prueba que el archivo visual esté autorizado para reproducción. La matriz NUMISMATIC_COVERAGE_MATRIX separa identificación histórica, registro numismático, disponibilidad de imagen e inspección visual. La FNMT publica un catálogo amplio de tipos y variantes de moneda española; sus datos bibliográficos no constituyen licencia para reproducir fotografías o diseños. Las 60 imágenes actuales no se han vuelto a inspeccionar físicamente en esta revisión y su estado de evidencia no debe interpretarse como autorización.
