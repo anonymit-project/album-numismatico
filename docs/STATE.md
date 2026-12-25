@@ -180,3 +180,12 @@ Este bloque sustituye las cifras de inventarios/CI anteriores que aparecen en el
 - Se explicita que es una base de investigación, no un inventario exhaustivo: quedan por resolver tipos y variantes individualmente con decretos, catálogo especializado y evidencia de piezas.
 - No se han creado registros en Supabase, ni migraciones, ni cambios de esquema o frontend. PR #7 sigue Draft y sin fusionar; `main` intacta.
 - El siguiente trabajo es convertir cada periodo en una matriz de tipos por denominación/fecha/metal/cara/variante, y contrastarla por IDs con Supabase antes de cualquier inserción.
+
+## Fuentes adicionales evaluadas — 2026-12-25
+
+- España: EUR-Lex C/2025/3839 ofrece descripción oficial de una moneda conmemorativa de 2 € y sus campos principales; su ámbito no cubre toda la circulación, las pesetas históricas ni los billetes.
+- Mónaco: EUR-Lex C/2026/419 confirma cambio de las ocho denominaciones nacionales y aporta descripción oficial de sus diseños; se suma a la prueba manual Formex ya documentada.
+- Alemania: Deutsche Bundesbank publica fichas estructuradas de billetes DEM BBK3/BBK3a con valor, dimensiones, motivos y primera fecha de emisión. Declara gratuitas las imágenes de su archivo, sujetas a condiciones específicas de reproducción. Es el candidato extranjero para el carril de billetes, pero no se ha verificado API/exportación masiva ni licencia de reutilización de datos como conjunto; por ahora es fuente oficial de contraste, no conector aprobado.
+- España: BCE enumera denominaciones y motivos de las series de billetes de peseta; es una referencia útil, pero la página consultada no constituye un inventario completo por emisión/variante ni una API de catálogo.
+- Resultado: ya hay fuentes oficiales de contraste para monedas y billetes en España y Alemania, pero no un piloto de ingesta de billetes ejecutable y aprobado por D-008. El alcance automatizado demostrado sigue siendo extracción técnica sintética Formex, no ingesta real de catálogo.
+
