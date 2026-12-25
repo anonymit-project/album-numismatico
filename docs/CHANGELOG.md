@@ -89,3 +89,11 @@
 - La corrección no cambia emisiones, diseños, posesiones ni datos de Supabase. Sigue pendiente completar imágenes auténticas de las caras nacionales que aún no tienen fuente/derechos verificados y validar en navegador.
 
 - Ajuste adicional: una fotografía de anverso puede compartirse entre diseños/denominaciones únicamente cuando el identificador de cara nacional es exactamente el mismo y coinciden emisor y moneda (p. ej., el retrato español común de 1 y 2 euros). Los reversos siguen exigiendo coincidencia exacta de valor facial.
+
+
+## 2026-12-25 — Asociación estricta por denominación
+
+- Corregido el último punto de reutilización: ninguna fotografía de moneda completa se comparte entre denominaciones, ni siquiera cuando el anverso nacional tiene el mismo motivo (1/2/5 céntimos o 1/2 euros). Se exige moneda, emisor y valor facial exactos para anverso y reverso.
+- Pruebas de regresión cubren 1/2/5 céntimos y 1/2 euros.
+- Identificadas y comprobadas visualmente las imágenes oficiales BDE de los anversos de 1, 2 y 5 céntimos. No se cargan nuevas imágenes hasta disponer de autorización de reproducción.
+- Los reversos BCE de 1, 2 y 5 céntimos se han abierto y comprobado visualmente: cada uno muestra su denominación correcta.
