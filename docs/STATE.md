@@ -1,4 +1,4 @@
-## Auditoría de relevo — 2026-12-25 22:xx CET (comprobación directa)
+## Auditoría de relevo — 2026-12-25 22:27 CET (comprobación directa)
 
 Este bloque sustituye las cifras de inventarios/CI anteriores que aparecen en el historial inferior cuando entren en conflicto.
 
