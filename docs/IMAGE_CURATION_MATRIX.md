@@ -1,9 +1,9 @@
 # Matriz de curación de imágenes — catálogo español
 
-Generada desde Supabase el 2026-12-24. Cada fila representa una cara de un diseño, no una emisión. Se han catalogado 17 imágenes oficiales (9 caras nacionales y 8 caras comunes), con procedencia y evidencias verificadas. Las ocho imágenes BCE de cara común se han clasificado además como reutilizables entre todos los diseños que comparten exactamente el mismo design_side_id.
+Actualizada desde Supabase el 2026-12-25. Cada fila representa una cara de un diseño, no una emisión. Inventario: 20 imágenes oficiales y 20 URL distintas, con fuente y evidencias de procedencia registradas. La cobertura se calcula por posición de diseño/cara y permite reutilización solo cuando la cara, el emisor, la moneda y el valor facial coinciden exactamente.
 
 - Diseños: 60 (EUR: 44; ESP: 16).
-- Caras: 120. Imágenes catalogadas: 17 (17 URL distintas); posiciones visuales cubiertas: 47/120 mediante asociación exacta de cara compartida o emisión concreta; pendientes: 73. Una imagen de cara común compartida cubre varias posiciones de diseño, pero no acredita fotografía específica de cada emisión.
+- Caras: 120. Imágenes catalogadas: 20 (20 URL distintas); posiciones cubiertas: 50/120; pendientes: 70. La cobertura indica asociación documental y numismática válida, no que cada imagen haya superado ya la inspección visual de nitidez.
 - Las fuentes generales identifican diseños, pero no implican permiso de reproducción ni prueban coincidencia de cada imagen.
 
 | ID diseño | Moneda | Denominación | Año inicial | Cara | ID cara | Descripción catalogada | Candidato / decisión |
@@ -270,3 +270,31 @@ La matriz detallada anterior conserva el desglose por diseño y cara. La inspecc
 - Esta revisión no equivale a validación del navegador ni de los puntos de corte responsive. Esos pasos siguen pendientes.
 
 - Criterio de aceptación de imagen endurecido: todas las imágenes deben tener catalog_issue_id de referencia. Las imágenes compartidas pueden reutilizarse solo después de comprobar cara, emisor, moneda y valor facial exacto; las imágenes sin emisión de referencia quedan pendientes.
+
+
+## Inventario individual de las 20 imágenes
+
+La resolución corresponde al tamaño del archivo/visor inspeccionado; «No medida» significa que el visor no permitió abrir el PNG directo. Los estados de correspondencia y calidad se mantienen separados.
+
+| ID | Valor | Emisión de referencia | Cara | Imagen | Fuente | Resolución | Correspondencia | Calidad |
+|---|---|---:|---|---|---|---:|---|---|
+| `0affc78e` | 5 céntimos de euro | 2001 | reverse | [abrir](https://www.ecb.europa.eu/euro/coins/common/shared/img/common_5cent_800.jpg) | Caras comunes de las monedas en euros | 540×540 | Coincidencia visual comprobada | Nítida a tamaño de catálogo |
+| `7e72c90c` | 1 céntimo de euro | 2001 | reverse | [abrir](https://www.ecb.europa.eu/euro/coins/common/shared/img/common_1cent_800.jpg) | Caras comunes de las monedas en euros | 540×540 | Coincidencia visual comprobada | Nítida a tamaño de catálogo |
+| `9407ff1b` | 2 céntimos de euro | 2001 | reverse | [abrir](https://www.ecb.europa.eu/euro/coins/common/shared/img/common_2cent_800.jpg) | Caras comunes de las monedas en euros | 540×540 | Coincidencia visual comprobada | Nítida a tamaño de catálogo |
+| `074a8689` | 2 euros | 2002 | obverse | [abrir](https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/moneda2e2_esp_n.jpg) | ¿Qué aspecto tienen nuestras monedas? — cara común y caras nacionales | 1000×500 | Coincidencia visual comprobada | Nítida a tamaño de catálogo |
+| `2c34097f` | 10 céntimos de euro | 2002 | reverse | [abrir](https://economy-finance.ec.europa.eu/sites/default/files/styles/oe_theme_medium_no_crop/public/2017-01/common_side_cent10.png?itok=QOHeyqxo) | Caras comunes de las monedas en euros — 10 céntimos, primer y nuevo diseño | No medida | Fuente oficial etiqueta la variante; inspección visual pendiente | Pendiente de inspección |
+| `99dde806` | 20 céntimos de euro | 2002 | obverse | [abrir](https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/moneda20c_esp_n.jpg) | ¿Qué aspecto tienen nuestras monedas? — cara común y caras nacionales | 833×1024 | Coincidencia visual comprobada | Nítida a tamaño de catálogo |
+| `b483cf6e` | 2 céntimos de euro | 2002 | obverse | [abrir](https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/moneda2c_esp_n.jpg) | ¿Qué aspecto tienen nuestras monedas? — cara común y caras nacionales | 833×1024 | Coincidencia visual comprobada | Nítida a tamaño de catálogo |
+| `e7a3afca` | 50 céntimos de euro | 2002 | reverse | [abrir](https://www.ecb.europa.eu/euro/coins/common/shared/img/common_50cent_800.jpg) | Caras comunes de las monedas en euros | 540×540 | Coincidencia visual comprobada | Nítida a tamaño de catálogo |
+| `f1c444b0` | 10 céntimos de euro | 2002 | obverse | [abrir](https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/moneda10c_esp_n.jpg) | ¿Qué aspecto tienen nuestras monedas? — cara común y caras nacionales | 833×1024 | Coincidencia visual comprobada | Nítida a tamaño de catálogo |
+| `8c78cdb7` | 50 céntimos de euro | 2003 | obverse | [abrir](https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/moneda50c_esp_n.jpg) | ¿Qué aspecto tienen nuestras monedas? — cara común y caras nacionales | 833×1024 | Coincidencia visual comprobada | Nítida a tamaño de catálogo |
+| `04d4b6a2` | 2 euros | 2005 | obverse | [abrir](https://www.ecb.europa.eu/euro/coins/comm/html/comm_2005/comm_2005_sp.jpg) | Monedas conmemorativas de 2 euros — marco general | 270×270 | Coincidencia visual correcta; resolución mejorable | Media; sustituir por fuente mayor |
+| `13bf82ee` | 1 euro | 2007 | reverse | [abrir](https://www.ecb.europa.eu/euro/coins/common/shared/img/common_1euro_800.jpg) | Caras comunes de las monedas en euros | 540×540 | Coincidencia visual comprobada | Nítida a tamaño de catálogo |
+| `252cb1dc` | 50 céntimos de euro | 2007 | reverse | [abrir](https://www.ecb.europa.eu/euro/coins/common/shared/img/newcommon_50cent_800.jpg) | Caras comunes de las monedas en euros | 540×540 | Coincidencia visual comprobada | Nítida a tamaño de catálogo |
+| `a69578d8` | 2 euros | 2007 | reverse | [abrir](https://www.ecb.europa.eu/euro/coins/common/shared/img/common_2euro_800.jpg) | Caras comunes de las monedas en euros | 540×540 | Coincidencia visual comprobada | Nítida a tamaño de catálogo |
+| `a985abf2` | 20 céntimos de euro | 2007 | reverse | [abrir](https://www.ecb.europa.eu/euro/coins/common/shared/img/common_20cent_800.jpg) | Caras comunes de las monedas en euros | 540×540 | Coincidencia visual comprobada | Nítida a tamaño de catálogo |
+| `c67f831c` | 10 céntimos de euro | 2007 | reverse | [abrir](https://economy-finance.ec.europa.eu/sites/default/files/styles/oe_theme_medium_no_crop/public/2017-01/common_side_cent10-newdesign.png?itok=j1MDf1QD) | Caras comunes de las monedas en euros — 10 céntimos, primer y nuevo diseño | No medida | Fuente oficial etiqueta la variante; inspección visual pendiente | Pendiente de inspección |
+| `bd3476d8` | 1 euro | 2010 | obverse | [abrir](https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/moneda1e_b_n.jpg) | ¿Qué aspecto tienen nuestras monedas? — cara común y caras nacionales | 1000×500 | Coincidencia visual comprobada | Nítida a tamaño de catálogo |
+| `55db0dd9` | 1 euro | 2015 | obverse | [abrir](https://www.ecb.europa.eu/euro/coins/common/shared/img/es/Spain_1Euro_2015.jpg) | Monedas de España — cara nacional de 1 euro (Felipe VI, desde 2015) | 540×540 | Coincidencia visual comprobada | Nítida a tamaño de catálogo |
+| `79d7e412` | 2 euros | 2026 | obverse | [abrir](https://www.ecb.europa.eu/euro/coins/comm/html/comm_2026/Spain_02_resize540p.jpg) | Monedas conmemorativas de 2 euros — 2026 | 540×540 | Coincidencia visual comprobada | Nítida a tamaño de catálogo |
+| `9e1b4664` | 2 euros | 2026 | obverse | [abrir](https://www.ecb.europa.eu/euro/coins/comm/html/comm_2026/Spain_01_resize540p.jpg) | Monedas conmemorativas de 2 euros — 2026 | 540×540 | Coincidencia visual comprobada | Nítida a tamaño de catálogo |
