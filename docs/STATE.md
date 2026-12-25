@@ -1,3 +1,11 @@
+## Diseño técnico de ingesta — 2026-12-25
+
+- Inspección detallada del esquema actual: existen emisores, monedas, autoridades, fuentes/evidencias, diseños, emisiones, imágenes y colección privada; RLS está habilitado en las tablas públicas inspeccionadas.
+- Límites confirmados: dos caras fijas en `catalog_design`, año ambiguo en `catalog_issue`, ausencia de entidad de variantes, ausencia de fechas tipadas para emisiones, atributos de billetes insuficientes y sin staging/ejecuciones/IDs externos de conectores.
+- Añadido `docs/GLOBAL_CATALOG_TECHNICAL_DESIGN.md` con modelo aditivo propuesto, contrato normalizado de importación, reglas idempotentes, reconciliación, confianza, seguridad y piloto de aceptación.
+- No se ha ejecutado DDL, migración ni escritura en Supabase. Es diseño técnico, no implementación.
+- Próximo bloque: auditar el código de repositorio y diseñar fixtures/contratos de conectores; después implementar staging en rama y pruebas, sin activar importación pública todavía.
+
 ## Auditoría y decisión de arquitectura mundial — 2026-12-25
 
 - PR #7 verificada directamente: abierta, Draft, sin merge, base main; HEAD `df9c1d76fea057d8312744b38e532b558f26d96a`. No se ha modificado main.
