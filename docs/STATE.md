@@ -81,3 +81,13 @@
 - Supabase: 20 imágenes/20 URL; cobertura calculada 50/120 posiciones, 70 pendientes. No se han tocado el esquema, diseños, emisiones ni posesiones.
 - CI de frontend para el commit `fa04762f2be511f8bd7ed26d2da1256e1186425e` en curso; verificar resultado antes de declarar validado.
 - PR #7 permanece Draft y sin fusionar; `main` intacta. La validación visual en navegador aún no está disponible en esta sesión.
+
+
+## Auditoría visual prioritaria — 2026-12-25 (11:32 CET)
+
+- HEAD de PR #7 al iniciar: dc43c871b66ede76d23558eb24600754a830ab80; PR abierta, Draft, sin fusionar y con base main. CI #226 SUCCESS asociado al commit indicado.
+- Supabase releído en solo lectura: 60 diseños, 245 emisiones, 68 design_side, 20 imágenes (20 URL distintas) y 2.063 evidencias totales. No se han ejecutado escrituras ni migraciones.
+- Recuento reproducible de cobertura: 50/120 posiciones (70 pendientes), contando únicamente imágenes con evidencia verificada de tipo y cara, procedencia completa y compatibilidad exacta de emisor, moneda y valor facial. Las imágenes comunes compartidas solo se contabilizan cuando la cara y denominación coinciden.
+- Corrección aplicada en src/styles.css: eliminado object-fit: cover y el recorte lateral introducido para monedas. Monedas y billetes usan object-fit: contain, proporción natural y altura máxima; nunca se amplían ni deforman para llenar el hueco.
+- La validación visual real en navegador sigue pendiente; no se declara resuelta la nitidez ni la apariencia responsive hasta inspeccionar la aplicación renderizada.
+- Se mantiene PR #7 como Draft, sin merge; main intacta. No se han modificado datos, diseños, emisiones, posesiones ni esquema de Supabase.
