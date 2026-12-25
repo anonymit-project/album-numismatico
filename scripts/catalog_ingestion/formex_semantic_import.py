@@ -54,6 +54,7 @@ def semantic_map(data: bytes) -> dict:
     root = read_xml(data)
     blocks = []
     inline = []
+    inline_paragraphs = set()
     aliases = {norm(a): k for k, vals in LABELS.items() for a in vals}
     for node in root.iter():
         tag = node.tag.rsplit("}", 1)[-1].upper()
@@ -62,7 +63,10 @@ def semantic_map(data: bytes) -> dict:
             if value:
                 blocks.append(value)
             if tag == "P":
-                inline.extend(_inline_bold_pairs(node, aliases))
+                pairs = _inline_bold_pairs(node, aliases)
+                if pairs:
+                    inline_paragraphs.add(value)
+                    inline.extend(pairs)
     observations: dict[str, list[dict]] = {}
     consumed = set()
     for key, label, value in inline:
@@ -83,6 +87,7 @@ def semantic_map(data: bytes) -> dict:
     for key, values in observations.items():
         fields[key] = values[0] if len(values) == 1 else {"ambiguous": True, "observations": values}
     unmatched = [block for i, block in enumerate(blocks) if i not in consumed
+                 and block not in inline_paragraphs
                  and not aliases.get(norm(block.rstrip(":")))]
     return {"fields": fields, "unmapped_paragraphs": unmatched, "review_required": True}
 
