@@ -245,3 +245,8 @@ Las páginas BCE muestran imágenes de los motivos y créditos fotográficos (po
 ### Decisión
 
 No copiar ni insertar los 21 candidatos en `catalog_image` hasta disponer de autorización o de una licencia/permiso inequívoco que cubra también el diseño monetario. No utilizar recreaciones IA para imitar una cara oficial. Mantener el placeholder neutro y la trazabilidad de fuente. Las fichas oficiales enlazadas pueden utilizarse como referencia externa, sin presentarlas como imágenes integradas en el álbum.
+
+
+## Revisión de imágenes de euros — 2026-12-25
+
+El Banco de España indica que para reproducir cualquier moneda en euros debe solicitarse autorización a la Dirección General del Tesoro y Política Financiera. Las imágenes BDE de 1/2/5 céntimos se han identificado y contrastado, pero no se incorporan a Supabase ni se sirven en la aplicación hasta obtener esa autorización. Fuente: https://www.bde.es/wbe/es/areas-actuacion/billetes-monedas/monedas-euros/preguntas-frecuentes-sobre-billetes-y-monedas-en-euros.html.
