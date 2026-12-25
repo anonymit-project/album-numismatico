@@ -123,3 +123,5 @@
 - Añadidas fuentes, atribuciones, condiciones y restricciones a Supabase; corregida la evidencia de reutilización que aún mencionaba al BCE para la imagen de 10 céntimos de la Comisión Europea.
 - Añadido encuadre de origen para cuatro fotografías BDE verticales y dos panorámicas; el encuadre predeterminado sigue siendo completo y sin recorte.
 - Añadidas pruebas unitarias de clasificación del encuadre. Pendientes inspección directa de los PNG de 10 céntimos, resolución de la conmemorativa 2005 y validación visual en navegador.
+
+- Endurecida la validación para rechazar imágenes sin emisión de referencia; se evita que el helper acepte registros que la carga real no puede validar por denominación.
