@@ -97,6 +97,15 @@ export function isImageIssueCompatible(
   );
 }
 
+export function isCommonSideGenerationCompatible(imageUrl: string, sideId: string | null, sourceYear: number | null): boolean {
+  const oldMapSideId = "30000000-0000-4000-8000-000000000067";
+  const newMapSideId = "30000000-0000-4000-8000-000000000068";
+  const isNewMapAsset = /newcommon_|-newdesign/i.test(imageUrl);
+  if (sideId === oldMapSideId) return sourceYear !== null && sourceYear <= 2006 && !isNewMapAsset;
+  if (sideId === newMapSideId) return sourceYear !== null && sourceYear >= 2007 && isNewMapAsset;
+  return true;
+}
+
 export function getCatalogImageKind(imageId: string, evidenceRows: Pick<EvidenceRow, "subject_type" | "subject_id" | "field_name" | "excerpt" | "verification_status">[]): CatalogImageKind | null {
   const evidence = evidenceRows.find((row) =>
     row.subject_type === "catalog_image"
@@ -178,6 +187,7 @@ export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issue
         const scope = getCatalogImageScope(candidate.id, imageEvidenceRows);
         const imageIssue = candidate.catalog_issue_id ? issueByIdGlobal.get(candidate.catalog_issue_id) : undefined;
         if (!imageIssue || !isImageIssueCompatible(imageIssue, pieceIssues)) return false;
+        if (!isCommonSideGenerationCompatible(candidate.storage_uri ?? "", evidenceSideId, imageIssue.year)) return false;
         return isCatalogImageDisplayable(candidate, sideId, kind, allowedIssueIds, evidenceSideId, scope);
       });
       if (!image?.storage_uri) return null;
