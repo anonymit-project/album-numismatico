@@ -87,3 +87,5 @@
 - El álbum mantiene siempre dos espacios independientes (anverso y reverso); una cara sin imagen queda marcada como pendiente, sin desplazar ni ocultar la otra.
 - Añadidas pruebas de regresión para 1/2/5 c, 1/2 € y separación entre monedas.
 - La corrección no cambia emisiones, diseños, posesiones ni datos de Supabase. Sigue pendiente completar imágenes auténticas de las caras nacionales que aún no tienen fuente/derechos verificados y validar en navegador.
+
+- Ajuste adicional: una fotografía de anverso puede compartirse entre diseños/denominaciones únicamente cuando el identificador de cara nacional es exactamente el mismo y coinciden emisor y moneda (p. ej., el retrato español común de 1 y 2 euros). Los reversos siguen exigiendo coincidencia exacta de valor facial.
