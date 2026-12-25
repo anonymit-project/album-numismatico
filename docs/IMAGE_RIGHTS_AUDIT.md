@@ -1,19 +1,23 @@
-# Auditoría de imágenes del catálogo español
+# Auditoría de derechos de las imágenes del catálogo español
 
-**Fecha de consulta:** 2026-12-24  
-**Alcance:** preparación documental; no se han descargado ni incorporado imágenes, no se han modificado datos ni esquema de Supabase y no se ha solicitado permiso a titulares.
+**Fecha de consulta:** 2026-12-25  
+**Alcance:** 31 registros de imagen (31 URL), 28 con tipo verificado y 3 parcialmente verificados. No se han solicitado permisos a los titulares.
 
 ## Inventario actual
 
-Consulta de solo lectura al proyecto Supabase `cjwbupbdwnekngbgdfok`:
+Consulta de Supabase `cjwbupbdwnekngbgdfok`:
 
-| Moneda | Diseños | Monedas | Billetes | Diseños con imágenes |
-|---|---:|---:|---:|---:|
-| Euro español | 44 | 44 | 0 | 0 |
-| Peseta española | 16 | 16 | 0 | 0 |
-| **Total** | **60** | **60** | **0** | **0** |
+| Moneda | Diseños | Emisiones | Diseños con imágenes |
+|---|---:|---:|---:|
+| Euro español | 52 | 229 |  |
+| Peseta española | 16 | 16 |  |
+| **Total** | **68** | **245** | **31 imágenes** |
 
-La tabla `catalog_image` existe, tiene RLS habilitado y está vacía. El esquema ya ofrece `design_side_id`, `catalog_issue_id`, `storage_uri`, `author`, `reference_uri`, `license`, `attribution`, `restrictions` y `license_verified_on`. No se justifica una migración para iniciar la curación.
+- 71 registros de cara de diseño, 35 fuentes y 2.175 evidencias.
+- 136 posiciones visuales (anverso/reverso): 70 cubiertas y 66 pendientes.
+- 28 imágenes están habilitadas por evidencia verificada; 3 permanecen parcialmente verificadas y no se muestran: los dos PNG de 10 céntimos y la cara nacional BDE de 2 € Felipe VI.
+- La separación de diseños nacionales de 2010 está respaldada por la [Orden EHA/2472/2009](https://app.bde.es/clf_www/leyes.jsp?fc=19-04-2026&id=85630&idart=85630) y por las imágenes actuales/anteriores publicadas por el Banco de España.
+- No hay imágenes generadas por IA ni fotografías personales.
 
 ## Hallazgos sobre derechos
 
@@ -22,7 +26,7 @@ La tabla `catalog_image` existe, tiene RLS habilitado y está vacía. El esquema
 - La Comisión Europea establece que la cara común está protegida por derechos de la UE, con derechos cedidos a los Estados de la zona euro para su territorio. Permite reproducciones planas (sin relieve) fieles y que no perjudiquen la imagen del euro. Las caras nacionales se rigen por la legislación del Estado emisor; para la cara nacional de una conmemorativa remite a la autoridad nacional competente.
 - El Banco de España indica que, para reproducir cualquier moneda euro, debe solicitarse autorización a la Dirección General del Tesoro y Política Financiera, conforme a los artículos 9 y 10 de la Ley 10/1975.
 - Estas páginas oficiales deben leerse conjuntamente. La indicación española es más estricta que la regla general de reproducción plana de la cara común. No se presume que una licencia CC0/CC BY de la fotografía resuelva los derechos del diseño monetario subyacente.
-- **Criterio provisional conservador:** no incorporar fotografías de monedas euro españolas hasta que el material concreto tenga una base de reutilización suficientemente clara bajo D-008. Las imágenes de Commons pueden servir como candidatos de investigación, nunca como autorización automática. No contactar con titulares o proveedores para solicitar excepciones.
+- **Criterio operativo actual:** el usuario destina el álbum a uso doméstico y no se redistribuyen los archivos. Esto documenta el contexto de uso, pero no equivale a autorización legal ni convierte las imágenes en material de licencia abierta. Antes de publicar o distribuir el álbum debe obtenerse la autorización que corresponda.
 
 Fuentes:
 - Comisión Europea, reglas de copyright y reproducción de monedas y billetes: https://economy-finance.ec.europa.eu/euro/euro-coins-and-notes/copyright-and-reproduction-rules-euro-coins-and-notes_en
@@ -271,3 +275,11 @@ El Banco de España indica que para reproducir cualquier moneda en euros debe so
 - 10 céntimos común: dos imágenes institucionales de la Comisión Europea (primer diseño UE-15 y diseño actualizado). La página oficial enlaza ambas imágenes bajo sus respectivas etiquetas. No se identifica licencia abierta específica; la evidencia de reutilización se ha corregido para no atribuirlas al BCE.
 - El Banco de España indica que para reproducir cualquier moneda en euros debe solicitarse autorización a la Dirección General del Tesoro y Política Financiera. La utilización doméstica sin redistribución no se presenta como excepción legal ni como autorización. Mantener el aviso y no redistribuir las imágenes hasta disponer de permiso.
 - La mejora de fuente no cambia el estado de derechos de las restantes imágenes ni concede derechos sobre ellas.
+
+
+## Actualización de derechos — 2026-12-25
+
+- El [Banco de España, en sus preguntas frecuentes](https://www.bde.es/wbe/es/areas-actuacion/billetes-monedas/monedas-euros/preguntas-frecuentes-sobre-billetes-y-monedas-en-euros.html), indica expresamente que para reproducir cualquier moneda en euros se debe solicitar autorización a la Dirección General del Tesoro y Política Financiera. No se presume una excepción por uso doméstico.
+- La Ley 10/1975 recoge infracciones específicas por reproducción publicitaria o comercial sin autorización; no se interpreta aquí el alcance de una eventual excepción privada. La orientación del Banco de España se conserva como restricción en las 31 imágenes.
+- Las imágenes BCE, BDE y Bundesbank se atribuyen a sus instituciones. No se ha identificado una licencia abierta general para estos archivos; la atribución y la URL de origen no sustituyen el permiso de reproducción.
+- Las imágenes parcialmente verificadas no se muestran. No redistribuir archivos ni afirmar que el álbum tiene autorización de reproducción.
