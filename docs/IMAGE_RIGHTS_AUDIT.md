@@ -257,3 +257,9 @@ El Banco de España indica que para reproducir cualquier moneda en euros debe so
 - Por decisión expresa del usuario, el álbum doméstico continúa utilizando imágenes oficiales publicadas por BCE y Banco de España, sin tramitar una solicitud formal en esta fase.
 - Se han añadido los reversos BCE de 10 c y 50 c (diseños UE-15 y mapa actualizado) y el anverso BDE de 1 € Felipe VI (imagen fechada 2019). Se mantienen las fuentes, atribuciones y condiciones registradas en `catalog_image`.
 - Esto documenta la procedencia y la decisión de uso privado; no declara que exista autorización del Tesoro ni convierte las imágenes en material de licencia abierta. No se redistribuyen los archivos ni se presentan como dominio público.
+
+
+## Auditoría de presentación — 2026-12-25
+
+- El CSS aplicaba object-fit: cover y object-position: left center a todas las monedas, lo que podía cortar el borde opuesto y elementos de los anversos. Se elimina el recorte; monedas y billetes se presentan completos mediante object-fit: contain y proporción natural.
+- Esta corrección es exclusivamente visual. No cambia la titularidad, licencia, autorización ni restricciones de ninguna imagen. Las condiciones de reproducción del BCE/Banco de España siguen siendo las descritas en esta auditoría; no se afirma que la decisión de uso doméstico constituya autorización legal.
