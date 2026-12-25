@@ -1,3 +1,13 @@
+## Catálogo mundial automatizado — investigación y diseño (2026-12-25)
+
+- [x] Auditar la arquitectura documental y el esquema real existente.
+- [x] Documentar estrategia mundial escalable y diseño técnico de ingesta/staging.
+- [x] Identificar límites del esquema actual: variantes, caras múltiples, fechas tipadas, atributos de billetes y ausencia de staging/ejecuciones/IDs externos.
+- [ ] Consolidar los documentos nuevos con `CATALOG_OPERATIONS.md`, `CATALOG_SOURCES.md` y `VALIDATION_RULES.md`; resolver duplicidades y mantener D-001/D-008.
+- [ ] Reutilizar la prueba CELLAR/Formex existente para definir el primer contrato de conector y fixtures reproducibles.
+- [ ] Diseñar el piloto de ingesta idempotente y medir excepciones/manualidad antes de ampliar emisores.
+- [ ] No ejecutar DDL ni activar importadores productivos hasta revisar el diseño y confirmar el alcance de implementación.
+
 # Backlog
 
 Prioridad orientativa. Este bloque es la única planificación activa; las secciones posteriores se conservan como registro histórico y no prevalecen sobre D-033/D-034.
