@@ -106,3 +106,11 @@
 - Añadida imagen oficial BDE del anverso de 1 € Felipe VI, enlazada a la emisión de 2019 y a su cara nacional exacta.
 - Ajustado el CSS de monedas para recortar el margen editorial derecho de fotografías oficiales panorámicas y dar protagonismo a la moneda; los billetes mantienen su encuadre completo.
 - Inventario: 20 imágenes y 20 URL; cobertura estimada 50/120 posiciones (70 pendientes). Sin cambios de esquema, diseños, emisiones ni posesiones. PR #7 continúa Draft; `main` intacta.
+
+
+## 2026-12-25 — Integridad del encuadre de imágenes
+
+- Auditoría del CSS identificó la causa directa de los anversos cortados: object-fit: cover y object-position: left center en todas las imágenes de monedas.
+- Sustituido el recorte por object-fit: contain, proporción natural y límites de altura diferenciados para monedas y billetes. No se fuerza el relleno del marco ni se recortan márgenes de fotografías oficiales.
+- Recuento Supabase actualizado por consulta de solo lectura: 20 imágenes/20 URL; 50 de 120 posiciones visuales cubiertas y 70 pendientes.
+- La validación de navegador, nitidez individual y responsive permanece pendiente. PR #7 continúa Draft; main y Supabase sin cambios.
