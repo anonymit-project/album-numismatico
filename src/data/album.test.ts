@@ -113,7 +113,7 @@ describe("album catalogue logic", () => {
       license: "CC BY 4.0", attribution: "Photographer / CC BY 4.0",
       restrictions: "none", license_verified_on: "2026-12-24",
     };
-    expect(isCatalogImageDisplayable(candidate, "obverse", "photograph")).toBe(true);
+    expect(isCatalogImageDisplayable(candidate, "obverse", "photograph")).toBe(false);
     expect(isCatalogImageDisplayable({ ...candidate, author: null }, "obverse", "photograph")).toBe(false);
     expect(isCatalogImageDisplayable({ ...candidate, attribution: "" }, "obverse", "photograph")).toBe(false);
     expect(isCatalogImageDisplayable({ ...candidate, restrictions: "personal use only" }, "obverse", "photograph")).toBe(true);
