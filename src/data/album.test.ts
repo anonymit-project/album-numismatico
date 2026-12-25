@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateProgress, filterAlbumPieces, getCatalogImageKind, getCatalogImageScope, getCatalogImageSideId, getPieceFaceValues, hasMatchingImageDenomination, isCatalogImageDisplayable, sortAlbumPieces } from "./album";
+import { calculateProgress, filterAlbumPieces, getCatalogImageKind, getCatalogImageScope, getCatalogImageSideId, getPieceFaceValues, isImageIssueCompatible, isCatalogImageDisplayable, sortAlbumPieces } from "./album";
 import type { AlbumPiece } from "./album";
 
 function piece({
@@ -86,25 +86,25 @@ describe("album catalogue logic", () => {
     const annualDesign = piece({ id: "annual", issueYears: [2001, 2002, 2025] });
     expect(getPieceFaceValues(annualDesign)).toEqual(["1 euro"]);
   });
-  it("never reuses a shared reverse image across different denominations", () => {
-    const issue = (currency_id: string, face_value_numerator: number, face_value_denominator: number) => ({
-      currency_id, face_value_numerator, face_value_denominator,
+  it("shares identical national obverses but never crosses reverse denominations", () => {
+    const issue = (currency_id: string, issuer_id: string, face_value_numerator: number, face_value_denominator: number) => ({
+      currency_id, issuer_id, face_value_numerator, face_value_denominator,
     });
-    const oneCent = issue("eur", 1, 100);
-    const twoCents = issue("eur", 2, 100);
-    const fiveCents = issue("eur", 5, 100);
-    const oneEuro = issue("eur", 1, 1);
-    const twoEuro = issue("eur", 2, 1);
-    expect(hasMatchingImageDenomination(oneCent, [oneCent])).toBe(true);
-    expect(hasMatchingImageDenomination(oneCent, [twoCents])).toBe(false);
-    expect(hasMatchingImageDenomination(oneCent, [fiveCents])).toBe(false);
-    expect(hasMatchingImageDenomination(twoCents, [twoCents])).toBe(true);
-    expect(hasMatchingImageDenomination(fiveCents, [fiveCents])).toBe(true);
-    expect(hasMatchingImageDenomination(oneEuro, [twoEuro])).toBe(false);
-    expect(hasMatchingImageDenomination(twoEuro, [twoEuro])).toBe(true);
-    expect(hasMatchingImageDenomination(issue("esp", 2, 1), [twoEuro])).toBe(false);
+    const oneCent = issue("eur", "es", 1, 100);
+    const twoCents = issue("eur", "es", 2, 100);
+    const fiveCents = issue("eur", "es", 5, 100);
+    const oneEuro = issue("eur", "es", 1, 1);
+    const twoEuro = issue("eur", "es", 2, 1);
+    const frenchTwoEuro = issue("eur", "fr", 2, 1);
+    expect(isImageIssueCompatible(oneCent, [twoCents], "reverse")).toBe(false);
+    expect(isImageIssueCompatible(oneCent, [fiveCents], "reverse")).toBe(false);
+    expect(isImageIssueCompatible(twoCents, [twoCents], "reverse")).toBe(true);
+    expect(isImageIssueCompatible(fiveCents, [fiveCents], "reverse")).toBe(true);
+    expect(isImageIssueCompatible(oneEuro, [twoEuro], "reverse")).toBe(false);
+    expect(isImageIssueCompatible(twoEuro, [twoEuro], "reverse")).toBe(true);
+    expect(isImageIssueCompatible(oneEuro, [twoEuro], "obverse")).toBe(true);
+    expect(isImageIssueCompatible(twoEuro, [frenchTwoEuro], "obverse")).toBe(false);
   });
-
   it("only displays catalogue images with complete provenance and exact face association", () => {
     const candidate = {
       design_side_id: "obverse", catalog_issue_id: null, storage_uri: "https://cdn.example/coin.jpg",
