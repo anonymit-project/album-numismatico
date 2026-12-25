@@ -62,7 +62,8 @@ export function isCatalogImageDisplayable(image: {
 }, sideId: string, imageKind: CatalogImageKind | null, allowedIssueIds: string[] = [], evidenceSideId: string | null = null, imageScope: CatalogImageScope = "issue_specific"): boolean {
   return imageKind !== null
     && (image.design_side_id ?? evidenceSideId) === sideId
-    && (imageScope === "shared_design_side" || image.catalog_issue_id === null || allowedIssueIds.includes(image.catalog_issue_id))
+    && image.catalog_issue_id !== null
+    && (imageScope === "shared_design_side" || allowedIssueIds.includes(image.catalog_issue_id))
     && Boolean(image.storage_uri?.startsWith("https://"))
     && Boolean(image.author?.trim())
     && Boolean(image.reference_uri?.startsWith("https://"))
