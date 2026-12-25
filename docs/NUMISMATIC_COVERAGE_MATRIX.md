@@ -119,6 +119,9 @@ Recomendación no aplicada: evolución aditiva y compatible con entidades catalo
 8. BCE, monedas conmemorativas de 2 €: https://www.ecb.europa.eu/euro/coins/comm/html/index.en.html
 
 ## 9. Próximos pasos verificables
+
+**Actualización 2026-12-25:** iniciado el inventario documental de monedas de peseta en `docs/PESETA_COIN_INVENTORY.md`, con fuentes FNMT/Banco de España y separación explícita entre tipos circulantes, pruebas, variantes, errores, falsas de época y medios de pago locales. Es un inventario inicial, no exhaustivo.
+
 1. Obtener y estructurar el índice de tipos/variantes del catálogo FNMT 1868–2024; contrastar entradas con decretos, órdenes y documentos oficiales.
 2. Reconstruir las más de 50 emisiones de billetes desde 1874 con Banco de España, incluyendo firmas, series y fechas.
 3. Reconciliar los 33 diseños/54 emisiones actuales de 2 € con los recuentos previos, por IDs y evidencias.
