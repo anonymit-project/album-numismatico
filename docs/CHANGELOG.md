@@ -133,13 +133,14 @@
 
 
 
+
+
 ## 2026-12-25 — Separación de diseños nacionales de 2010 y ampliación visual
 
 - Separadas las ocho denominaciones españolas por el cambio nacional de 2010; se crearon ocho diseños y tres caras nacionales compartidas. Las emisiones existentes se reasignaron sin borrar registros ni modificar el esquema.
-- Incorporadas diez imágenes nuevas inicialmente; posteriormente se añadieron tres reversos comunes antiguos y se sustituyeron tres recursos no inspeccionables por fuentes institucionales directas. Inventario final: 34 imágenes/34 URL, todas verificadas.
-- Las caras comunes de 10 céntimos de 2006 y 2007 usan fotografías Bundesbank inspeccionadas directamente (716×716 y 500×500); 2 € Felipe VI usa imagen oficial BCE de 540×540.
-- Añadidos los reversos comunes antiguos de 20 c, 1 € y 2 €. El 2 € conmemorativo de 2005 queda cubierto por ambas caras.
-- Corregidos los reversos BCE de 20 c, 1 € y 2 € posteriores a 2007, sustituyendo los archivos del mapa antiguo por los newcommon correctos.
-- Añadida validación automática para impedir la mezcla de los mapas comunes anterior/posterior a 2007, incluidos los archivos Bundesbank 2006/2007; pruebas de encuadre para todas las fotografías BDE verticales.
-- Cobertura estricta: 78/136 caras; 58 pendientes. Documentadas resolución, fecha visible, procedencia, correspondencia, calidad y restricciones.
+- Inventario final: 52 imágenes/52 URL; todas con tipo y correspondencia numismática verificados. Cobertura estricta: 96/136 caras (96/104 EUR; 0/32 ESP); 40 pendientes.
+- Fotografías Bundesbank verificadas para los reversos comunes de 10 céntimos 2006/2007; imagen oficial BCE para 2 € Felipe VI 2015; reversos comunes antiguos añadidos para 20 c, 1 € y 2 €.
+- Añadidas diez imágenes FNMT de 2 € 2020–2025 y ocho caras nacionales de 2 € 2010–2019 desde catálogos numismáticos secundarios cuando no se ha localizado un archivo oficial directo.
+- Corregidos los reversos BCE de 20 c, 1 € y 2 € posteriores a 2007; guardia automática para impedir la mezcla de los mapas comunes anterior/posterior a 2007, incluidos los archivos Bundesbank 2006/2007.
+- Documentadas resolución, fecha visible, procedencia, correspondencia, calidad y restricciones. La resolución exacta sigue sin medirse en 18 imágenes.
 - CI #251 SUCCESS: lint, typecheck, tests, build e integración PostgreSQL. Sin migraciones; main intacta.
