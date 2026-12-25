@@ -20,7 +20,7 @@ Una **denominación** no equivale a un **diseño**. Un mismo diseño puede tener
 
 ### 2.1 Nacimiento y Gobierno Provisional (1868–1871)
 
-El decreto de 19-10-1868 definió inicialmente catorce valores:
+El decreto de 19-10-1868 definió legalmente catorce denominaciones (cinco de oro, cinco de plata y cuatro de bronce); la transcripción técnica y sus cautelas se detallan en §2.1.1:
 - Oro: 5, 10, 20, 50 y 100 pesetas.
 - Plata: 1, 2 y 5 pesetas; 20 y 50 céntimos.
 - Bronce: 1, 2, 5 y 10 céntimos.
@@ -36,6 +36,36 @@ Tipos/caras identificados en fuente oficial:
 - Iniciales de ensayadores y juez de balanza, talla, ley metálica y estrellas con fecha de acuñación son atributos numismáticos relevantes, no adornos.
 
 **Cecas y fabricación:** la producción se centraliza en Madrid desde 1869, pero la FNMT documenta que Barcelona continuó abierta para acuñación de bronce y que los punzones/troqueles/virolas de ese metal se trabajaban allí. No simplificar la ceca a Madrid en todos los registros.
+
+### 2.1.1 Transcripción estructurada del decreto monetario de 19-10-1868
+
+La fuente primaria localizada es la *Gaceta de Madrid*, núm. 294, de 20-10-1868, Ministerio de Hacienda, decreto firmado por Laureano Figuerola. El articulado confirma **14 denominaciones legales**, pero el decreto por sí solo no demuestra que todas llegaran a acuñarse:
+
+| Metal y ley | Denominación | Peso teórico | Diámetro |
+|---|---:|---:|---:|
+| Oro, 900‰ | 100 ptas | 32,25806 g | 35 mm |
+| Oro, 900‰ | 50 ptas | 16,12903 g | 28 mm |
+| Oro, 900‰ | 20 ptas | 6,45161 g | 21 mm |
+| Oro, 900‰ | 10 ptas | 3,22580 g | 19 mm |
+| Oro, 900‰ | 5 ptas | 1,61290 g | 17 mm |
+| Plata, 900‰ | 5 ptas | 25 g | 37 mm |
+| Plata, 835‰ | 2 ptas | 10 g | 27 mm |
+| Plata, 835‰ | 1 pta | 5 g | 23 mm |
+| Plata, 835‰ | 50 cts | 2,50 g | 18 mm |
+| Plata, 835‰ | 20 cts | 1 g | 16 mm |
+| Bronce (950 Cu, 40 Sn, 10 Zn) | 10 cts | 10 g | 30 mm |
+| Bronce (950 Cu, 40 Sn, 10 Zn) | 5 cts | 5 g | 25 mm |
+| Bronce (950 Cu, 40 Sn, 10 Zn) | 2 cts | 2 g | 20 mm |
+| Bronce (950 Cu, 40 Sn, 10 Zn) | 1 ct | 1 g | 15 mm |
+
+**Correcciones y cautelas de catalogación:**
+- El decreto no estableció monedas de plata de 1 y 2 céntimos: esos valores eran de bronce. Los 20 y 50 céntimos eran de plata.
+- Las 5 pesetas de plata tenían ley 900‰; las restantes monedas de plata, 835‰. No se debe asignar una ley única a toda la plata de 1868.
+- El art. 6 exige, cuando el tamaño lo permita, figura de España, armas y atributos de soberanía; además valor, peso, ley, año de fabricación e iniciales de los funcionarios responsables. Son campos potenciales del catálogo, pero deben comprobarse en cada pieza.
+- Los arts. 2–5 definen pesos, tolerancias y diámetros; el art. 9 deja la proporción de acuñación a las necesidades de circulación. Por tanto, denominación decretada ≠ emisión efectivamente acuñada.
+- La fecha del decreto (19-10-1868), su publicación (20-10-1868) y la primera acuñación de la peseta (1869) son hitos diferentes y deben almacenarse como fechas tipadas.
+
+Fuente primaria: *Gaceta de Madrid*, núm. 294, 20-10-1868, pp. 7–8, Ministerio de Hacienda, arts. 1–12: https://www.boe.es/gazeta/dias/1868/10/20/pdfs/GMD-1868-294.pdf
 
 ### 2.2 Amadeo I (1871–1873)
 
