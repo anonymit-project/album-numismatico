@@ -197,3 +197,14 @@ Este bloque sustituye las cifras de inventarios/CI anteriores que aparecen en el
 - Se consultaron las ejecuciones de GitHub Actions asociadas al commit; el conector no devuelve runs para eventos push ni pull_request. Por tanto, las pruebas nuevas están añadidas, pero CI no está verificado en esta iteración.
 - Supabase sigue ACTIVE_HEALTHY. Consulta de solo lectura confirma que la tabla `catalog_issue` contiene 245 filas; el listado de tablas no muestra ninguna tabla de staging/ingestion. No se ha ejecutado DDL ni se ha escrito ningún dato.
 - La PR no se ha fusionado ni se ha cambiado deliberadamente su estado; esta iteración se limitó a commits en la rama indicada.
+
+
+## Continuación del piloto automático — 2026-12-25 (último bloque)
+
+- CELLAR: corregida la consulta de descubrimiento para seguir los ejemplos oficiales WEMI: resolución del ELI mediante `owl:sameAs` (con fallback `cdm:resource_legal_eli`), expresión/idioma, manifestación/formato e item. Se devuelven formatos reales sin asumir de antemano el identificador Formex; los candidatos Formex se separan después.
+- Formex: el mapeador 0.3.0 reconoce pares etiqueta/valor dentro de párrafos con `HT TYPE="BOLD"`, además de etiquetas y valores en bloques adyacentes. No consume una etiqueta siguiente como valor y conserva tres o más observaciones repetidas como ambiguas.
+- Bundesbank: añadido extractor de la página BBK3/BBK3a para 8 denominaciones; los resultados son candidatos con revisión obligatoria. No confunde las ocho denominaciones con el archivo visual, que contiene variantes por año para 50, 100 y 200 DEM.
+- Añadidas pruebas sintéticas para descubrimiento CELLAR, mapeo Formex inline y extracción Bundesbank. No se afirma que hayan pasado: GitHub Actions no devuelve ejecuciones para los commits nuevos.
+- CI ampliada para ejecutar también al hacer push a `feature/visual-album-first-pass`; no se ha podido confirmar run.
+- No hay XML CELLAR original descargado, fixture auténtico, ingesta real Bundesbank ni datos insertados en Supabase. No se ha ejecutado DDL ni se han importado imágenes.
+- HEAD de este bloque: `4bc850fa7234fb8b760f9d0758eee029a4fe3884`. PR #7 continúa abierta y Draft, sin merge. `main` no se ha modificado.
