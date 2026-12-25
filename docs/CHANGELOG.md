@@ -125,3 +125,5 @@
 - Añadidas pruebas unitarias de clasificación del encuadre. Pendientes inspección directa de los PNG de 10 céntimos, resolución de la conmemorativa 2005 y validación visual en navegador.
 
 - Endurecida la validación para rechazar imágenes sin emisión de referencia; se evita que el helper acepte registros que la carga real no puede validar por denominación.
+
+- Reconciliadas las 120 posiciones de diseño/cara con Supabase y añadida una ficha de inventario para cada una de las 20 imágenes, incluyendo URL, fuente, resolución, correspondencia y calidad. Cobertura actual documentada: 50/120; 70 pendientes.
