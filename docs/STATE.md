@@ -1,3 +1,16 @@
+## Auditoría de relevo — 2026-12-25 22:xx CET (comprobación directa)
+
+Este bloque sustituye las cifras de inventarios/CI anteriores que aparecen en el historial inferior cuando entren en conflicto.
+
+- PR #7: abierta, Draft, base `main`, HEAD `a35510e36cf87dd3abbb998cb6d6bf310f3932c4`; `main` no modificada.
+- CI del HEAD: run #260 (`51775638035`) SUCCESS. Job único completó lint, typecheck, tests, build e integración PostgreSQL.
+- Supabase releído: 68 diseños (52 EUR, 16 ESP), 245 emisiones, 60 imágenes/60 URL, 2.404 evidencias, 4 registros de colección. No se han ejecutado migraciones ni cambios de esquema.
+- Distribución actual: 52 diseños EUR (229 emisiones) y 16 diseños ESP (16 emisiones). No hay diseños de billetes. Los ocho valores ordinarios de peseta solo constan como emisión de 2000; además hay ocho diseños de 2.000 pesetas entre 1994 y 2001.
+- Las 60 imágenes tienen evidencia de tipo y cara marcada verificada, pero la revisión encontró seis registros etiquetados erróneamente como `official_image` pese a proceder de catálogos/comercios secundarios. Se corrigió su tipo a `photograph` en `catalog_evidence`; sin cambios en archivos, esquema, diseños, emisiones o posesiones.
+- El recuento documental de 104/136 posiciones cubiertas sigue pendiente de recálculo independiente cara por cara; no se considera validación de calidad, resolución ni derechos. Las 32 posiciones de peseta continúan sin imágenes.
+- Pendientes críticos: exhaustividad histórica de pesetas (incluidos 2.000 ptas y colección), billetes de peseta/euro, monedas de colección no circulantes, comprobación de cada imagen y dimensiones, resolución de discrepancias en metadatos de año, validación real en navegador/responsive y revisión de derechos/licencias.
+- No se ha abierto navegador gráfico ni se declara validación visual. No se ha modificado la PR ni su estado.
+
 ## Estado vigente — Álbum numismático (2026-12-25)
 
 **Git:** PR #7 abierta como Draft en `feature/visual-album-first-pass`; no fusionada. `main` permanece intacta. Último código validado: `43ef...`; commits posteriores actualizan catálogo y documentación.
