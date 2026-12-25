@@ -268,3 +268,5 @@ La matriz detallada anterior conserva el desglose por diseño y cara. La inspecc
 - Reverso conmemorativo de 2 € Quijote 2005: imagen oficial visible a 270×270 px; resolución inferior a los ficheros BCE actuales y pendiente de sustitución por una fuente oficial de mayor tamaño.
 - Las dos imágenes BCE de 2 € españolas de 2026 se inspeccionaron visualmente a 540×540 px y corresponden a Poblet y al artículo 49, respectivamente.
 - Esta revisión no equivale a validación del navegador ni de los puntos de corte responsive. Esos pasos siguen pendientes.
+
+- Criterio de aceptación de imagen endurecido: todas las imágenes deben tener catalog_issue_id de referencia. Las imágenes compartidas pueden reutilizarse solo después de comprobar cara, emisor, moneda y valor facial exacto; las imágenes sin emisión de referencia quedan pendientes.
