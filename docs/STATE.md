@@ -51,3 +51,12 @@
 - Validación visual en navegador no ejecutada: las herramientas conectadas disponibles permiten inspeccionar GitHub/Supabase, pero no abrir la aplicación ni operar un navegador gráfico. No se declara validado el aspecto responsive.
 
 - Los cambios de documentación de esta revisión dejan la rama en `5a16031456b29bf0182e20e28037ef6bac921e5d`; son exclusivamente documentales. No hay un run CI asociado a ese último commit; el último CI ejecutado sobre el código funcional sin cambios es #210 SUCCESS en el HEAD funcional `e0354813fbac63775e782e64ac5a06fc01a9baa8`.
+
+
+## Corrección de visualización — 2026-12-25
+
+- Incidencia confirmada por el usuario: algunas denominaciones mostraban imágenes de otra moneda porque varias caras comunes compartían el mismo `design_side_id` aunque la fotografía contiene el valor nominal concreto.
+- Código corregido: una imagen de ámbito compartido solo se reutiliza cuando la emisión de referencia coincide en moneda y valor facial con la pieza mostrada. Esto impide cruzar, por ejemplo, 1 c con 2/5 c y 10 c con 2 €.
+- UI corregida: anverso y reverso mantienen siempre posiciones separadas; si falta una imagen se muestra un placeholder explícito para esa cara.
+- Pruebas de regresión añadidas. No se han modificado filas ni esquema de Supabase.
+- **No declarar el álbum completo todavía:** el catálogo solo dispone de 17 imágenes de referencia y muchas caras nacionales siguen pendientes. La corrección garantiza que no se sustituyan por una denominación distinta; no inventa imágenes ausentes. La validación visual real en navegador sigue pendiente.
