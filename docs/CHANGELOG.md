@@ -131,12 +131,15 @@
 - Corregidos tres reversos comunes: 20 céntimos, 1 € y 2 € posteriores a 2007 utilizaban los archivos BCE del mapa antiguo. Actualizados a los archivos newcommon oficiales y añadidas pruebas de regresión para la frontera 2007.
 
 
+
+
 ## 2026-12-25 — Separación de diseños nacionales de 2010 y ampliación visual
 
 - Separadas las ocho denominaciones españolas por el cambio nacional de 2010; se crearon ocho diseños y tres caras nacionales compartidas. Las emisiones existentes se reasignaron sin borrar registros ni modificar el esquema.
-- Incorporadas diez imágenes oficiales nuevas: caras nacionales antiguas de 1 c y 5 c, seis caras nacionales 2010+, 1 € de primera serie y 2 € Juan Carlos I 2014. La imagen BDE de 2 € Felipe VI queda registrada como parcialmente verificada y no se muestra.
+- Incorporadas diez imágenes nuevas inicialmente; posteriormente se añadieron tres reversos comunes antiguos y se sustituyeron tres recursos no inspeccionables por fuentes institucionales directas. Inventario final: 34 imágenes/34 URL, todas verificadas.
+- Las caras comunes de 10 céntimos de 2006 y 2007 usan fotografías Bundesbank inspeccionadas directamente (716×716 y 500×500); 2 € Felipe VI usa imagen oficial BCE de 540×540.
+- Añadidos los reversos comunes antiguos de 20 c, 1 € y 2 €. El 2 € conmemorativo de 2005 queda cubierto por ambas caras.
 - Corregidos los reversos BCE de 20 c, 1 € y 2 € posteriores a 2007, sustituyendo los archivos del mapa antiguo por los newcommon correctos.
-- Añadida validación automática para impedir la mezcla de los mapas comunes anterior/posterior a 2007 y encuadres BDE específicos para todas las fotografías verticales/panorámicas.
-- Inventario: 31 imágenes/31 URL, 28 verificadas y 3 parcialmente verificadas. Cobertura estricta: 70/136 caras; 66 pendientes.
-- Documentadas resolución, fecha visible, procedencia, correspondencia, calidad y restricciones. La matriz contiene las 136 posiciones y el inventario de 31 imágenes.
-- CI #243 SUCCESS: lint, typecheck, tests, build e integración PostgreSQL. Sin migraciones; main intacta.
+- Añadida validación automática para impedir la mezcla de los mapas comunes anterior/posterior a 2007, incluidos los archivos Bundesbank 2006/2007; pruebas de encuadre para todas las fotografías BDE verticales.
+- Cobertura estricta: 78/136 caras; 58 pendientes. Documentadas resolución, fecha visible, procedencia, correspondencia, calidad y restricciones.
+- CI #251 SUCCESS: lint, typecheck, tests, build e integración PostgreSQL. Sin migraciones; main intacta.
