@@ -9,9 +9,9 @@ Consulta de Supabase `cjwbupbdwnekngbgdfok`:
 
 | Moneda | Diseños | Emisiones | Diseños con imágenes |
 |---|---:|---:|---:|
-| Euro español | 52 | 229 |  |
-| Peseta española | 16 | 16 |  |
-| **Total** | **68** | **245** | **31 imágenes** |
+| Euro español | 52 | 229 | 52 |
+| Peseta española | 16 | 16 | 0 |
+| **Total** | **68** | **245** | **52 diseños con imagen** |
 
 - 71 registros de cara de diseño, 35 fuentes y 2.175 evidencias.
 - 136 posiciones visuales (anverso/reverso): 70 cubiertas y 66 pendientes.
