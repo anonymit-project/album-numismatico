@@ -299,6 +299,19 @@ export function getPieceFaceValues(piece: AlbumPiece): string[] {
   return [...new Set(piece.issues.map((issue) => issue.face_value_original.trim()).filter(Boolean))];
 }
 
+// El catálogo aún no rellena un tipo de emisión: las series ordinarias se nombran por su fecha de cuño
+// y las conmemorativas por su motivo. Sustituir por catalog_issue.issue_type cuando tenga datos.
+export function isCommemorative(piece: AlbumPiece): boolean {
+  return piece.issues.some((issue) => Boolean(issue.series?.trim()) && !/^(Acuñación con fecha de cuño|Emisión ordinaria)/i.test(issue.series as string));
+}
+
+export function groupAlbumPieces(pieces: AlbumPiece[]): { title: string; pieces: AlbumPiece[] }[] {
+  return [
+    { title: "Circulación ordinaria", pieces: pieces.filter((piece) => !isCommemorative(piece)) },
+    { title: "Conmemorativas", pieces: pieces.filter(isCommemorative) },
+  ].filter((group) => group.pieces.length > 0);
+}
+
 export function getIssuePeriod(piece: AlbumPiece): string | null {
   const years = piece.issues.map((issue) => issue.year).filter((year): year is number => year !== null);
   if (!years.length) return null;

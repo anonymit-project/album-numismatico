@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateProgress, fetchAllRows, filterAlbumPieces, getCatalogImageKind, getCatalogImageScope, getCatalogImageSideId, getPieceFaceValues, isImageIssueCompatible, isCatalogImageDisplayable, isCommonSideGenerationCompatible, sortAlbumPieces } from "./album";
+import { calculateProgress, fetchAllRows, filterAlbumPieces, getCatalogImageKind, getCatalogImageScope, getCatalogImageSideId, getPieceFaceValues, isImageIssueCompatible, isCatalogImageDisplayable, isCommonSideGenerationCompatible, sortAlbumPieces, groupAlbumPieces } from "./album";
 import type { AlbumPiece } from "./album";
 import { getCoinFraming } from "./imageFraming";
 
@@ -190,4 +190,12 @@ describe("album catalogue logic", () => {
     expect(getCatalogImageSideId("image-2", sideEvidence)).toBeNull();
   });
 
+});
+
+describe("groupAlbumPieces", () => {
+  it("separa las series ordinarias de las conmemorativas", () => {
+    const withSeries = (id: string, series: string | null) => ({ design: { id }, issues: [{ series }] }) as unknown as AlbumPiece;
+    const groups = groupAlbumPieces([withSeries("a", "Acuñación con fecha de cuño 2007"), withSeries("b", "Alhambra"), withSeries("c", "Emisión ordinaria 2000"), withSeries("d", null)]);
+    expect(groups.map((group) => [group.title, group.pieces.map((p) => p.design.id)])).toEqual([["Circulación ordinaria", ["a", "c", "d"]], ["Conmemorativas", ["b"]]]);
+  });
 });
