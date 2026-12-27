@@ -7,7 +7,8 @@ export const denominationKey = item => [item.issuer?.alpha2 ?? fold(item.issuer?
 
 export const dedupKey = item => [denominationKey(item), item.yearFrom ?? '?', item.yearTo ?? '?', fold(item.title)].join('|')
 
-const overlaps = (item, row) => row.year !== null && item.yearFrom !== null && row.year >= item.yearFrom && row.year <= (item.yearTo ?? item.yearFrom)
+// A national circulation face has no year of its own: any circulation coin of that value may be it.
+const overlaps = (item, row) => (item.source === 'ecb-national') || row.year !== null && item.yearFrom !== null && row.year >= item.yearFrom && row.year <= (item.yearTo ?? item.yearFrom)
 
 /**
  * catalogue: { identifiers: Set('system:id'), issues: [{ alpha2, itemType, iso4217, numerator, denominator, year, issueType }] }

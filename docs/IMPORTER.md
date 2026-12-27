@@ -20,7 +20,7 @@ Nombres, códigos ISO y divisas se leen de la fuente. Las conmemorativas del eur
 
 | Fuente | Cobertura | Publicación |
 |---|---|---|
-| BCE (oficial) | 2 € conmemorativas de todos los emisores | `publishable`, confianza alta |
+| BCE (oficial, en español) | 2 € conmemorativas y caras nacionales del euro | `publishable`, confianza alta |
 | Wikidata (CC0) | monedas y billetes de cualquier país | `pending_review`; solo con `--include-single-source` |
 
 Una fuente nueva es un módulo en `sources/` y una función `from…` en `normalize.mjs`.
@@ -32,19 +32,25 @@ Una fuente nueva es un módulo en `sources/` y una función `from…` en `normal
   de ese país y encaja una sola (`currencyBasis: título`). Las fracciones (centavos, sen) quedan pendientes.
 - Posibles duplicados (entre fichas o con el catálogo) quedan en `in_review`.
 - Una ficha publicada cuya fuente cambia no se sobrescribe: queda en `in_review`.
-- Las imágenes de Commons solo se preparan como candidatas, con licencia y autoría. Ninguna se publica sin revisión visual.
+- Ninguna imagen entra sin revisión visual: las del BCE deben estar en `reviewed-images.json`; las de Commons quedan como candidatas.
+- `--require-image` publica solo lo que tiene foto revisada.
 
-## Piloto (27-12-2026, copia local; nada publicado en la base real)
+## Etapa 1: euro (27-12-2026, copia local)
 
-| Fuente | Fichas | Publicadas | En revisión | Incompletas |
-|---|---|---|---|---|
-| BCE 2012 y 2023-2025 | 120 | 113 | 6 (ya en el catálogo) | 1 |
-| Wikidata España | 86 | 11 | 11 | 64 |
-| Wikidata Brasil (monedas y billetes) | 1767 | 563 | 33 | 1171 |
-| Wikidata Japón | 1836 | 602 | 140 | 1094 |
+`supabase/data/20261227_euro_official.sql` añade 731 monedas (244 caras nacionales y 487 conmemorativas
+2004-2026) con foto oficial revisada. **No aplicado en la base real.** Se regenera con
+`npm run import -- --publish --require-image` (solo BCE) y `scripts/importer/export-sql.mjs`.
+
+Fuera: 8 piezas sin foto válida (BCE sin imagen o repetida, fondo negro o baja resolución), las de España
+que el catálogo ya tenía y las emisiones conjuntas, que el BCE no desglosa por país.
+
+## Prueba multidominio (copia local, nada publicado)
+
+Wikidata: España 86 fichas, Brasil 1767 (monedas y billetes) y Japón 1836. Unas 1176 pasan los controles,
+pero son de una sola fuente y esperan contraste; el resto carece de divisa, valor o tipo.
 
 ## Límites conocidos
 
-- Sin imágenes publicadas: las piezas importadas aparecerían sin foto, y la interfaz no se ha probado con miles de piezas.
-- Wikidata da el periodo del tipo, no cada año ni ceca; faltan muchas divisas y fechas.
-- Países emisores sin fichas en Wikidata o anteriores a ISO no se han probado.
+- Faltan billetes del euro: el BCE solo da las imágenes en un ZIP, así que hay que alojarlas.
+- El álbum pinta todas las fichas a la vez; con unas 800 va bien, con miles habrá que paginar.
+- Wikidata da el periodo del tipo, no cada año ni ceca.

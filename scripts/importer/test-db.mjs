@@ -27,7 +27,9 @@ try {
   const designs = await count('catalog_design')
   const by = summary => Object.fromEntries(summary.map(s => [s.connector, s]))
 
-  const first = by(await load(db, batches(), { publishing: true }))
+  const reviewed = { 'https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/France.jpg': { sha256: 'a'.repeat(64), width: 540, height: 540, reviewedOn: '2026-12-27' } }
+  const first = by(await load(db, batches(), { publishing: true, reviewed }))
+  assert.equal(await count("catalog_image WHERE storage_uri LIKE '%comm_2024/France.jpg' AND image_kind = 'official_image'"), 1)
   assert.equal(first['ecb-commemorative'].published, 1, 'only the official record is published by default')
   assert.equal(first.wikidata.published, 0)
   assert.equal(await count("catalog_candidate WHERE status = 'pending_normalization'"), 1)

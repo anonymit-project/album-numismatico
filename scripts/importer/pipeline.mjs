@@ -1,12 +1,12 @@
 // discover -> extract -> normalize -> validate -> deduplicate -> stage -> publish
 import { classify } from './classify.mjs'
-import { fromEcb, fromWikidata } from './normalize.mjs'
+import { fromEcb, fromEcbNational, fromWikidata } from './normalize.mjs'
 import * as commons from './sources/commons.mjs'
 import * as ecb from './sources/ecb.mjs'
 import * as wikidata from './sources/wikidata.mjs'
 import { finishRun, loadCatalogue, publish, stage, stageImage, startRun } from './persist.mjs'
 
-export const connectors = { [wikidata.connector.code]: wikidata.connector, [ecb.connector.code]: ecb.connector }
+export const connectors = { [wikidata.connector.code]: wikidata.connector, [ecb.connector.code]: ecb.connector, [ecb.nationalConnector.code]: ecb.nationalConnector }
 
 /** Returns [{ connector, records, items }] without touching any database. */
 export async function collect(fetcher, domains, { log = () => {} } = {}) {
@@ -22,6 +22,11 @@ export async function collect(fetcher, domains, { log = () => {} } = {}) {
     const [issuer, currencies] = [(await wikidata.describe(fetcher, [domain.issuer]))[domain.issuer], await wikidata.describe(fetcher, units)]
     batches.push({ connector: wikidata.connector, records, items: records.map(record => fromWikidata(record, { issuer, currencies, names })) })
   }
+  if (domains.ecbNational) {
+    const records = await ecb.fetchNationalRecords(fetcher, domains.ecbNational)
+    log(`bce: ${records.length} caras nacionales`)
+    batches.push({ connector: ecb.nationalConnector, records, items: records.map(fromEcbNational) })
+  }
   if (domains.ecb) {
     const records = await ecb.fetchRecords(fetcher, domains.ecb.years)
     log(`bce: ${records.length} conmemorativas`)
@@ -31,7 +36,7 @@ export async function collect(fetcher, domains, { log = () => {} } = {}) {
 }
 
 /** One transaction per record, so one bad record does not lose the batch. */
-export async function load(db, batches, { publishing = false, includeSingleSource = false, images = 0, fetcher, today } = {}) {
+export async function load(db, batches, { publishing = false, includeSingleSource = false, images = 0, fetcher, today, reviewed = {}, requireImage = false } = {}) {
   const summary = []
   // Official sources go first so that they win over community duplicates.
   for (const batch of [...batches].sort((a, b) => Number(b.connector.official) - Number(a.connector.official))) {
@@ -46,8 +51,10 @@ export async function load(db, batches, { publishing = false, includeSingleSourc
         await db.query("SELECT set_config('app.ingestion_run_id', $1, true)", [run.runId])
         const result = await stage(db, run, batch.records[index], decision)
         const allowed = decision.status === 'publishable' || (includeSingleSource && decision.status === 'pending_review')
-        if (publishing && allowed && result.status !== 'published') {
-          await publish(db, run, { candidateId: result.candidateId, decision })
+        const pictured = !requireImage || (decision.item.officialImages ?? []).some(picture => reviewed[picture.url]
+          && (!reviewed[picture.url].only || reviewed[picture.url].only === decision.item.title))
+        if (publishing && allowed && pictured && result.status !== 'published') {
+          await publish(db, run, { candidateId: result.candidateId, decision, reviewed })
           counts.published++
           result.status = 'published'
         }

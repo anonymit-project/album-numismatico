@@ -1,0 +1,4642 @@
+{
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2004/comm_2004_el.jpg": {
+"sha256": "42706460830ce769686880c9b68d73bf3fa49d8b2768d4648772c83c93b54dce",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2004/comm_2004_fi.jpg": {
+"sha256": "f3f26c2f2b7685d686d25c60fad2e7306296902cfb054737cda8c499a8eba4b8",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2004/comm_2004_it.jpg": {
+"sha256": "7df4e7c0c7b50ad5b5f0a9d23c0edbafdba1e0c98f37050a3777a7eaa05e4bb7",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2004/comm_2004_lu.jpg": {
+"sha256": "b62e15fbceb250d6015aa6311eb7b003df9a7c7971a89ab5b11273b6d0bc878a",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2004/comm_2004_sm.jpg": {
+"sha256": "406077faafe20fbafc32f65cc9bbf9efd3117b057eb996cede6a0074ef02c91b",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2004/comm_2004_va.jpg": {
+"sha256": "a088984eca54a00fa88519386c1df9ed358e0aca92d778e8136a348c76431253",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2005/comm_2005_at.jpg": {
+"sha256": "3c34e97f92a53d19bb2c05a5d2b4d4ca6dc4adb86d77769cfc747c1e34794053",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2005/comm_2005_be.jpg": {
+"sha256": "142e3f8eb64c1232664d3efa9c64e6cd5323e6a1a042bf1d836f1e9d2c9ac614",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2005/comm_2005_fi.jpg": {
+"sha256": "1c52d6bcfb68df2c30fe80b6674598c771c801ea573f808eae13be6beb346053",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2005/comm_2005_it.jpg": {
+"sha256": "62c363d935541992ce98e44c71bf57157bd317b8bcffe0fe5be0b730cef25f4c",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2005/comm_2005_lu_2.jpg": {
+"sha256": "83f2e85469532a033bae41afcc82ad709e51553e0cc3dafffceb90495cde503b",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2005/comm_2005_sm.jpg": {
+"sha256": "fa3909dcf33cf11d80b80b62a8c277eb62f43408d32cc3462261e900d2c7ea46",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2005/comm_2005_sp.jpg": {
+"sha256": "bb209a7117072dabc473a1baea00a5478ff71fddf166ba87fcf0ad04dd394fec",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2005/comm_2005_va.jpg": {
+"sha256": "94532fd190eb3da5ada6f1adc9c518f66a4c0c6e109c09d8a8009a7a6a373c8e",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2006/comm_2006_be.jpg": {
+"sha256": "135b828184a23620cbf2af8935d68171abc30110d1adfbabeee6260d5a79f8d4",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2006/comm_2006_de.jpg": {
+"sha256": "22c9dc4abb06cd4566dda217a011c1972798bf6ea485cc6394a4bd202c77f1b8",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2006/comm_2006_fi.jpg": {
+"sha256": "f3fd08161397a8b7c65a3fcbdf61b58ea5e2d3b0a5b74283d16f7c9b2fd88a28",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2006/comm_2006_it.jpg": {
+"sha256": "3c7429d3bdf24a43ebbfecb2493c730fce658aa26b48f09e131b543927b5ef8f",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2006/comm_2006_lu.jpg": {
+"sha256": "a8e39984165bd32c1f0a9952e0ef8e94b1f95c6a4bd6789201a027c283010910",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2006/comm_2006_sm.jpg": {
+"sha256": "c590dbd0d8c53b53c695b41cd270f3d372c46c74e621185daaccbdbce40b5a68",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2006/comm_2006_va.jpg": {
+"sha256": "14bc3c97e77290cec67f3dfb9ace9f248bcc6b7cdfe8599aad509d937ec3ea13",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2007/comm_2007_Finland.jpg": {
+"sha256": "f8f121c09942d0862bbf858ddb46eccef6ea65fb086ece3b3af0f8a863952e55",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2007/comm_2007_Germany.jpg": {
+"sha256": "54bc0d9699176f9e6ce7a124f76c40a063a0df4396826dead0e18622282d969f",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2007/comm_2007_Monaco.jpg": {
+"sha256": "b34008d43e73f28b954e8a65bf28f59f581b768b6cdc1af0108aba2f071b27b7",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2007/comm_2007_Portugal.jpg": {
+"sha256": "b4547addf0c275154d8e62369151ebe572b832daa6d27947b8f6ffc8fa3908b5",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2007/comm_2007_San_marino.jpg": {
+"sha256": "0653f83989a1e80a5f6b68132be4591dd9cf7809205bc4bac776049e28efb56f",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2007/comm_2007_va.jpg": {
+"sha256": "a75898b5c0cd440bbea93e8216efff907f81c57746d7116ad9764126455f9812",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2008/comm_2008_Belgium.jpg": {
+"sha256": "c7b36c0dd7ec5b639463c388a4eda6dd16f80efdb816f280f5e0ddfa5e4e99df",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2008/comm_2008_Finland.jpg": {
+"sha256": "9424ec2363ece495d8070cfac63624ba6a1d793fdf875560ca44f8a359a027b8",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2008/comm_2008_France1.jpg": {
+"sha256": "029e8c3428059dda400de1b8ec1599b3e83ca955751c22491ef7e5e55985bb4b",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2008/comm_2008_Italy.jpg": {
+"sha256": "449f359d86e4bc5c5ae1302b919c3bb6094aa1cabe56a7bf8d8456492e8a26ae",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2008/comm_2008_Portugal1.jpg": {
+"sha256": "e54d4af9c15cdc77b6de5bc97d83d5d9c6d9c978903c04724ca358b3da055c30",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2008/comm_2008_San_Marino.jpg": {
+"sha256": "dafc54bce42cf03837fa8dc3d903c36864051a67749aa9f86d7e1e039b32fd40",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2008/comm_2008_Slovenia.jpg": {
+"sha256": "6d5d489918cf8ad40f5a621df941c458dd437c7d35532e1d134f798413596e29",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2008/comm_2008_Vatican.jpg": {
+"sha256": "4df70a579660cc0ec8b5a6ed40b6f716e2d31c6a475edd984850eb1bd6142c22",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2008/comm_2008_de.jpg": {
+"sha256": "86c6898d62254ca98e6fe2577362da61118f817df471df39b697d553309ff79e",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2008/comm_2008_luxembourg.jpg": {
+"sha256": "c706c8a9326f45c3b0bc7fcec321999c14a4be59a5d62d4d6dfbcde30c0f7c74",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2009/comm_2009_be.jpg": {
+"sha256": "e1f342c10d5e187cd3f7a8a8f2e9bdaa21f9a169d1580cf6cd0ff41d508d53ac",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2009/comm_2009_de.jpg": {
+"sha256": "8bfaa69912e8e25a8bfc2b5273e918c8be1c7a7fe12a7de9bd0f2f7250861004",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2009/comm_2009_fi.jpg": {
+"sha256": "bd6fc2f0876b039c338642ce9f9b1d5c811f2a52e199c67e36871e685365d280",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2009/comm_2009_it.jpg": {
+"sha256": "a74440078e17d9f929527d55619903baa8ab2d02ebd77e6e6c7d5aaf53b2ff68",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2009/comm_2009_lu.jpg": {
+"sha256": "50a1b26ffc1066c174c687101f5bff5edd180351bec852e95de9ef2acd72fc2d",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2009/comm_2009_pt.jpg": {
+"sha256": "ba3953a5d6775d73ec969b40a263705d7befdbd97736bd8f5c287bbb3642a6f3",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2009/comm_2009_sk.jpg": {
+"sha256": "34b2ac6b031a45282f377ec9c182e528afb71480a2a49d50f36c23003643a480",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2009/comm_2009_sm.jpg": {
+"sha256": "76d9da201a5f0f1671b1fda5a14efa3931cc45c89a60327f2011a5b66168b8db",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2009/comm_2009_va.jpg": {
+"sha256": "fcaa48d5f1ee777cd112c8e1e2fae6558a265ae3d8487ab80ac496501ce32986",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2010/comm_2010_be.jpg": {
+"sha256": "da79e3a47d635864b382ad17c62dbe867bcef7845958f05b17cb16424197bd25",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2010/comm_2010_de.jpg": {
+"sha256": "eb5c0be14a5b647d0ef693a7c3a3e1eef6c993a09badcc4dd359f1b7c04c485f",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2010/comm_2010_el.jpg": {
+"sha256": "fd207d01f92de6acbfecedb1b50ff65ee243281aebda4c49897d498d124eb03d",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2010/comm_2010_es.jpg": {
+"sha256": "1c378e480b0134637bb2080befa78b610b4f45f980830a50b535c15bf7dccc32",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2010/comm_2010_fi.jpg": {
+"sha256": "4a55ff01024ef4e22b7bf1863226cac1c55cb0cc75af25541b84f6fc8d765884",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2010/comm_2010_fr.jpg": {
+"sha256": "74d7573ff602d6d3f0908928ae03760c8be82006da1130ea490dfbe41b0f24f1",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2010/comm_2010_it.jpg": {
+"sha256": "f1609c024c9ffc6b1a35f542d00df21cd5fda246ae29f0bee54d344b381189ea",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2010/comm_2010_lu.jpg": {
+"sha256": "f585c34a5bcd88b054a8a7ae43ded17d2f613c3cf8d8028ef9a932bfb0fad35f",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2010/comm_2010_pt.jpg": {
+"sha256": "5b3108f917dc2316517dd6abca5eca5a78739cede74edf2fe1f93c5c1c53e76b",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2010/comm_2010_sl.jpg": {
+"sha256": "922e76c88574c29d9a7941d6005b12e44eb16757e728af778a183dcbcffb640a",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2010/comm_2010_sm.jpg": {
+"sha256": "2af3263df9f9f90bcccd95cf52879817ee688048420d4e85ec4d5eed96b0ed89",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2010/comm_2010_va.jpg": {
+"sha256": "eb6144e4d7a270d0c8506f549c0765e82ff2406559f160f5f87db5f4a8f6dfc4",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2011/comm_2011_be.jpg": {
+"sha256": "eb4dbff599bf1e71da3d3b631f44e3587790095f8488c497bba023d01b89b273",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2011/comm_2011_de.jpg": {
+"sha256": "952735b27b03b06f6c30d8342b86720a02d6287b5c330609bc94d6f824283e39",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2011/comm_2011_el.jpg": {
+"sha256": "b96582a31603c99090329f61b8fd19257530b84092ff97f74c6ca207ea2d248f",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2011/comm_2011_es.jpg": {
+"sha256": "7899071c05e466c8043f185a8f19ed5b5078ad75cba9c35dd11c0222d46e1456",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2011/comm_2011_fi.jpg": {
+"sha256": "e8ad852fdf58917261dc6466bcf983e73b7f718c16f5ab18fe36a5fede532208",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2011/comm_2011_fr.jpg": {
+"sha256": "a645ad6e41e9ff20d7c60ee69dc6058c32b49c36e615f01084fac665337e501c",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2011/comm_2011_it.jpg": {
+"sha256": "baa2808f6460086312b71e6eeb43c7fdc578224a54855490f73e939543b700d7",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2011/comm_2011_lu.jpg": {
+"sha256": "f40d8c1156410017c997392410816472ad0e93b29b8fcd67c7adff883fb8c202",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2011/comm_2011_mc.jpg": {
+"sha256": "2824de72cddbeb1c66ddf45b43a74513ade02268a85b7ddedeb53ce727357bd2",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2011/comm_2011_mt.jpg": {
+"sha256": "43ef734d56f19e8858299c7cc611f14ed5469eb1c05c326d2204681f6f80ade4",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2011/comm_2011_nl.jpg": {
+"sha256": "3711c63f527ab9bc8838e791c76265f32fa067afac71dbb47b41d004ddebe6e4",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2011/comm_2011_pt.jpg": {
+"sha256": "7b548daae400051c9e1a90a8ae44fe7820d36d3844ba490c2a2fc133576ee431",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2011/comm_2011_sk.jpg": {
+"sha256": "83b45d9d460c5313b40ec512a8aabacd357537118d3674fe677f5680618f64e5",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2011/comm_2011_sl.jpg": {
+"sha256": "ed393753bce27993729def9abd577ab359bea9adfc02885a1b713a3c3ddecd77",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2011/comm_2011_sm.jpg": {
+"sha256": "b0e9903756f18e08e92038c99f816dc94ea8711a99051e2ace2c43674936a3fc",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2011/comm_2011_va.jpg": {
+"sha256": "23e460475c2592f52a48061cb64746295cbc15270507ed2c346557b7b8e85936",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2012/comm_2012_be.jpg": {
+"sha256": "5b9811d8f7b245c56e50cb34d6d83b1d2bafab4a005a024e57cd6b4e24c426db",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2012/comm_2012_de.jpg": {
+"sha256": "a366448a5870866c0b44b374fd8af34853b6fcfc1217547b879f353e9fcddde2",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2012/comm_2012_es.jpg": {
+"sha256": "58493ab84e0fe5afc8c1bcda3cc88fdab9b1ecc030c3407996114a7b513411b6",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2012/comm_2012_fi.jpg": {
+"sha256": "5f62c4f796c50ba07913978c979f6be83b18a4c5deddbcdc6d0c13d320f1a186",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2012/comm_2012_fr.jpg": {
+"sha256": "717ba07ab1f2cb3a40bfe2e1240e3b64e1395efa9a7174b49ad3a7fcfaa07b17",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2012/comm_2012_it.jpg": {
+"sha256": "366f39c39735234875fbc37e842895e4157237fb8610b6406c3926a62becac88",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2012/comm_2012_lu.jpg": {
+"sha256": "a97c70472fb85a261eca5c3214db7a75ee437e5ced424b8d7747c020bd629848",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2012/comm_2012_mc.jpg": {
+"sha256": "0483758dcce1f436c7357b4c02721fb0000d6650cee8238bd71c1790bfa8d41b",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2012/comm_2012_mt.jpg": {
+"sha256": "abfb684e1ffbc05405d483b1b71f04eae4c4965eb9bb4e0eb0a39ca0771dda10",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2012/comm_2012_pt.jpg": {
+"sha256": "1c027b1a8607fcd2904db47e94c913ddd1e133d5d16baf9322abe1cf62b44bcb",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2012/comm_2012_va.jpg": {
+"sha256": "75c191e74502061ee46480c9f7c0db7cb535813f44af3fbb15803d0a8102264c",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2012/comm_2013_lu.jpg": {
+"sha256": "8288289680b8901e68dbdb7b3a334c0e2b58aeea39f8a4d24501215fa73f86ac",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2013/comm_2013_Belgium.jpg": {
+"sha256": "ea473d895582a2b17ca81cfd4c81ac5eafe8153d23a27a7d527dbe8538507af4",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2013/comm_2013_Finland.jpg": {
+"sha256": "d480d85583869a001f5e5026f5a9f2ef12e775ae070ec9cfc3eda7df63c57dd5",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2013/comm_2013_Finland_Suomi.jpg": {
+"sha256": "0347ea3c80e6e92348e662469128c232aea9e7cff2e8c8adf046ec928ed4b66f",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2013/comm_2013_Germany.jpg": {
+"sha256": "8cdf084b6ec56b6b0b0da2d45102eef2fc0a8d514002551d5184842d191784f0",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2013/comm_2013_Greece.jpg": {
+"sha256": "d5ed5588e7478f9974072a7247cf819de270fab6882ff9753bee63f7f91075d8",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2013/comm_2013_Greece_Plato.jpg": {
+"sha256": "34f95dc81bade143e59c3e72c826a8905ef1c2cfb81c0a568ed9822206b059b2",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2013/comm_2013_Italy_Boccaccio.jpg": {
+"sha256": "c7f46f5da60866a489e3310a74b7311db41cff54fc4f125b5af65c9668fb975a",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2013/comm_2013_Italy_Verdi.jpg": {
+"sha256": "d9e256ce99d0345bd5608e6246cea427f2ec454e9f7a1f3db0ecb12c8967037f",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2013/comm_2013_Luxembourg.jpg": {
+"sha256": "9780b36610ff8ad9ac97ed8dbfca7a31348e38a24357e402b0b65113284a4b12",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2013/comm_2013_Malta.jpg": {
+"sha256": "9419b91efc7a5ec46eed99430e63a527c3de08d67d572e25065ad366acc96ec8",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2013/comm_2013_Monaco.jpg": {
+"sha256": "08519a4206c4d8a2e962b0b9e9f745df68f8ea305ba1dff173baf380a16a264f",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2013/comm_2013_Netherlands.jpg": {
+"sha256": "4174ea6c9dd4d92cee92715281a470cfa27e38e68fac8f46d751bf7fc5f96843",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2013/comm_2013_Netherlands_Abdication.jpg": {
+"sha256": "462bc989771eef067c3374f8bd3054a9d20fa4cab4682ac0b331bd1b325bb047",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2013/comm_2013_Portugal.jpg": {
+"sha256": "82869f8adce69130d99446e23a704888d5f8be0f3ae9c0d45bc5fdf982a8ceed",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2013/comm_2013_San_Marino.jpg": {
+"sha256": "e6a6be5233a0ed0abaf0e20f86adba02e89ab6c2cf6592cb75228b6f5367e552",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2013/comm_2013_Vatican.jpg": {
+"sha256": "704092a9c0aa163e198f577c441109db922055ca09428dff98812bff35b410ac",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2013/comm_2013_Vatican_Rio.jpg": {
+"sha256": "94c7c956dbe1f3efc09c364564c0379d4adae7c667ba317aa6d2b24a335e11c9",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2013/comm_2013_de.jpg": {
+"sha256": "98ec453fc57138492e611b47dbcf4da156469961bcc1fa4df9bdce34fee54f17",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2013/comm_2013_es.jpg": {
+"sha256": "0472448562e590609410920851b3fca5fc7abbd76518e6c04a10b126c0d678c0",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2013/comm_2013_fr.jpg": {
+"sha256": "71daffc8530b538edc55dc36633fcaf6f5c2fbb3ff799c88154dcd54cdf09fe2",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2013/comm_2013_fr_2.jpg": {
+"sha256": "5774da13cf7337d22aad6b24a7a1abbca13085ea0a96b70e6e13b7da278e86a2",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2013/comm_2013_sk.jpg": {
+"sha256": "70493b994baf409bd85f57e278c7caec15c15450ca75e491bd7dff96a0883232",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2013/comm_2013_sl.jpg": {
+"sha256": "d515fef585b0534456edd7d62037fc99124d0e7d4f3c6e9c622aadd4be8df97c",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2014/comm_2014_Belgium.jpg": {
+"sha256": "91302d91571984bf26f75b8ee4287d72ad17fb6f8a87afeef12915ec1f13b67c",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2014/comm_2014_Belgium_Cross.jpg": {
+"sha256": "30e3d8b2727e1528dde48556ac1dfc96dca2fbcedab2b932b4b277b38cf162c2",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2014/comm_2014_Finland.jpg": {
+"sha256": "4b825f7bcf54ed5a741c562c90a2e73e5e7359a33250aa987c11eea7d90bb891",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2014/comm_2014_Finland_2.jpg": {
+"sha256": "5ae2526951e720bde8f7c4c3ca16108a2c37530c288f95fb8264f0b279302658",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2014/comm_2014_France.jpg": {
+"sha256": "5f59c88f6867c6a30099606083f090f0a92d611d871b9bf0b227dfb6ef36b66a",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2014/comm_2014_France_2.jpg": {
+"sha256": "1e33532cd546dd4927cc62645b1392c9ce8d078ccf35f3e3038127c3c2528860",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2014/comm_2014_Germany_Niedersachsen.jpg": {
+"sha256": "52fe422662c6e0303ab851c16647162543b1722c013a655d38c633ec17ffefee",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2014/comm_2014_Greece.jpg": {
+"sha256": "292d91775b447febdbcae1c8c2902bea8f9a41637249ecf8a733d1cfe72b8f3d",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2014/comm_2014_Greece_2.jpg": {
+"sha256": "75a787f7b5b70234c7b8a0d0258b406099999c5266b159b82083483deee8cd63",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2014/comm_2014_Italy.jpg": {
+"sha256": "470451f3eee3892ac984620e40859af3a0e5d528860b290ce53e208b52dab7d3",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2014/comm_2014_Italy_2.jpg": {
+"sha256": "abbff92a7fdc8d42afe331c8352152d490f48714885f96aaef714f78cfa5f876",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2014/comm_2014_Latvia.jpg": {
+"sha256": "3f4c41fa6a9b452abc5c1f4309287497c8be75d848c58177c312d39fb0521b4f",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2014/comm_2014_Luxembourg.jpg": {
+"sha256": "3717a9d70784e4741ea635af0001f29a2242ce8fb008abb6bcea0da5ae307c4b",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2014/comm_2014_Luxembourg_2.jpg": {
+"sha256": "5577c8f0a0fd17e5c5fec8537648915fa77c68c02742aa826f6e2dc1f37bcedc",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2014/comm_2014_Malta.jpg": {
+"sha256": "7e1cfa6c2287429c2b4bc8e7c8bd2ff8b170a64908c8aa5ceb4318d038c29327",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2014/comm_2014_Malta_2.jpg": {
+"sha256": "e368839da0f75a7104f62fa17341579dd3dc057b75a03e4886e311a43bd5f7fc",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2014/comm_2014_Netherlands.jpg": {
+"sha256": "3654a5a1a24cdbdf1e5d3cd5905a8a85f2dac6b81465437dcc52ff7f12b4a8b1",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2014/comm_2014_Portugal.jpg": {
+"sha256": "212215efd904f15dacc11ac88d9aef260c2618c826406f1f45125c7ae93a4815",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2014/comm_2014_Portugal_Farming.jpg": {
+"sha256": "4afa71ceb97ba085275febb1a0957b3165c5200b08b73dbaf3b6337c8fe0e51d",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2014/comm_2014_San_Marino_Lazzari.jpg": {
+"sha256": "8248b5c24b9f2c64a63807bfbaabca679604ca6f5960d426daa1e53aa01da33e",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2014/comm_2014_San_Marino_Puccini.jpg": {
+"sha256": "26ca91052e0016fecb55ac3af34e48ded067b1f919614e8a76c39a62f93b2ae2",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2014/comm_2014_Slovakia.jpg": {
+"sha256": "854411e9e5309651ade51ec6930b016254db1d27b0b50476ebcec3009f64c5d8",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2014/comm_2014_Slovenia.jpg": {
+"sha256": "9be8b0fecf240eb483f0776999906919e7540e2a891884631a17b07e5ebfcd0e",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2014/comm_2014_Spain.jpg": {
+"sha256": "e8d37754a5042beb010993811ce8da8d4d91f69a492a2ad38b1ac315126dd719",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2014/comm_2014_Spain_Head.jpg": {
+"sha256": "77a7d392adc8453dbe3afa336806a7ffb57e63ee2cad80996df69a588266e1ac",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2014/comm_2014_Vatican.jpg": {
+"sha256": "6105288dae35d593a4e385ac1efbe33c35364f76828ed9883f35daf622cdae3b",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2014/comm_2014_andorra_council.jpg": {
+"sha256": "78beaff539f8200da56e44fa5473bc3f4d13612a1884c152ab04be4c319f34f3",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2015/comm_2015_Belgium.jpg": {
+"sha256": "5c12f2627b80a2286c57cf171cf7b83670b614bd73af8f0b8fc444f66408569d",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2015/comm_2015_Finland.jpg": {
+"sha256": "62d24d350b647908602e6b617e958760c7ab5cf586bfbdd922ffc864943fb342",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2015/comm_2015_Finland_akseli.jpg": {
+"sha256": "952b7edfec42ea0b63d223e8ffbb3f420e3c080fd8eed1f459100354ab9fd7dc",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2015/comm_2015_France_Liberte.jpg": {
+"sha256": "01bc8141b0b197f1bc6de354ba2d9ef2f63128b035632a1179579cd38a504ca3",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2015/comm_2015_France_peace.jpg": {
+"sha256": "4c5cb603a19858981107fdeb12b90c0a1ad1fdf32a1006684b8fe2f69fdc6185",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2015/comm_2015_Greece.jpg": {
+"sha256": "5886cefd9822af81fb870339c5df2778d86bba768a4150bb794adc6ae3921523",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2015/comm_2015_Italy_Alighieri.jpg": {
+"sha256": "a15c834f32326276e45619eaf3212077c6fed45361f641ed2b6a7972254c9249",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2015/comm_2015_Italy_expo.jpg": {
+"sha256": "531cd56791ee29d5da260eecab6a6a3b81481cf20ac02fc013a07f1ba9ee8269",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2015/comm_2015_Latvia.jpg": {
+"sha256": "371fd8c603c60876a4285246555c0558a7f05ec329c393b84cedb9b619d9e09d",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2015/comm_2015_Latvia_Stork.jpg": {
+"sha256": "dbe62a412dac2a23345c32b1d413fd2637730ab46c66f255e1956bbab719b93d",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2015/comm_2015_Luxembourg.jpg": {
+"sha256": "0e61fb3d1010ca0870c62d45b1f9006f9d123456de7ca5854a7c2bb753eb1187",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2015/comm_2015_Luxembourg_15_anniversary.jpg": {
+"sha256": "6d789c8a2e7e774d192646e67a1202b12ef12df08930979847a810fc3a3bf369",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2015/comm_2015_Malta.jpg": {
+"sha256": "c7c9cc1ec2c2ee0d307a1d5cf72a068ce9f543fbbfb6ea6bb54d85d5e484bc0a",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2015/comm_2015_Malta_Republic1974.jpg": {
+"sha256": "e7e8e68c3ccb51c03ee67c08c9edfd63949fd849ac93b1872c1044899f18f052",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2015/comm_2015_Monaco.jpg": {
+"sha256": "81ee80bf6a479d44f1b8a1804d864a6d2900e93ce5f443dcbc0802f1c6f053d3",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2015/comm_2015_Portugal.jpg": {
+"sha256": "e093b2d647134c4029c5061db2ceff0d211d2f7222c150ce42de8327e7d517c8",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2015/comm_2015_Portugal_ship.jpg": {
+"sha256": "a438a350149b3c886c88b7b1f3beb90a066dbeecb5ad7cc914ea8f3bd3d46527",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2015/comm_2015_San_Marino.jpg": {
+"sha256": "22d27383f1e0e16edbfc2c2300e02174c724134c6e14ff2059cbd39dc9931bdf",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2015/comm_2015_San_Marino_25thGermanReunification.jpg": {
+"sha256": "d871a842db568e994d9aeded447b50b0e3ddde59693e6539a0f7da041efa23cb",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2015/comm_2015_Slovakia.jpg": {
+"sha256": "d6beb79e0b227121211aff812815706d8880924df2bb935bf5ac78fad403f383",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2015/comm_2015_Slovenia.jpg": {
+"sha256": "22e4ae735aad5d913726e343d9aaf7406cadeae118bfec9fcb17f5e6c6354248",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2015/comm_2015_Spain.jpg": {
+"sha256": "19b7ce356d8ac7bfb5cc941b84695a9adbe347541b7cc13acd803e2e07cf7e84",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2015/comm_2015_Vatican_City.jpg": {
+"sha256": "b4a51e4b1df28df871412dd5ed6204b6d1a961e03a669b95ab4b976b2ed4ddd8",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2015/comm_2015_andorra_25.jpg": {
+"sha256": "d0452dc213a311b73cdab4e89b1c24e4428e9fbba3094ab10148827eeefc8ab8",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2015/comm_2015_andorra_30.jpg": {
+"sha256": "c3874e8e59bcd3cf3104a9f18232ce7dda37f810f282c574dc441f459fbb8c2f",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2015/comm_2015_de_Hessen.jpg": {
+"sha256": "ae7f5598be27eb90b0746a7712ef5c37152fe25edf3fe9365439003ed09b7ca2",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2015/comm_2015_de_Unity.jpg": {
+"sha256": "24a0fa15ff6eb302077fecbcb9fa492b6951b2a7a193ff7a2de9c34f4bfca202",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2015/comm_2015_lithuania.jpg": {
+"sha256": "f9435f1dad47ca3630ecf81a4563e076a2552adbc99a7e3be4afb449de81efcf",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2016/comm_2016_Lithuania_baltic_culture.jpg": {
+"sha256": "a47d35d2ff0d18305a95cb60a1439be14ca1aabd9f809541a4b52d2890f2a2fe",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2016/comm_2016_andorra_150_anniversary.jpg": {
+"sha256": "67e3b1dfc84c80ce4ba3271fdc87a5f098062e0bf90875bf586e4e353e2f9e0c",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2016/comm_2016_andorra_radio.jpg": {
+"sha256": "16e399a08f0fc224369dd8f238a8aba869024c2f89d66ef44e49fc3303d0235d",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2016/comm_2016_austria.jpg": {
+"sha256": "d1d0e482b38e3f07869c2952a0bd95cc81e5be24a2f2f5b46e7d34e828becd85",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2016/comm_2016_belgium.jpg": {
+"sha256": "3e3cc49def281290e98fd9029571b55396bdfbc7529227dcb685e693eb8ab83e",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2016/comm_2016_belgium_children.jpg": {
+"sha256": "64773f8f4aae3bfac05db5d529af123500a467e978bfb70b27de87db7aeec9ef",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2016/comm_2016_estonia.jpg": {
+"sha256": "8b7e505e84474b743e4aafb6c1a3d67356c9d489a6bfbc1bae4c38e0e7e3e6e8",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2016/comm_2016_finland_leino.jpg": {
+"sha256": "031a1e077232084b881765b23440f6defd54259bf96ca3ab1a9586b30c97a349",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2016/comm_2016_finland_wright.jpg": {
+"sha256": "9c92f42a59cd5ad2df191c2890064269d5645057137ae93fca5b036e5084f858",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2016/comm_2016_france.jpg": {
+"sha256": "85427415c8a272d1bf35dcb01fd2696175104a4a9015fcbbb866f58e2ca876c4",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2016/comm_2016_france_mitterand.jpg": {
+"sha256": "5f16aef994af0464f23fdd2555523cf3d7e876f3521d2f966266e3daee08924f",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2016/comm_2016_germany.jpg": {
+"sha256": "31d583ce17a332adc5edf2b27728af8e54df2cc642f1257825c43378a21f1b19",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2016/comm_2016_greece_dimitri.jpg": {
+"sha256": "25da252e1255061002b47bf4ac68967c2c856a3345c9da1e38c2d0042ee00da6",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2016/comm_2016_greece_monastery.jpg": {
+"sha256": "5c22a0383757ed72accef951b431c4d7366260a54cf1a2479915f3676f4958e1",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2016/comm_2016_ireland.jpg": {
+"sha256": "510182f39c1feae8288c23b92a2e8be96c74dca4e7cd97b0c8d9cb59d6b53cb6",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2016/comm_2016_italy_donatello_270.jpg": {
+"sha256": "cf96615ac5f786db948cb1cb005a1fff5c51e7827dee3e505b8ec4f2466b6169",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2016/comm_2016_italy_plauto_270.jpg": {
+"sha256": "e93e283643b1221ef66f9a5e6032110bb8bcaced8a97eb3dad4d2f7063262289",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2016/comm_2016_latvia_agriculture.jpg": {
+"sha256": "4a250ac9db8276eb1424a923d26de614e0b4dbf43288bd3e779e6daa52d24055",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2016/comm_2016_latvia_vidzeme.jpg": {
+"sha256": "9d1d1c65596b52764fc41c9ff58d57307b2fe5fc84ec8d9d983dd7b4e4ad42a5",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2016/comm_2016_luxembourg_bridge_270.jpg": {
+"sha256": "07923f6524793fd2ab8cb920c023d733841372dcc924ad9bc013c3f8b194be3a",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2016/comm_2016_malta.jpg": {
+"sha256": "306be931ea91bc8f884e6f48ebaa633eccf8c976aef05aa27f26b40403ec6ef3",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2016/comm_2016_malta_solidarity.jpg": {
+"sha256": "400fc0c34030fdcd87aa82eefc1fdd239af9d9c27230edc22dac8a129876890d",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2016/comm_2016_monaco_charles.jpg": {
+"sha256": "d5ccdad47944312dd3ab7e2a6fe79c4ccf524f5b0ff806df24dc050701d52af1",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2016/comm_2016_portugal_bridge.jpg": {
+"sha256": "61323e4c2316758d7b2e920bfbb8f22b559973d06910fd666af3f6a609e64785",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2016/comm_2016_portugal_olympics_270.jpg": {
+"sha256": "31f5eb2f49570b860225478be66fc85a1578e1009a873e5275d0f93590101877",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2016/comm_2016_san_marino_donatello.jpg": {
+"sha256": "1ca3c467cd7d174129cd9d9ea77b4a573059212d511dde5d63f95b692446ee9e",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2016/comm_2016_san_marino_sheakspeare.jpg": {
+"sha256": "1b24a6b95c72b38db99ffa76fc2088e8beae96226734894239a5230a4747b1a7",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2016/comm_2016_slovakia_presidency.jpg": {
+"sha256": "c2521d725bf069af8e917c6860e9f0f8c181713242e1e131a624394651c9ed79",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2016/comm_2016_slovenia_independence.jpg": {
+"sha256": "4e5a02b76eace3e4a1b55c09b97b82b7c7fc8207085da52cd497dc25c45863cd",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2016/comm_2016_spain.jpg": {
+"sha256": "d76096c0c3e3398db3716cf56fa344fd3fe435ee722d7d9458777b4c9fa3df4b",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2016/comm_2016_vatican_guard.jpg": {
+"sha256": "186354df390eaa180c8df33e9ed368c784502628062f7946b925d5b86a6a89fc",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2016/comm_2016_vatican_mercy.jpg": {
+"sha256": "943c7f7bc3b7df7549c74c594096baf583dc7c9f8396c84e76471550c1309e6b",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2017/comm_2017_Andorra_100years.jpg": {
+"sha256": "97dc941f8f701c3d58b44d0b391db9b1d6ebdbfbf1279e73cc87f43128049efc",
+"width": 248,
+"height": 252,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2017/comm_2017_Andorra_pyrenean.jpg": {
+"sha256": "ba71a09cec7c9438632838f9069413e0b64fbbe906bd54b7a8c2dc3579afc19e",
+"width": 248,
+"height": 248,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2017/comm_2017_Belgium_Ghent.jpg": {
+"sha256": "65153e84478c7d1188e2423ab8e842ab3104d1d0e8e7f16924c32ee6f109c15d",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2017/comm_2017_Cyprus_Paphos.jpg": {
+"sha256": "ed44e857d464cc84e4027d8f92c18ed9801518e4425d5ac87a12023b3b7ad005",
+"width": 248,
+"height": 248,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2017/comm_2017_Estonia_Independence.jpg": {
+"sha256": "4457755d32bfd97008341f6d9a71aa43b98b93ef798e98925f8c28a28908148d",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2017/comm_2017_Finland_Nature.jpg": {
+"sha256": "215d3019972a6f8bb72176c21646612048ffc0069f71706a4ecc445cc90ad53d",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2017/comm_2017_France_pink_ribbon.jpg": {
+"sha256": "afdcd7274e5a70e06ae1737dddb2f007b18807146ff48d88bddaeeee0acbfc30",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2017/comm_2017_Greece_Nikos.jpg": {
+"sha256": "51af4d24aa0624743d66134dadb29f8b65246fa1835ec1fc61e70fd505c4231b",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2017/comm_2017_Greece_Philippi.jpg": {
+"sha256": "33fde9de0b2d5b67407b5d8e70ed9fda47620c96dc160b5b8da0c58e74829760",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2017/comm_2017_Italy_Titus.jpg": {
+"sha256": "2745a19da6ee5aeb74d880038dc5d1163313177c87fff58bb0c37993ef3d957e",
+"width": 540,
+"height": 539,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2017/comm_2017_Latvia_Kurzeme.jpg": {
+"sha256": "ad9f905f14736302915cd3c75984ca1d39833af79445ec2cc58469fdd9b9822e",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2017/comm_2017_Latvia_Latgale.jpg": {
+"sha256": "b4299a472bd642a5645334ef35b017bddf3135472d45f129b4049b5572fee235",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2017/comm_2017_Lithuania_Vilnius.jpg": {
+"sha256": "506fa52cce3bd1550ee534a297c70ebab202677f0c2f0e68a824db28f13e458d",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2017/comm_2017_Luxembourg_GrandDuke.jpg": {
+"sha256": "0972de1e49f0cf3ce61b498b9873981721417de4651a86d91057667503e84754",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2017/comm_2017_Malta_Hagar_Qim.jpg": {
+"sha256": "be30419cd63c6dfffeb8486e6e3b0d8b46706e4577da6d57522feac6042c91dc",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2017/comm_2017_Malta_Solidarity.jpg": {
+"sha256": "8fb5bcdf2b64039fdeb1a35db1cae1277a7ba334c7343eb99e1fad54845b340d",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2017/comm_2017_Monaco_Carabiniers.jpg": {
+"sha256": "307f0bcdba1a645dc3628dae022e633c12e6bf732096009bef42bcbb946bcfa2",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2017/comm_2017_Portugal_Brandao.jpg": {
+"sha256": "0b3a2370772a1d51e6fb0bb8d369873629c65f86438188c56a209ba91762b385",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2017/comm_2017_Portugal_public_security.jpg": {
+"sha256": "a2011b91330b0034e210a67856650d328b4120c1862fe31930e628e69224e6c4",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2017/comm_2017_SanMarino_Turismo.jpg": {
+"sha256": "7ab725c47e7395b1d8fae21986d5f79ad83e94ec62c82f67101267f41cd7a534",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2017/comm_2017_Vatican_Fatima.jpg": {
+"sha256": "75a6c8080c22a2831c78b163c7d338a47954d924a26ded45f4a8f853ba83afb0",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2017/comm_2017_Vatican_Saint_Peter_Saint_Paul.jpg": {
+"sha256": "aa318c3977c3b59ba989e163ccf1ab39aa9bb24f62799525f581ca75ebd33576",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2017/comm_2017_belgium_liege.jpg": {
+"sha256": "22cdd1a29915e5a39b561231283db5c0fad35c9e564414602d945620fbf237fa",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2017/comm_2017_finland_independence.jpg": {
+"sha256": "6e7edd567c5fa2d9af1f0e1cac444ac29ded3658987efbf601b531c89789b404",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2017/comm_2017_france_centenary.jpg": {
+"sha256": "731a7c64c7a7bceafcd2923bbe9ad2cbead83e3e9ad04bf0d1660549837cfb92",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2017/comm_2017_germany_rhineland.jpg": {
+"sha256": "d23dc19ea355e6f923334bd3c474606d4a1522c6ba60cc01868cca94e57eb2d2",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2017/comm_2017_italy_venice.jpg": {
+"sha256": "6e8b8c4a36a12a8f3625fc48d1464be52ce6fcd70ebad507ea50c21e46fa4ca4",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2017/comm_2017_luxembourg_anniversary.jpg": {
+"sha256": "27bb1e95cda699352d08738742c6edd2f03fd98e1427fccd0dacd8f335311f0d",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2017/comm_2017_san_marino_giotto.jpg": {
+"sha256": "1c1111a9af7555335ea79d61bad678604aeba5a3063c36b2badb69063ad3aaa8",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2017/comm_2017_slovakia_university.jpg": {
+"sha256": "cb894a570006c1262576617f1b2bec8149a43758dcec8930f1c28af7eb647325",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2017/comm_2017_slovenia_anniversary.jpg": {
+"sha256": "82c22ecd101038382e9facb9eb3ac9e5241f4bfed34509ef481ec05db13bbc4e",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2017/comm_2017_spain_asturias.jpg": {
+"sha256": "d805ad43de9f02e9381a7d15a0c1d0501fcb090d343b992e4bdd3b6d99422989",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2017_Austria_100years.jpg": {
+"sha256": "3030b847fe4f3c81bfd8262a8729b943a2e44f782eba161f02a31d9c667ceed1",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_Germany_berlin.jpg": {
+"sha256": "7687f158451ded9ccbcb318cb56f7b908703afeab27b0f2f072e4b7f3ea23f8b",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_Luxembourg_150years.jpg": {
+"sha256": "11b08c812839536eed670f29b7e6f176f2c4d365db69477db22102f66201b0c7",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_andorra-25const.jpg": {
+"sha256": "e42cba0a57b2f64f80b5c391473bc4167fed22a43c0f3be5a4f1b73ebf3e8a2c",
+"width": 248,
+"height": 248,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_andorra_70yrs_declhumrights.jpg": {
+"sha256": "ac729c69c6665e61ef356fdede3f12aebb72c5aab61478498bae3489522f5075",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_belgium.jpg": {
+"sha256": "2ca496947587c61ae9c3687783f9aeeea490662aa6dde6bd7800c481e3c14415",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_belgium_esro2bsat.jpg": {
+"sha256": "e80de3c0e75564eb7851c994c1ca62ac1b97adcd5b6bb65f7098aee208f1b09b",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_estonia_independence.jpg": {
+"sha256": "cd2ce023980e6d79b884039c2019ca3310b17fd1ae5c0f8f8419de2263790b3b",
+"width": 248,
+"height": 248,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_estonia_joint.jpg": {
+"sha256": "c2cbf656e2234548a42d5a1ceecc873c3a161770c65258a7eeebbefa723480f4",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_finland_finsauna.jpg": {
+"sha256": "cf38641c6fdc977eae1f95d4b064f9560454c20646949cb3a817d995c7d401e0",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_finland_landscape.jpg": {
+"sha256": "87e8576c0aa869becbdca1d7025bf5d0e444990a7575307bc849362e2050d945",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_france.jpg": {
+"sha256": "b4ada4b1ccac96c871106d29d92bc2ee05e21825116b4e9b96cc2601da1abcd2",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_france_cornflower.jpg": {
+"sha256": "9a38c8fa7bed7ce6b02f9cf7513ea578bfc51ce837e9ebed89fee4cfd47d81dd",
+"width": 248,
+"height": 248,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_germany_anniversary.jpg": {
+"sha256": "6ad463d5a7e3aca6893220ec621401adeb554d1da4b4f408dbc045c4b2f532c5",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_greece_dodecanese.jpg": {
+"sha256": "9ca164188bbfbc080a14f457bb3fead33038ee364b0d5c3145fb27d3e24d8324",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_greece_kostispalamas.jpg": {
+"sha256": "adea67b89d64c6411349a6c2c2bc601e7053afdae26153667a92189b00eae975",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_italy_anniversary.jpg": {
+"sha256": "d00fd473634773c875864cf392d97adb8a9fdc69278c2124946debffab7e2d8c",
+"width": 248,
+"height": 248,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_italy_health.jpg": {
+"sha256": "7869c7adb11b2cdfdc8470340b29696fc97afdffd11b6dcb0b92b3966ec2e698",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_latvia_joint.jpg": {
+"sha256": "1db24ce60c2be36117413ba16a7362eda387eb2b811cf3daee21e03d73bf5fe7",
+"width": 248,
+"height": 248,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_latvia_zemgale.jpg": {
+"sha256": "03ff7a955e7980e9f9e043569de16e08357a41bcd9e137f8fa08dbb3e9d84c90",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_lithuania_joint.jpg": {
+"sha256": "87a576d9cdc3e18975167510cb8aa29abc056a78b2e16c25b0824285b86e2a5b",
+"width": 248,
+"height": 248,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_lithuania_song.jpg": {
+"sha256": "fecc180f01557bdee306c33f036e2e1fdefb39cc7e6b797c69efb39ceb004f4e",
+"width": 248,
+"height": 248,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_luxembourg_175thanniv_duke.jpg": {
+"sha256": "618877159725dcd9a98e39a4c277127425d86a423c382cf2e1659ca4eb207635",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_malta.jpg": {
+"sha256": "612b7539572839df4e65ef077f6a5aec56c716fc7b574188d6456ba565decf93",
+"width": 248,
+"height": 248,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_malta_culherit.jpg": {
+"sha256": "3afe885ee05ed450fbaecf7026a67d04f39e06b3cae886a5e58f36d22d183261",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_monaco_bosio.jpg": {
+"sha256": "7228afe1240bd476f4b39a0fb17f2f893a722f5195b0de04f8b3b4fee966463a",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_portugal_botangarden.jpg": {
+"sha256": "c805f6f6c0b3c38f71d45a7affdb4565b3b3c0ca5ed5d9dde146c75668e2288d",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_portugal_offprintworks.jpg": {
+"sha256": "bf67478391603bb79a15d526dc5790af77484e792dbe0d3d47d629fe3163144f",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_sanmarino_anniversery.jpg": {
+"sha256": "a76111063decc3e83b1e645897ded349352e7dcb01c946f67580e409044dde4e",
+"width": 248,
+"height": 248,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_sanmarino_bernini.jpg": {
+"sha256": "2693169cd38507bb562e7afe99dc7ddcc4623ad2e6887225facdc52cfe544683",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_slovakia_anniversary.jpg": {
+"sha256": "6230024d968fa5fbc2e2893b95ebdc38c606c893a9d08eb8d30ba8b7e415ee6d",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_slovenia_bee.jpg": {
+"sha256": "2c0f0aa2892d24919598d3f577a3e330df3efa8667f4b31dcea358603fdb9f64",
+"width": 248,
+"height": 248,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_spain_felipe.jpg": {
+"sha256": "7a22053033a68a12ac1b8038277495a377f53cff9fafb101410568777a65d9ce",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_spain_santiago.jpg": {
+"sha256": "28ad4b5aa8d9ebbca9bd312814744b57c0cfeee5fabc087e1c1ef898520dfe6e",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_vatican.jpg": {
+"sha256": "c8eeb3c95bc469184eda00140598cd14c0d098318371dc8c6c7c9c3d95870463",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2018/comm_2018_vatican_padrepio.jpg": {
+"sha256": "b9f979b8485c8397c48d6c7afbf715f60a0338dec44d0cab4c305c52427e48d6",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2019/comm_2019_100anniv_throneGrDuCharl.jpg": {
+"sha256": "c2984f090416142ba507b292a6e9225db9392c7b26f3c44a105193abe0e44634",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2019/comm_2019_450anniv_PieterBreugeltheelder.jpg": {
+"sha256": "868796f8796e44ff62478c82ea3923333fbdeec00827accd97da14a21b8ae1d0",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2019/comm_2019_500anniv_Leodavinci.jpg": {
+"sha256": "255e3e7b69512a5f0f36d91a4de1a12d893f630fb7e540f2296df5bf40a22fea",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2019/comm_2019_ad_600yrs_councilland.jpg": {
+"sha256": "d79c62694f46577c9e2424a06d8b8adb492520c5f758d82470872f3ee1340622",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2019/comm_2019_ad_Skiwldcup.jpg": {
+"sha256": "20d51a3c3f99082c10801cb553739703f34d5f274c2aec0af24ea1c994ab7b75",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2019/comm_2019_belgium_25anniv_EMI.jpg": {
+"sha256": "dddb4606fa7bbe50d03fd8ebb644412d4c4d950db0494f2e464561cd98e543b1",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2019/comm_2019_de_30anniv_fallBerlinwall.jpg": {
+"sha256": "c303818a63a844664a357c7c53c7f7b0657d6cb4bcfae715b207faeecb129295",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2019/comm_2019_de_70anniv_Bundesrat.jpg": {
+"sha256": "404e4046ec3ecea229a2a8eb30dd08ca37466c62213aacaa8e183746e67b126f",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2019/comm_2019_el_150memAndrKalv.jpg": {
+"sha256": "57ace2f968e24f52b2c23ad6312da942d91f771a771ae4997761272afe1c2866",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2019/comm_2019_el_centbirthManAndr.jpg": {
+"sha256": "bea0e6b2ee4586431c5df30c026b34816be4b3407ad51f98c2646245fa255a3e",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2019/comm_2019_es_Avila.jpg": {
+"sha256": "6dd0ca8a73491164902504a708b4e1f880d049d57a0876fa46eba3f6c720d093",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2019/comm_2019_et_150yrSongfestival.jpg": {
+"sha256": "fb332dd98d66cd2ef13e81b1fb7daa994c235d7afd27e3ea1dc3086873ca79cb",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2019/comm_2019_et_centUnivTartu.jpg": {
+"sha256": "6e791b21585c9a03e79e08ecc2c76a66deb0824ae7cea5860782548face3a541",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2019/comm_2019_fi_constitution_act.jpg": {
+"sha256": "99190bb7e0b03c7accd03a5f81ba1355d3a55e287e9f8fdf2ba1796872cea4d7",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2019/comm_2019_fr_30anniv_fallBerlinwall.jpg": {
+"sha256": "197d133dc78ac70c2342d17be8a53695854d0fc8c3a3a24149f03e0d31692d47",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2019/comm_2019_fr_60annivAsterix.jpg": {
+"sha256": "58fee8b17e9ad99c9e946e67d21f1a9aeb50634ecb9e29e87cdae37dd8236560",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2019/comm_2019_ie_100anniv_Irishparliament.jpg": {
+"sha256": "6fb4ea9803010944b4109a7c3e611d550a3aa9c5a10f084c75480b0b22460dc6",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2019/comm_2019_lt_samogitia.jpg": {
+"sha256": "bc04dc404ecbb173d07939984f80612004c5b406790b009cd131f1ad6878dedb",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2019/comm_2019_lt_sutartines.jpg": {
+"sha256": "82dc23771c74c11cbcf3434e773aaeb998eeed6343fe1962c4cc36838defffe9",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2019/comm_2019_lu_100anni_uni_suffrage.jpg": {
+"sha256": "6411c0970c6c581890adc36e6d81b66da3d0c2b4a16367341b515bd472ba6d63",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2019/comm_2019_lv_rising_sun.jpg": {
+"sha256": "72dbd8eb3c04ca2c77149756a5b4f5faf7af5ed619fa5ed2a57843e38f0e4822",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2019/comm_2019_mc_200annivthronePrHonV.jpg": {
+"sha256": "f8ca5ffa311dfb7e25ccadae48664bb5e1bd5fe8087b92d8be9f9b25ad3eb793",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2019/comm_2019_mt_Ta_Hagrat.jpg": {
+"sha256": "a0b20996abb4391a2da0b795fe4ffbab0a5899088415fd289866b359fe0abcb6",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2019/comm_2019_mt_nature_dvpt.jpg": {
+"sha256": "995412587f15cb086979d1fd37a97958fccba948cb789a110e85a31cc9e37765",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2019/comm_2019_pt_Fernao_De_Magalhaes.jpg": {
+"sha256": "f5c34a8716de7dd11ef9be80d449817c0eb9175f7b6d2055b4dc07ef6206a38c",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2019/comm_2019_pt_madeira.jpg": {
+"sha256": "2abcefa1fdaaa352b48668f00f957d828ac43206efd6db47acfc975ca06f9bc7",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2019/comm_2019_sk_100annivdeathMRS.jpg": {
+"sha256": "7932a7a77db6e91c95563f16fbcfe869c1f9e86059f2ed7eafe2abb404afa348",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2019/comm_2019_sm_500annivdeathLeoDV.jpg": {
+"sha256": "05650ca269b0be03e071e9e5e21817fef83a4e3fedd2f4897d3f58c600b9a6d8",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2019/comm_2019_sm_550anniv_deathLippi.jpg": {
+"sha256": "42deaa98dbda9c4192c438e486e55ec33328ba37e66d972be3660517d62a2224",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2019/comm_2019_sv_100anni_university_ljublja.jpg": {
+"sha256": "6f4fbfbd501a755a9cc1ac5eab64e1ee448e28485cf86ffe2fcf7ba98902a520",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2019/comm_2019_vc_Vatctyst.jpg": {
+"sha256": "c3fb1aabb5479341cb011bf81051c6edcdc19f9fcf080f2603a6df2df3e0c405",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2019/comm_2019_vt_sistine.jpg": {
+"sha256": "37d4fa11a86b3a39baa0863f0d105c48c5bed7e65e20dd4bca83fd9df77e5ad3",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_ad_27ibamsum.jpg": {
+"sha256": "e054b93894d7fdd88d14c18d4abba14d05c8cceec66f8436379361d9c472bb69",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_ad_50female_suffrage.jpg": {
+"sha256": "f569fdf530b2184bbfc164f214bc4a39ca430a89a447df7bdc9c40e3c6b714c1",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_be_iyph.jpg": {
+"sha256": "0d83a04569dcf6c94efaea131d57d50822b63a302131364b9d7d9f6e118b40fb",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_be_janvaneyck.jpg": {
+"sha256": "54bd63a674425bde11043c9bf52e39726d2ce17a8af0f6dcd3c1eebafc84643c",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_cy_institute_neurology.jpg": {
+"sha256": "86d9b648535c168634b16fb26c8b8f62ae31f98e00f3156bf422f1f23ec9c139",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_de_50_kniefall_warschau.jpg": {
+"sha256": "77d78cf2a87cdb2981c78030e562f40f73df7c488bd3e04e355664b8b2ba48f1",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_de_brandenburg.jpg": {
+"sha256": "436c61a55d68d915e2820f74399e74c7bb84d911c6f3e8bd918f543808c2e0d8",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_es_unesco_aragon.jpg": {
+"sha256": "f55d763410d8ea3620ad3dac37c4bcaa130465c7b111e97aea110bb9091ee09c",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_et_bicdiscAnt.jpg": {
+"sha256": "9df76aa4b7f523a1cc70358b5dc405bd76543c080520a5ddd58b8a10f6edef73",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_et_centTartuPeaceTreaty.jpg": {
+"sha256": "34558b3ce6fe7a398d2459ccf220794193bf4955b1427112e5474ef8477c72b3",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_fi_100_linna.jpg": {
+"sha256": "a696b86ffddaed6ee8ba053007eb5d8934d41403a64dd1fc495e58beb30ef519",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_fi_100turku_univerity.jpg": {
+"sha256": "4277a0ce12f2971df0af033a3e072e4e88f6e787a73092595e0a3c41fa04b991",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_fr_charles_de_gaulle.jpg": {
+"sha256": "679d26162eb2d0b7bf643b1d6621ccf59fe92f6259b31d6f9734e19407873db0",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_fr_medical_research.jpg": {
+"sha256": "2dc4dce0c015f7ae3971cc5c9e9b2cff057bcc022dbf887a439b9b700bc2d245",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_gr_battle_thermopylae.jpg": {
+"sha256": "365f2636d71c78dcaa1514c218c6a95c6697b1422839733b94b17c4325266d42",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_gr_union_thrace.jpg": {
+"sha256": "56ec17e39a6f8c9525eb310d476150a393e42c54b6ba0cbe0aa5a8d789232ffb",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_it_150mariamontessori.jpg": {
+"sha256": "c82438f3a6480f059ba40728fdd8a1e57fa0e3074f359d6df614b853299de5ec",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_it_80annivFoundNatFiredept.jpg": {
+"sha256": "520113f7c970a6326578a00773baf2e64e521bd672347b0ad7c2c3b3f9999b4a",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_li_unesco_kalnas.jpg": {
+"sha256": "023a1804eb895e7ef7e4641cee83b29b41d205ed4a6398b077a6ca8986067325",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_lt_aucksta.jpg": {
+"sha256": "53eb707cbbc439b9654aeec7328e9286d629b33715aff8484505f67083cd0ab2",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_lu_200annivbirthPrHenri.jpg": {
+"sha256": "c98fbcb4bcbca57ece9a2c8c192a053998f4606b73219d103630af9d3a384608",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_lu_birth_prince_charles.jpg": {
+"sha256": "3c20ffbc35b7f446de9b41080bedb111a1cc4c4bf89e35be99c58ed1d75befc2",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_lv_latgalian_ceramics.jpg": {
+"sha256": "01fccda7f8282b90d75726a6b9d7ebf5f05254174ea3640d18301a0a360c8c73",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_mc_300princehonoreiii.jpg": {
+"sha256": "3c59f7d478d86acb1728592d23d15b9ddf1d3bf7c89e896e2b99592a998716e3",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_mt_children_games.jpg": {
+"sha256": "8eeee529682ed98cea560643f3ef3ae7bfaf63aa08f4c97f345c7999bcd0b523",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_mt_skorba.jpg": {
+"sha256": "b3c540ff7f36e1160b2940558bb9e177aa44dd962988a94b3540671994910a4f",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_pt_75un.jpg": {
+"sha256": "e50898f7d9373c6b4b28ea29825a2134a93667eafa2b933b277a7aec159506e9",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_pt_university_coimbra.jpg": {
+"sha256": "cf9afaeeb59457cbd8f17199b5e817e320592a77648f94ac31c926182055f40c",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_sk_anniversary_oecd.jpg": {
+"sha256": "a083154e61d2a8ceb8a068eaa9d447af8c9e5e170427ef251911c58b9f40d537",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_sl_birth_bohoric.jpg": {
+"sha256": "15e46b56af09eeb362fb7dc894c4f195a918c27afd8a38482f5717c4860a1496",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_sm_250giambattista_tiepolo.jpg": {
+"sha256": "2ea440ee53293e125af953bc758f8365755ffbb57723beb3404bfc0a0871a1d8",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_sm_popejpii.jpg": {
+"sha256": "6be1343967bb6fd8c250bb8f03fb654c1bc6ca06aec8a2676945451d178e2033",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_sm_raphael.jpg": {
+"sha256": "2122faf4e93a91536564b899ffb06428120a6fe3779855f91919b6e7688f051a",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2020/comm_2020_vc_500raphael_sanzio.jpg": {
+"sha256": "726729e4dacbada066e08566ed380014e796d16393a769cc516e85c9e641a071",
+"width": 542,
+"height": 542,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2021/2021_comm1_Vatican-dante_540x540.jpg": {
+"sha256": "004d02df2f8d367fae76386335a0449b362a0ceebc753a1ed5339c8f833d42d7",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2021/2021_comm_Andorra1-elderly_540x540.jpg": {
+"sha256": "093e7aa1ab9650514d3fec717b8b2295860d50eb332e8f5cf18c629c95d31557",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2021/2021_comm_Andorra1-ladymeritchell_540x540.jpg": {
+"sha256": "fabb436788581d72a8acce2d6c397a0c8c5001bad39c291044b4eaf25c053c48",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2021/2021_comm_BelgiumLuxembourg-union_540x540.jpg": {
+"sha256": "a2c3171d20f65f9ec35b89aba5d2e3943ca98d860608e312a10e38eb6168db8d",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2021/2021_comm_France1-olympics%20540x540.jpg": {
+"sha256": "1fdf0e2783879788369d996f2ad2d9444dadfc1c1ec71d81c4ef6316c9bad6c5",
+"width": 544,
+"height": 544,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2021/2021_comm_Monaco1-mariageprincier_540x540.jpg": {
+"sha256": "39dc01b5d84ce3a1928a93007255ec58b51e033fe4744aa79885e127e3321283",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2021/2021_comm_san-marino1-duerer_540x540.jpg": {
+"sha256": "98662b5d013237471ae79fca5a9ef8c3a00145aab4be1549f940c05ee6d76314",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2021/DE%202021%20Sachsen-Anhalt.jpg": {
+"sha256": "00dc6a4f823af9bc48ecd0b10eb1c9293f2c8bc419c141a53e6bdafd5e4d5c55",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2021/PT%202021%20EU%20presidency.jpg": {
+"sha256": "aa749bcbdab0a060fce34956bb55a7253e7e1e7bcaf9ff01d413ed787213a0ae",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2021/SL_Oct21.jpg": {
+"sha256": "4643cd3cb8467b39e7452a5d4967445e460515090d1d6cc4f6cffd8244b78570",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2021/comm_2021_be_autumn.jpg": {
+"sha256": "22c1efed11161188f6599c8703ac03834981a599d178c5c6bb081e43290af9ce",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2021/comm_2021_ee_september.jpg": {
+"sha256": "957088ca986d94001173101cf5d13885296f62a483d1d4c2eac8adf7145b7a23",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2021/comm_2021_es_unesco_toledo.jpg": {
+"sha256": "0ab4577404a6f42ae0a65b01863c336e832ffcc050b8829bf317a219dc79483b",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2021/comm_2021_estonia-wolf.jpg": {
+"sha256": "f1256a3bfd2ef7b2e0daefd8423c2ce143cf3f27219f9f099b9865738cb3d880",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2021/comm_2021_fi_finnish_democracy.jpg": {
+"sha256": "652e430c75a0a4d3fc830b1c17b7c027e4391dbc127d0397961ec2f0bd0baaf1",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2021/comm_2021_fl_autumn.jpg": {
+"sha256": "fc2f4a80e9dcc69330ae90e48a11d8d2f2a79935018a3c5056295e958037ea0f",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2021/comm_2021_fr_unicef.jpg": {
+"sha256": "3e64679a91173f2fbe4e57d62131b960807f71cc44c5683f8aa53c9f0e82f024",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2021/comm_2021_gr_200_greek_revolution.jpg": {
+"sha256": "e04c1327ba95426e62e2635e2d95fd36e57c9da077061d7a10b660dbbb4ea5f9",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2021/comm_2021_it_150_rome_capital.jpg": {
+"sha256": "396ffd5ee43a9a381cb674ca01d8d49a99786eb6ddd5f5393e07d2fa58d8d2b1",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2021/comm_2021_it_grazie.jpg": {
+"sha256": "d2e8cd2df3e99f8df17cf63ac333d76cda6826a3525cdafa88fd3a90702a68e7",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2021/comm_2021_lt_3q.jpg": {
+"sha256": "91ff7c76bb2d1316b01a9277a82727ff45e231e4d2a12d42c12a5527ffdbfe0c",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2021/comm_2021_lt_unesco_zuvintas.jpg": {
+"sha256": "10b50d1e8816fc6f123b7f2709fdad981685c267f26308355129e07e8e98cf61",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2021/comm_2021_lu_grand_duc_anniversary.jpg": {
+"sha256": "ab4a9708f2bc592ceb9279f038bfc03e3b096c9dd3235dc7691ef1f6267ed929",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2021/comm_2021_lu_mariage_duke_henry.jpg": {
+"sha256": "f3bf53e88f7631055bb5d66501e4a4149ab9c72ea44e74af37880f195028dc73",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2021/comm_2021_lv_100_anniversary_iure.jpg": {
+"sha256": "46f883239b5b9970274b1045146957d811d9f6b26f9faba0691c050982083679",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2021/comm_2021_mt_june.jpg": {
+"sha256": "7ee7175dfcae4d2c84891839246c998d3a9916854a6bf0f882cf14feea693581",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2021/comm_2021_mt_tarxien_temples_1.jpg": {
+"sha256": "2a234f5d62e7ea4764716fcf526d3744016334bb212e5e61857682ae2e6b7d8c",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2021/comm_2021_pt_olympics.jpg": {
+"sha256": "8e446832c9af17524bb2c538f329e235ebbfc2c479f90ec78c2943f2ac4cb6d9",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2021/comm_2021_sk_november.jpg": {
+"sha256": "0dc7c2404440f384ad06d37c18cb5ad59c31d56be198895b7c0961749217d5ee",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2021/comm_2021_va_june.jpg": {
+"sha256": "59f27f01eb6b70902deb6a108dc730cc6e181a9ad37b54aacc15030c0718533b",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022/0398-23r.jpg": {
+"sha256": "da60823c495b956d83539002577296dd6389f41ab16157f14033c6b5fe1d74b8",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022/0400-23r.jpg": {
+"sha256": "82a651789957c323c7cb2eaaca0bb5d3d5ba100aff030b167231f1d67f10b491",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022/0402-23r.jpg": {
+"sha256": "d160b43d828900ee1f1d12f45b24996381202d41f7fcb7a38aa62133744f2a95",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022/0407-23r.jpg": {
+"sha256": "05f823cb63f5288d2551c80abb9666d50325161f3b9ea9a199d9a05385fd5c17",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022/0408-23r.jpg": {
+"sha256": "790492cebdebd8ec8f60f9b0323d8debdaf335a5d8e12369e54c7348b9746828",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022/0410-23r.jpg": {
+"sha256": "06db3629e616481b0c5331788327cc62700ac787d10bc7060a1b727e05da5260",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022/0412-23r.jpg": {
+"sha256": "1f4688825e918d86d2b063d435c2ca6a339ce36ba4dfee155d8be8ed2fc28be1",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022/0415-23r.jpg": {
+"sha256": "21e224764c1181c3aca4fa5c51ef02fe88c1a2f9bf015354124625759ee89229",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022/0416-23r.jpg": {
+"sha256": "83836f6b546bbb44016b22e237d362f1f2208652a39db0aaccce4e20f8a9a673",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022/0421-23r.jpg": {
+"sha256": "b5bc53c480461be6aff2dddb8f87386e6ee0f02b626d38eee2ba55a35d7a1df4",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022/0423-23r.jpg": {
+"sha256": "2d25a8cc23e5462e5876fe74aa3c2d6ed82bd7c1b27ebd61f5735884907fcf08",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022/0424-23r.jpg": {
+"sha256": "e39941f08d31f653f1f66d0aabc9cc947b3cba70cb2264f8269792b760f5df31",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022/0427-23r.jpg": {
+"sha256": "7cbc42a5f39b959ff7a8f64f67d9dad2784f29b7eebf9296982cd7c58d7c1bf0",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022/0429-23r.jpg": {
+"sha256": "cb72d30bad3aa1c5c3d9ab2bf30b9ddba180af822df98b1070b580ae8438409d",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022/0431-23r.jpg": {
+"sha256": "8f01bce8a0d14b5d36a0e5aed18bb2ac7a40f3adc97fa3a1bbb958e614de681f",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022/0435-23r.jpg": {
+"sha256": "d1de43d1e09aa41d78dfa439f2c5a6030326d08fc802ed952662c744e1ebf6f2",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022/0441-23r.jpg": {
+"sha256": "95ab46b9a382d438dddaed182dcf67df7bf62beff7021f5450159b93da958719",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022/0445-23r.jpg": {
+"sha256": "150075da16033097e66e6c3f988a4fd5b0cd7a54f46337eb18fed452c062c3e7",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022/0451-23r.jpg": {
+"sha256": "3199165357c322c06989ca95005cab1901aee1dedacd34d9b5b6c0122a3484b3",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022/0453-23r.jpg": {
+"sha256": "7be5bf263e6c8642bc2c772bb0836957e7e71a7cbad06788cb8c075a92e71524",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022/0454-23r.jpg": {
+"sha256": "1f4bd7476616d352a7a15a40daf83ee8df5a889db47864b07fbd214c5c677317",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022/0457-23r.jpg": {
+"sha256": "4e2be1594e83234f65dd9d4e91b100a4a1c8ce3af617cf0fe63e87a91a118ed0",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022/2022_1comm_Italy-polizia_540x540.jpg": {
+"sha256": "d45d1aabf19f6bb9dea676fab16821cb4b0fa32e42561f1101c7d5575b819c5a",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022/2022_comm1_Luxembourg-stephanieguillaume_540x540.jpg": {
+"sha256": "fa4231da3631a775de91bf24107df5eeb8b82395bb782cfa8345cf462ae3f13b",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022/DE-thueringen.jpg": {
+"sha256": "6586964e40f281b68391f7c4e21e1d4d90be8c67f9dfe0b9c40f5033b054e10e",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022/FR-chirac.jpg": {
+"sha256": "d8508b436921b03fe478437d3cba9bd74b09181d17129672bc33a273a48d45f6",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022/IMG_0014.jpg": {
+"sha256": "5c9d585af58e21b68610ae722df3f3408f8fa8206740f085aca51dcbca365684",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022/IT-borsellino.jpg": {
+"sha256": "083fc5dcde317bef69905dd32ba18a3e4ea91ed7990c3de0a18762f3a8ab24c8",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022/LU-lezteburg.jpg": {
+"sha256": "976768a357450594365a8d6e196e3a64da5cb931cee406c03831525a6fab1254",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2022/SL-slovenia.jpg": {
+"sha256": "5117afc4f6a301bb651198a8c0f9fc1e90e799b360edd9f3b2efdb956fa68486",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/0405-23r.jpg": {
+"sha256": "d3644fe348d35d02f943d4110685025dcf3ffe002bad922c32c3c77e85bf683d",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/0418-23r.jpg": {
+"sha256": "aa66090a1d3d3daae08e3888b0a6215835cc0759202b96c0f93d632fcd1e511f",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/0433-23r.jpg": {
+"sha256": "408374d47789efa9d9657a3c812cf9e8b618af5eb93b0c750bc6c29ac177d104",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/0437-23r.jpg": {
+"sha256": "17a31f3d318cd3acb25c0192033fe15fc3f979cda5efed06b7d408df97551352",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/0439-23r.jpg": {
+"sha256": "480a7fd2dfd0a4025cf5cdfde4cd8e50efdc8827f1b0d520ab4f5b7ecb62d0e7",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/0443-23r.jpg": {
+"sha256": "e9567282d3d7ae0c1a5e02fc873ea74aa9a08314a51b9a5e4584ce61cda43289",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/0446-23r.jpg": {
+"sha256": "f0facd79dd7564fb23aae5e8577cd2dbc929f40d770f575e772867f5cda60913",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/0448-23r.jpg": {
+"sha256": "86c7a87a3c363d01dd50c1d3839816fe9e2e2be28e2e00a9f8b32704aaabb58c",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/0458-23r.jpg": {
+"sha256": "e0d90088a48a2cb9d6278ea14d9d29a5f55bdf663256c1b505676264800f2fc0",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/2023_comm_Germany-Hamburg_540x520.jpg": {
+"sha256": "a29ed9c4bc8e5ffdd57ff5f30c12bb80444da29f47344b4577bf0db952f9c946",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/Croatia_introduction_euro.jpg": {
+"sha256": "212de98b3c0c717d9be71252412f9f6b73a15b7ddc6ed6e825d2bce16e838eeb",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/IMG_0007.jpg": {
+"sha256": "5d04fe5e57e5130f265d2225046a1ac2c54f084821e2d6bd3ffeb4cd39cb72f1",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/IMG_0018.jpg": {
+"sha256": "9666ae82b6299cf2cf87bf886119248e15e7bd5802db7c67c1949eb3be4474ad",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/IMG_0021.jpg": {
+"sha256": "cff4d77d1dbe7f88955b680e88122adbc3781545db324afacea0aa01f69d140a",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/IMG_0023_540x540.jpg": {
+"sha256": "34a746856faf07a2c7d42c4325a7024c27ff521b53441cb9d2925c5150d79fb2",
+"width": 540,
+"height": 499,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/IMG_0024.jpg": {
+"sha256": "24dc0b769ef3fcc4d989d2f93a1b6407b77cdb024918a0c9239e39fe2def3f28",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/IMG_0029.jpg": {
+"sha256": "f2e486f34e270a5ff3722ecb0e97cb7f5912989af6eab5a66a6325cafbe81aeb",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/IMG_0029_540x5402.jpg": {
+"sha256": "e7709816777004d738b4c743bd1637c82f296c7d14a92285feff140836a7309f",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/IMG_0031.jpg": {
+"sha256": "e2b4e19f306d1b0a7272c9a0ccaac8d9877984c65f0d43883cef8921eea7e540",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/IMG_0033_540x540.jpg": {
+"sha256": "cd4de8fa8d4f3798a73c4d1f109cbaf4431b487b35a4366be9467361dbab0323",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/IMG_0038_540x540.jpg": {
+"sha256": "e408b0407bf9fb2396ac8da7b4999ee2806f5cad93b0674490379567f73c6584",
+"width": 540,
+"height": 535,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/IMG_0041_540x540.jpg": {
+"sha256": "ee5443823571f5f12a9b5ad49b58cc1810e04ebaf8c573c31f5de14af06d0929",
+"width": 540,
+"height": 528,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/IMG_0049.jpg": {
+"sha256": "ea7c0bc309560ec5c463929b24f31d45d26b3b3890f6ab620ff67a46b5a35196",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/IMG_0049_540x540.jpg": {
+"sha256": "d167018fb3f653d6d3e15e8857735f81db04b89dd91282fae5ec69b4a7eb1eef",
+"width": 540,
+"height": 534,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/IMG_0053_540x540.jpg": {
+"sha256": "25d187e18a1384eacb8867ec0e49b392160f635d2100f64628d4e6a770eded5b",
+"width": 540,
+"height": 535,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/IMG_0229.jpg": {
+"sha256": "8a2aac45ea8ddda377d9490ff72f4590b08864d0cb77c24180bc2475c8232b27",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/Vatican_Alessandro_Manzoni1.jpg": {
+"sha256": "ff3fb927aa51711e421d7bed3ff3be3934745696b5e863365a9e59e4074200d6",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/coins1.jpg": {
+"sha256": "9f34a9a0d34790ea3ea0148da335d3ba0c5c321dbe5c51ef313f469dbad2a8e1",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/coins10.jpg": {
+"sha256": "de65e6aaa0c66aceef66e53526cfbd47a78d0480704f95be92d72a8cd64acd40",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/coins11.jpg": {
+"sha256": "b2f35d6dd8a459e84e3f197f0474eb8724c7164b3a96098f267e4a6c5c53ae58",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/coins12.jpg": {
+"sha256": "1269a94b1bedbccc47879dc11ee78b3a7974aeb9b1cf98f61c6d51cbdc3258ef",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/coins14.jpg": {
+"sha256": "3a996ae2a8f53b6ce09d0026aaad95b6a1086fe161fab0e3c99eb61a30d6b6e5",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/coins2.jpg": {
+"sha256": "70a365db43d72d765d7a8d328568f1bd143867e436e91a8b5c502a7b6e8068a5",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/coins3.jpg": {
+"sha256": "ecb359902fa8709670de669102cd5f05a12bdef8a0ae5723af041f9ef9444d41",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/coins6.jpg": {
+"sha256": "543d510dfe1e204a44367f513405c05b582664caf8e1823612fc26aed9f454c8",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2023/coins7.jpg": {
+"sha256": "d19a048bb3eb31cd40c9e8bb1b4553a3ed4baa32009fbd847b5345e0ecc924e9",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/2024_comm_Belgium2.jpg": {
+"sha256": "702b09bfcd82cd78a4c332ee71d340ef856c2b1dd9eeb3f113f84c8363c65824",
+"width": 2062,
+"height": 2029,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/2024_comm_France1.JPG": {
+"sha256": "ab6006f5f373bf36764a3b487fa5d63c163c07ee743d56d0c7c47a2f367d2ed3",
+"width": 2091,
+"height": 2037,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/2024_comm_Luxembourg1.JPG": {
+"sha256": "0e3c3d63a715285dfec528bc8d9e73c407356c922a0fdd7d0ef010dc8f154970",
+"width": 2048,
+"height": 2006,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/2024_comm_Luxembourg_3.JPG": {
+"sha256": "c3d8203754d4d831d87b1f7a7969efadbb4f7cfa932e04f6fb1b5bba64570db7",
+"width": 2033,
+"height": 2004,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/Andorra_01.jpg": {
+"sha256": "04de13beb3775dd55a93bbe29d57207dcac2f29a57df80614fd6fa59591cd270",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/Andorra_02.jpg": {
+"sha256": "cbbbe4955ec9c9cbe4b8cc990f30506d927218b91424f931d52957bb45ddb6cf",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/Croatia.jpg": {
+"sha256": "97dcc978eeb28ade0b042997b2e00a056b5b49d758c3515f4057d65fcc42d3b0",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/Croatia1.jpg": {
+"sha256": "3e05ad555c49b010d08b5d86e31b380d936f38d602718f2a7938ef5989a2b805",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/Cyprus.jpg": {
+"sha256": "a99c6a1e1eb220dee6878ff42eee443ede5f83033f9d614c7bdde706adb267ad",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/Finland1.jpg": {
+"sha256": "11c5b1373f8b2ddb517c362fc11e677775361f980331dd8e8d3e73e2f99d2d3b",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/Greece_011.jpg": {
+"sha256": "74c77b25471b0758f08a9a6b74a0d567160aa0d1e2440819b45345c26be71526",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/Greece_021.jpg": {
+"sha256": "3737ef6db3adc74f4517c782d5bc6ce00acbf441cab79be8f13fbe18a1184c7b",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/IMG_0032-540x540_2.jpg": {
+"sha256": "6698aac4b26ea6e4cee2ba03c75cd9ff7e70aef88a59cdea754fc8f49d900b91",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/IMG_0036.jpg": {
+"sha256": "291d78c267235ebe80cc46fb0c165bb686d724ab5da044d4e5cccb9e1b0b180e",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/IMG_0039.jpg": {
+"sha256": "55d76acbebe4c2bfcc2eea3d4a6950ffe4f1cdaf1c12ab79925fdb8719128dca",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/IMG_0044-540x540_2.jpg": {
+"sha256": "2f86b56b62900f2064102cec043ed7c9144f831e90655728d497acb727409a3e",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/IMG_0046-540x540_2.jpg": {
+"sha256": "0d5b10d336adad9ccac41ae34eec000c38f3187b292472bd7b238455477bf13c",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/IMG_0052-540x540_2.jpg": {
+"sha256": "82747d77a3748ba310580451d7a012acf4fcc834c95f424d6022f646455158df",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/IMG_0056-540x540.jpg": {
+"sha256": "2b250e5adab215860fd0e2129f7cd129fb71c216a189401c8d0a2d1655157472",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/IMG_0060.jpg": {
+"sha256": "6b63bbc1d72ecf02b2ebded96d803a3e97a5ac5661b0c14d5fcf93f3bbb6f099",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/IMG_0072.jpg": {
+"sha256": "d8775b9eb18173bfb166ead993614bdbb91c8b73a7064e8d5eec13976be590bc",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/IMG_0077.jpg": {
+"sha256": "e68d9ca740a040ab310942f5388c01b43c078767ca7117e425b5cf60f0917436",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/IMG_0080-540x540_1.jpg": {
+"sha256": "d1e5d15a9da3ca506488a3005c39d1067f7b24b775f6761852b7ad7a9e62d2d6",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/IMG_0081_1.jpg": {
+"sha256": "a0bf0fdfd90e3783af4724044dd380a911177d28e591777807c60bc67a7017eb",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/IMG_0083.jpg": {
+"sha256": "96749ea7762ee1c20ba31ae1695c05d999f9671f9616ff727fe2825adce769c6",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/IMG_0087_1.jpg": {
+"sha256": "67e45328f2893cffbfc6a1e7605f240cf01b93f6e0a92efe3c6d70e950075cf8",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/IMG_0112.jpg": {
+"sha256": "8c0fd609d9e7fd3c30492d75a5612554a28b7414771e46a4f8c513db444fca80",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/Latvia.jpg": {
+"sha256": "07940c0134650beb9244cacccea50272d191393e2d707e1689ec2d63022c5939",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/Lithuania.jpg": {
+"sha256": "a0f0633aa0817e76cac247ea8879b4dd5dddf76c6af569efec178a30175f7991",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/Malta_011.jpg": {
+"sha256": "23f2f64b8495e37fd8ea8ad7d8232421ca53a477283ea4a1325976dc80cad9fc",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/Malta_021.jpg": {
+"sha256": "7e22e41835eaf4837ea3fc51fc8efa568c362b19d390a86f4dab5729596116e9",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/San%20Marino1.jpg": {
+"sha256": "eb464ae304b73a5d0929acd9bc413d9f6a6f8dc6269555e27d5cf22a9ebae05c",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/Slovakia1.jpg": {
+"sha256": "62ea9a35344e248729edfda7edaac6dd05b375138178f13dd96e82548a8dc96e",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/Slovenia.jpg": {
+"sha256": "5ab22a2b95ed8a91434bf792f82a2b89dd368a0b68428e1dcf65bc3d53b70b62",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2025/Andorra_01_540x540.jpg": {
+"sha256": "0d348915dbed5461b24895fafd715f046bda2d671b73c833bdcd52fa8aa462a6",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2025/Andorra_540x540.jpg": {
+"sha256": "20ef02067eb42fffe58e4f42fa95d181277ec59cf32a8c1eae0694e26377f7b9",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2025/Belgium.jpg": {
+"sha256": "c6b79437eac86d8cd749ce5a634a7a3365771d09d2bd1f26dc96c5f5145ad385",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2025/Belgium_540x540.jpg": {
+"sha256": "19e291b2622059c021581d5f3a482be67ba2e13fc98adc0f526d0756ce21be24",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2025/Croatia.jpg": {
+"sha256": "c984f964a4166782b47b73bc8d16ebad441e3baaf92225625a07cb4c86878a40",
+"width": 540,
+"height": 534,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2025/Croatia_540x540.jpg": {
+"sha256": "ce8f2109e38f15c9ebc95decc55a4d6fba7b5cf99dca5a1b78552289fc4d6b1b",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2025/Estonia_540x540.jpg": {
+"sha256": "3432e589df2e4f0b9229b4819ce4799da6b832c169a3579da339c8d86131c23c",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2025/Finland.jpg": {
+"sha256": "d8789471780e36f7ec35d47f3dd45af9dbb42333c0b06eb854439b2fa2e86df0",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2025/Finland_540x540.jpg": {
+"sha256": "75be9d89a8e7fbb200ea98f4260b8dc5de32273de30d142f1977605c92b6b995",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2025/France.jpg": {
+"sha256": "ced49a9d6fdd60be8db9f0ed1755fe103437f28318333eb8100721c18dc6734e",
+"width": 540,
+"height": 534,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2025/Germany540x540.jpg": {
+"sha256": "576c9d2fdd6a4c23dc1f284da09e3ac31f8bf43389a5907bc8868c37add6f0dd",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2025/Greece_01.jpg": {
+"sha256": "f012541a2b8cde6d3d30bd73a849225f298553759baecf36eac9fdfa6787cde7",
+"width": 540,
+"height": 536,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2025/Greece_02.jpg": {
+"sha256": "b91af99df8138ca5554ea1f6e4690bad24398392dc5b01189f4c18632487a5d3",
+"width": 540,
+"height": 533,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2025/IMG_0131_540x540.jpg": {
+"sha256": "92398ab94027dc9e39d722be6a212c561fa88af58de63d584e18f30b5eeb1e3a",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2025/IMG_0135_540x540.jpg": {
+"sha256": "599a1eed453e4fd70c7d696acc712a3f385cc783d2d75eb136ba89e11bd76d70",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2025/IMG_0141_540x540.jpg": {
+"sha256": "4d0c85bdf1c50b6ad6eb84ff927d443c59e94a78505ade701a5c00ab43aee741",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2025/IMG_0147_540x540.jpg": {
+"sha256": "29c9874600f1f908a4c7aa6fb45448fa2cc1650352a126ab5536650cfd6a9e7f",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2025/IMG_0159_540x540.jpg": {
+"sha256": "c83bf59aef1f2840a8571d0f56c381f44ef95869b3b922ff4411be52879f22f5",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2025/Italy.jpg": {
+"sha256": "e223b0014056d746bb8c20f8e557ef19e829cf8f78219ca2deb299c3966e37eb",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2025/Italy_540x540.jpg": {
+"sha256": "424498439bc16c1c482c8dfd7cb2ca90e4b191ca662d97b053951adfa67ebb66",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2025/Lithuania.jpg": {
+"sha256": "fc8c67bb184009d79b708fee2b3f8795123538fab3f717de7b5c3cc3a7fb72b8",
+"width": 540,
+"height": 537,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2025/Malta.jpg": {
+"sha256": "0bd1a72581d8fd0a5e19eb347c9104b357ee42afdd7a844e272b5d71e6877d14",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2025/Malta_540x540.jpg": {
+"sha256": "cb693109430770bc3b92a8f67732b01571d058d29a6cdf7f5d32981a515fbce6",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2025/Monaco.jpg": {
+"sha256": "3d4b417e7267a237fbbf4db40911a810ec8977b877aa4e4ad69b1299639088a5",
+"width": 540,
+"height": 536,
+"reviewedOn": "2026-12-27",
+"only": "Marquesado de los Baux"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2025/Portugal.jpg": {
+"sha256": "d47be2c93ae9e6dce7dfaad3e24471fb7e07d6b4722e75dfd023edf490c3d4bf",
+"width": 540,
+"height": 535,
+"reviewedOn": "2026-12-27",
+"only": "Desarrollo sostenible"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2025/San%20Marino.jpg": {
+"sha256": "0e4c74ba00007646f6f32814036ddb5ef51b28b1ea5ceae70efe24abd74c98d7",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2025/Slovakia.jpg": {
+"sha256": "7bcc1f0599c3ad177189f8aea743591bde1ce45b912fe9d1565e15d95ec32c30",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2025/Slovenia.jpg": {
+"sha256": "72aa26c62ed99af3db3a88248c2a0fb9c49bbf976cd396fd5ba9a6560e94b5ee",
+"width": 540,
+"height": 537,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2025/Spain_540x540.jpg": {
+"sha256": "c9277a2a8402180b1fe81cf00afb8b01f43377f98d4eb3a789a3f90a6f13c309",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2026/Belgium_resize540p.jpg": {
+"sha256": "3bb3ec2ecb78f5ceeee878e468dcd896d0b9b2701902e5f52de9c87a35e9e33b",
+"width": 538,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2026/Cyprus_resize540p.jpg": {
+"sha256": "0f48100253b209f26e93cd545161d73f4e190ccabacabc46caca66d201c833ef",
+"width": 540,
+"height": 537,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2026/Estonia_resize540p.jpg": {
+"sha256": "68ab82850ddc12233b83a169de2e5b22fe5c0d5628cdf27063e477bdbc9bad63",
+"width": 540,
+"height": 538,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2026/Finland_resize540p.jpg": {
+"sha256": "90ce0c523179430e52f7ad561d3e9e9adbc5a40dc62c9c192867fcd1e9447aa6",
+"width": 540,
+"height": 538,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2026/France_01_resize540p.jpg": {
+"sha256": "a0e80b98f7b101ea7f532fbc2bf95d0042eabc17f1eefdfee4f0ab30afa3592e",
+"width": 540,
+"height": 538,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2026/France_02_resize540p.jpg": {
+"sha256": "63a60423ee702abf0e4726c04dc84bda8497e4cb5ea39e449e7ab1f6675a89f7",
+"width": 540,
+"height": 536,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2026/Germany_01_resize540p.jpg": {
+"sha256": "81c41fe2e9fd7bad5098924e30ab9101b60a32e39f369420cd191b4d2ecc8b91",
+"width": 540,
+"height": 538,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2026/Germany_02_resize540p.jpg": {
+"sha256": "83266790a16e35b5487527bfb531b158299200c82a3851485948b41d2a3c7d5a",
+"width": 540,
+"height": 537,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2026/Italy_01_resize540p.jpg": {
+"sha256": "6988688600aa187a74c04544d8ad678051e2123aca0923dff1f3d598616a2f64",
+"width": 540,
+"height": 534,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2026/Italy_02_resize540p.jpg": {
+"sha256": "a29447850cdae113fbd4fe34ad25d7ad9762c425d924c5238f7b1a8818e70063",
+"width": 540,
+"height": 538,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2026/Lithuania_resize540p.jpg": {
+"sha256": "433285a026c5e41df210c36d04ff1db36bdb1a625d35a1ef1b989583dfabb72e",
+"width": 540,
+"height": 535,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2026/Luxembourg_01_resize540p.jpg": {
+"sha256": "ed7ae66ed1e77a333cec1b1605fa5ccfabebe7cf09438633a7480585432522b4",
+"width": 540,
+"height": 537,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2026/Luxembourg_02_resize540p.jpg": {
+"sha256": "3ec840c934cdcabe05c957c47245b74aa2dde9634ee111c9b6ba922ad6350cc4",
+"width": 540,
+"height": 537,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2026/Malta_01_resize540p.jpg": {
+"sha256": "b4bb0c589ecbf3f2c819fc5d49dfb250cdfb012b88af037b94c6adc334989add",
+"width": 540,
+"height": 538,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2026/Malta_02_resize540p.jpg": {
+"sha256": "96762456830eb7f7f29c5efe9823afb891b3faa71d2e594fab1974d1b61cfe7b",
+"width": 540,
+"height": 537,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2026/Monaco_resize540p.jpg": {
+"sha256": "02e27d532cce506fe1d4d923fa4f78bebf1a29147710ffc8dcf0ad74db7f4b69",
+"width": 540,
+"height": 537,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2026/Portugal_resize540p.jpg": {
+"sha256": "dc189a30a6544f167df3b788fd0a56e14769f09c6648f2c22f67aa2aab4b55f3",
+"width": 540,
+"height": 536,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2026/Slovakia_01_resize540p.jpg": {
+"sha256": "5a295b41c8671e4752e45cb367e1ad00eb50bf908dfe42d296e6077ab3cf54dc",
+"width": 540,
+"height": 535,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2026/Slovakia_02_resize540p.jpg": {
+"sha256": "ce811747962c46ed05e0736486b5ef72bcbcde7bc07e9e5b9e75147fb3360747",
+"width": 540,
+"height": 535,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2026/Slovenia_resize540p.jpg": {
+"sha256": "0698d92009068f0790ad8c5ac2a59674ccfca1528b1d293bc69a2ff4a88181e7",
+"width": 540,
+"height": 535,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2026/Spain_01_resize540p.jpg": {
+"sha256": "16f7554ca74c803d2f747689cdffd4dae0715fe93f61311181fd2b1bc68b1bae",
+"width": 539,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/comm/html/comm_2026/Spain_02_resize540p.jpg": {
+"sha256": "f866116889a8e77431bd5af2a1c0c478f7a79f9e42b92c9f1e90406540342464",
+"width": 540,
+"height": 538,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/ad/Andorra_10cent.jpg": {
+"sha256": "172d68d6c09bd720be0631effbbf944ad5862a7a1a14fd733e191dd8bb18321d",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/ad/Andorra_1cent.jpg": {
+"sha256": "3ae489936a960df4ecb4333d12b8d40db765a4b0d16a268109e76c5d839641e3",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/ad/Andorra_1euro.jpg": {
+"sha256": "fa06d0e841c1e7083f3177a35e0e4f5beff82ed546d17d283cf66f6c13141f4b",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/ad/Andorra_20cent.jpg": {
+"sha256": "acbf5cb32099cacdeb4200990f0d1f04c5d856e1489faa202c48b5754d5ef5ec",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/ad/Andorra_2cent.jpg": {
+"sha256": "66c1bae4cd5f5581fcb9488ffafc27b5e6132ffa56704195676ae97fd08f0ea8",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/ad/Andorra_50cent.jpg": {
+"sha256": "ead49e4256261f8c1e1c3b676109104fb7164b12603d68f6d6e942b4d6211634",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/ad/Andorra_5cent.jpg": {
+"sha256": "bae5bfc7e11ab6f5051df21cf5c3488ea57018a3255273e02cfaf1848578bc69",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/ad/ad_2euro.jpg": {
+"sha256": "4d9307bce6e0c530688687c09ce2e73c2d13a5a0ac3b3749002d0f09c0e052b5",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/at/Austria_10cent.jpg": {
+"sha256": "2eadcce3e0b665acfb5d34a75189099e32e096d692d547a5db2a091668d15a87",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/at/Austria_1Euro.jpg": {
+"sha256": "d6f4114bd56e2c677360135b6964a37476359fee06ee636552eef731603778ff",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/at/Austria_1cent.jpg": {
+"sha256": "6ee239570b04aa4184ece3ed499cfce52c257734c1df3c0b721e38e060231305",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/at/Austria_20cent.jpg": {
+"sha256": "f1147f084e1493be2f0fba94c252aaf359a2a766360a56145debddcad44474f6",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/at/Austria_2Euro.jpg": {
+"sha256": "4f7ccbffcac838bb13cd7aca4a194fc5cfbdbe0056b7e9f72bb869c883d21052",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/at/Austria_2cent.jpg": {
+"sha256": "1758e4d69ee71d6895452278e2bc9a21eaa8daaebfbd47f97025ef21eca9b8fd",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/at/Austria_50cent.jpg": {
+"sha256": "5c23e1c3a500502507b2526e543a692dd9624220f55e5cd5d9256dc02d76635b",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/at/Austria_5cent.jpg": {
+"sha256": "96eae6f3fe075624dfa39460865b600fcf5d2e23518de667655337e405b50cbe",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/be/Belgium_10cent_1999.jpg": {
+"sha256": "59ddea180695bb0ad7cd96ee58a6f96830c472869e8748f6efc4f9e517a80eee",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/be/Belgium_10cent_2008.jpg": {
+"sha256": "ce009fe13f5444fb8a70f2a3aba347890cb310e54b6eb7296e2a65d34d55c9a6",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/be/Belgium_1999_1euro.gif": {
+"sha256": "88a095075bcb706f4dc3673ee5c5981403a4d95ff54a6a240f99e9f172d2df7f",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/be/Belgium_1cent_2000.jpg": {
+"sha256": "6107b31b416a7bcb1a1258735b0a090a16c85532dab830c4dfe90842ce2fb9c4",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/be/Belgium_1cent_2013.jpg": {
+"sha256": "c9c655def5bae4d1309ee8269ca399e369797424f143e7de20f75c652f2cbd41",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/be/Belgium_1cent_2014.jpg": {
+"sha256": "eee4e3a2f8f553a30f6da61ce8c78e4d2a198a5986d4feded6e0a8e32ddc86d3",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/be/Belgium_1euro_2011.jpg": {
+"sha256": "82ca61b714319d67810894317b00303930ae575bd38b10825caf9677752b0517",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/be/Belgium_1euro_2014.jpg": {
+"sha256": "8b4eec6d53a1116a6a549e1f7c38336a2e969db1a1b35843f222bcefc3d0cf32",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/be/Belgium_2014_10cent.jpg": {
+"sha256": "31b7b795f4a6a1e59388f7bc533a16451f75695d67e233fc08b83678b7429bff",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/be/Belgium_20cent_2002.jpg": {
+"sha256": "c2f4bd433fdd1bc718f668936fe473735aee193f8f9e11bd72db5833557b62c2",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/be/Belgium_20cent_2009.jpg": {
+"sha256": "da4c790067492e470decc8f759d41e0b9762eefd3a496c491184c4b35feda6a9",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/be/Belgium_20cent_2014.jpg": {
+"sha256": "ef33c39572b3c5741e38dd375fc68d13cc996864b2f466f0282e7bac39e17f6b",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/be/Belgium_2cent_2000.jpg": {
+"sha256": "db7ffa61209c27898e7c17cceacf6d8465a5cd62a58df56d9be8922bc6d8620f",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/be/Belgium_2cent_2013.jpg": {
+"sha256": "7f36dab34efc5bcd489880727765d55a46f01182a9b8806d73977f4edae8fcc8",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/be/Belgium_2cent_2014.jpg": {
+"sha256": "0b781648c015051544a10bf4af41af3946e79594fa661d14f073b676fbbff59a",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/be/Belgium_2euroAl.jpg": {
+"sha256": "e1cbc3877eb1b91d90c3eb02f26251b1e22d8f556b6a24fce1f369eb368dc551",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/be/Belgium_2euro_2008.jpg": {
+"sha256": "63d7ea0e89de876d46b786494dd70eae740d6a32a58d47705f0a142b18263bf1",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/be/Belgium_2euro_2014ph.jpg": {
+"sha256": "a6018afc84ff335248f7d700886be989f3eded6614c3140e8f967393d3babd2d",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/be/Belgium_50cent_2002.jpg": {
+"sha256": "22c294988d5537717d3d73ea1d1d05aab577f82ab8343addf01ca30e9b9f61ad",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/be/Belgium_50cent_2008.jpg": {
+"sha256": "18c7165401a552a1717b7c95f5d71000de09dbbdbf59862912851e68ec0c43f2",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/be/Belgium_50cent_2014.jpg": {
+"sha256": "e4d01955c7788c8ec51c820b4a460b5a5e9ace2115d8990bef8697726b3ee2c7",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/be/Belgium_5cent_1999.jpg": {
+"sha256": "10b51e670fa9345bd2c8595b108c8e0b15d95a9607e1113aef052663beba7858",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/be/Belgium_5cent_2011.jpg": {
+"sha256": "ef914663f60f5b5b88eea6efc38cc8db7fd420843d0e9b1e1348e03935e9d286",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/be/Belgium_5cent_2014.jpg": {
+"sha256": "44220735fa002151a77a0135f4e9ce8ef918af2bec80356590dbf37f46d25508",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/bg/Bulgaria_10cent.jpg": {
+"sha256": "e532984187794b4ef1eb0e461ec17bacd92d2de1041cfac10afc779bc69fc006",
+"width": 7000,
+"height": 6976,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/bg/Bulgaria_1cent.jpg": {
+"sha256": "f63a0eea79f7ca3f9e2db7668387d6edc66907aa6ff8151df2e1c6ada4af2caa",
+"width": 7168,
+"height": 7008,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/bg/Bulgaria_1euro.jpg": {
+"sha256": "4ac3516318e6293025e0c8ae9dbe23be8818e76c3e34652d1720037ec3bca8fd",
+"width": 7000,
+"height": 6967,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/bg/Bulgaria_20cent.jpg": {
+"sha256": "de96bfda3284d3ee5a3ce0ec9351d0ddf31fb6838579e9bd9ed1629d4477cc5b",
+"width": 7000,
+"height": 6975,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/bg/Bulgaria_2cent.jpg": {
+"sha256": "b05837d545e8f33e08a86676a229f226b9c9bc9b7d54f50fd656ecfead8d51f0",
+"width": 7000,
+"height": 7012,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/bg/Bulgaria_2euro.jpg": {
+"sha256": "529bf8a5ccfa5067243d3750e6a2d56d756898650961672cabfe2f4a55b3d552",
+"width": 7000,
+"height": 7005,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/bg/Bulgaria_50cent.jpg": {
+"sha256": "e532984187794b4ef1eb0e461ec17bacd92d2de1041cfac10afc779bc69fc006",
+"width": 7000,
+"height": 6976,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/bg/Bulgaria_5cent.jpg": {
+"sha256": "b05837d545e8f33e08a86676a229f226b9c9bc9b7d54f50fd656ecfead8d51f0",
+"width": 7000,
+"height": 7012,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/cy/Cyprus_10cent.jpg": {
+"sha256": "a2f1065b86701aec56bb60404478884072443b3a2eab6d1fea52befcb2236835",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/cy/Cyprus_1cent.jpg": {
+"sha256": "b707aee69c109a3a9cef8b75764e71ef4351b87da5d5437dfd3b0deab5cc97c4",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/cy/Cyprus_1euro.jpg": {
+"sha256": "82bbe4f7f2a70eb2bec917495da76ccb74e6afec2f4d22632bb4bf5a7c191018",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/cy/Cyprus_20cent.jpg": {
+"sha256": "3c30801362b4e1a8bb87e1b4dfa1dc71fe4458a30e6dc9a2908f634d828e9c2f",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/cy/Cyprus_2Euro.jpg": {
+"sha256": "a13cdbb7133500343c51801411969cfadb4a83fc195c02d2f4293bf3ba8354f6",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/cy/Cyprus_2cent.jpg": {
+"sha256": "edc80012782af58651f6b3a900eedde985a5553e4ee965dbcd21fcebc1f322ab",
+"width": 532,
+"height": 532,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/cy/Cyprus_50cent.jpg": {
+"sha256": "21772d4b4ee9a91192f8ef4f6a8516ab6f78c18f43590a6186e9a39e82064933",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/cy/Cyprus_5cent.jpg": {
+"sha256": "155ca28e2fea3e6175b2a0b90976ceed25d365789dbedd743a1b091f92041285",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/de/Germany_10cent.jpg": {
+"sha256": "fbfe75cfa2a36ac8cf482f0f3ee199e7eb7889cabb877d9279a1db53016dc5ed",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/de/Germany_1cent.jpg": {
+"sha256": "6940fbb6c00e8777631faffc15b53f61d97ee0dabd4702e91c294e5c2e3ddc4b",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/de/Germany_1euro.jpg": {
+"sha256": "a78e72aa2cb7b50d900b2cb38fc16c77371c3fe9c0eca91a1d53bd60528c8a2f",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/de/Germany_20cent.jpg": {
+"sha256": "3bd9b4a18278c18fb892220fc022a4e45368a5720d38d6b43e6a0708dac907a6",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/de/Germany_2cent.jpg": {
+"sha256": "c1a607b9e9a955f8796286ea83e5deda3b8e41beab1b39269ccfd7df7bc64b31",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/de/Germany_2euro.jpg": {
+"sha256": "ed28ad8574d43a7ef5d6e0e6e431b9c8ff189fd2c8ca535e033d0315da86844a",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/de/Germany_50cent.jpg": {
+"sha256": "2935d25fab60ef811b8ba19f212aa81bccdd41542264ca190669734ba797dc70",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/de/Germany_5cent.jpg": {
+"sha256": "9f0d566186c7c0c0db54f73ee96a97248215d7e6da6fcba5736551da4729c2e6",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/es/Spain_10cent.jpg": {
+"sha256": "7a7d0cd19ac9100b9cd3cff5c59b36fc793448bb6712489a0a9c554d3b4e17ac",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/es/Spain_10cent_2003.jpg": {
+"sha256": "7cfe13bb570a81de5ae71c8a1d1dd023600635376f5d7dd56fc150dc7abc4707",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/es/Spain_1Euro_1999.jpg": {
+"sha256": "ca9a4495a17ba78d6902d377d559219af9301ba7dc5518a9e3de394ffee8eaee",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/es/Spain_1Euro_2015.jpg": {
+"sha256": "7da6337bbbcebb69b1c1b2ecbd620abb175a89cca0a123a2c1ccc711f5739ca4",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/es/Spain_1cent.jpg": {
+"sha256": "ecd47164c0e39480b91341165e48f9eaf0737afeb28e5b6b738a87aac68b700a",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/es/Spain_1cent_1999.jpg": {
+"sha256": "e0739051c2cf5474c369ee638fda667c75ebf1e2e273fec6ff62b5d62a1a8977",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/es/Spain_1euro_2014.jpg": {
+"sha256": "8c7f07cbc5fe4441d1cea5f12bfb3a505ce50740052ea6a2238919e50c352613",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/es/Spain_20cent.jpg": {
+"sha256": "0b990c80a91bfa49ad9baae31cbff560b46010b73bc164a3ff1f3c5038bf04ad",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/es/Spain_20cent_2001.jpg": {
+"sha256": "0c152c8d5dea6cbf7260c043fd864c0ac9ff9b1a5d07b5bbed29f0d3ad7c6e29",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/es/Spain_2Euro_2003.jpg": {
+"sha256": "9d55e55f5bb725f442c9b27ca26d01e68d1277af2398210e449b4c7187805506",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/es/Spain_2cent.jpg": {
+"sha256": "a00f7ea994fd1272e25df1f15e1a65d4259f9bdd474a50da3bb27128c6d7593f",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/es/Spain_2cent_2002.jpg": {
+"sha256": "025ff159ad527207c6ddc719256096f48fd52fc622d98959c60f86a886e4e90a",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/es/Spain_2euro_2014.jpg": {
+"sha256": "25887b082341b71a541b1bee024f1c33534f1bf4631ae7470457002a0b951d2c",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/es/Spain_2euro_2015.jpg": {
+"sha256": "e9bac57f8d15686aeec97629b695c5f9907bf474bc77dc3bdda63855c9f8409a",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/es/Spain_50cent_1999.jpg": {
+"sha256": "cb6e8a86024e7fbc703216fdb62cd1c7674472cb995033204a15ff0ff9be58bd",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/es/Spain_50cent_2014.jpg": {
+"sha256": "b4e8e241bc51dbeba1ca0f8c81843f01b9d11a74c6543f284312286627ffd41b",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/es/Spain_5cent.jpg": {
+"sha256": "16bfaa760e0ad3a0b567ad3ea1d26369dcda362e95c7a968b0dd31454b2af8e7",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/es/Spain_5cent_1999.jpg": {
+"sha256": "25efaa38fa5860a55c5b17499d3309a65e5bc21de44015dbbf239d23a3fc4269",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/et/Estonia_10cent.jpg": {
+"sha256": "d402bdf3e7774ee14a8acb395a12f2771c26494d57db480a6a127550a0352361",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/et/Estonia_1Euro.jpg": {
+"sha256": "965ebb2250b600d6b80108e0be4cd785025353a1a0c0c746f9d3252b0d7c6560",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/et/Estonia_1cent.jpg": {
+"sha256": "eac6e5c413be3600f037272856598a7607efcfcd058a6ef982fe8b686e762f11",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/et/Estonia_20cent.jpg": {
+"sha256": "072b5a2d06c46f0a3e6fe72b357bca5e6c73b1d1806ec0422debf43708f70051",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/et/Estonia_2Euro.jpg": {
+"sha256": "7cfe2e1dc69ad37155c57397deacfcd8bc6d5fb197652af76e9eecdd6d34b18f",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/et/Estonia_2cent.jpg": {
+"sha256": "0ecf4d9b1f0095d9e29fb4093bb65ea95369eb44d85f582cac5adc1e61797c1f",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/et/Estonia_50cent.jpg": {
+"sha256": "7d59f515273863918bf69087f644b460cd7c8150071ba65eec87dbd5c81b7e48",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/et/Estonia_5cent.jpg": {
+"sha256": "a7b371331a508ff2802e404512425c3949c387b757a7cac73765d9c56b1380ba",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/fi/Finland_10cent.jpg": {
+"sha256": "d0f9426544f5efaeefab3c38d0d0fdde80a3c38b662deb1077e5a50a0acc8648",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/fi/Finland_1cent.jpg": {
+"sha256": "cdbf348810a348c19fcb9be35bf79ab48810b3573d2c1f818d62151f3beac84c",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/fi/Finland_1euro.jpg": {
+"sha256": "132e0436030364828f7fe909106287f9b1b91e840abe35d649137b0d3bc9d690",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/fi/Finland_20cent.jpg": {
+"sha256": "cf5f810c4dcb4b87fc67291dddc36dc99b3754ac43c005ab580da25fef5af3e7",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/fi/Finland_2cent.jpg": {
+"sha256": "3ffe9ee69b6405dce6f85b4285e10ca287e7d7872f262bdfbdc5a0b623a63cff",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/fi/Finland_2euro.jpg": {
+"sha256": "ff1f507ae999cc00be960453f4b1387ec8cf4f11248f8af641636cecb1df3157",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/fi/Finland_50cent.jpg": {
+"sha256": "00a1e1892638c25bc9c93d7ce2aabefc0d7434a8d6a1e41f750ca8605a29214a",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/fi/Finland_5cent.jpg": {
+"sha256": "150c7b37654e0f700f590b12f34ce6ca048e59e94f476600810483b2ad9eff7a",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/fr/France_10cent.jpg": {
+"sha256": "7b2a0d90b432e521d60760f812c3b2c3de093ef9513b22b92531e758916ab2f0",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/fr/France_10cent_2024.jpg": {
+"sha256": "53064d580176e8c453155f5dae9bd89dacaa9b461ba2d59a3b9e7948244819bd",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/fr/France_1Euro.jpg": {
+"sha256": "34f0d5166277ac548f2fa88e396b111d160101d1645ac0ff80cc2dc2266ae59e",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/fr/France_1cent.jpg": {
+"sha256": "584b0425cbe7cfedad56b37038afc13303ebb4014d233b46cff6073caa6f466e",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/fr/France_20cent.jpg": {
+"sha256": "f6c92c00619b9a4bdb37205d6cb9fdc3ff3a92ad2b13c741b7afcddecbe923ad",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/fr/France_20cent_2024.jpg": {
+"sha256": "fd79a91be591e0d8b4967489db301a391f285f52b01a777f65c81b4d3d886ea7",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/fr/France_2cent.jpg": {
+"sha256": "c557fe30d579539d90ea0f6cc69803f3112226986db42d124853c824d5bab694",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/fr/France_2euro.jpg": {
+"sha256": "ae5ac61728b3c7e93e54b1906fb14231dfd33cafce3747bc92ed77fd53c9d619",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/fr/France_2euro_2022.jpg": {
+"sha256": "f3c59f9279bc3ec1f73456b9a0d754d1ff7ad82a6ab5c8e759d184a96e21e935",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/fr/France_50cent.jpg": {
+"sha256": "b3fbb8d4d9abe504e683662e72977e00381fb4fd4c52d269ded33fbfc3e6b1cf",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/fr/France_50cent_2024.jpg": {
+"sha256": "66cdca1aed033091463ee3b06dc46ef4ed776095dec1e48a18f675b151b85ad9",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/fr/France_5cent.jpg": {
+"sha256": "8020c66fe5b2ee9f6bcfd899606c86b604d3dc440e42e40e7f5e63175bef6eeb",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/gr/Greece_10cent.jpg": {
+"sha256": "dffcbd7303a541cc9c7815f81b87be1b49652f0f79ab7564748c9410a603a6c7",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/gr/Greece_1cent.jpg": {
+"sha256": "20fc8dfd00e5ffa79c857075690eeb5a0fc77a9179e2ca169daa224b44d99d98",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/gr/Greece_1euro.jpg": {
+"sha256": "3440b72ee82a99e427089f20972d8397310c52a40b85be02a75f970b3fc74a68",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/gr/Greece_20cent.jpg": {
+"sha256": "383d9ee301880cdd28161d6bc7ba613fc051d309dce031d432eabfa9a50b89f5",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/gr/Greece_2cent.jpg": {
+"sha256": "67840b710148968ac8d05428f9cc425b075065c6400ee8139a44e9ede35b7c16",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/gr/Greece_2euro.jpg": {
+"sha256": "370c52f0daf4246ced75bc2b3951d712a8a3402f86dff032d512b3aa77766e7f",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/gr/Greece_50cent.jpg": {
+"sha256": "88fd968398935e827fe1b18804658cb0c5cd4331b6ef2d3108ed936a76b666af",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/gr/Greece_5cent.jpg": {
+"sha256": "7c09f005a7e1b6b4025df82e7ec79556a1b05a8beab7e430604e6feed39b2337",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/hr/Croatia_10cent.jpg": {
+"sha256": "d5a8b5726e078ede94199ba3da379034321807fb8076975b63567939c5d1d4e0",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/hr/Croatia_1cent.jpg": {
+"sha256": "9b03d501002dbbc054fda2608c6daa239ef640c85b7c174359b12a8db93d39f4",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/hr/Croatia_1euro.jpg": {
+"sha256": "667e732687dd45122062397cc1a1bd7a0dba43869319a8d8346641e3928304f1",
+"width": 540,
+"height": 537,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/hr/Croatia_20cent.jpg": {
+"sha256": "9e43012cbe47e027185e91dda53f43d560f26e4d5c930a2c90c159c5b6cf853e",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/hr/Croatia_2cent.jpg": {
+"sha256": "4491ed833aa1deeb806bff25feb61a968258cbc5add378ac64f483388c719bc5",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/hr/Croatia_2euro.jpg": {
+"sha256": "be286481e0be3fa12c28d39f869c6754679b8485b19194c14209e6cc972c64f7",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/hr/Croatia_50cent.jpg": {
+"sha256": "032e75e6121a16fe4ec4b7feb7591a1b05b1c7f74eefeeb9e97f9232ef1ee154",
+"width": 539,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/hr/Croatia_5cent.jpg": {
+"sha256": "0b5b83924dcf531d156cfdb8e6aec79fe526315b59764c3b45214fd753be23b9",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/ie/Ireland_10cent.jpg": {
+"sha256": "1d79edc4f47977accdf237af7712aa60514a4b8739e2aab3f4a2cead8364fa83",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/ie/Ireland_1cent.jpg": {
+"sha256": "76fa0ae2b658368b20481c3f62a00051bf7959b9d68d4874ba77d31495953c27",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/ie/Ireland_1euro.jpg": {
+"sha256": "f11df7b6728bf9e1257538e73e87e3a43bf2c5e80996ce75159056c7a4358677",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/ie/Ireland_20cent.jpg": {
+"sha256": "32ca4a3696008c54607447d87eceb09650b5ff7a8608b1e74b5602fdce07f7f4",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/ie/Ireland_2cent.jpg": {
+"sha256": "1fbd1b7e17fbab1fabdd09df69b9e8c14d18215bf523f9bd46d3752522307ac2",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/ie/Ireland_2euro.jpg": {
+"sha256": "dcc5cc0e68f421b618cae88022a0fb77f153e7bdc128c6aaa29280a0a3e6a9f3",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/ie/Ireland_50cent.jpg": {
+"sha256": "6c978481c6974adf808482d6eb1a54d312819677772cc887259c084f0ea5d0cd",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/ie/Ireland_5cent.jpg": {
+"sha256": "a1a27e46de87d29b97901a37427c1884cbbf055b69c02d64d8bc233d00d6e89d",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/it/Italy_10cent.jpg": {
+"sha256": "7ffaf0923ee57e7c78ae85d253d1b91911bc32ed4d0ee6e1df7739119ea16cae",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/it/Italy_1cent.jpg": {
+"sha256": "488ca2c57f5073a34cf4fba0edac61e714610e3fc2837a8c9913b5bf9c7e4bc3",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/it/Italy_1euro.jpg": {
+"sha256": "ac6397c25cb2f0dfd1c7c978457f1da70452addf60c17bb2b1df9cfdb0b0335e",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/it/Italy_20cent.jpg": {
+"sha256": "cf9df1327fa3aae8564f19fe70d71e9a380f36157b0053bfa4b0349d3f382ceb",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/it/Italy_2cent.jpg": {
+"sha256": "6a5d21a92afdfb9f9b5d70f576a9e800807bb8a52f5f8f2740de2176de65f245",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/it/Italy_2euro.jpg": {
+"sha256": "325dbb7eae7c1e23ef03fcb44d0967b188579a601840290635b3202035c35940",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/it/Italy_50cent.jpg": {
+"sha256": "1d42f26f2756eef7ed077a08079257ae53565bf3ea53760d592e1a94ceab9232",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/it/Italy_5cent.jpg": {
+"sha256": "d3d36289148a3f98d74743b78308925087a54ac088e1d8890179623d5bad968c",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/lt/Lithuania_10cent_2015.jpg": {
+"sha256": "e8fee1fdb96e1a46b5cf310a1fd8dd911faea74c2a30cd58beb44532b2dd8712",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/lt/Lithuania_1cent_2015.jpg": {
+"sha256": "a6906d16c049735bd72a90fdbdf035f3a23b1bc898355c0caa9679f94095fa5c",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/lt/Lithuania_1euro_2015.jpg": {
+"sha256": "dca7d27aa000452eab90dfc54c29e51231cc86c80fbcc49f65f5e42f0bdf8881",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/lt/Lithuania_20cent_2015.jpg": {
+"sha256": "ac577f464693ddf225bf476debe7f37e6067ac317f57d77ede65464f400ad6da",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/lt/Lithuania_2cent_2015.jpg": {
+"sha256": "c2fecd821b8922d548209122b4ee3cca45c5ecd23ecf8b683f290fa45c663dd7",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/lt/Lithuania_2euro_2015.jpg": {
+"sha256": "e68df496d5a57aa20e942083639afaf790e4bdace4cb6e5631e3595b8f097ec0",
+"width": 540,
+"height": 545,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/lt/Lithuania_50cent_2014.jpg": {
+"sha256": "669102681ad526d0565593c72bfe3293cdb8adc7959a06e87190bb750aa9e704",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/lt/Lithuania_5cent_2015.jpg": {
+"sha256": "4b8099a1b1871ca0ab3f1a9c7d0999f0304fd5eb51c8865bdac156ea9b31c9ed",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/lu/Luxembourg_10cent.jpg": {
+"sha256": "7e8e2717e2e3f42ad41213c389dbbd781dcb142e3168f1b3df1198a8fc67792d",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/lu/Luxembourg_1Euro.jpg": {
+"sha256": "bc879168220181a0d6dc9890f358e6d0a8d198b6b69f021f93c42e9fb0231fd5",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/lu/Luxembourg_1cent.jpg": {
+"sha256": "ae4425447f1d98cf76bda41c4719be51b0532925acc401b8d76d1a58f4f1aa22",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/lu/Luxembourg_20cent.jpg": {
+"sha256": "503057b07a780b440607495b8c0a90a1d7c1ac2927c098a7f858009fa6e39dbc",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/lu/Luxembourg_2cent.jpg": {
+"sha256": "8cfdb7ae5f5fbbb6e8f597b70be0fae286481201f90e4cd2a60449ef5e20cdcd",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/lu/Luxembourg_2euro.jpg": {
+"sha256": "caec5b516682c3086bcd742543f889977ccd7a6957ef8c1da279ceeaa79af9a3",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/lu/Luxembourg_50cent.jpg": {
+"sha256": "b98819e606ba9c137ad6d8ac679c0210f5533f0cdfab264d5bd7b809f26bc329",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/lu/Luxembourg_5cent.jpg": {
+"sha256": "30598d86c329167e74f0c47ceaab75d15c51b46d8ff456582d09bbf3226245ab",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/lv/Latvia_10cent.jpg": {
+"sha256": "928cae78959d79eca1d6c1c5664d73a03b47aee090b00dd6e1c92e03568a18d2",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/lv/Latvia_1cent.jpg": {
+"sha256": "bb93bfd2fb36ef3064cd6fcbbf6a935b2e3f5c3692c23df5c105542f938d7cc9",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/lv/Latvia_1euro.jpg": {
+"sha256": "4bde5672d798c69ea54d0ebf0cb003e503ca1ea7d369bbbc53eb51ad7ef6f6f1",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/lv/Latvia_20cent.jpg": {
+"sha256": "7cbdc3aeb6099bf408eb2121a470fdf9928becb5ae1043f958f31933f7255cf8",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/lv/Latvia_2cent.jpg": {
+"sha256": "48908678a1325cf4edb8676f68baaacd23c343569ccbf1eb5bf206aece39c59b",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/lv/Latvia_2euro.jpg": {
+"sha256": "fb756df13a987ca764d93119e39043c2b485f307ce36d549aa957a4740c80ec6",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/lv/Latvia_50cent.jpg": {
+"sha256": "a410424092a89168fdea2b9504e8f2753fcb781d6a2e417382ecc1088420f793",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/lv/Latvia_5cent.jpg": {
+"sha256": "e2ab30210a9e84217e70a391536e9b300df578df623b6987a417ca6ee538d951",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/mt/Malta_10cent.jpg": {
+"sha256": "c90d63520d0256bbd355e7933cbee2c23738e5f189e13824f970ede092b0d987",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/mt/Malta_1Euro.jpg": {
+"sha256": "f3ab5adcd70e8c258f3e48c1cf53a1aee1af270b7ae6fc5bbdc321ecbf06a9e3",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/mt/Malta_1cent.jpg": {
+"sha256": "0dcca99a28907e99d34bf6d2e90b84f3e5081cdacfe2ca2abf2b842cb692a0b3",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/mt/Malta_20cent.jpg": {
+"sha256": "99485aec3b078dafb6f37780963cb4a8469f889dd2e2ac53d500e08b87463a8e",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/mt/Malta_2cent.jpg": {
+"sha256": "a37abb51e928016d4db49370921903005ef3434a23d9e9bd147b830becf0b96e",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/mt/Malta_2euro.jpg": {
+"sha256": "56b1dd5c74b4ca8652d86e200f2c2f1684607a311fb1a8b5d825ee42db6efe74",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/mt/Malta_50cent.jpg": {
+"sha256": "94aef3315c8621e9e4f98a29fcc2fb9f8dc730378200ab3d96dcb24e72881404",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/mt/Malta_5cent.jpg": {
+"sha256": "61abbb162270f5642cc6081cc75bdb99370bbd873b816d23b22ca751d9ea8b6c",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/nl/Netherlands_10cent.jpg": {
+"sha256": "69c9f86e2245026c6e026398fac5caab06b7df068d2a556bd1e6ec1983945517",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/nl/Netherlands_10cent_2000.jpg": {
+"sha256": "93096eaf59ca1ed2176126e69e16a41494381044d56e14a224331518d0592f14",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/nl/Netherlands_1cent_2000.jpg": {
+"sha256": "90a16a518d94364c26b7a32cf513e322c0dc17a3bab1f7117ce9d01f93c3341b",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/nl/Netherlands_1cent_2014.jpg": {
+"sha256": "44b9091e518d8923f3960c7cddb42afccbc8071a2e9cef6f770a8d2eb5538b04",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/nl/Netherlands_1euro_2000.jpg": {
+"sha256": "4a12d37063ce00947c280aade9b0fb68135b07d54cb47383c97aee4cb311902d",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/nl/Netherlands_1euro_2014.jpg": {
+"sha256": "655b81b0f4a1e25d76deff2ff6fc7e3da3c6a93a2026fdb6e6dbabbe4ec7cee9",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/nl/Netherlands_20cent.jpg": {
+"sha256": "4480f5108a2d01765cbe1c26355c016c0bbd0b9ec9ac137928e6dd19002dd845",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/nl/Netherlands_20cent_2000.jpg": {
+"sha256": "6b9225b5de06ad5122155a66727e401ae655e15a71259c56d8563fe22f190858",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/nl/Netherlands_2Euro.jpg": {
+"sha256": "cff17ed2fd84a38f99dedf9f085e9f5f350d1118b9bf894e6874adaffd5524e8",
+"width": 270,
+"height": 270,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/nl/Netherlands_2cent_2000.jpg": {
+"sha256": "114d67c5c48d259b429b58dbc720d3179713d496c84f8551d7f73c678a3ad3c7",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/nl/Netherlands_2cent_2014.jpg": {
+"sha256": "ec7bf6d9ce9397b4565b8dafd595ec1f3a7e4f8af782f3fbd38b0d1995d8e0ef",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/nl/Netherlands_2euro_2001.jpg": {
+"sha256": "df71c2d8ced45b2934fdfa92e2e6ee461476a75a7ab6f33419d9f6f6cd9175b9",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/nl/Netherlands_50cent.jpg": {
+"sha256": "7f222c7e4153d9464b5f61072d6fb1dcdbbc3198ec3c91463f14b653a561d3af",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/nl/Netherlands_50cents_2000.jpg": {
+"sha256": "8d646ab9a627852981c97c0c1a7897e6ecdfc36bedd74c3f13aef21ce2f7492e",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/nl/Netherlands_5cent_2000.jpg": {
+"sha256": "c04e0cf35b15aed5f32d81d88bc8d359c3c7b2720503e3c9fd7a197d0fdb1125",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/nl/Netherlands_5cent_2014.jpg": {
+"sha256": "28fbbeb3770513a1d9d9c05aebe5e90c23d5c5b4be2d920c178ca8a2b3dd8349",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/pt/Portugal_10cent.jpg": {
+"sha256": "13f3f0a5fc24b5ca3148868050091759c83fa623787d1efb92f1ffad49781d79",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/pt/Portugal_1Euro.jpg": {
+"sha256": "2eedd65357e6d476894d29ca80aaf65172851a40a68144a9e22b4f955c90bac3",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/pt/Portugal_1cent.jpg": {
+"sha256": "17114b7bbd9fa1259a9c4864c9305afa613e38dad57fad0951c9f6d92c143e74",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/pt/Portugal_20cent.jpg": {
+"sha256": "c3d02e526c6045d54d3a9389f4885683d2c37ef7560bbf749dc720e0e3a2809d",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/pt/Portugal_2cent.jpg": {
+"sha256": "d1f8f54488f52d359916a3c858bc0114a895a5f5d08608ca9918ba03db9526ea",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/pt/Portugal_2euro.jpg": {
+"sha256": "67ac52cace694298995330ce7e448c984d3ea084d6ff8017553f8fe7571e119f",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/pt/Portugal_50cent.jpg": {
+"sha256": "772893453aecbdaa4352fc580fb8539d74da4c79a88052b49551eaaee69acd4b",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/pt/Portugal_5cent.jpg": {
+"sha256": "c7c95731675196e47535aa64f4906236cf1c15342a8e7ebd2f19528824212083",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/sk/Slovakia_10cent.jpg": {
+"sha256": "91968b6dbce9ff6f1cee26c009b8c264f031685e4645c836c3a29559e65a9ea3",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/sk/Slovakia_1Euro.jpg": {
+"sha256": "f8c132ac2d3d05862506f59b33de38d8f48088eb8cf1b84041585a7107db5f7f",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/sk/Slovakia_1cent.jpg": {
+"sha256": "8e5769b7f0f507df903b5b65163b917cf41773fc02770fa50647fcf9c7b45bc4",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/sk/Slovakia_20cent.jpg": {
+"sha256": "96124289c9028d16d3d73f77add40029b660faec2093edc91f3bd0ff3a5becc6",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/sk/Slovakia_2Euro.jpg": {
+"sha256": "8d569fc79b60b3e3b6e3c05a3abe444f678faeb402ccfce759afe2bcd236c0c2",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/sk/Slovakia_2cent.jpg": {
+"sha256": "e006d677143c3ccc1ea5bdd5388cf2cc0ac8a34b10d8495ab00b9ce9a651ffaf",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/sk/Slovakia_50cent.jpg": {
+"sha256": "604a47b67dfc470e8f93c9c8ab3a851522a3292a9365f658bd4de4fdba5895c5",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/sk/Slovakia_5cent.jpg": {
+"sha256": "5b37279f3b14c86673bd947fa5c3a2f965662ebc49b959e078247b2639481252",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/sm/SanMarino_10cent.jpg": {
+"sha256": "4a5d98b7e3e15986d21642197f89c484659050bd7c16ea2628e1ed97ff00ac9e",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/sm/SanMarino_10cent_2017.jpg": {
+"sha256": "da2176614709d7c8a252cea7779ba1239ed1ecf62a61910c3f544ebf23989a20",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/sm/SanMarino_1cent.jpg": {
+"sha256": "e0afcec15fdd71fa459f98bcfab8d6648f0af4a299050d72bfbb5acdefeefcdd",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/sm/SanMarino_1cent_2017.jpg": {
+"sha256": "8e5241c3e6fd5aff5f5d88b928ea26e6c1ad0325ce7162ca2223ac68e0a2759c",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/sm/SanMarino_1euro_2010.jpg": {
+"sha256": "42df7c7c4add876232a8c6252a810299cd1aa67dcf38f4539ea422d19759246a",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/sm/SanMarino_1euro_2017.jpg": {
+"sha256": "97373a828603ebc80e999cd4f0f23f1e1a09c993577019503c18197c2abd8f19",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/sm/SanMarino_20cent.jpg": {
+"sha256": "4447bbe9c06abc6b821931d308107d5226b0b8f290c123bd576dc8e5878ad8b3",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/sm/SanMarino_20cent_2017.jpg": {
+"sha256": "d98ede7aa2ee76edd63d4bcc08c1d37e1e175f1e6310539b0a0d08f96d3f23fe",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/sm/SanMarino_2cent.jpg": {
+"sha256": "d0b1a812cf431311d3ea4ec1e9aeac2ebddf7f49af97dc2f56e821b95d5c9125",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/sm/SanMarino_2cent_2017.jpg": {
+"sha256": "32ddf5650d37dc421c1b124d222d5c996c8aaddbc423b3808ad119b700a6ab87",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/sm/SanMarino_2euro_2010.jpg": {
+"sha256": "3cdc77c85cf5d98953963e669d913b7dc50427089e2e62a5bde37e6d0b7086b5",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/sm/SanMarino_2euro_2017.jpg": {
+"sha256": "7ed6a83cb6c36c3d54d31550d5049ab6501e41286b6ac5cbbac972b814464002",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/sm/SanMarino_50cent.jpg": {
+"sha256": "85c8ddb8f593ffb6dba4283744b3cf8c730e21b5a38e852137b088f2aadac362",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/sm/SanMarino_50cent_2017.jpg": {
+"sha256": "0368d13bc152c46ce254bb8f8be9aafc3c33c75bf193d42d93339ff9cfa47569",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/sm/SanMarino_5cent.jpg": {
+"sha256": "46aeca0306a3cecffa7cb95808b4278df04d092af68f4ffffb6a814bfb2e7b5e",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/sm/SanMarino_5cent_2017.jpg": {
+"sha256": "fb057946ae5aad6256b97177cdf75027be3e51adfc091c09679537a3e56c30ac",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_10cent_2002.jpg": {
+"sha256": "e57ff48bbb38164bbc6d658ef4cbc57ba3f0e86b68c4aaeb61e911bae889bcb9",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_10cent_2013.jpg": {
+"sha256": "9a3fa5f72d53a879602342aaf68b601ec1e2f46e8e35ce5576aaf2a52789ec66",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_10cent_2016.jpg": {
+"sha256": "1ff9eb95521bf8e4346cc03b5a8f35719fc9f3782c6a9af5db92252f2668c442",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_10cent_2017.jpg": {
+"sha256": "6618f7933fb13ddf158648d00730aa98753122a5446ebe6b2ab90e9fe520bddf",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_10cent_SedeVacante.jpg": {
+"sha256": "eff3677e716da9ec4f37061e8523bdf46af3347bce265022b8dfda95e1045d11",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_1cent_2002.jpg": {
+"sha256": "8e528f3b4553a6dd26a3ba3d9c101107872d5132757313fa88cc410a935ccfb8",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_1cent_2013.jpg": {
+"sha256": "b1b9abc825f5b324a5879af3fdaa1054bb3eae4085882411e5c2bc16172bc78a",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_1cent_2016.jpg": {
+"sha256": "8cd0203f6147259e54bf3f13de9b0311d3e071f9bbf3b6dc34e0495de303c6e1",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_1cent_2017.jpg": {
+"sha256": "02a0e6e53a0c15e3d840b60f20b929332c14c5fd25b7cd26d562cf7062663e3a",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_1cent_SedeVacante.jpg": {
+"sha256": "8ee3a53bbb55b1d15c4d6376c1b8350c512bc32d0e669eb7b23b5410fb2bd2f4",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_1euro_2002.jpg": {
+"sha256": "9bfcc91b7afe15433e228420bfa6176e171adf771e83f08b27df8b6432d610e7",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_1euro_2013.jpg": {
+"sha256": "1c2940c8c1654902bac421081fe51d0d3d8167b15f39461bb1b2c98a7b22d145",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_1euro_2016.jpg": {
+"sha256": "d03f430b669dcb9e817c540978e8ab9a8099f21dfc63fc03af8a78f182fbd1ea",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_1euro_2017.jpg": {
+"sha256": "585802eaf7f101dd7045a9fbcb051a20efba710a9406e580556eed49426051d7",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_1euro_SedeVacante.jpg": {
+"sha256": "f6d9c568be61c40fd6be97d9223a5dd845fa30551b5cac000e8859ed3a69db74",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_20cent_2002.jpg": {
+"sha256": "511718ef4ced3d2330a5f42fda124068086f16146e64c8a34773d5677cf67590",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_20cent_2013.jpg": {
+"sha256": "c7a7c0644984ae7561fcfe5091b89158e2c87e66956e3feb600c0b0532b15a64",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_20cent_2016.jpg": {
+"sha256": "959fc0559f8ee0f74c412a103b85a10440b59cecf935794118b6ee55dd6b9358",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_20cent_2017.jpg": {
+"sha256": "52824a60872123f29dae96fbfb34f9297b12bfda32b64aa8b4c1f3c6f9fe8c94",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_20cent_SedeVacante.jpg": {
+"sha256": "dfaae039458a1cbbce5907825845ebbf546ffa27c88802214eef9b1d0362ea94",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_2cent_2002.jpg": {
+"sha256": "6cf42bc1fac4b1286ec2b20af9447166339fa5ce673f394d37aa512281df73e4",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_2cent_2013.jpg": {
+"sha256": "c02525ae4989a3d58098cbca121a92ab41b9767f0f3aa8a186635c9e35cd2392",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_2cent_2016.jpg": {
+"sha256": "dc7e649317ca1e2e49e4be9c27c83ac99c24e2fbe2e8124de0749febb4363619",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_2cent_2017.jpg": {
+"sha256": "02a0e6e53a0c15e3d840b60f20b929332c14c5fd25b7cd26d562cf7062663e3a",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_2cent_SedeVacante.jpg": {
+"sha256": "11af84384e437d50912c6e9ec6168c90f5e112e05764c551f0ff98e6bd63103f",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_2euro_2017.jpg": {
+"sha256": "0bcdb1a69a271665f8e029c7b6e8a52870e8afac60b11b8d3a6b41ad0e709ad3",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_50cent_2002.jpg": {
+"sha256": "2273c8896a61444ce0627b131eac1865e7bd222fd34c5ccc085f21b815beefbb",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_50cent_2013.jpg": {
+"sha256": "7a627583abf3e0a1dc759ac7cdfd8a51c1d30f4cb6896cb9525dcbd935be65c4",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_50cent_2016.jpg": {
+"sha256": "65f63893c646b5c0408989c7a1cd5a6740aed27e00ea81b3c88d5b38fac468d0",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_50cent_2017.jpg": {
+"sha256": "75c857c4eada64b29d64700b2ecb0042fe5169a28d9142cbaf4ecf9aef5ee31b",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_50cent_SedeVacante.jpg": {
+"sha256": "b5b08ec4e37bee765f747c50bc94993ec9272faff1576cabe5a2a49a98f6b510",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_5cent_2002.jpg": {
+"sha256": "7311913631f1fc2c1ae567c35686aa0ef5ecbc38b6924254157f7767995144e1",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_5cent_2013.jpg": {
+"sha256": "f1ef527fbe3c7acda1e0df1069da6ad7bf964f2e283797c300f0ac88befc1181",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_5cent_2016.jpg": {
+"sha256": "f60ed0ea0f1eb4e860b7a7ce94a34fce27643d549fa60f15f6579f302132b56d",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_5cent_2017.jpg": {
+"sha256": "02a0e6e53a0c15e3d840b60f20b929332c14c5fd25b7cd26d562cf7062663e3a",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vatican_5cent_SedeVacante.jpg": {
+"sha256": "152d81c3d9578ebd52b7092925389dc3b875fff4499de59d2bd2323908928dc8",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vaticano_2euro_2002.jpg": {
+"sha256": "9daaae8417c4f0e6d8d28aca1c51e72aaacb545ff4cf8649eaa28cf158968fbf",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vaticano_2euro_2013.jpg": {
+"sha256": "be2f7f87ab217d04b06113431a5941dee90c1fd4daed22824743cbf592f5ba32",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vaticano_2euro_2016.jpg": {
+"sha256": "81c0ef1d200172c44a813dd6e3ed8610cdf83dc9ff1fb40b608c0ef88e43e6b9",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+},
+"https://www.ecb.europa.eu/euro/coins/common/shared/img/va/Vaticano_2euro_SedeVacante.jpg": {
+"sha256": "68c01ded0638b45baaea18f05df88047b82ad54ecc0992902539cc0c3d9d8836",
+"width": 540,
+"height": 540,
+"reviewedOn": "2026-12-27"
+}
+}

@@ -104,6 +104,8 @@ describe("album catalogue logic", () => {
     expect(isImageIssueCompatible(oneEuro, [twoEuro])).toBe(false);
     expect(isImageIssueCompatible(twoEuro, [twoEuro])).toBe(true);
     expect(isImageIssueCompatible(twoEuro, [frenchTwoEuro])).toBe(false);
+    expect(isImageIssueCompatible(twoEuro, [frenchTwoEuro], true)).toBe(true);
+    expect(isImageIssueCompatible(oneEuro, [frenchTwoEuro], true)).toBe(false);
   });
   it("rejects old/new common-side map mismatches by denomination generation", () => {
     const oldMap = "30000000-0000-4000-8000-000000000067";

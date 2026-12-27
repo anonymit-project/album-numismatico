@@ -15,6 +15,8 @@ const { values: args } = parseArgs({ options: {
   publish: { type: 'boolean', default: false },
   'include-single-source': { type: 'boolean', default: false },
   images: { type: 'string', default: '0' },
+  reviewed: { type: 'string', default: 'scripts/importer/reviewed-images.json' },
+  'require-image': { type: 'boolean', default: false },
   'allow-remote': { type: 'boolean', default: false },
 } })
 
@@ -39,7 +41,7 @@ if (args['dry-run']) {
   const db = new Client({ host, port: Number(process.env.PGPORT ?? 5432), database: process.env.PGDATABASE ?? 'album_pilot', user: process.env.PGUSER ?? 'postgres', password: process.env.PGPASSWORD })
   await db.connect()
   try {
-    console.log(JSON.stringify(await load(db, batches, { publishing: args.publish, includeSingleSource: args['include-single-source'], images: Number(args.images), fetcher }), null, 2))
+    console.log(JSON.stringify(await load(db, batches, { publishing: args.publish, includeSingleSource: args['include-single-source'], images: Number(args.images), fetcher, requireImage: args['require-image'], reviewed: JSON.parse(await readFile(args.reviewed, 'utf8').catch(() => '{}')) }), null, 2))
   } finally {
     await db.end()
   }

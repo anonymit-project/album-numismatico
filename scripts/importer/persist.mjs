@@ -86,7 +86,19 @@ async function findOrCreate(db, { subjectType, identifier, find, create }) {
   return id
 }
 
-export async function publish(db, run, { candidateId, decision }) {
+// The common side of a euro value is shared by every country. It was redrawn in 2007, so take the one
+// catalogued closest to the piece's year, or the current one when the year is unknown.
+const commonSide = async (db, currencyId, numerator, denominator, year) => (await row(db, `SELECT d.reverse_side_id AS id
+  FROM catalog_design d JOIN catalog_issue i ON i.design_id = d.id
+  WHERE d.item_type = 'coin' AND d.currency_id = $1 AND i.face_value_numerator * $3 = i.face_value_denominator * $2
+  ORDER BY abs(i.year - $4::int) NULLS LAST, i.year DESC NULLS LAST, d.id LIMIT 1`, [currencyId, numerator, denominator, year]))?.id
+
+const IMAGE_TERMS = {
+  author: 'Banco Central Europeo (autor de la fotografía no indicado)', attribution: 'Banco Central Europeo',
+  license: 'Copyright BCE; reproducción fiel citando la fuente', restrictions: 'Uso privado sin redistribución; no equivale a autorización del Tesoro.',
+}
+
+export async function publish(db, run, { candidateId, decision, reviewed = {} }) {
   const { item } = decision
   const issuerId = await findOrCreate(db, {
     subjectType: 'issuer', identifier: item.issuer.qid && { system: 'wikidata', id: item.issuer.qid },
@@ -100,7 +112,7 @@ export async function publish(db, run, { candidateId, decision }) {
     create: () => insert(db, 'currency', { name: item.currency.name, iso4217_code: item.currency.iso4217 ?? null, valid_from: item.currency.inception ?? null }),
   })
   const { numerator, denominator } = item.face
-  const faceLabel = `${item.face.amount} ${item.currency.name}`
+  const faceLabel = item.face.label ?? `${item.face.amount} ${item.currency.name}`
   const denominationId = await findOrCreate(db, {
     subjectType: 'denomination',
     find: ['SELECT id FROM denomination WHERE currency_id=$1 AND item_type=$2 AND (value_numerator * $4 = value_denominator * $3 OR label = $5)', [currencyId, item.itemType, numerator, denominator, faceLabel]],
@@ -108,9 +120,12 @@ export async function publish(db, run, { candidateId, decision }) {
   })
 
   const side = (side_type, name, description) => insert(db, 'design_side', { side_type, description: description ?? `${name} de «${item.title}» (sin descripción en la fuente)` })
+  const obverseId = await side('obverse', 'Anverso', item.obverseDescription)
+  const reverseId = (item.commonReverse && await commonSide(db, currencyId, numerator, denominator, item.yearFrom))
+    || await side('reverse', 'Reverso', item.reverseDescription)
   const designId = await insert(db, 'catalog_design', {
     item_type: item.itemType, currency_id: currencyId, primary_issuer_id: issuerId, denomination_id: denominationId,
-    obverse_side_id: await side('obverse', 'Anverso', item.obverseDescription), reverse_side_id: await side('reverse', 'Reverso', item.reverseDescription),
+    obverse_side_id: obverseId, reverse_side_id: reverseId,
     description: item.title, validation_status: decision.status, confidence: decision.confidence,
   })
   const fields = {
@@ -143,6 +158,18 @@ export async function publish(db, run, { candidateId, decision }) {
   await evidence('catalog_issue', issueId, null, faceLabel)
   for (const [field, value] of Object.entries(fields)) if (value !== null) await evidence('catalog_issue', issueId, field, String(value))
 
+  // Only pictures someone has looked at (reviewed-images.json) enter the album.
+  for (const picture of item.officialImages ?? []) {
+    const checked = reviewed[picture.url]
+    // `only` names the one record a picture belongs to when the source reuses it on another.
+    if (!checked || (checked.only && checked.only !== item.title)) continue
+    const imageId = await insert(db, 'catalog_image', { catalog_issue_id: issueId, storage_uri: picture.url, reference_uri: item.uri, ...IMAGE_TERMS,
+      license_verified_on: checked.reviewedOn, side: picture.side, image_kind: 'official_image', image_scope: 'issue_specific',
+      width_px: checked.width, height_px: checked.height, content_sha256: checked.sha256, validation_status: 'validated', confidence: 'high' })
+    for (const [field, value] of [['image_type', 'official_image'], ['design_side_id', obverseId], ['image_scope', 'issue_specific']]) {
+      await evidence('catalog_image', imageId, field, value)
+    }
+  }
   for (const { system, id } of item.identifiers) {
     await db.query('INSERT INTO external_identifier (system, external_id, subject_type, subject_id, uri) VALUES ($1,$2,$3,$4,$5)',
       [system, id, 'catalog_design', designId, system === run.connector.code ? item.uri : null])

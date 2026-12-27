@@ -90,41 +90,66 @@ const spanishNames = new Intl.DisplayNames(['es'], { type: 'region' })
 const REGIONS = new Map()
 for (let a = 65; a <= 90; a++) for (let b = 65; b <= 90; b++) {
   const code = String.fromCharCode(a, b), name = regionNames.of(code)
-  if (name && !REGIONS.has(fold(name))) REGIONS.set(fold(name), code)
+  if (!name) continue
+  for (const written of [name, spanishNames.of(code)]) if (!REGIONS.has(fold(written))) REGIONS.set(fold(written), code)
 }
 // Names the source writes differently from the standard English region names.
 const REGION_ALIASES = { 'vatican city state': 'VA', 'vatican': 'VA' }
 export const regionCode = name => REGIONS.get(fold(name)) ?? REGION_ALIASES[fold(name)] ?? null
 
-const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december']
+const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
 /** Only what the text says: a day, a month, a year, or the original wording alone. */
 export function parseIssueDate(original, fallbackYear) {
   if (!original) return null
   const lower = original.toLowerCase()
-  const month = MONTHS.findIndex(name => lower.includes(name))
+  const named = MONTHS.filter(name => lower.includes(name))
   const yearMatch = Number(lower.match(/\b(19|20)\d{2}\b/)?.[0] ?? fallbackYear)
-  const day = lower.match(/\b([0-3]?\d)(?:st|nd|rd|th)?\s+(?:of\s+)?[a-z]+/)?.[1]
-  if (month >= 0 && day && MONTHS.filter(name => lower.includes(name)).length === 1) {
-    return { precision: 'day', date: `${yearMatch}-${String(month + 1).padStart(2, '0')}-${day.padStart(2, '0')}`, original }
+  const day = lower.match(/\b([0-3]?\d)(?:\.?[ºo])?\s+(?:de\s+)?[a-z]+/)?.[1]
+  if (named.length === 1 && day) {
+    return { precision: 'day', date: `${yearMatch}-${String(MONTHS.indexOf(named[0]) + 1).padStart(2, '0')}-${day.padStart(2, '0')}`, original }
   }
-  return { precision: month >= 0 ? 'approximate' : 'unknown', date: null, original }
+  return { precision: named.length ? 'approximate' : 'unknown', date: null, original }
+}
+
+/** "500 000 monedas", "1,5 millones de monedas"; anything else is not guessed. */
+export function parseMintage(volume) {
+  const match = volume?.trim().match(/^([\d.,\s]+?)\s*(millón|millones)?(?:\s+de)?(?:\s+monedas)?\.?$/i)
+  if (!match) return null
+  const amount = match[2] ? Math.round(Number(match[1].replace(/\s/g, '').replace(',', '.')) * 1e6) : Number(match[1].replace(/[.,\s]/g, ''))
+  return Number.isSafeInteger(amount) && amount > 0 ? amount : null
+}
+
+const euroIssuer = code => ({ name: spanishNames.of(code), nameEn: regionNames.of(code), alpha2: code })
+const EURO = { qid: 'Q4916', name: 'Euro', iso4217: 'EUR' }
+const blank = { weightG: null, diameterMm: null, thicknessMm: null, widthMm: null, heightMm: null, shape: null, material: null,
+  designers: [], producers: [], reverseDescription: null, images: [], conflicts: [] }
+
+export function fromEcbNational(record) {
+  const { code, value, unit, order, of, image } = record.payload
+  const region = code === 'et' ? 'EE' : code.toUpperCase()
+  const label = unit === 'euro' ? `${value} ${value === 1 ? 'euro' : 'euros'}` : `${value} ${value === 1 ? 'céntimo' : 'céntimos'}`
+  return {
+    ...blank, source: 'ecb-national', externalId: record.external_id, uri: record.uri, itemType: 'coin', issueType: 'circulation',
+    issuer: euroIssuer(region), currency: EURO, commonReverse: true,
+    title: `${spanishNames.of(region)}, ${label}${of > 1 ? `, diseño ${order} de ${of}` : ''}`,
+    face: { amount: unit === 'euro' ? value : value / 100, label, ...rational(unit === 'euro' ? value : value / 100) },
+    yearFrom: null, yearTo: null, issueDate: null, mintage: null,
+    obverseDescription: `Cara nacional de ${spanishNames.of(region)}, ${label}${of > 1 ? `, diseño ${order} de ${of}` : ''}.`,
+    identifiers: [{ system: 'ecb-national', id: record.external_id }], officialImages: [{ url: image, side: 'obverse' }],
+  }
 }
 
 export function fromEcb(record) {
-  const { year: issueYear, country, feature, description, volume, date } = record.payload
+  const { year: issueYear, country, feature, description, volume, date, image } = record.payload
   const code = regionCode(country)
-  const mintage = volume?.match(/^([\d.,\s]+?)\s*(million)?\s*(coins)?\.?$/i)
-  const amount = mintage && (mintage[2] ? Number(mintage[1].replace(/\s/g, '').replace(',', '.')) * 1e6 : Number(mintage[1].replace(/[.,\s]/g, '')))
   return {
-    source: 'ecb-commemorative', externalId: record.external_id, uri: record.uri, itemType: 'coin', issueType: 'commemorative',
-    issuer: code ? { name: spanishNames.of(code), nameEn: country, alpha2: code } : null,
-    currency: { qid: 'Q4916', name: 'Euro', iso4217: 'EUR' }, title: feature,
-    face: { amount: 2, numerator: 2, denominator: 1 }, yearFrom: issueYear, yearTo: issueYear,
-    issueDate: parseIssueDate(date, issueYear),
-    weightG: null, diameterMm: null, thicknessMm: null, widthMm: null, heightMm: null, shape: null, material: null,
-    designers: [], producers: [], mintage: Number.isSafeInteger(amount) && amount > 0 ? amount : null,
+    ...blank, source: 'ecb-commemorative', externalId: record.external_id, uri: record.uri, itemType: 'coin', issueType: 'commemorative',
+    issuer: code ? euroIssuer(code) : null, currency: EURO, commonReverse: true, title: feature,
+    face: { amount: 2, label: '2 euros', numerator: 2, denominator: 1 }, yearFrom: issueYear, yearTo: issueYear,
+    issueDate: parseIssueDate(date, issueYear), mintage: parseMintage(volume),
     // The ECB text describes the commemorative national side; the common side is not described there.
-    obverseDescription: description ?? null, reverseDescription: null,
-    identifiers: [{ system: 'ecb-commemorative', id: record.external_id }], images: [], conflicts: [],
+    obverseDescription: description ?? null,
+    identifiers: [{ system: 'ecb-commemorative', id: record.external_id }],
+    officialImages: image ? [{ url: image, side: 'obverse' }] : [],
   }
 }

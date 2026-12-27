@@ -98,11 +98,13 @@ export function getCatalogImageSideId(imageId: string, evidenceRows: Pick<Eviden
 export function isImageIssueCompatible(
   imageIssue: Pick<IssueRow, "currency_id" | "issuer_id" | "face_value_numerator" | "face_value_denominator">,
   targetIssues: Pick<IssueRow, "currency_id" | "issuer_id" | "face_value_numerator" | "face_value_denominator">[],
+  // Una cara compartida (la común del euro) vale para todos los emisores que usan ese mismo diseño.
+  acrossIssuers = false,
 ): boolean {
   if (imageIssue.face_value_numerator === null || !imageIssue.face_value_denominator || imageIssue.face_value_denominator <= 0) return false;
   return targetIssues.some((issue) =>
     issue.currency_id === imageIssue.currency_id
-    && issue.issuer_id === imageIssue.issuer_id
+    && (acrossIssuers || issue.issuer_id === imageIssue.issuer_id)
     && issue.face_value_numerator !== null
     && Boolean(issue.face_value_denominator)
     && (imageIssue.face_value_numerator as number) * (issue.face_value_denominator as number)
@@ -217,7 +219,7 @@ export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issue
     const verifiedImage = (sideId: string): CatalogSideImage | null => {
       const match = (imagesBySide.get(sideId) ?? []).find(({ image, kind, scope, evidenceSideId }) => {
         const imageIssue = image.catalog_issue_id ? issueByIdGlobal.get(image.catalog_issue_id) : undefined;
-        if (!imageIssue || !isImageIssueCompatible(imageIssue, pieceIssues)) return false;
+        if (!imageIssue || !isImageIssueCompatible(imageIssue, pieceIssues, scope === "shared_design_side")) return false;
         if (!isCommonSideGenerationCompatible(image.storage_uri ?? "", evidenceSideId, imageIssue.year)) return false;
         return isCatalogImageDisplayable(image, sideId, kind, allowedIssueIds, evidenceSideId, scope);
       });

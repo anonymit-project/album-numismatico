@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { classify } from './classify.mjs'
-import { ecbPage, wikidataRecord } from './fixtures.mjs'
+import { ecbPage, nationalPage, wikidataRecord } from './fixtures.mjs'
 import { createFetcher } from './http.mjs'
-import { cleanTitle, fromEcb, fromWikidata, parseIssueDate, rational, regionCode } from './normalize.mjs'
+import { cleanTitle, fromEcb, fromEcbNational, fromWikidata, parseIssueDate, parseMintage, rational, regionCode } from './normalize.mjs'
 import { connectors } from './pipeline.mjs'
 import { guessSide } from './sources/commons.mjs'
-import { parsePage } from './sources/ecb.mjs'
+import { parseNationalPage, parsePage } from './sources/ecb.mjs'
 
 const context = {
   issuer: { qid: 'Q17', name: 'Japón', nameEn: 'Japan', alpha2: 'JP' },
@@ -31,13 +31,29 @@ describe('normalisation', () => {
   })
   it('parses the official list without inventing countries or dates', () => {
     const [france, joint] = parsePage(ecbPage, 2024).map(fromEcb)
-    expect(france).toMatchObject({ title: 'Fixture & anniversary', mintage: 1500000, issueDate: { precision: 'day', date: '2024-03-03' } })
+    expect(france).toMatchObject({ title: 'Aniversario & prueba', mintage: 1500000, issueDate: { precision: 'day', date: '2024-03-03' } })
+    expect(france.officialImages[0].url).toBe('https://www.ecb.europa.eu/euro/coins/comm/html/comm_2024/France.jpg')
     expect(france.issuer).toMatchObject({ name: 'Francia', alpha2: 'FR' })
     expect(joint.issuer).toBeNull()
-    expect(parseIssueDate('Second quarter', 2024)).toMatchObject({ precision: 'unknown', date: null })
-    expect(regionCode('Vatican City')).toBe('VA')
+    expect(parseIssueDate('segundo trimestre', 2024)).toMatchObject({ precision: 'unknown', date: null })
+    expect(parseMintage('500 000 monedas')).toBe(500000)
+    expect(parseMintage('unas 500 000')).toBeNull()
+    expect(regionCode('Ciudad del Vaticano')).toBe('VA')
     expect(guessSide('Moeda_de_1_real_(reverso).jpg')).toBe('reverse')
     expect(guessSide('coins.jpg')).toBeNull()
+  })
+})
+
+describe('euro national sides', () => {
+  const faces = parseNationalPage(nationalPage, 'be').map(fromEcbNational)
+  it('makes one piece per distinct face', () => {
+    expect(faces.map(f => f.title)).toEqual(['Bélgica, 10 céntimos, diseño 1 de 2', 'Bélgica, 10 céntimos, diseño 2 de 2'])
+    expect(faces[0].face).toMatchObject({ numerator: 1, denominator: 10 })
+    expect(statuses(faces)).toEqual(['publishable', 'publishable'])
+  })
+  it('leaves alone a value the catalogue already has for that country', () => {
+    const row = { alpha2: 'BE', itemType: 'coin', iso4217: 'EUR', numerator: 1, denominator: 10, year: 2002, issueType: null }
+    expect(statuses(faces, { ...empty, issues: [row] })).toEqual(['in_review', 'in_review'])
   })
 })
 
