@@ -248,7 +248,46 @@ export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issue
       },
     }];
   });
-  return { pieces: sortAlbumPieces(pieces), issuers: [...issuerRows].sort((a, b) => a.name.localeCompare(b.name, "es")), currencies: [...currencyRows].sort((a, b) => a.name.localeCompare(b.name, "es")) };
+  return { pieces: sortAlbumPieces(mergeSameFacePieces(pieces)), issuers: [...issuerRows].sort((a, b) => a.name.localeCompare(b.name, "es")), currencies: [...currencyRows].sort((a, b) => a.name.localeCompare(b.name, "es")) };
+}
+
+// D-051: el álbum tiene una casilla por cara distintiva, no por emisión ni generación de diseño.
+// Las caras comunes del euro (globo y mapas) no distinguen piezas.
+const COMMON_SIDE_IDS = new Set(["037", "067", "068"].map((n) => `30000000-0000-4000-8000-000000000${n}`));
+// Caras con identificador propio pero el mismo motivo: céntimos anteriores y posteriores a 2010.
+const SAME_FACE_AS: Record<string, string> = {
+  "30000000-0000-4000-8000-000000000069": "30000000-0000-4000-8000-000000000033",
+  "30000000-0000-4000-8000-000000000070": "30000000-0000-4000-8000-000000000034",
+};
+
+export function albumFaceKey(piece: AlbumPiece): string {
+  const { design } = piece;
+  const faces = [design.obverse_side_id, design.reverse_side_id]
+    .filter((id) => !COMMON_SIDE_IDS.has(id))
+    .map((id) => SAME_FACE_AS[id] ?? id);
+  return [design.item_type, design.primary_issuer_id, design.currency_id, faceValue(piece), ...faces].join("|");
+}
+
+// Las posesiones de todos los diseños agrupados se conservan en la casilla resultante.
+export function mergeSameFacePieces(pieces: AlbumPiece[]): AlbumPiece[] {
+  const groups = new Map<string, AlbumPiece[]>();
+  for (const piece of pieces) {
+    const key = albumFaceKey(piece);
+    groups.set(key, [...(groups.get(key) ?? []), piece]);
+  }
+  return [...groups.values()].map((group) => {
+    // La generación más reciente representa la casilla; las anteriores solo rellenan imágenes que falten.
+    const [latest, ...older] = [...group].sort((a, b) => firstIssueYear(b) - firstIssueYear(a)) as [AlbumPiece, ...AlbumPiece[]];
+    if (older.length === 0) return latest;
+    const image = (side: AlbumSide) => [latest, ...older].map((piece) => piece.images[side]).find(Boolean) ?? null;
+    return {
+      ...latest,
+      design: { ...latest.design, description: latest.design.description ? `${latest.design.description.split(",")[0]!.replace(/\.$/, "")}.` : null },
+      issues: group.flatMap((piece) => piece.issues).sort((a, b) => (a.year ?? 0) - (b.year ?? 0)),
+      entries: group.flatMap((piece) => piece.entries),
+      images: { obverse: image("obverse"), reverse: image("reverse") },
+    };
+  });
 }
 
 function faceValue(piece: AlbumPiece): number {

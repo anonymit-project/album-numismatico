@@ -477,3 +477,10 @@ Registro vivo de decisiones de producto. Las propuestas no aprobadas se etiqueta
 - **Asociación:** una imagen debe vincularse a la cara exacta. Una imagen ligada a `catalog_issue_id` no se muestra como imagen general del diseño si su año/variante no corresponde.
 - **Modelo:** no requiere migración. `catalog_evidence` ya admite `subject_type='catalog_image'`; se registra `field_name='image_type'` y un valor controlado en `excerpt`. Solo se muestra una imagen si la evidencia de clasificación está verificada.
 - **Motivo:** permitir una colección visual reconocible y trazable, adecuada al uso personal, sin convertir la disponibilidad de imágenes en un bloqueo artificial ni inducir a error sobre su naturaleza.
+
+## D-051 — Una casilla por anverso distinto (2026-12-27)
+
+- **Estado:** aprobada por el usuario; precisa D-045.
+- El álbum es personal: interesan las caras distintas, no la exhaustividad. Emisiones, años y cambios de la cara común no crean casillas. Aplica a todos los países.
+- «Anverso» es la cara que distingue la pieza (en el euro, la nacional). Si dos piezas comparten una cara pero difieren en otra no común, son casillas distintas.
+- Implementación: `albumFaceKey` y `mergeSameFacePieces` en `src/data/album.ts`. El catálogo y las posesiones no se modifican.
