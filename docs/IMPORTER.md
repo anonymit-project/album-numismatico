@@ -54,3 +54,24 @@ pero son de una sola fuente y esperan contraste; el resto carece de divisa, valo
 - Faltan billetes del euro: el BCE solo da las imágenes en un ZIP, así que hay que alojarlas.
 - El álbum pinta todas las fichas a la vez; con unas 800 va bien, con miles habrá que paginar.
 - Wikidata da el periodo del tipo, no cada año ni ceca.
+
+## Comparación de anversos (antes de publicar)
+
+Una casilla por anverso distinto (D-051). Antes de publicar un país:
+
+```
+psql -At -f scripts/compare_faces.sql > faces.json
+python3 scripts/compare_faces.py faces.json     # necesita Pillow y numpy
+```
+
+Compara las fotos dentro de cada emisor y valor y deja láminas y `pairs.json` en
+`.importer-cache/face-report`. No cambia datos: cada pareja se mira a mano y las dudosas
+se le enseñan a Cristian lado a lado.
+
+Primera pasada (2026-12-27, monedas del euro, 778 anversos): 27 parejas sobre 0,28, sin
+repetidos ni nada que unir. Los seis céntimos españoles de antes y después de 2010 salen
+(sirven de control); Bélgica 1999 y 2008 (20 y 50 céntimos, 2 euros) es un cambio del mismo
+tipo y queda en casillas separadas; el resto son motivos distintos.
+
+Límite: solo compara fotos que existen. Un retoque que la fuente muestre con una sola foto
+no se detecta.
