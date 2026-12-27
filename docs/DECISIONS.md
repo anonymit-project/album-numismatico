@@ -485,3 +485,9 @@ Registro vivo de decisiones de producto. Las propuestas no aprobadas se etiqueta
 - **Decisión:** ampliar el modelo sin sustituirlo: denominación, serie, variante, fechas tipadas, fabricantes, identificadores externos, estados de validación, staging e historial de cambios; ejemplares personales como detalle opcional bajo la posesión por diseño (D-045 se mantiene).
 - **Detalle:** `WORLD_CATALOG_MODEL.md`. Sustituye los nombres de tablas propuestos en el apartado 2 de `GLOBAL_CATALOG_TECHNICAL_DESIGN.md`.
 - **Motivo:** el importador necesita identidad propia por nivel, reimportación idempotente y procedencia sin depender de conocimiento manual.
+
+## D-050 — Importador: fuentes abiertas y qué se publica (2026-12-27)
+
+Solo fuentes abiertas (decisión de Cristian): BCE y Wikidata para datos, Commons para imágenes.
+Lo oficial se publica; una sola fuente comunitaria queda pendiente de contraste salvo orden expresa; las imágenes
+esperan revisión visual. Detalle en `docs/IMPORTER.md`.
