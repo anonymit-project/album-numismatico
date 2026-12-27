@@ -701,7 +701,7 @@ Trabajar en este orden, cerrando un bloque antes de pasar al siguiente. Las esti
 ## Modelo mundial (D-049, 2026-12-27)
 
 - [x] Migración aditiva, pruebas sobre la copia del catálogo y documentación.
-- [ ] Aplicar `20261227210000` en Supabase, regenerar `supabase/snapshot/catalog.sql` y mover `snapshotBase` en `scripts/test-postgres-schema.mjs`.
+- [x] Aplicar `20261227205720` en Supabase y regenerar `supabase/snapshot/catalog.sql`.
 - [ ] Importador: escribir en staging y publicar en el catálogo (incluida la evidencia que la interfaz aún lee).
 - [ ] Interfaz: leer `image_kind`, `image_scope` y `side` de `catalog_image`; llevar a datos la regla de mapa antiguo/nuevo del euro.
 - [ ] Interfaz de ejemplares personales y fotos propias (requiere Storage; revisar D-033).

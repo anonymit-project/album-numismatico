@@ -198,4 +198,4 @@
 
 ## 2026-12-27 — Modelo del catálogo mundial
 
-- Migración aditiva `20261227210000` (D-049). Sin cambios en la interfaz ni en la base real.
+- Migración aditiva `20261227205720` (D-049). Aplicada en Supabase; sin cambios en la interfaz.

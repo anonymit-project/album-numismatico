@@ -481,7 +481,7 @@ Registro vivo de decisiones de producto. Las propuestas no aprobadas se etiqueta
 
 ## D-049 — Modelo de datos del catálogo mundial (2026-12-27)
 
-- **Estado:** implementado en la migración `20261227210000`, pendiente de aplicar en la base real.
+- **Estado:** implementado en la migración `20261227205720`, aplicado en la base real el 2026-12-27 con aprobación del usuario.
 - **Decisión:** ampliar el modelo sin sustituirlo: denominación, serie, variante, fechas tipadas, fabricantes, identificadores externos, estados de validación, staging e historial de cambios; ejemplares personales como detalle opcional bajo la posesión por diseño (D-045 se mantiene).
 - **Detalle:** `WORLD_CATALOG_MODEL.md`. Sustituye los nombres de tablas propuestos en el apartado 2 de `GLOBAL_CATALOG_TECHNICAL_DESIGN.md`.
 - **Motivo:** el importador necesita identidad propia por nivel, reimportación idempotente y procedencia sin depender de conocimiento manual.

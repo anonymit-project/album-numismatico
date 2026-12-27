@@ -1,6 +1,6 @@
 # Modelo del catálogo mundial (D-049)
 
-Migración: `supabase/migrations/20261227210000_world_catalog_model.sql`. Solo añade.
+Migración: `supabase/migrations/20261227205720_world_catalog_model.sql`. Solo añade.
 
 ## Jerarquía
 

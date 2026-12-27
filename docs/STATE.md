@@ -238,5 +238,5 @@ Este bloque sustituye las cifras de inventarios/CI anteriores que aparecen en el
 
 ## Modelo del catálogo mundial — 2026-12-27
 
-- Implementado y probado en PostgreSQL local con la copia del catálogo real (`WORLD_CATALOG_MODEL.md`). **No aplicado** en Supabase.
-- Siguiente paso: aplicarlo en la base real y construir el importador sobre las tablas de staging.
+- Implementado y probado en PostgreSQL local con la copia del catálogo real (`WORLD_CATALOG_MODEL.md`). Aplicado en Supabase el 2026-12-27 (aprobado por el usuario); copia regenerada.
+- Siguiente paso: construir el importador sobre las tablas de staging.

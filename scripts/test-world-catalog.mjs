@@ -3,14 +3,14 @@ import assert from 'node:assert/strict'
 
 const count = async (client, sql, params) => (await client.query(`SELECT count(*)::int AS n FROM ${sql}`, params)).rows[0].n
 
-/** Run with the production snapshot loaded and the later migrations just applied. */
+/** Run with the production snapshot loaded: what the F2-01 backfill left in production. */
 export async function assertBackfill(client) {
   assert.equal(await count(client, 'catalog_design WHERE denomination_id IS NULL'), 0)
   assert.equal(await count(client, "catalog_design WHERE validation_status = 'discovered'"), 0)
   assert.equal(await count(client, 'catalog_image WHERE image_kind IS NULL OR side IS NULL'), 0)
   assert.equal(await count(client, "catalog_issue_date WHERE date_type = 'dated_on_piece'"), 200)
   assert.equal(await count(client, "catalog_anomaly WHERE anomaly IN ('issue_denomination_mismatch','possible_duplicate_issue','year_before_currency')"), 0)
-  assert.equal(await count(client, 'catalog_change_log'), 0, 'the backfill is not history')
+  assert.equal(await count(client, 'catalog_change_log'), 0, 'loading the snapshot is not history')
 }
 
 /** Run as the table owner inside the outer test transaction. */
