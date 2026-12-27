@@ -89,5 +89,5 @@ node scripts/importer/export-sql.mjs <base> <salida.sql> <base de partida>
 ```
 
 SQL generado sobre el catálogo con las monedas del euro: `supabase/data/20261227_euro_banknotes.sql`.
-Publicar: crear el bucket público, subir las 26 imágenes (con una política de subida temporal
+Aplicado en la base real el 2026-12-27. Para repetirlo: crear el bucket público, subir las 26 imágenes (con una política de subida temporal
 que se borra al terminar) y aplicar el SQL.
