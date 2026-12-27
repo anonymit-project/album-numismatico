@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { calculateProgress, fetchAllRows, filterAlbumPieces, getCatalogImageKind, getCatalogImageScope, getCatalogImageSideId, getPieceFaceValues, isImageIssueCompatible, isCatalogImageDisplayable, isCommonSideGenerationCompatible, sortAlbumPieces } from "./album";
 import type { AlbumPiece } from "./album";
-import { getCatalogImageFrameClass } from "../components/ItemArtwork";
+import { getCoinFraming } from "./imageFraming";
 
 function piece({
   id,
@@ -142,13 +142,26 @@ describe("album catalogue logic", () => {
     expect(isCatalogImageDisplayable(candidate, "obverse", null)).toBe(false);
   });
 
-  it("uses safe, source-specific framing and defaults to complete images", () => {
-    expect(getCatalogImageFrameClass("https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/moneda1e_b_n.jpg")).toBe("is-bde-wide-left");
-    expect(getCatalogImageFrameClass("https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/moneda2e2_esp_n.jpg")).toBe("is-bde-wide-left");
-    for (const filename of ["moneda1c_esp_n.jpg", "moneda2c_esp_n.jpg", "moneda5c_esp_n.jpg", "moneda10c_esp_n.jpg", "moneda20c_esp_n.jpg", "moneda50c_esp_n.jpg"]) {
-      expect(getCatalogImageFrameClass(`https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/${filename}`)).toBe("is-bde-tall-top");
+  it("frames the measured coin whole and centred, and leaves other images untouched", () => {
+    const base = "https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/";
+    // Caja medida de cada moneda: ancho del archivo, x, y, w, h.
+    const measured: [string, number, number, number, number, number][] = [
+      ["moneda1e_b_n.jpg", 2054, 49, 41, 1034, 1017],
+      ["moneda1c_esp_n.jpg", 862, 52, 18, 764, 764],
+    ];
+    for (const [file, fileWidth, x, y, w, h] of measured) {
+      const framing = getCoinFraming(base + file);
+      expect(framing).not.toBeNull();
+      const scale = parseFloat(framing!.width) / fileWidth;
+      const left = parseFloat(framing!.left) + x * scale;
+      const top = parseFloat(framing!.top) + y * scale;
+      expect(left).toBeGreaterThan(0);
+      expect(top).toBeGreaterThan(0);
+      expect(left + (left + w * scale)).toBeCloseTo(100, 0);
+      expect(top + (top + h * scale)).toBeCloseTo(100, 0);
+      expect(Math.max(w, h) * scale).toBeGreaterThan(95);
     }
-    expect(getCatalogImageFrameClass("https://www.ecb.europa.eu/euro/coins/common/shared/img/common_1euro_800.jpg")).toBe("is-contained");
+    expect(getCoinFraming("https://www.ecb.europa.eu/euro/coins/common/shared/img/common_1euro_800.jpg")).toBeNull();
   });
 
   it("loads every catalogue row beyond the server page limit and surfaces page errors", async () => {

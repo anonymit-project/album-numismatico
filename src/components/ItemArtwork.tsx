@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { getCoinFraming } from "../data/imageFraming";
 import type { AlbumSide, CatalogImageKind, CatalogSideImage } from "../data/album";
 
 export const IMAGE_KIND_LABELS: Record<CatalogImageKind, string> = {
@@ -9,12 +10,6 @@ export const IMAGE_KIND_LABELS: Record<CatalogImageKind, string> = {
 };
 
 export const SIDE_LABELS: Record<AlbumSide, string> = { obverse: "Anverso", reverse: "Reverso" };
-
-export function getCatalogImageFrameClass(url: string): string {
-  if (url.endsWith("/moneda1e_b_n.jpg") || url.endsWith("/moneda2e2_esp_n.jpg")) return "is-bde-wide-left";
-  if (["/moneda1c_esp_n.jpg", "/moneda2c_esp_n.jpg", "/moneda5c_esp_n.jpg", "/moneda10c_esp_n.jpg", "/moneda20c_esp_n.jpg", "/moneda50c_esp_n.jpg"].some((suffix) => url.endsWith(suffix))) return "is-bde-tall-top";
-  return "is-contained";
-}
 
 type SideArtworkProps = {
   side: AlbumSide;
@@ -34,10 +29,12 @@ export function SideArtwork({ side, image, itemType, denomination, onResolution 
       </div>
     );
   }
+  const framing = itemType === "coin" ? getCoinFraming(image.url) : null;
   return (
-    <div className={`artwork-image-frame ${getCatalogImageFrameClass(image.url)}`}>
+    <div className="artwork-image-frame">
       <img
         src={image.url}
+        style={framing ?? undefined}
         alt={`${label} de ${denomination}`}
         loading="lazy"
         decoding="async"

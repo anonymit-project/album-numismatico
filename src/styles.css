@@ -193,13 +193,8 @@ button { cursor: pointer; }
 .artwork-image-frame { position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; }
 .is-banknote .artwork-image-frame { aspect-ratio: 1.9; }
 /* multiply funde el fondo blanco de cada fuente con el de la ficha, sin recortar la moneda. */
-.artwork-image-frame img { position: absolute; top: 0; left: 0; display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
-/* Fotos panorámicas del BDE (1000×500): moneda a la izquierda, texto editorial a la derecha.
-   Se muestran los 540 px izquierdos con toda la altura. */
-.artwork-image-frame.is-bde-wide-left img { top: 3.7%; width: 185.2%; height: 92.6%; max-width: none; }
-/* Fotos verticales del BDE (833×1024): moneda arriba, pie editorial abajo. Se muestran los 877 px superiores. */
-.artwork-image-frame.is-bde-tall-top img { left: 2.5%; width: 95%; height: 116.8%; max-height: none; }
-.artwork-missing-state .artwork-image-frame img { opacity: .43; filter: grayscale(.72); }
+.artwork-image-frame img { position: absolute; top: 0; left: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: contain; mix-blend-mode: multiply; }
+.artwork-missing-state .artwork-image-frame img { opacity: .62; filter: grayscale(.72); }
 .artwork-side-pending-art { display: grid; width: 100%; aspect-ratio: 1; place-items: center; padding: 10px; border: 1px dashed #b9b6aa; color: #6b6a63; background: rgb(255 254 250 / 65%); text-align: center; font-size: 11px; }
 .artwork-side-pending-art.is-coin { border-radius: 50%; }
 .artwork-side-pending-art.is-banknote { aspect-ratio: 1.9; border-radius: 6px; }
