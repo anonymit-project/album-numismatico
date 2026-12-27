@@ -4,7 +4,6 @@ on:
   push:
     branches: [main, feature/visual-album-first-pass]
   pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
