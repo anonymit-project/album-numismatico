@@ -1,3 +1,4 @@
+-- OBSOLETO: no reproduce la base real ni debe ejecutarse contra ella. Usar supabase/snapshot/catalog.sql.
 -- AVISO (2026-12-27): no ejecutar contra la base real. Revierte a los diseños antiguos las
 -- 106 emisiones separadas por el cambio nacional de 2010. Ver docs/AUDIT_2026-12-27.md.
 -- Curated initial seed: Spanish peseta coin issues, 2000–2001.
