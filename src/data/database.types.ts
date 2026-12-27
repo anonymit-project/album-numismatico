@@ -21,6 +21,11 @@ export type Database = {
         { id?: string; design_side_id?: string | null; catalog_issue_id?: string | null; storage_uri?: string | null; author?: string | null; reference_uri?: string | null; license?: string | null; attribution?: string | null; restrictions?: string | null; license_verified_on?: string | null },
         Partial<{ design_side_id: string | null; catalog_issue_id: string | null; storage_uri: string | null; author: string | null; reference_uri: string | null; license: string | null; attribution: string | null; restrictions: string | null; license_verified_on: string | null }>
       >;
+      design_side: Table<
+        { id: string; side_type: "obverse" | "reverse" | "other"; description: string },
+        { id?: string; side_type: "obverse" | "reverse" | "other"; description: string },
+        Partial<{ side_type: "obverse" | "reverse" | "other"; description: string }>
+      >;
       catalog_design: Table<
         { id: string; item_type: "coin" | "banknote"; currency_id: string; primary_issuer_id: string; description: string | null; obverse_side_id: string; reverse_side_id: string },
         { id?: string; item_type: "coin" | "banknote"; currency_id: string; primary_issuer_id: string; description?: string | null; obverse_side_id: string; reverse_side_id: string },

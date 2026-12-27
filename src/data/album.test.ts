@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateProgress, filterAlbumPieces, getCatalogImageKind, getCatalogImageScope, getCatalogImageSideId, getPieceFaceValues, isImageIssueCompatible, isCatalogImageDisplayable, isCommonSideGenerationCompatible, sortAlbumPieces } from "./album";
+import { calculateProgress, fetchAllRows, filterAlbumPieces, getCatalogImageKind, getCatalogImageScope, getCatalogImageSideId, getPieceFaceValues, isImageIssueCompatible, isCatalogImageDisplayable, isCommonSideGenerationCompatible, sortAlbumPieces } from "./album";
 import type { AlbumPiece } from "./album";
 import { getCatalogImageFrameClass } from "../components/ItemArtwork";
 
@@ -38,8 +38,7 @@ function piece({
       metal: null, diameter_mm: null, notes: null,
     })),
     images: { obverse: null, reverse: null },
-    imageKinds: { obverse: null, reverse: null },
-    imageYears: { obverse: null, reverse: null },
+    sideDescriptions: { obverse: null, reverse: null },
     entries: owned ? [{
       id: `entry-${id}`, owner_id: "owner", catalog_design_id: id, catalog_issue_id: null,
       quantity, specific_year: null, condition_grade: null, acquired_on: null, notes: null,
@@ -150,6 +149,14 @@ describe("album catalogue logic", () => {
       expect(getCatalogImageFrameClass(`https://www.bde.es/f/webbe/EFE/BilletesYMonedas/IMAGENES/${filename}`)).toBe("is-bde-tall-top");
     }
     expect(getCatalogImageFrameClass("https://www.ecb.europa.eu/euro/coins/common/shared/img/common_1euro_800.jpg")).toBe("is-contained");
+  });
+
+  it("loads every catalogue row beyond the server page limit and surfaces page errors", async () => {
+    const source = Array.from({ length: 7 }, (_, index) => index);
+    const read = (from: number, to: number) => Promise.resolve({ data: source.slice(from, to + 1), error: null });
+    expect(await fetchAllRows(read, 3)).toEqual(source);
+    expect(await fetchAllRows(read, 7)).toEqual(source);
+    await expect(fetchAllRows(() => Promise.resolve({ data: null, error: { message: "sin acceso" } }), 3)).rejects.toThrow("sin acceso");
   });
 
   it("uses verified catalogue evidence to classify image types", () => {

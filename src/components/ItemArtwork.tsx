@@ -1,20 +1,14 @@
-import type { CatalogImageKind } from "../data/album";
+import { useState } from "react";
+import type { AlbumSide, CatalogImageKind, CatalogSideImage } from "../data/album";
 
-type ItemArtworkProps = {
-  itemType: "coin" | "banknote";
-  denomination: string;
-  owned: boolean;
-  images: { obverse: string | null; reverse: string | null };
-  imageKinds: { obverse: CatalogImageKind | null; reverse: CatalogImageKind | null };
-  imageYears: { obverse: number | null; reverse: number | null };
-};
-
-const IMAGE_KIND_LABELS: Record<CatalogImageKind, string> = {
+export const IMAGE_KIND_LABELS: Record<CatalogImageKind, string> = {
   photograph: "Fotografía",
   official_image: "Imagen oficial",
   digital_reproduction: "Reproducción digital",
   ai_recreation: "Recreación IA",
 };
+
+export const SIDE_LABELS: Record<AlbumSide, string> = { obverse: "Anverso", reverse: "Reverso" };
 
 export function getCatalogImageFrameClass(url: string): string {
   if (url.endsWith("/moneda1e_b_n.jpg") || url.endsWith("/moneda2e2_esp_n.jpg")) return "is-bde-wide-left";
@@ -22,46 +16,63 @@ export function getCatalogImageFrameClass(url: string): string {
   return "is-contained";
 }
 
-export function ItemArtwork({ itemType, denomination, owned, images, imageKinds, imageYears }: ItemArtworkProps) {
-  const renderSide = (side: "obverse" | "reverse", label: "Anverso" | "Reverso") => {
-    const url = images[side];
-    const kind = imageKinds[side];
-    const year = imageYears[side];
+type SideArtworkProps = {
+  side: AlbumSide;
+  image: CatalogSideImage | null;
+  itemType: "coin" | "banknote";
+  denomination: string;
+  onResolution?: (shortestSidePx: number) => void;
+};
+
+export function SideArtwork({ side, image, itemType, denomination, onResolution }: SideArtworkProps) {
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
+  const label = SIDE_LABELS[side];
+  if (!image || failedUrl === image.url) {
     return (
-      <div className={`catalog-artwork-side ${url ? "" : "catalog-artwork-side-pending"}`}>
-        {url ? (
-          <>
-            <div className={`artwork-image-frame ${getCatalogImageFrameClass(url)}`}>
-              <img src={url} alt={`${label} de ${denomination}`} loading="lazy" />
-            </div>
-            <span className="artwork-image-kind">
-              {kind ? IMAGE_KIND_LABELS[kind] : "Tipo sin verificar"}{year ? ` · emisión ${year}` : ""}
-            </span>
-          </>
-        ) : (
-          <div className={`artwork-side-pending-art ${itemType === "banknote" ? "is-banknote" : "is-coin"}`}>
-            <span>{label} pendiente</span>
-          </div>
-        )}
+      <div className={`artwork-side-pending-art ${itemType === "banknote" ? "is-banknote" : "is-coin"}`}>
+        <span>{image ? `${label}: la imagen no se ha podido cargar` : `${label} pendiente`}</span>
       </div>
     );
-  };
-
-  const hasBothSides = Boolean(images.obverse && images.reverse);
-  const hasAnySide = Boolean(images.obverse || images.reverse);
+  }
   return (
-    <div className={`piece-artwork ${itemType === "banknote" ? "is-banknote" : ""} ${owned ? "artwork-owned-state" : "artwork-missing-state"}`}>
-      <div className={`catalog-artwork-images ${itemType === "banknote" ? "is-banknote" : "is-coin"}`}>
-        {renderSide("obverse", "Anverso")}
-        {renderSide("reverse", "Reverso")}
+    <div className={`artwork-image-frame ${getCatalogImageFrameClass(image.url)}`}>
+      <img
+        src={image.url}
+        alt={`${label} de ${denomination}`}
+        loading="lazy"
+        decoding="async"
+        onError={() => setFailedUrl(image.url)}
+        onLoad={(event) => onResolution?.(Math.min(event.currentTarget.naturalWidth, event.currentTarget.naturalHeight))}
+      />
+    </div>
+  );
+}
+
+type ItemArtworkProps = {
+  itemType: "coin" | "banknote";
+  denomination: string;
+  owned: boolean;
+  images: Record<AlbumSide, CatalogSideImage | null>;
+};
+
+export function ItemArtwork({ itemType, denomination, owned, images }: ItemArtworkProps) {
+  const missingSides = (["obverse", "reverse"] as const).filter((side) => !images[side]).length;
+  const coverage = missingSides === 0 ? "" : missingSides === 1 ? " · falta la imagen de una cara" : " · sin imágenes todavía";
+  const typeClass = itemType === "banknote" ? "is-banknote" : "is-coin";
+  return (
+    <div className={`piece-artwork ${typeClass} ${owned ? "artwork-owned-state" : "artwork-missing-state"}`}>
+      <div className={`catalog-artwork-images ${typeClass}`}>
+        {(["obverse", "reverse"] as const).map((side) => {
+          const image = images[side];
+          return (
+            <div className="catalog-artwork-side" key={side}>
+              <SideArtwork side={side} image={image} itemType={itemType} denomination={denomination} />
+              {image ? <span className="artwork-image-kind">{IMAGE_KIND_LABELS[image.kind]}{image.year ? ` · ${image.year}` : ""}</span> : null}
+            </div>
+          );
+        })}
       </div>
-      <span className="artwork-caption">
-        {hasBothSides
-          ? (owned ? "En tu colección · imágenes de catálogo" : "Pendiente · ambas caras documentadas")
-          : hasAnySide
-            ? (owned ? "En tu colección · falta documentar una cara" : "Pendiente · falta documentar una cara")
-            : (owned ? "En tu colección · imágenes pendientes" : "Pendiente · imágenes no localizadas")}
-      </span>
+      <span className="artwork-caption">{owned ? "En tu colección" : "Te falta"}{coverage}</span>
     </div>
   );
 }

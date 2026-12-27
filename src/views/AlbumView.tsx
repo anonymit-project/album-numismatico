@@ -1,23 +1,16 @@
 import { useEffect, useMemo, useState } from "react";
 import { CollectionEntryEditor } from "../components/CollectionEntryEditor";
 import { ItemArtwork } from "../components/ItemArtwork";
+import { PieceDetail } from "../components/PieceDetail";
 import { useAuth } from "../auth/AuthProvider";
 import {
-  calculateProgress, createCollectionEntry, deleteCollectionEntry, getPieceFaceValues,
+  calculateProgress, createCollectionEntry, deleteCollectionEntry, getIssuePeriod, getPieceFaceValues,
   filterAlbumPieces, loadAlbumSnapshot, updateCollectionEntry,
 } from "../data/album";
 import type { AlbumPiece, AlbumPreferences, CollectionEntry } from "../data/album";
 import { loadAlbumPreferences, saveAlbumPreferences } from "../data/preferences";
 
 const defaults: AlbumPreferences = { issuerId: "", currencyId: "", itemType: "all", ownership: "all", layout: "grid" };
-
-function issuePeriod(piece: AlbumPiece): string | null {
-  const years = piece.issues.map((issue) => issue.year).filter((year): year is number => year !== null);
-  if (!years.length) return null;
-  const first = Math.min(...years);
-  const last = Math.max(...years);
-  return first === last ? String(first) : `${first}–${last}`;
-}
 
 export function AlbumView() {
   const { session } = useAuth();
@@ -27,6 +20,7 @@ export function AlbumView() {
   const [preferences, setPreferences] = useState(defaults);
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<{ pieceId: string; entry: CollectionEntry | null } | null>(null);
+  const [detailId, setDetailId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -80,6 +74,7 @@ export function AlbumView() {
   }
 
   const selectedPiece = selected ? pieces.find((piece) => piece.design.id === selected.pieceId) ?? null : null;
+  const detailPiece = detailId ? pieces.find((piece) => piece.design.id === detailId) ?? null : null;
   if (loading) return <p className="loading-state">Cargando catálogo y colección…</p>;
   if (error && pieces.length === 0) return <div className="empty-state"><h2>No se pudo cargar el álbum</h2><p>{error}</p></div>;
 
@@ -118,9 +113,9 @@ export function AlbumView() {
         {visible.map((piece) => {
           const owned = piece.entries.length > 0;
           const values = getPieceFaceValues(piece);
-          const period = issuePeriod(piece);
+          const period = getIssuePeriod(piece);
           return <article className={`coin-card ${owned ? "is-owned" : "is-missing"}`} key={piece.design.id}>
-            <ItemArtwork itemType={piece.design.item_type} denomination={values[0] ?? "—"} owned={owned} images={piece.images} imageKinds={piece.imageKinds} imageYears={piece.imageYears} />
+            <ItemArtwork itemType={piece.design.item_type} denomination={values[0] ?? "—"} owned={owned} images={piece.images} />
             <div className="piece-content">
               <div className="coin-card-top"><span>{piece.design.item_type === "coin" ? "Moneda" : "Billete"}</span><span>{piece.issuer.name}</span></div>
               <h2>{values[0] ?? piece.currency.name}</h2>
@@ -129,13 +124,17 @@ export function AlbumView() {
                 <span>{piece.currency.name}{piece.currency.iso4217_code ? ` · ${piece.currency.iso4217_code}` : ""}</span>
                 {period ? <span>Emisiones: {period}</span> : null}
               </div>
-              {owned ? <div className="entry-list">{piece.entries.map((entry) => <div className="entry-row" key={entry.id}><span>{entry.quantity} ejemplar(es)</span><button type="button" className="text-button" onClick={() => setSelected({ pieceId: piece.design.id, entry })}>Editar ficha</button></div>)}</div> :
-                <p className="missing-label">Todavía no está en tu colección</p>}
-              {owned ? null : <button type="button" className="card-action" onClick={() => setSelected({ pieceId: piece.design.id, entry: null })}>La tengo</button>}
+              <div className="piece-actions">
+                {owned
+                  ? piece.entries.map((entry) => <div className="entry-row" key={entry.id}><span>{entry.quantity === 1 ? "1 ejemplar" : `${entry.quantity} ejemplares`}</span><button type="button" className="text-button" onClick={() => setSelected({ pieceId: piece.design.id, entry })}>Editar</button></div>)
+                  : <button type="button" className="card-action" onClick={() => setSelected({ pieceId: piece.design.id, entry: null })}>La tengo</button>}
+                <button type="button" className="card-action is-secondary" aria-label={`Ver ficha: ${values[0] ?? piece.currency.name}${period ? `, ${period}` : ""}`} onClick={() => setDetailId(piece.design.id)}>Ver ficha</button>
+              </div>
             </div>
           </article>;
         })}
       </section>}
+    {detailPiece ? <PieceDetail piece={detailPiece} onClose={() => setDetailId(null)} /> : null}
     {selected && selectedPiece ? <div className="editor-overlay"><CollectionEntryEditor piece={selectedPiece} entry={selected.entry} onSave={save} onDelete={selected.entry ? () => remove(selected.entry as CollectionEntry) : undefined} onCancel={() => setSelected(null)} /></div> : null}
   </>;
 }
