@@ -508,3 +508,10 @@ esperan revisión visual. Detalle en `docs/IMPORTER.md`.
 - Los ficheros van al bucket privado `user-photos`, en una carpeta por usuario, y se ven con enlaces firmados de una hora. Antes de subir se recodifican (máx. 1600 px), lo que elimina EXIF y GPS.
 - En el álbum, una foto propia solo ocupa la cara para la que el catálogo no tiene imagen; la ficha las muestra todas aparte.
 - Límite conocido: borrar la cuenta elimina las filas en cascada, pero no los ficheros del almacenamiento.
+
+## D-053 — La web es un álbum de cromos (2026-12-27)
+
+- **Estado:** aprobada por el usuario sobre bocetos; sustituye la navegación por pestañas y los filtros anteriores.
+- Portada con un álbum por emisor y moneda; cada álbum se hojea en hojas de 12 huecos numerados (dos a la vista en pantallas anchas).
+- Vistas: Todas, Me faltan y Repetidas; la búsqueda recorre todos los álbumes.
+- Desaparecen Inicio, Mapamundi, Buscar y Ajustes. Los filtros ya no se guardan en `user_preferences`.
