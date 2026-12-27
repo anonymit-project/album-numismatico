@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFile, readdir } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { Client } from 'pg'
+import { assertBackfill, assertWorldModel } from './test-world-catalog.mjs'
 
 const client = new Client({
   host: process.env.PGHOST ?? '127.0.0.1',
@@ -47,16 +48,25 @@ try {
   const migrationDirectory = resolve('supabase/migrations')
   const migrationFiles = (await readdir(migrationDirectory)).filter(file => file.endsWith('.sql')).sort()
   assert.ok(migrationFiles.length > 0, 'at least one SQL migration must exist')
-  for (const file of migrationFiles) {
-    await client.query(await readFile(resolve(migrationDirectory, file), 'utf8'))
+  // The snapshot was exported before F2-01: loading it at that point also exercises the
+  // F2-01 backfill against the production catalogue. Move this mark after regenerating it.
+  const snapshotBase = '20261224101324'
+  const apply = async files => {
+    for (const file of files) await client.query(await readFile(resolve(migrationDirectory, file), 'utf8'))
   }
+  await apply(migrationFiles.filter(file => file.slice(0, 14) <= snapshotBase))
+  const later = migrationFiles.filter(file => file.slice(0, 14) > snapshotBase)
 
   // The production catalogue snapshot must load into an empty migrated database.
   await client.query('SAVEPOINT snapshot')
   await client.query(await readFile(resolve('supabase/snapshot/catalog.sql'), 'utf8'))
   const loaded = await client.query('SELECT (SELECT count(*) FROM catalog_design)::int AS designs, (SELECT count(*) FROM catalog_image)::int AS images, (SELECT count(*) FROM user_collection_entry)::int AS entries')
   assert.deepEqual(loaded.rows[0], { designs: 68, images: 60, entries: 0 })
+  await apply(later)
+  await assertBackfill(client)
   await client.query('ROLLBACK TO SAVEPOINT snapshot')
+
+  await apply(later)
 
   const source = await client.query(`INSERT INTO catalog_source (title, source_type) VALUES ('F1-02 structural fixture', 'official_institutional') RETURNING id`)
   const createIssuer = async (name, issuer_type = 'sovereign_state') => (await client.query('INSERT INTO issuer (name, issuer_type) VALUES ($1, $2) RETURNING id', [name, issuer_type])).rows[0].id
@@ -219,6 +229,8 @@ try {
   assert.equal((await client.query('SELECT count(*)::int AS count FROM user_collection_entry WHERE owner_id=$1', [userA])).rows[0].count, 0)
   assert.equal((await client.query('SELECT count(*)::int AS count FROM user_profile WHERE owner_id=$1', [userA])).rows[0].count, 0)
   assert.equal((await client.query('SELECT count(*)::int AS count FROM user_preferences WHERE owner_id=$1', [userA])).rows[0].count, 0)
+
+  await assertWorldModel(client, rejected)
 
   await client.query('ROLLBACK')
   console.log('PostgreSQL schema, logical collection uniqueness, and two-user RLS isolation checks passed.')

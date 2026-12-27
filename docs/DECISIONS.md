@@ -477,3 +477,11 @@ Registro vivo de decisiones de producto. Las propuestas no aprobadas se etiqueta
 - **Asociación:** una imagen debe vincularse a la cara exacta. Una imagen ligada a `catalog_issue_id` no se muestra como imagen general del diseño si su año/variante no corresponde.
 - **Modelo:** no requiere migración. `catalog_evidence` ya admite `subject_type='catalog_image'`; se registra `field_name='image_type'` y un valor controlado en `excerpt`. Solo se muestra una imagen si la evidencia de clasificación está verificada.
 - **Motivo:** permitir una colección visual reconocible y trazable, adecuada al uso personal, sin convertir la disponibilidad de imágenes en un bloqueo artificial ni inducir a error sobre su naturaleza.
+
+
+## D-049 — Modelo de datos del catálogo mundial (2026-12-27)
+
+- **Estado:** implementado en la migración `20261227210000`, pendiente de aplicar en la base real.
+- **Decisión:** ampliar el modelo sin sustituirlo: denominación, serie, variante, fechas tipadas, fabricantes, identificadores externos, estados de validación, staging e historial de cambios; ejemplares personales como detalle opcional bajo la posesión por diseño (D-045 se mantiene).
+- **Detalle:** `WORLD_CATALOG_MODEL.md`. Sustituye los nombres de tablas propuestos en el apartado 2 de `GLOBAL_CATALOG_TECHNICAL_DESIGN.md`.
+- **Motivo:** el importador necesita identidad propia por nivel, reimportación idempotente y procedencia sin depender de conocimiento manual.
