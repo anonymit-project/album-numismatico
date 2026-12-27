@@ -75,3 +75,19 @@ tipo y queda en casillas separadas; el resto son motivos distintos.
 
 Límite: solo compara fotos que existen. Un retoque que la fuente muestre con una sola foto
 no se detecta.
+
+## Billetes del euro
+
+`sources/ecb-banknotes.mjs`: 13 diseños (primera serie y Europa; la firma no cambia la cara).
+Imágenes: muestras «specimen» a 72 ppp de los ZIP del BCE (serie Europa, firma Lagarde),
+renombradas `es<serie>-<valor>-<front|reverse>.jpg` y alojadas en el bucket `catalog-images`
+de Supabase (no en el repositorio, que es público). Sus hashes están en `reviewed-images.json`.
+
+```
+node scripts/importer/banknotes.mjs <base local album_*>
+node scripts/importer/export-sql.mjs <base> <salida.sql> <base de partida>
+```
+
+SQL generado sobre el catálogo con las monedas del euro: `supabase/data/20261227_euro_banknotes.sql`.
+Publicar: crear el bucket público, subir las 26 imágenes (con una política de subida temporal
+que se borra al terminar) y aplicar el SQL.

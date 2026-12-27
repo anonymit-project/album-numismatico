@@ -88,3 +88,14 @@ describe('fetcher', () => {
     expect(calls).toBe(1)
   })
 })
+
+it('billetes del euro: trece diseños, con anverso y reverso revisados', async () => {
+  const { banknotes } = await import('./sources/ecb-banknotes.mjs')
+  const reviewed = JSON.parse(await (await import('node:fs/promises')).readFile(new URL('reviewed-images.json', import.meta.url), 'utf8'))
+  const notes = banknotes()
+  expect(notes).toHaveLength(13)
+  for (const { item } of notes) {
+    expect(item.officialImages.map(image => image.side)).toEqual(['obverse', 'reverse'])
+    for (const image of item.officialImages) expect(reviewed[image.url]).toBeDefined()
+  }
+})
