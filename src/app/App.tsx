@@ -1,28 +1,11 @@
-import { useState } from "react";
-import type { JSX } from "react";
-import { PrimaryNavigation } from "../components/PrimaryNavigation";
 import { AuthStatus } from "../auth/AuthStatus";
 import { SignInScreen } from "../auth/SignInScreen";
 import { useAuth } from "../auth/AuthProvider";
 import { supabaseConfiguration } from "../auth/supabase";
 import { AlbumView } from "../views/AlbumView";
-import { HomeView } from "../views/HomeView";
-import { MapView } from "../views/MapView";
-import { SearchView } from "../views/SearchView";
-import { SettingsView } from "../views/SettingsView";
-import type { ViewId } from "./navigation";
-
-const views = {
-  home: HomeView,
-  album: AlbumView,
-  map: MapView,
-  search: SearchView,
-  settings: SettingsView,
-} satisfies Record<ViewId, () => JSX.Element>;
 
 export function App() {
   const { session, isLoading, signOut, isBusy, error } = useAuth();
-  const [activeView, setActiveView] = useState<ViewId>("home");
 
   if (supabaseConfiguration.status === "unconfigured") {
     return (
@@ -57,8 +40,6 @@ export function App() {
     return <SignInScreen />;
   }
 
-  const ActiveView = views[activeView];
-
   return (
     <div className="app-shell">
       <header className="app-header">
@@ -70,10 +51,6 @@ export function App() {
           </span>
         </a>
         <div className="session-controls">
-          <span className="privacy-label">
-            <span aria-hidden="true" className="privacy-dot" />
-            Sesión privada
-          </span>
           <button
             className="sign-out-button"
             disabled={isBusy}
@@ -87,26 +64,9 @@ export function App() {
 
       {error ? <p className="global-auth-error" role="alert">{error}</p> : null}
 
-      <div className="app-layout">
-        <aside className="sidebar">
-          <p className="navigation-caption">MENÚ</p>
-          <PrimaryNavigation
-            activeView={activeView}
-            onNavigate={setActiveView}
-          />
-          <p className="sidebar-note">
-            La fiabilidad del catálogo está por delante de su amplitud.
-          </p>
-        </aside>
-
-        <main className="main-content" id="main-content">
-          <ActiveView />
-          <footer className="app-footer">
-            <span>Álbum numismático</span>
-            <span>Acceso autenticado · Colección privada</span>
-          </footer>
-        </main>
-      </div>
+      <main className="main-content" id="main-content">
+        <AlbumView />
+      </main>
     </div>
   );
 }

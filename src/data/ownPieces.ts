@@ -1,5 +1,5 @@
 import { deleteCollectionEntry, ensureNoError, fetchAllRows, requireClient } from "./album";
-import type { AlbumFilters, AlbumSide } from "./album";
+import type { AlbumSide } from "./album";
 import type { Database } from "./database.types";
 
 export type OwnPiece = Database["public"]["Tables"]["user_own_piece"]["Row"];
@@ -116,12 +116,7 @@ export async function deleteOwnPiece(id: string, photos: UserPhoto[]): Promise<v
   ensureNoError((await requireClient().from("user_own_piece").delete().eq("id", id)).error);
 }
 
-export function filterOwnPieces(pieces: OwnPiece[], filters: AlbumFilters, issuerName: string | null): OwnPiece[] {
-  // Una pieza propia ya se tiene y no está asociada a ninguna moneda del catálogo.
-  if (filters.ownership === "missing" || filters.currencyId) return [];
-  const query = filters.query.trim().toLocaleLowerCase("es");
-  return pieces.filter((piece) =>
-    (!filters.issuerId || piece.country_name.trim().toLocaleLowerCase("es") === issuerName?.toLocaleLowerCase("es"))
-    && (filters.itemType === "all" || piece.item_type === filters.itemType)
-    && (!query || `${piece.country_name} ${piece.denomination} ${piece.year ?? ""} ${piece.notes ?? ""}`.toLocaleLowerCase("es").includes(query)));
+export function filterOwnPieces(pieces: OwnPiece[], query: string): OwnPiece[] {
+  const needle = query.trim().toLocaleLowerCase("es");
+  return pieces.filter((piece) => `${piece.country_name} ${piece.denomination} ${piece.year ?? ""} ${piece.notes ?? ""}`.toLocaleLowerCase("es").includes(needle));
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { AlbumPiece, AlbumSide } from "../data/album";
+import type { AlbumPiece, AlbumSide, CollectionEntry } from "../data/album";
 import { getIssuePeriod, getPieceFaceValues } from "../data/album";
 import { IMAGE_KIND_LABELS, SIDE_LABELS, SideArtwork, ownPhotoImage } from "./ItemArtwork";
 import type { UserPhoto } from "../data/ownPieces";
@@ -43,7 +43,7 @@ function DetailSide({ piece, side, denomination }: { piece: AlbumPiece; side: Al
   );
 }
 
-export function PieceDetail({ piece, photos, onClose }: { piece: AlbumPiece; photos: UserPhoto[]; onClose: () => void }) {
+export function PieceDetail({ piece, photos, onClose, onEdit }: { piece: AlbumPiece; photos: UserPhoto[]; onClose: () => void; onEdit: (entry: CollectionEntry | null) => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -69,6 +69,11 @@ export function PieceDetail({ piece, photos, onClose }: { piece: AlbumPiece; pho
         </div>
         <button type="button" className="piece-detail-close" onClick={() => dialogRef.current?.close()}>Cerrar</button>
       </header>
+      <div className="piece-detail-actions">
+        {piece.entries.length
+          ? piece.entries.map((entry) => <button key={entry.id} type="button" className="card-action is-secondary" onClick={() => onEdit(entry)}>En tu colección ({entry.quantity}) · Editar</button>)
+          : <button type="button" className="card-action" onClick={() => onEdit(null)}>La tengo</button>}
+      </div>
       <div className={`piece-detail-sides ${isBanknote ? "is-banknote" : ""}`}>
         <DetailSide piece={piece} side="obverse" denomination={denomination} />
         <DetailSide piece={piece} side="reverse" denomination={denomination} />

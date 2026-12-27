@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateProgress, fetchAllRows, filterAlbumPieces, getCatalogImageKind, getCatalogImageScope, getCatalogImageSideId, getPieceFaceValues, isImageIssueCompatible, isCatalogImageDisplayable, isCommonSideGenerationCompatible, sortAlbumPieces, groupAlbumPieces, mergeSameFacePieces } from "./album";
+import { calculateProgress, fetchAllRows, filterAlbumPieces, getCatalogImageKind, getCatalogImageScope, getCatalogImageSideId, getPieceFaceValues, isImageIssueCompatible, isCatalogImageDisplayable, isCommonSideGenerationCompatible, sortAlbumPieces, groupAlbumPieces, mergeSameFacePieces, listAlbums, paginateAlbum } from "./album";
 import type { AlbumPiece } from "./album";
 import { getCoinFraming } from "./imageFraming";
 
@@ -221,5 +221,26 @@ describe("mergeSameFacePieces", () => {
 
   it("no agrupa caras distintas aunque compartan la otra", () => {
     expect(mergeSameFacePieces([coin("a", "035", "068", 2007), coin("b", "071", "068", 2010), coin("c", "035", "099", 2007), coin("d", "069", "068", 2010), coin("e", "033", "068", 2009)])).toHaveLength(5);
+  });
+});
+
+describe("album pages", () => {
+  const piece = (id: string, quantities: number[], series: string | null = null) => ({
+    design: { id }, issuer: { id: "es", name: "España" }, currency: { id: "eur", name: "Euro" },
+    issues: [{ series }], entries: quantities.map((quantity) => ({ quantity })), images: { obverse: null, reverse: null },
+  }) as unknown as AlbumPiece;
+  const pieces = [piece("a", [1]), piece("b", []), piece("c", [2]), piece("d", [], "Catedral de Burgos")];
+
+  it("numbers slots across sheets and keeps groups apart", () => {
+    expect(paginateAlbum(pieces, "all", 2).map((page) => page.slots.map((slot) => slot.number))).toEqual([[1, 2], [3], [4]]);
+  });
+
+  it("keeps slot numbers when filtering", () => {
+    expect(paginateAlbum(pieces, "missing", 12).flatMap((page) => page.slots.map((slot) => slot.number))).toEqual([2, 4]);
+    expect(paginateAlbum(pieces, "repeated", 12).flatMap((page) => page.slots.map((slot) => slot.piece.design.id))).toEqual(["c"]);
+  });
+
+  it("builds one cover per issuer and currency", () => {
+    expect(listAlbums(pieces)).toMatchObject([{ key: "es:eur", total: 4, owned: 2 }]);
   });
 });

@@ -41,14 +41,6 @@ export type AlbumFilters = {
   query: string;
 };
 
-export type AlbumPreferences = {
-  issuerId: string;
-  currencyId: string;
-  itemType: "all" | "coin" | "banknote";
-  ownership: "all" | "owned" | "missing";
-  layout: "grid" | "list";
-};
-
 // Shared scope is explicit, verified evidence; issue-linked national photographs remain issue-specific by default.
 export type CatalogImageScope = "issue_specific" | "shared_design_side";
 
@@ -364,6 +356,45 @@ export function calculateProgress(pieces: AlbumPiece[]) {
     progress.set(key, current);
   }
   return [...progress.values()].sort((a, b) => a.issuer.localeCompare(b.issuer, "es") || a.currency.localeCompare(b.currency, "es"));
+}
+
+export type AlbumCover = { key: string; issuer: string; currency: string; total: number; owned: number; image: CatalogSideImage | null };
+
+export function albumKey(piece: AlbumPiece): string {
+  return `${piece.issuer.id}:${piece.currency.id}`;
+}
+
+/** Un álbum por emisor y moneda; la portada usa la primera pieza conseguida o, si no hay, la primera con imagen. */
+export function listAlbums(pieces: AlbumPiece[]): AlbumCover[] {
+  const groups = new Map<string, AlbumPiece[]>();
+  for (const piece of pieces) groups.set(albumKey(piece), [...(groups.get(albumKey(piece)) ?? []), piece]);
+  return [...groups].map(([key, group]) => ({
+    key,
+    issuer: group[0]!.issuer.name,
+    currency: group[0]!.currency.name,
+    total: group.length,
+    owned: group.filter((piece) => piece.entries.length > 0).length,
+    image: (group.find((piece) => piece.entries.length > 0 && piece.images.obverse) ?? group.find((piece) => piece.images.obverse))?.images.obverse ?? group.find((piece) => piece.images.reverse)?.images.reverse ?? null,
+  })).sort((a, b) => Number(b.owned > 0) - Number(a.owned > 0) || a.issuer.localeCompare(b.issuer, "es") || a.currency.localeCompare(b.currency, "es"));
+}
+
+export type AlbumMode = "all" | "missing" | "repeated";
+
+export function matchesMode(piece: AlbumPiece, mode: AlbumMode): boolean {
+  if (mode === "missing") return piece.entries.length === 0;
+  if (mode === "repeated") return piece.entries.reduce((sum, entry) => sum + entry.quantity, 0) > 1;
+  return true;
+}
+
+export type AlbumPage = { title: string; slots: { piece: AlbumPiece; number: number }[] };
+
+/** Numera cada hueco dentro de su álbum y reparte los grupos en hojas, sin mezclar grupos en una hoja. */
+export function paginateAlbum(pieces: AlbumPiece[], mode: AlbumMode, size: number): AlbumPage[] {
+  let number = 0;
+  return groupAlbumPieces(pieces).flatMap((group) => {
+    const slots = group.pieces.map((piece) => ({ piece, number: ++number })).filter((slot) => matchesMode(slot.piece, mode));
+    return Array.from({ length: Math.ceil(slots.length / size) }, (_, index) => ({ title: group.title, slots: slots.slice(index * size, (index + 1) * size) }));
+  });
 }
 
 export async function createCollectionEntry(input: {
