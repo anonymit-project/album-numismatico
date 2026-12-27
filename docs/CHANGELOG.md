@@ -195,3 +195,7 @@
 - Documentada la diferencia entre denominación decretada y moneda efectivamente acuñada, así como los atributos exigidos por el artículo 6.
 - Auditoría de solo lectura de Supabase: se han inspeccionado los 16 diseños y sus 16 emisiones ESP por identificador. Se confirma que el catálogo actual solo contiene ocho diseños ordinarios de 2000 y ocho monedas de 2.000 pesetas de 1994–2001; no contiene tipos históricos anteriores.
 - Sin escrituras ni migraciones en Supabase. Sin cambios en la aplicación ni en `main`.
+
+## 2026-12-27 — Modelo del catálogo mundial
+
+- Migración aditiva `20261227205720` (D-049). Aplicada en Supabase; sin cambios en la interfaz.

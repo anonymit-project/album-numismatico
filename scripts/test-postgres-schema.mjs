@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFile, readdir } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { Client } from 'pg'
+import { assertBackfill, assertWorldModel } from './test-world-catalog.mjs'
 
 const client = new Client({
   host: process.env.PGHOST ?? '127.0.0.1',
@@ -56,6 +57,7 @@ try {
   await client.query(await readFile(resolve('supabase/snapshot/catalog.sql'), 'utf8'))
   const loaded = await client.query('SELECT (SELECT count(*) FROM catalog_design)::int AS designs, (SELECT count(*) FROM catalog_image)::int AS images, (SELECT count(*) FROM user_collection_entry)::int AS entries')
   assert.deepEqual(loaded.rows[0], { designs: 68, images: 60, entries: 0 })
+  await assertBackfill(client)
   await client.query('ROLLBACK TO SAVEPOINT snapshot')
 
   const source = await client.query(`INSERT INTO catalog_source (title, source_type) VALUES ('F1-02 structural fixture', 'official_institutional') RETURNING id`)
@@ -219,6 +221,8 @@ try {
   assert.equal((await client.query('SELECT count(*)::int AS count FROM user_collection_entry WHERE owner_id=$1', [userA])).rows[0].count, 0)
   assert.equal((await client.query('SELECT count(*)::int AS count FROM user_profile WHERE owner_id=$1', [userA])).rows[0].count, 0)
   assert.equal((await client.query('SELECT count(*)::int AS count FROM user_preferences WHERE owner_id=$1', [userA])).rows[0].count, 0)
+
+  await assertWorldModel(client, rejected)
 
   await client.query('ROLLBACK')
   console.log('PostgreSQL schema, logical collection uniqueness, and two-user RLS isolation checks passed.')

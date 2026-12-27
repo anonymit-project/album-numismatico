@@ -235,3 +235,8 @@ Este bloque sustituye las cifras de inventarios/CI anteriores que aparecen en el
 - La página Bundesbank BBK3/BBK3a describe ocho denominaciones; el archivo visual identifica once combinaciones de denominación/año. El extractor de fichas y el indexador de variantes son carriles separados.
 - El endpoint SPARQL CELLAR y el HTML Bundesbank se han documentado con fuentes oficiales, pero el entorno de esta ejecución no permite completar POST/descargas reales. Tests y CI siguen sin ejecución verificable.
 - HEAD de la rama antes de esta actualización: `55241be27992d70c2dd726e719466f8ed23eae1f`. PR #7 abierta, Draft, sin fusionar y mergeable; `main` y Supabase sin cambios.
+
+## Modelo del catálogo mundial — 2026-12-27
+
+- Implementado y probado en PostgreSQL local con la copia del catálogo real (`WORLD_CATALOG_MODEL.md`). Aplicado en Supabase el 2026-12-27 (aprobado por el usuario); copia regenerada.
+- Siguiente paso: construir el importador sobre las tablas de staging.

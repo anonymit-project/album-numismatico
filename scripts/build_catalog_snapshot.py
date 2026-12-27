@@ -10,9 +10,10 @@ from pathlib import Path
 
 # Orden compatible con las claves ajenas y los triggers de existencia.
 TABLES = [
-    "catalog_source", "issuer", "issuer_alias", "monetary_authority", "currency", "issuer_currency",
-    "monetary_authority_currency", "currency_transition", "design_side", "catalog_design", "catalog_issue",
-    "catalog_issue_monetary_authority", "catalog_image", "currency_status_event", "catalog_evidence",
+    "catalog_source", "issuer", "issuer_alias", "issuer_relation", "monetary_authority", "currency", "issuer_currency",
+    "monetary_authority_currency", "currency_transition", "denomination", "catalog_series", "producer",
+    "design_side", "catalog_design", "catalog_issue", "catalog_issue_producer", "catalog_issue_date", "catalog_variant",
+    "catalog_issue_monetary_authority", "catalog_image", "currency_status_event", "external_identifier", "catalog_evidence",
 ]
 
 data = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))

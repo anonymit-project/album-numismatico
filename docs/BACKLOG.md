@@ -697,3 +697,11 @@ Trabajar en este orden, cerrando un bloque antes de pasar al siguiente. Las esti
 - [ ] Resolver en vivo los Items CELLAR de España y Mónaco; descargar XML/Formex originales y añadir fixtures permitidos.
 - [ ] Ejecutar el extractor Bundesbank contra HTML real y contrastar las ocho denominaciones/variantes con el archivo oficial.
 - [ ] Extender el piloto a catálogo oficial de billetes españoles; el Gabinete Numismático sigue siendo fuente de descubrimiento, no dataset validado.
+
+## Modelo mundial (D-049, 2026-12-27)
+
+- [x] Migración aditiva, pruebas sobre la copia del catálogo y documentación.
+- [x] Aplicar `20261227205720` en Supabase y regenerar `supabase/snapshot/catalog.sql`.
+- [ ] Importador: escribir en staging y publicar en el catálogo (incluida la evidencia que la interfaz aún lee).
+- [ ] Interfaz: leer `image_kind`, `image_scope` y `side` de `catalog_image`; llevar a datos la regla de mapa antiguo/nuevo del euro.
+- [ ] Interfaz de ejemplares personales y fotos propias (requiere Storage; revisar D-033).
