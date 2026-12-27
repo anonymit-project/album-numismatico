@@ -1,3 +1,5 @@
+-- AVISO (2026-12-27): no ejecutar contra la base real. Revierte a los diseños antiguos las
+-- 106 emisiones separadas por el cambio nacional de 2010. Ver docs/AUDIT_2026-12-27.md.
 -- Curated initial seed: Spanish peseta coin issues, 2000–2001.
 -- Sources: BOE-A-2000-10671, BOE-A-1999-23605, BOE-A-2001-5931,
 -- Banco de España peseta exchange leaflet, ISO 4217 Amendment 114.
