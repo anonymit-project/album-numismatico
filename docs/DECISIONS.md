@@ -491,3 +491,10 @@ Registro vivo de decisiones de producto. Las propuestas no aprobadas se etiqueta
 Solo fuentes abiertas (decisión de Cristian): BCE y Wikidata para datos, Commons para imágenes.
 Lo oficial se publica; una sola fuente comunitaria queda pendiente de contraste salvo orden expresa; las imágenes
 esperan revisión visual. Detalle en `docs/IMPORTER.md`.
+
+## D-051 — Una casilla por anverso distinto (2026-12-27)
+
+- **Estado:** aprobada por el usuario; precisa D-045.
+- El álbum es personal: interesan las caras distintas, no la exhaustividad. Emisiones, años y cambios de la cara común no crean casillas. Aplica a todos los países.
+- «Anverso» es la cara que distingue la pieza (en el euro, la nacional). Si dos piezas comparten una cara pero difieren en otra no común, son casillas distintas.
+- Implementación: `albumFaceKey` y `mergeSameFacePieces` en `src/data/album.ts`. El catálogo y las posesiones no se modifican.

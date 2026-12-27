@@ -37,8 +37,8 @@ Una fuente nueva es un módulo en `sources/` y una función `from…` en `normal
 
 ## Etapa 1: euro (27-12-2026, copia local)
 
-`supabase/data/20261227_euro_official.sql` añade 731 monedas (244 caras nacionales y 487 conmemorativas
-2004-2026) con foto oficial revisada. **No aplicado en la base real.** Se regenera con
+`supabase/data/20261227_euro_official.sql` añadió 731 monedas (244 caras nacionales y 487 conmemorativas
+2004-2026) con foto oficial revisada. **Aplicado en la base real el 27-12-2026** con la aprobación de Cristian (aún no está en `supabase/snapshot`). Se regenera con
 `npm run import -- --publish --require-image` (solo BCE) y `scripts/importer/export-sql.mjs`.
 
 Fuera: 8 piezas sin foto válida (BCE sin imagen o repetida, fondo negro o baja resolución), las de España
