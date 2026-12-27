@@ -496,6 +496,7 @@ esperan revisión visual. Detalle en `docs/IMPORTER.md`.
 
 - **Estado:** aprobada por el usuario; precisa D-045.
 - El álbum es personal: interesan las caras distintas, no la exhaustividad. Emisiones, años y cambios de la cara común no crean casillas. Aplica a todos los países.
+- Los céntimos españoles anteriores y posteriores a 2010 son anversos distintos (aclaración del usuario): dos casillas, no una.
 - «Anverso» es la cara que distingue la pieza (en el euro, la nacional). Si dos piezas comparten una cara pero difieren en otra no común, son casillas distintas.
 - Implementación: `albumFaceKey` y `mergeSameFacePieces` en `src/data/album.ts`. El catálogo y las posesiones no se modifican.
 

@@ -256,17 +256,10 @@ export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issue
 // D-051: el álbum tiene una casilla por cara distintiva, no por emisión ni generación de diseño.
 // Las caras comunes del euro (globo y mapas) no distinguen piezas.
 const COMMON_SIDE_IDS = new Set(["037", "067", "068"].map((n) => `30000000-0000-4000-8000-000000000${n}`));
-// Caras con identificador propio pero el mismo motivo: céntimos anteriores y posteriores a 2010.
-const SAME_FACE_AS: Record<string, string> = {
-  "30000000-0000-4000-8000-000000000069": "30000000-0000-4000-8000-000000000033",
-  "30000000-0000-4000-8000-000000000070": "30000000-0000-4000-8000-000000000034",
-};
-
 export function albumFaceKey(piece: AlbumPiece): string {
   const { design } = piece;
   const faces = [design.obverse_side_id, design.reverse_side_id]
-    .filter((id) => !COMMON_SIDE_IDS.has(id))
-    .map((id) => SAME_FACE_AS[id] ?? id);
+    .filter((id) => !COMMON_SIDE_IDS.has(id));
   return [design.item_type, design.primary_issuer_id, design.currency_id, faceValue(piece), ...faces].join("|");
 }
 
