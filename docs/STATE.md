@@ -3,7 +3,7 @@
 - Auditoría completa y prioridades en `docs/AUDIT_2026-12-27.md`; prevalece sobre las cifras históricas de este documento.
 - Corregidos: CI, recorte de anversos panorámicos del BDE, paginación de consultas y aviso de imágenes caídas. Añadida la ficha de pieza con ambas caras a color, procedencia y datos técnicos.
 - **No ejecutar `supabase/seed.sql` contra la base real**: desharía la separación de diseños de 2010.
-- Pendiente: contraste con Supabase y revisión de las fotografías reales.
+- Pendiente: contraste con Supabase y aplicar allí `supabase/data/20261227_official_ecb_images.sql` (18 imágenes oficiales).
 
 ## Piloto técnico inicial de ingesta — 2026-12-25 (última actualización)
 
