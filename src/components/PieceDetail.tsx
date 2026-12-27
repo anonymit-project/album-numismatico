@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { AlbumPiece, AlbumSide } from "../data/album";
 import { getIssuePeriod, getPieceFaceValues } from "../data/album";
-import { IMAGE_KIND_LABELS, SIDE_LABELS, SideArtwork } from "./ItemArtwork";
+import { IMAGE_KIND_LABELS, SIDE_LABELS, SideArtwork, ownPhotoImage } from "./ItemArtwork";
+import type { UserPhoto } from "../data/ownPieces";
 
 const UNDOCUMENTED = "Sin documentar";
 /** Por debajo de este tamaño la imagen se ve borrosa al ampliarla en la ficha. */
@@ -42,7 +43,7 @@ function DetailSide({ piece, side, denomination }: { piece: AlbumPiece; side: Al
   );
 }
 
-export function PieceDetail({ piece, onClose }: { piece: AlbumPiece; onClose: () => void }) {
+export function PieceDetail({ piece, photos, onClose }: { piece: AlbumPiece; photos: UserPhoto[]; onClose: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -72,6 +73,19 @@ export function PieceDetail({ piece, onClose }: { piece: AlbumPiece; onClose: ()
         <DetailSide piece={piece} side="obverse" denomination={denomination} />
         <DetailSide piece={piece} side="reverse" denomination={denomination} />
       </div>
+      {photos.length ? (
+        <section className="piece-detail-own">
+          <h3>Tus fotos</h3>
+          <div>
+            {photos.map((photo) => (
+              <figure key={photo.id}>
+                <SideArtwork side={photo.side} image={photo.url ? ownPhotoImage(photo.url) : null} itemType={piece.design.item_type} denomination={denomination} />
+                <figcaption>{SIDE_LABELS[photo.side]}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      ) : null}
       <dl className="piece-detail-facts">
         <div><dt>Emisiones</dt><dd>{getIssuePeriod(piece) ?? UNDOCUMENTED}</dd></div>
         <div><dt>{isBanknote ? "Material" : "Metal"}</dt><dd>{distinctValues(piece.issues.map((issue) => issue.metal))}</dd></div>

@@ -2,10 +2,11 @@ import { useEffect, useMemo, useState } from "react";
 import { CollectionEntryEditor } from "../components/CollectionEntryEditor";
 import { useAuth } from "../auth/AuthProvider";
 import {
-  createCollectionEntry, deleteCollectionEntry, filterAlbumPieces, getPieceFaceValues,
+  createCollectionEntry, filterAlbumPieces, getPieceFaceValues,
   loadAlbumSnapshot, updateCollectionEntry,
 } from "../data/album";
 import type { AlbumPiece, CollectionEntry } from "../data/album";
+import { deleteEntryWithPhotos } from "../data/ownPieces";
 
 export function SearchView() {
   const { session } = useAuth();
@@ -44,7 +45,7 @@ export function SearchView() {
 
   async function remove() {
     if (!selected?.entry) return;
-    await deleteCollectionEntry(selected.entry.id);
+    await deleteEntryWithPhotos(selected.entry.id);
     setSelected(null);
     await refresh();
   }
@@ -61,6 +62,6 @@ export function SearchView() {
       </div>
       {piece.entries.length ? <div className="search-entry-actions">{piece.entries.map((entry) => <button key={entry.id} type="button" className="secondary-button" onClick={() => setSelected({ piece, entry })}>Editar posesión</button>)}</div> : <button type="button" onClick={() => setSelected({ piece, entry: null })}>Registrar diseño</button>}
     </article>)}</section>
-    {selected ? <div className="editor-overlay"><CollectionEntryEditor piece={selected.piece} entry={selected.entry} onSave={save} onDelete={selected.entry ? remove : undefined} onCancel={() => setSelected(null)} /></div> : null}
+    {selected ? <div className="editor-overlay"><CollectionEntryEditor piece={selected.piece} entry={selected.entry} photos={null} onSave={save} onDelete={selected.entry ? remove : undefined} onCancel={() => setSelected(null)} /></div> : null}
   </>;
 }

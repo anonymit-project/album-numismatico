@@ -2,7 +2,14 @@ import { useState } from "react";
 import { getCoinFraming } from "../data/imageFraming";
 import type { AlbumSide, CatalogImageKind, CatalogSideImage } from "../data/album";
 
-export const IMAGE_KIND_LABELS: Record<CatalogImageKind, string> = {
+export type DisplayImage = Omit<CatalogSideImage, "kind"> & { kind: CatalogImageKind | "own_photo" };
+
+export function ownPhotoImage(url: string): DisplayImage {
+  return { url, kind: "own_photo", year: null, author: null, referenceUrl: null, license: null, attribution: null, restrictions: null };
+}
+
+export const IMAGE_KIND_LABELS: Record<DisplayImage["kind"], string> = {
+  own_photo: "Tu foto",
   photograph: "Fotografía",
   official_image: "Imagen oficial",
   digital_reproduction: "Reproducción digital",
@@ -13,7 +20,7 @@ export const SIDE_LABELS: Record<AlbumSide, string> = { obverse: "Anverso", reve
 
 type SideArtworkProps = {
   side: AlbumSide;
-  image: CatalogSideImage | null;
+  image: DisplayImage | null;
   itemType: "coin" | "banknote";
   denomination: string;
   onResolution?: (shortestSidePx: number) => void;
@@ -31,7 +38,7 @@ export function SideArtwork({ side, image, itemType, denomination, onResolution 
   }
   const framing = itemType === "coin" ? getCoinFraming(image.url) : null;
   return (
-    <div className="artwork-image-frame">
+    <div className={`artwork-image-frame ${image.kind === "own_photo" ? "is-own-photo" : ""}`}>
       <img
         src={image.url}
         style={framing ?? undefined}
@@ -49,7 +56,7 @@ type ItemArtworkProps = {
   itemType: "coin" | "banknote";
   denomination: string;
   owned: boolean;
-  images: Record<AlbumSide, CatalogSideImage | null>;
+  images: Record<AlbumSide, DisplayImage | null>;
 };
 
 export function ItemArtwork({ itemType, denomination, owned, images }: ItemArtworkProps) {

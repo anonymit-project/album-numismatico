@@ -3,6 +3,7 @@ import { readFile, readdir } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { Client } from 'pg'
 import { assertBackfill, assertWorldModel } from './test-world-catalog.mjs'
+import { assertOwnPieces } from './test-own-pieces.mjs'
 
 const client = new Client({
   host: process.env.PGHOST ?? '127.0.0.1',
@@ -44,6 +45,12 @@ try {
       AS $$ SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
     GRANT USAGE ON SCHEMA auth TO authenticated;
     GRANT EXECUTE ON FUNCTION auth.uid() TO authenticated;
+    CREATE SCHEMA storage;
+    CREATE TABLE storage.buckets (id text PRIMARY KEY, name text NOT NULL, public boolean NOT NULL, file_size_limit bigint, allowed_mime_types text[]);
+    CREATE TABLE storage.objects (bucket_id text NOT NULL REFERENCES storage.buckets(id), name text NOT NULL, PRIMARY KEY (bucket_id, name));
+    ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY;
+    GRANT USAGE ON SCHEMA storage TO authenticated, anon;
+    GRANT SELECT, INSERT, DELETE ON storage.objects TO authenticated, anon;
   `)
   const migrationDirectory = resolve('supabase/migrations')
   const migrationFiles = (await readdir(migrationDirectory)).filter(file => file.endsWith('.sql')).sort()
@@ -223,6 +230,7 @@ try {
   assert.equal((await client.query('SELECT count(*)::int AS count FROM user_preferences WHERE owner_id=$1', [userA])).rows[0].count, 0)
 
   await assertWorldModel(client, rejected)
+  await assertOwnPieces(client, rejected)
 
   await client.query('ROLLBACK')
   console.log('PostgreSQL schema, logical collection uniqueness, and two-user RLS isolation checks passed.')

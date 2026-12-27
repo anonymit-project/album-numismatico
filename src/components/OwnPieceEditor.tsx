@@ -1,0 +1,80 @@
+import { useState } from "react";
+import type { FormEvent } from "react";
+import type { OwnPiece, OwnPieceValues, PhotoChanges, UserPhoto } from "../data/ownPieces";
+import { PhotoFields } from "./PhotoFields";
+
+type Props = {
+  piece: OwnPiece | null;
+  photos: UserPhoto[];
+  countries: string[];
+  onSave: (values: OwnPieceValues, changes: PhotoChanges) => Promise<void>;
+  onDelete?: () => Promise<void>;
+  onCancel: () => void;
+};
+
+export function OwnPieceEditor({ piece, photos, countries, onSave, onDelete, onCancel }: Props) {
+  const [itemType, setItemType] = useState<OwnPieceValues["item_type"]>(piece?.item_type ?? "coin");
+  const [country, setCountry] = useState(piece?.country_name ?? "");
+  const [denomination, setDenomination] = useState(piece?.denomination ?? "");
+  const [year, setYear] = useState(piece?.year?.toString() ?? "");
+  const [quantity, setQuantity] = useState(String(piece?.quantity ?? 1));
+  const [grade, setGrade] = useState(piece?.condition_grade?.toString() ?? "");
+  const [notes, setNotes] = useState(piece?.notes ?? "");
+  const [changes, setChanges] = useState<PhotoChanges>({});
+  const [busy, setBusy] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function run(action: () => Promise<void>, fallback: string) {
+    setBusy(true);
+    setError(null);
+    try {
+      await action();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : fallback);
+      setBusy(false);
+    }
+  }
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const parsedYear = year ? Number(year) : null;
+    const parsedQuantity = Number(quantity);
+    if (!country.trim() || !denomination.trim()) return setError("Indica el país y el valor.");
+    if (!Number.isInteger(parsedQuantity) || parsedQuantity < 1) return setError("La cantidad debe ser un entero mayor que cero.");
+    if (parsedYear !== null && (!Number.isInteger(parsedYear) || parsedYear < 1 || parsedYear > 9999)) return setError("El año debe estar entre 1 y 9999.");
+    void run(() => onSave({
+      item_type: itemType,
+      country_name: country.trim(),
+      denomination: denomination.trim(),
+      year: parsedYear,
+      quantity: parsedQuantity,
+      condition_grade: grade ? Number(grade) : null,
+      notes: notes.trim() || null,
+    }, changes), "No se pudo guardar la pieza.");
+  }
+
+  return (
+    <form className="collection-editor" onSubmit={submit} noValidate>
+      <h3>{piece ? "Editar pieza propia" : "Añadir pieza propia"}</h3>
+      <p>Para monedas y billetes que no están en el catálogo. Solo tú la ves.</p>
+      <div className="editor-grid">
+        <label>Tipo<select value={itemType} onChange={(event) => setItemType(event.target.value as OwnPieceValues["item_type"])}><option value="coin">Moneda</option><option value="banknote">Billete</option></select></label>
+        <label>País<input list="own-piece-countries" maxLength={120} value={country} onChange={(event) => setCountry(event.target.value)} /></label>
+        <label>Valor<input maxLength={120} placeholder="100 yenes" value={denomination} onChange={(event) => setDenomination(event.target.value)} /></label>
+        <label>Año (opcional)<input type="number" value={year} onChange={(event) => setYear(event.target.value)} /></label>
+        <label>Cantidad<input type="number" min="1" value={quantity} onChange={(event) => setQuantity(event.target.value)} /></label>
+        <label>Conservación<select value={grade} onChange={(event) => setGrade(event.target.value)}><option value="">Sin evaluar</option>{[1,2,3,4,5].map((value) => <option key={value} value={value}>{value}</option>)}</select></label>
+      </div>
+      <datalist id="own-piece-countries">{countries.map((name) => <option key={name} value={name} />)}</datalist>
+      <PhotoFields photos={photos} changes={changes} onChange={setChanges} />
+      <label>Notas privadas<textarea rows={3} value={notes} onChange={(event) => setNotes(event.target.value)} /></label>
+      {error ? <p className="form-error" role="alert">{error}</p> : null}
+      <div className="editor-actions">
+        <button type="submit" disabled={busy}>{busy ? "Guardando…" : "Guardar"}</button>
+        {piece && onDelete ? <button className="secondary-button danger-button" type="button" disabled={busy} onClick={() => confirmDelete ? void run(onDelete, "No se pudo eliminar.") : setConfirmDelete(true)}>{confirmDelete ? "Confirmar: se borran también las fotos" : "Eliminar"}</button> : null}
+        <button className="secondary-button" type="button" disabled={busy} onClick={onCancel}>Cancelar</button>
+      </div>
+    </form>
+  );
+}

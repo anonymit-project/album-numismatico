@@ -11,6 +11,7 @@ Documento de requisitos, no asesoramiento jurídico ni política publicada.
 - No enviar fotografías a servicios de IA sin información y consentimiento adecuados.
 - El consentimiento para usar fotos para mejorar el sistema debe ser separado y opcional.
 - Eliminar EXIF/GPS y otros metadatos innecesarios de las fotos subidas.
+- Fotos propias (D-052): bucket privado por usuario, enlaces firmados temporales y recodificación sin EXIF/GPS antes de subir.
 - No almacenar credenciales ni secretos en el cliente.
 - Aplicar controles de acceso por usuario en backend y probarlos.
 

@@ -1,20 +1,25 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import type { AlbumPiece, CollectionEntry } from "../data/album";
+import type { PhotoChanges, UserPhoto } from "../data/ownPieces";
+import { PhotoFields } from "./PhotoFields";
 
 type Props = {
   piece: AlbumPiece;
   entry: CollectionEntry | null;
-  onSave: (values: { quantity: number; specificYear: number | null; conditionGrade: number | null; notes: string | null }) => Promise<void>;
+  /** null cuando la base de datos todavía no admite fotos propias. */
+  photos: UserPhoto[] | null;
+  onSave: (values: { quantity: number; specificYear: number | null; conditionGrade: number | null; notes: string | null }, changes: PhotoChanges) => Promise<void>;
   onDelete?: () => Promise<void>;
   onCancel: () => void;
 };
 
-export function CollectionEntryEditor({ piece, entry, onSave, onDelete, onCancel }: Props) {
+export function CollectionEntryEditor({ piece, entry, photos, onSave, onDelete, onCancel }: Props) {
   const [quantity, setQuantity] = useState(String(entry?.quantity ?? 1));
   const [specificYear, setSpecificYear] = useState(entry?.specific_year?.toString() ?? "");
   const [conditionGrade, setConditionGrade] = useState(entry?.condition_grade?.toString() ?? "");
   const [notes, setNotes] = useState(entry?.notes ?? "");
+  const [changes, setChanges] = useState<PhotoChanges>({});
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -38,7 +43,7 @@ export function CollectionEntryEditor({ piece, entry, onSave, onDelete, onCancel
     setBusy(true);
     setError(null);
     try {
-      await onSave({ quantity: parsedQuantity, specificYear: parsedYear, conditionGrade: parsedGrade, notes: notes.trim() || null });
+      await onSave({ quantity: parsedQuantity, specificYear: parsedYear, conditionGrade: parsedGrade, notes: notes.trim() || null }, changes);
     } catch (saveError) {
       setError(saveError instanceof Error ? saveError.message : "No se pudo guardar la posesión.");
     } finally {
@@ -55,6 +60,7 @@ export function CollectionEntryEditor({ piece, entry, onSave, onDelete, onCancel
         <label>Año de acuñación (opcional)<input min="1" max="9999" step="1" type="number" value={specificYear} onChange={(event) => setSpecificYear(event.target.value)} placeholder="No distingue diseños" /></label>
         <label>Conservación<select value={conditionGrade} onChange={(event) => setConditionGrade(event.target.value)}><option value="">Sin evaluar</option>{[1,2,3,4,5].map((grade) => <option key={grade} value={grade}>{grade}</option>)}</select></label>
       </div>
+      {photos ? <PhotoFields photos={photos} changes={changes} onChange={setChanges} /> : null}
       <label>Notas privadas<textarea rows={3} value={notes} onChange={(event) => setNotes(event.target.value)} /></label>
       {error ? <p className="form-error" role="alert">{error}</p> : null}
       <div className="editor-actions">

@@ -498,3 +498,12 @@ esperan revisión visual. Detalle en `docs/IMPORTER.md`.
 - El álbum es personal: interesan las caras distintas, no la exhaustividad. Emisiones, años y cambios de la cara común no crean casillas. Aplica a todos los países.
 - «Anverso» es la cara que distingue la pieza (en el euro, la nacional). Si dos piezas comparten una cara pero difieren en otra no común, son casillas distintas.
 - Implementación: `albumFaceKey` y `mergeSameFacePieces` en `src/data/album.ts`. El catálogo y las posesiones no se modifican.
+
+## D-052 — Piezas y fotos propias (2026-12-27)
+
+- **Estado:** propuesta; levanta para V1 la exclusión de fotografías personales de D-033/D-039.
+- Una pieza que no está en el catálogo se registra como `user_own_piece`: privada, sin mezclarse con el catálogo ni contar en el progreso.
+- Las fotos (`user_photo`) pertenecen a una pieza propia o a una posesión del catálogo, una por cara.
+- Los ficheros van al bucket privado `user-photos`, en una carpeta por usuario, y se ven con enlaces firmados de una hora. Antes de subir se recodifican (máx. 1600 px), lo que elimina EXIF y GPS.
+- En el álbum, una foto propia solo ocupa la cara para la que el catálogo no tiene imagen; la ficha las muestra todas aparte.
+- Límite conocido: borrar la cuenta elimina las filas en cascada, pero no los ficheros del almacenamiento.

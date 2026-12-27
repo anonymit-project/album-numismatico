@@ -1,13 +1,16 @@
 import { useEffect, useMemo, useState } from "react";
 import { CollectionEntryEditor } from "../components/CollectionEntryEditor";
-import { ItemArtwork } from "../components/ItemArtwork";
+import { ItemArtwork, ownPhotoImage } from "../components/ItemArtwork";
+import { OwnPieceEditor } from "../components/OwnPieceEditor";
 import { PieceDetail } from "../components/PieceDetail";
 import { useAuth } from "../auth/AuthProvider";
 import {
-  calculateProgress, createCollectionEntry, deleteCollectionEntry, getIssuePeriod, groupAlbumPieces, getPieceFaceValues,
+  calculateProgress, createCollectionEntry, getIssuePeriod, groupAlbumPieces, getPieceFaceValues,
   filterAlbumPieces, loadAlbumSnapshot, updateCollectionEntry,
 } from "../data/album";
-import type { AlbumPiece, AlbumPreferences, CollectionEntry } from "../data/album";
+import type { AlbumPiece, AlbumPreferences, AlbumSide, CollectionEntry } from "../data/album";
+import { createOwnPiece, deleteEntryWithPhotos, deleteOwnPiece, filterOwnPieces, loadOwnCollection, savePhotos, updateOwnPiece } from "../data/ownPieces";
+import type { OwnPiece, OwnPieceValues, PhotoChanges, PhotoSubject, UserPhoto } from "../data/ownPieces";
 import { loadAlbumPreferences, saveAlbumPreferences } from "../data/preferences";
 
 const defaults: AlbumPreferences = { issuerId: "", currencyId: "", itemType: "all", ownership: "all", layout: "grid" };
@@ -21,11 +24,14 @@ export function AlbumView() {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<{ pieceId: string; entry: CollectionEntry | null } | null>(null);
   const [detailId, setDetailId] = useState<string | null>(null);
+  const [own, setOwn] = useState<{ available: boolean; pieces: OwnPiece[]; photos: UserPhoto[] }>({ available: false, pieces: [], photos: [] });
+  const [ownSelected, setOwnSelected] = useState<{ piece: OwnPiece | null } | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   async function refresh() {
-    const snapshot = await loadAlbumSnapshot();
+    const [snapshot, collection] = await Promise.all([loadAlbumSnapshot(), loadOwnCollection()]);
+    setOwn(collection);
     setPieces(snapshot.pieces);
     setIssuers(snapshot.issuers);
     setCurrencies(snapshot.currencies);
@@ -33,9 +39,10 @@ export function AlbumView() {
 
   useEffect(() => {
     let active = true;
-    Promise.all([loadAlbumSnapshot(), loadAlbumPreferences(session!.user.id)])
-      .then(([snapshot, saved]) => {
+    Promise.all([loadAlbumSnapshot(), loadAlbumPreferences(session!.user.id), loadOwnCollection()])
+      .then(([snapshot, saved, collection]) => {
         if (!active) return;
+        setOwn(collection);
         setPieces(snapshot.pieces);
         setIssuers(snapshot.issuers);
         setCurrencies(snapshot.currencies);
@@ -59,20 +66,61 @@ export function AlbumView() {
     }
   }
 
-  async function save(values: { quantity: number; specificYear: number | null; conditionGrade: number | null; notes: string | null }) {
-    if (!selected) return;
-    if (selected.entry) await updateCollectionEntry(selected.entry.id, values);
-    else await createCollectionEntry({ designId: selected.pieceId, ...values });
+  const entryPhotos = (entryId: string) => own.photos.filter((photo) => photo.entry_id === entryId);
+  const ownPhotos = (pieceId: string) => own.photos.filter((photo) => photo.own_piece_id === pieceId);
+
+  // La ficha ya está guardada cuando se suben las fotos: si fallan, se avisa sin repetir el alta.
+  async function finishSave(subject: PhotoSubject, changes: PhotoChanges, current: UserPhoto[]) {
+    let photoError: string | null = null;
+    try {
+      await savePhotos(session!.user.id, subject, changes, current);
+    } catch (cause) {
+      photoError = `Se ha guardado la pieza, pero no todas las fotos. ${cause instanceof Error ? cause.message : ""}`;
+    }
     setSelected(null);
+    setOwnSelected(null);
     await refresh();
+    setError(photoError);
+  }
+
+  async function save(values: { quantity: number; specificYear: number | null; conditionGrade: number | null; notes: string | null }, changes: PhotoChanges) {
+    if (!selected) return;
+    let entryId = selected.entry?.id;
+    if (entryId) await updateCollectionEntry(entryId, values);
+    else entryId = await createCollectionEntry({ designId: selected.pieceId, ...values });
+    await finishSave({ entry_id: entryId }, changes, entryPhotos(entryId));
   }
 
   async function remove(entry: CollectionEntry) {
-    await deleteCollectionEntry(entry.id);
+    await deleteEntryWithPhotos(entry.id);
     setSelected(null);
     await refresh();
   }
 
+  async function saveOwn(values: OwnPieceValues, changes: PhotoChanges) {
+    let id = ownSelected?.piece?.id;
+    if (id) await updateOwnPiece(id, values);
+    else id = await createOwnPiece(values);
+    await finishSave({ own_piece_id: id }, changes, ownPhotos(id));
+  }
+
+  async function removeOwn(piece: OwnPiece) {
+    await deleteOwnPiece(piece.id, ownPhotos(piece.id));
+    setOwnSelected(null);
+    await refresh();
+  }
+
+  // Las fotos propias solo ocupan la cara para la que el catálogo no tiene imagen.
+  const cardImages = (piece: AlbumPiece) => {
+    const photos = piece.entries.flatMap((entry) => entryPhotos(entry.id));
+    const image = (side: AlbumSide) => {
+      const url = photos.find((photo) => photo.side === side)?.url;
+      return piece.images[side] ?? (url ? ownPhotoImage(url) : null);
+    };
+    return { obverse: image("obverse"), reverse: image("reverse") };
+  };
+
+  const visibleOwn = filterOwnPieces(own.pieces, { ...preferences, query }, issuers.find((issuer) => issuer.id === preferences.issuerId)?.name ?? null);
   const selectedPiece = selected ? pieces.find((piece) => piece.design.id === selected.pieceId) ?? null : null;
   const detailPiece = detailId ? pieces.find((piece) => piece.design.id === detailId) ?? null : null;
   if (loading) return <p className="loading-state">Cargando catálogo y colección…</p>;
@@ -82,6 +130,7 @@ export function AlbumView() {
     <div className="view-heading album-heading">
       <span className="eyebrow">Colección privada</span><h1>Mi álbum</h1>
       <p>Cada ficha representa un diseño visual. Los años de emisión se conservan como información histórica, sin duplicar piezas.</p>
+      {own.available ? <button type="button" className="card-action add-own-piece" onClick={() => setOwnSelected({ piece: null })}>Añadir pieza propia</button> : null}
     </div>
     <section className="progress-list" aria-label="Progreso por emisor y moneda">
       {progress.map((item) => <div className="progress-item" key={item.issuer + item.currency}>
@@ -108,7 +157,7 @@ export function AlbumView() {
     </section>
     {error ? <p className="form-error" role="alert">{error}</p> : null}
     <div className="album-results-heading"><strong>{visible.length} diseños</strong><span>Denominación y cronología ascendente</span></div>
-    {visible.length === 0 ? <div className="empty-state"><h2>{pieces.length ? "No hay piezas que coincidan" : "Catálogo vacío"}</h2><p>{pieces.length ? "Prueba a cambiar los filtros." : "Todavía no hay registros disponibles en el catálogo."}</p></div> :
+    {visible.length === 0 && visibleOwn.length > 0 ? null : visible.length === 0 ? <div className="empty-state"><h2>{pieces.length ? "No hay piezas que coincidan" : "Catálogo vacío"}</h2><p>{pieces.length ? "Prueba a cambiar los filtros." : "Todavía no hay registros disponibles en el catálogo."}</p></div> :
       groupAlbumPieces(visible).map((group) => <section key={group.title} aria-label={group.title}>
         <div className="album-results-heading"><h2>{group.title}</h2><span>{group.pieces.length} diseños</span></div>
         <div className={preferences.layout === "grid" ? "album-grid" : "album-list"}>
@@ -117,7 +166,7 @@ export function AlbumView() {
             const values = getPieceFaceValues(piece);
             const period = getIssuePeriod(piece);
             return <article className={`coin-card ${owned ? "is-owned" : "is-missing"}`} key={piece.design.id}>
-              <ItemArtwork itemType={piece.design.item_type} denomination={values[0] ?? "—"} owned={owned} images={piece.images} />
+              <ItemArtwork itemType={piece.design.item_type} denomination={values[0] ?? "—"} owned={owned} images={cardImages(piece)} />
               <div className="piece-content">
                 <div className="coin-card-top"><span>{piece.design.item_type === "coin" ? "Moneda" : "Billete"}</span><span>{piece.issuer.name}</span></div>
                 <h2>{values[0] ?? piece.currency.name}</h2>
@@ -137,7 +186,29 @@ export function AlbumView() {
           })}
         </div>
       </section>)}
-    {detailPiece ? <PieceDetail piece={detailPiece} onClose={() => setDetailId(null)} /> : null}
-    {selected && selectedPiece ? <div className="editor-overlay"><CollectionEntryEditor piece={selectedPiece} entry={selected.entry} onSave={save} onDelete={selected.entry ? () => remove(selected.entry as CollectionEntry) : undefined} onCancel={() => setSelected(null)} /></div> : null}
+    {visibleOwn.length ? <section aria-label="Piezas propias">
+      <div className="album-results-heading"><h2>Piezas propias</h2><span>Fuera del catálogo · no cuentan en el progreso</span></div>
+      <div className={preferences.layout === "grid" ? "album-grid" : "album-list"}>
+        {visibleOwn.map((piece) => {
+          const photos = ownPhotos(piece.id);
+          const image = (side: AlbumSide) => { const url = photos.find((photo) => photo.side === side)?.url; return url ? ownPhotoImage(url) : null; };
+          return <article className="coin-card is-owned" key={piece.id}>
+            <ItemArtwork itemType={piece.item_type} denomination={piece.denomination} owned images={{ obverse: image("obverse"), reverse: image("reverse") }} />
+            <div className="piece-content">
+              <div className="coin-card-top"><span>{piece.item_type === "coin" ? "Moneda" : "Billete"}</span><span>{piece.country_name}</span></div>
+              <h2>{piece.denomination}</h2>
+              <p className="piece-description">{piece.notes}</p>
+              <div className="piece-facts">{piece.year ? <span>Año: {piece.year}</span> : null}<span>Pieza propia</span></div>
+              <div className="piece-actions">
+                <div className="entry-row"><span>{piece.quantity === 1 ? "1 ejemplar" : `${piece.quantity} ejemplares`}</span><button type="button" className="text-button" onClick={() => setOwnSelected({ piece })}>Editar</button></div>
+              </div>
+            </div>
+          </article>;
+        })}
+      </div>
+    </section> : null}
+    {ownSelected ? <div className="editor-overlay"><OwnPieceEditor piece={ownSelected.piece} photos={ownSelected.piece ? ownPhotos(ownSelected.piece.id) : []} countries={issuers.map((issuer) => issuer.name)} onSave={saveOwn} onDelete={ownSelected.piece ? () => removeOwn(ownSelected.piece as OwnPiece) : undefined} onCancel={() => setOwnSelected(null)} /></div> : null}
+    {detailPiece ? <PieceDetail piece={detailPiece} photos={detailPiece.entries.flatMap((entry) => entryPhotos(entry.id))} onClose={() => setDetailId(null)} /> : null}
+    {selected && selectedPiece ? <div className="editor-overlay"><CollectionEntryEditor piece={selectedPiece} entry={selected.entry} photos={own.available ? (selected.entry ? entryPhotos(selected.entry.id) : []) : null} onSave={save} onDelete={selected.entry ? () => remove(selected.entry as CollectionEntry) : undefined} onCancel={() => setSelected(null)} /></div> : null}
   </>;
 }

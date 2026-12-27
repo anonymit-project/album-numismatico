@@ -224,3 +224,20 @@ button { cursor: pointer; }
 .piece-detail-issues th, .piece-detail-issues td { padding: 7px 0; border-top: 1px solid var(--line); text-align: left; }
 .piece-detail-issues th:last-child, .piece-detail-issues td:last-child { text-align: right; }
 .album-results-heading h2 { margin: 0; color: var(--ink); font-size: 18px; }
+
+/* D-052: piezas y fotos propias */
+.add-own-piece { margin-top: 12px; }
+.editor-overlay .collection-editor { margin: auto; }
+.photo-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; border: 0; }
+.photo-fields legend { margin-bottom: 6px; color: #586873; font-size: 11px; font-weight: 700; }
+.photo-field { display: grid; justify-items: center; align-content: start; gap: 6px; font-size: 12px; }
+.photo-field img, .photo-field-empty { width: 100%; height: 130px; border: 1px solid var(--line); border-radius: 8px; object-fit: contain; }
+.photo-field-empty { display: grid; place-items: center; color: var(--muted); border-style: dashed; }
+.collection-editor .photo-field-pick { position: relative; display: block; min-height: 36px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 7px; color: var(--ink); cursor: pointer; }
+.photo-field-pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.photo-field-pick:focus-within { outline: 2px solid var(--gold); outline-offset: 2px; }
+.artwork-image-frame.is-own-photo img { mix-blend-mode: normal; }
+.piece-detail-own > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+.piece-detail-own figure { margin: 0; min-width: 0; text-align: center; }
+.piece-detail-own figcaption { color: var(--muted); font-size: 12px; }
+.piece-detail-own figure > :first-child { max-width: 240px; margin: 0 auto; }

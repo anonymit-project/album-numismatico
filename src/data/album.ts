@@ -134,12 +134,12 @@ export function getCatalogImageKind(imageId: string, evidenceRows: Pick<Evidence
     : null;
 }
 
-function requireClient() {
+export function requireClient() {
   if (!supabase) throw new Error("Supabase no está configurado.");
   return supabase;
 }
 
-function ensureNoError(error: { message: string; code?: string } | null): void {
+export function ensureNoError(error: { message: string; code?: string } | null): void {
   if (error?.code === "23505") {
     throw new Error("Ya tienes registrada esta variante visual. Edita la posesión existente.");
   }
@@ -379,16 +379,17 @@ export async function createCollectionEntry(input: {
   specificYear: number | null;
   conditionGrade: number | null;
   notes: string | null;
-}): Promise<void> {
-  const { error } = await requireClient().from("user_collection_entry").insert({
+}): Promise<string> {
+  const { data, error } = await requireClient().from("user_collection_entry").insert({
     catalog_design_id: input.designId,
     catalog_issue_id: null,
     quantity: input.quantity,
     specific_year: input.specificYear,
     condition_grade: input.conditionGrade,
     notes: input.notes,
-  });
+  }).select("id").single();
   ensureNoError(error);
+  return data!.id;
 }
 
 export async function updateCollectionEntry(id: string, input: {
