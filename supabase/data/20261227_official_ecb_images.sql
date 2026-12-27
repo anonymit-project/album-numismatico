@@ -1,7 +1,13 @@
 -- Sustituye 18 imágenes de baja resolución, caídas o de comercios por las oficiales del BCE (540×540),
 -- revisadas una a una el 2026-12-27, y corrige el año de la imagen de 2 € Felipe VI.
 -- No crea ni borra piezas. Aborta sin cambios si la base no contiene exactamente lo esperado.
--- Antes de ejecutar: exportar catalog_image y catalog_evidence.
+-- APLICADO en producción el 2026-12-27. No volver a ejecutar.
+-- Copia previa en la base: backup_20261227.catalog_image y backup_20261227.catalog_evidence. Para deshacer:
+--   UPDATE public.catalog_image i SET (catalog_issue_id,storage_uri,author,reference_uri,license,attribution,restrictions,license_verified_on)
+--     = (b.catalog_issue_id,b.storage_uri,b.author,b.reference_uri,b.license,b.attribution,b.restrictions,b.license_verified_on)
+--     FROM backup_20261227.catalog_image b WHERE b.id = i.id;
+--   UPDATE public.catalog_evidence e SET (source_id,excerpt,reviewed_at) = (b.source_id,b.excerpt,b.reviewed_at)
+--     FROM backup_20261227.catalog_evidence b WHERE b.id = e.id;
 BEGIN;
 
 CREATE TEMP TABLE replacement (old_uri text PRIMARY KEY, new_uri text NOT NULL, shown_year integer NOT NULL) ON COMMIT DROP;
