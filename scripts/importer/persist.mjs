@@ -103,7 +103,7 @@ export async function publish(db, run, { candidateId, decision, reviewed = {} })
   const issuerId = await findOrCreate(db, {
     subjectType: 'issuer', identifier: item.issuer.qid && { system: 'wikidata', id: item.issuer.qid },
     find: [`SELECT id FROM issuer x WHERE (iso3166_1_alpha2 = $1 OR lower(name) = lower($2)) ${unclaimed('issuer', item.issuer.qid)}`, [item.issuer.alpha2 ?? null, item.issuer.name]],
-    create: () => insert(db, 'issuer', { name: item.issuer.name, issuer_type: item.issuer.sovereign === false ? 'other' : 'sovereign_state',
+    create: () => insert(db, 'issuer', { name: item.issuer.name, issuer_type: item.issuer.type ?? (item.issuer.sovereign === false ? 'other' : 'sovereign_state'),
       iso3166_1_alpha2: item.issuer.alpha2 ?? null, iso3166_1_alpha3: item.issuer.alpha3 ?? null }),
   })
   const currencyId = await findOrCreate(db, {
@@ -163,10 +163,10 @@ export async function publish(db, run, { candidateId, decision, reviewed = {} })
     const checked = reviewed[picture.url]
     // `only` names the one record a picture belongs to when the source reuses it on another.
     if (!checked || (checked.only && checked.only !== item.title)) continue
-    const imageId = await insert(db, 'catalog_image', { catalog_issue_id: issueId, storage_uri: picture.url, reference_uri: item.uri, ...IMAGE_TERMS,
+    const imageId = await insert(db, 'catalog_image', { catalog_issue_id: issueId, storage_uri: picture.url, reference_uri: item.uri, ...(item.imageTerms ?? IMAGE_TERMS),
       license_verified_on: checked.reviewedOn, side: picture.side, image_kind: 'official_image', image_scope: 'issue_specific',
       width_px: checked.width, height_px: checked.height, content_sha256: checked.sha256, validation_status: 'validated', confidence: 'high' })
-    for (const [field, value] of [['image_type', 'official_image'], ['design_side_id', obverseId], ['image_scope', 'issue_specific']]) {
+    for (const [field, value] of [['image_type', 'official_image'], ['design_side_id', picture.side === 'reverse' ? reverseId : obverseId], ['image_scope', 'issue_specific']]) {
       await evidence('catalog_image', imageId, field, value)
     }
   }

@@ -3,10 +3,11 @@ import { classify } from './classify.mjs'
 import { fromEcb, fromEcbNational, fromWikidata } from './normalize.mjs'
 import * as commons from './sources/commons.mjs'
 import * as ecb from './sources/ecb.mjs'
+import * as notes from './sources/ecb-banknotes.mjs'
 import * as wikidata from './sources/wikidata.mjs'
 import { finishRun, loadCatalogue, publish, stage, stageImage, startRun } from './persist.mjs'
 
-export const connectors = { [wikidata.connector.code]: wikidata.connector, [ecb.connector.code]: ecb.connector, [ecb.nationalConnector.code]: ecb.nationalConnector }
+export const connectors = { [wikidata.connector.code]: wikidata.connector, [ecb.connector.code]: ecb.connector, [ecb.nationalConnector.code]: ecb.nationalConnector, [notes.connector.code]: notes.connector }
 
 /** Returns [{ connector, records, items }] without touching any database. */
 export async function collect(fetcher, domains, { log = () => {} } = {}) {

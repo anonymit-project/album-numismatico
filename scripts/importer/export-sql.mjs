@@ -1,5 +1,6 @@
 // SQL with the rows a local import added to the catalogue, to review and apply elsewhere.
-// node scripts/importer/export-sql.mjs <imported database> <out.sql>
+// node scripts/importer/export-sql.mjs <imported database> <out.sql> [baseline database]
+// Without a baseline database, one is rebuilt from the migrations and supabase/snapshot.
 import { writeFile } from 'node:fs/promises'
 import { Client } from 'pg'
 import { createLocalDb } from './local-db.mjs'
@@ -9,11 +10,15 @@ const TABLES = ['catalog_source', 'issuer', 'currency', 'denomination', 'design_
   'producer', 'catalog_issue_producer', 'catalog_image', 'catalog_evidence', 'external_identifier']
 const QUOTE = '$rows$'
 
-const [database, out] = process.argv.slice(2)
+const [database, out, from] = process.argv.slice(2)
 if (!database || !out) throw new Error('Usage: export-sql.mjs <imported database> <out.sql>')
-const baseline = await createLocalDb('album_baseline')
-const imported = new Client({ host: '127.0.0.1', port: Number(process.env.PGPORT ?? 5432), database, user: process.env.PGUSER ?? 'postgres', password: process.env.PGPASSWORD })
-await imported.connect()
+const connect = async name => {
+  const client = new Client({ host: '127.0.0.1', port: Number(process.env.PGPORT ?? 5432), database: name, user: process.env.PGUSER ?? 'postgres', password: process.env.PGPASSWORD })
+  await client.connect()
+  return client
+}
+const baseline = from ? await connect(from) : await createLocalDb('album_baseline')
+const imported = await connect(database)
 try {
   const lines = ['BEGIN;']
   const summary = {}
