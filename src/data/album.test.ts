@@ -210,14 +210,14 @@ describe("mergeSameFacePieces", () => {
   }) as unknown as AlbumPiece;
 
   it("deja una casilla por cara nacional y conserva las posesiones", () => {
-    const merged = mergeSameFacePieces([coin("a", "034", "067", 2001, true), coin("b", "034", "068", 2007), coin("c", "070", "068", 2010, true)]);
+    const merged = mergeSameFacePieces([coin("a", "034", "067", 2001, true), coin("b", "034", "068", 2007), coin("c", "034", "068", 2008, true)]);
     expect(merged).toHaveLength(1);
     expect(merged[0]!.design.id).toBe("c");
-    expect(merged[0]!.issues.map((issue) => issue.year)).toEqual([2001, 2007, 2010]);
+    expect(merged[0]!.issues.map((issue) => issue.year)).toEqual([2001, 2007, 2008]);
     expect(merged[0]!.entries.map((entry) => entry.id)).toEqual(["entry-a", "entry-c"]);
   });
 
   it("no agrupa caras distintas aunque compartan la otra", () => {
-    expect(mergeSameFacePieces([coin("a", "035", "068", 2007), coin("b", "071", "068", 2010), coin("c", "035", "099", 2007)])).toHaveLength(3);
+    expect(mergeSameFacePieces([coin("a", "035", "068", 2007), coin("b", "071", "068", 2010), coin("c", "035", "099", 2007), coin("d", "069", "068", 2010), coin("e", "033", "068", 2009)])).toHaveLength(5);
   });
 });
