@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { EMPTY_MEDIA, buildAlbumPieces, loadCatalogIndex, loadCatalogMedia } from "./album";
-import type { CatalogIndex, CatalogMedia } from "./album";
+import type { CatalogIndex, CatalogMedia, CollectionEntry } from "./album";
 import { loadOwnCollection, signPhotos } from "./ownPieces";
 import type { OwnPiece, UserPhoto } from "./ownPieces";
 
@@ -55,7 +55,12 @@ export function useAlbumData(userId: string | undefined, onError: (message: stri
   }, [index]);
 
   const pieces = useMemo(() => index ? buildAlbumPieces(index, media) : [], [index, media]);
-  return { pieces, own, loading, refresh, requestMedia };
+  // Marcar o quitar una pieza cambia solo las posesiones: no hace falta volver a descargar el índice.
+  const patchEntry = useCallback((id: string, entry: CollectionEntry | null) => {
+    setIndex((current) => current && { ...current, entries: [...current.entries.filter((row) => row.id !== id), ...(entry ? [entry] : [])] });
+  }, []);
+
+  return { pieces, own, loading, refresh, requestMedia, patchEntry };
 }
 
 /** Enlaces temporales de las fotos propias visibles; se piden una vez y se reutilizan. */

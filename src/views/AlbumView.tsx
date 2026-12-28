@@ -42,11 +42,15 @@ type SlotProps = {
   itemType: "coin" | "banknote";
   image: DisplayImage | null;
   onOpen: () => void;
+  /** Marca la pieza sin abrir nada; solo en los huecos que faltan. */
+  onMark?: () => void;
+  marking?: boolean;
 };
 
-function Slot({ number, label, caption, owned, quantity, itemType, image, onOpen }: SlotProps) {
+function Slot({ number, label, caption, owned, quantity, itemType, image, onOpen, onMark, marking }: SlotProps) {
   const tilt = [-2, 1.5, -1, 2, 0, -1.5][number % 6];
   return (
+    <div className={`slot-cell is-${itemType}`}>
     <button type="button" className={`slot ${owned ? "is-owned" : "is-missing"} is-${itemType}`} style={{ "--tilt": `${tilt}deg` } as CSSProperties} onClick={onOpen} aria-label={`${label}, ${caption}: ${owned ? "la tienes" : "te falta"}`}>
       <span className="slot-hole">
         {image ? <SideArtwork side="obverse" image={image} itemType={itemType} denomination={label} /> : null}
@@ -56,6 +60,8 @@ function Slot({ number, label, caption, owned, quantity, itemType, image, onOpen
       <span className="slot-label">{label}</span>
       <small>{caption}</small>
     </button>
+    {onMark ? <button type="button" className="slot-mark" disabled={marking} aria-label={`La tengo: ${label}, ${caption}`} onClick={onMark}>✓ La tengo</button> : null}
+    </div>
   );
 }
 
@@ -109,11 +115,18 @@ export function AlbumView() {
   const { session } = useAuth();
   const { route, go, back } = useRoute();
   const [error, setError] = useState<string | null>(null);
-  const { pieces, own, loading, refresh, requestMedia } = useAlbumData(session?.user.id, setError);
+  const { pieces, own, loading, refresh, requestMedia, patchEntry } = useAlbumData(session?.user.id, setError);
   const [mode, setMode] = useState<AlbumMode>("all");
   const [kind, setKind] = useState<Kind>("all");
   const [query, setQuery] = useState("");
   const [another, setAnother] = useState<{ count: number; country: string; itemType: "coin" | "banknote" } | null>(null);
+  const [marking, setMarking] = useState<ReadonlySet<string>>(new Set());
+  const [marked, setMarked] = useState<{ entryId: string; label: string } | null>(null);
+  useEffect(() => {
+    if (!marked) return;
+    const timer = window.setTimeout(() => setMarked(null), 6000);
+    return () => window.clearTimeout(timer);
+  }, [marked]);
   const countries = useMemo(countryNames, []);
 
   const ofKind = <T extends { item_type: "coin" | "banknote" }>(items: T[]) => items.filter((item) => kind === "all" || item.item_type === kind);
@@ -190,16 +203,50 @@ export function AlbumView() {
     if (!route.editor) return;
     let entryId = editorEntry?.id;
     if (entryId) await updateCollectionEntry(entryId, values);
-    else entryId = await createCollectionEntry({ designId: route.editor.pieceId, ...values });
+    else entryId = (await createCollectionEntry({ designId: route.editor.pieceId, ...values })).id;
     await finishSave({ entry_id: entryId }, changes, entryPhotos(entryId));
     back();
   }
 
   async function remove(entry: CollectionEntry) {
     await deleteEntryWithPhotos(entry.id);
+    patchEntry(entry.id, null);
     await refresh();
     back();
   }
+
+  async function attempt(action: () => Promise<void>) {
+    try {
+      await action();
+      setError(null);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "No se pudo guardar.");
+    }
+  }
+
+  /** Un toque basta: una unidad y sin detalles, que se pueden añadir después. */
+  async function mark(piece: AlbumPiece) {
+    const designId = piece.design.id;
+    if (marking.has(designId)) return;
+    setMarking((current) => new Set(current).add(designId));
+    await attempt(async () => {
+      const entry = await createCollectionEntry({ designId, quantity: 1, specificYear: null, conditionGrade: null, notes: null });
+      patchEntry(entry.id, entry);
+      setMarked({ entryId: entry.id, label: getPieceFaceValues(piece)[0] ?? piece.currency.name });
+    });
+    setMarking((current) => new Set([...current].filter((id) => id !== designId)));
+  }
+
+  const unmark = (entryId: string) => attempt(async () => {
+    await deleteEntryWithPhotos(entryId);
+    patchEntry(entryId, null);
+    setMarked(null);
+  });
+
+  const setQuantity = (entry: CollectionEntry, quantity: number) => attempt(async () => {
+    await updateCollectionEntry(entry.id, { quantity, specificYear: entry.specific_year, conditionGrade: entry.condition_grade, notes: entry.notes });
+    patchEntry(entry.id, { ...entry, quantity });
+  });
 
   async function saveOwn(values: OwnPieceValues, changes: PhotoChanges, addAnother: boolean) {
     let id = ownPiece?.id;
@@ -230,6 +277,8 @@ export function AlbumView() {
       itemType={piece.design.item_type}
       image={slotImage(piece)}
       onOpen={() => go({ ...route, detail: piece.design.id })}
+      onMark={piece.entries.length ? undefined : () => void mark(piece)}
+      marking={marking.has(piece.design.id)}
     />
   );
   const ownSlot = (piece: OwnPiece, number: number, caption: string) => (
@@ -320,7 +369,8 @@ export function AlbumView() {
       {!shownAlbums.length && !shownGroups.length && !found.length && !foundOwn.length ? <div className="empty-state"><h2>{needle ? "Sin resultados" : "Todavía no hay nada aquí"}</h2><p>{needle ? "Prueba con otro nombre." : "Cambia de Monedas a Billetes o añade tu primera pieza."}</p></div> : null}
     </>}
 
-    {detailPiece && !route.editor ? <PieceDetail key={detailPiece.design.id} piece={detailPiece} photos={signed(piecePhotos(detailPiece))} onClose={back} onEdit={(entry) => go({ ...route, editor: { pieceId: detailPiece.design.id, entryId: entry?.id ?? null } })} /> : null}
+    {marked && !detailPiece ? <div className="toast" role="status"><span>Marcada: {marked.label}</span><button type="button" onClick={() => void unmark(marked.entryId)}>Deshacer</button></div> : null}
+    {detailPiece && !route.editor ? <PieceDetail key={detailPiece.design.id} piece={detailPiece} photos={signed(piecePhotos(detailPiece))} onClose={back} busy={marking.has(detailPiece.design.id)} error={error} onMark={() => void mark(detailPiece)} onRemove={(entry) => void unmark(entry.id)} onQuantity={(entry, quantity) => void setQuantity(entry, quantity)} onEdit={(entry) => go({ ...route, editor: { pieceId: detailPiece.design.id, entryId: entry?.id ?? null } })} /> : null}
     {route.own ? <div className="editor-overlay"><OwnPieceEditor key={another?.count ?? 0} piece={ownPiece} initial={another ?? (ownGroup ? { country: ownGroup.name, itemType: ownGroup.pieces[0]!.item_type } : undefined)} photos={ownPiece ? signed(ownPhotos(ownPiece.id)) : []} countries={countries} onSave={saveOwn} onDelete={ownPiece ? () => removeOwn(ownPiece) : undefined} onCancel={back} /></div> : null}
     {route.editor && editorPiece ? <div className="editor-overlay"><CollectionEntryEditor piece={editorPiece} entry={editorEntry} photos={own.available ? signed(editorEntry ? entryPhotos(editorEntry.id) : []) : null} onSave={save} onDelete={editorEntry ? () => remove(editorEntry) : undefined} onCancel={back} /></div> : null}
   </>;

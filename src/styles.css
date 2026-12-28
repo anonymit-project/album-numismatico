@@ -232,7 +232,7 @@ html { background: #3f1815; }
 .add-chip { border-style: dashed; }
 .cover-grid { align-items: stretch; }
 .collection-editor input, .collection-editor select, .collection-editor textarea, .album-bar input { font-size: 16px; }
-.slot-grid > .slot.is-banknote { grid-column: span 2; }
+
 @media (max-width: 760px) {
   .app-shell .app-header { padding-block: 10px 8px; }
   .app-header .brand small { display: none; }
@@ -253,6 +253,24 @@ html { background: #3f1815; }
   .piece-detail-close { min-height: 44px; }
 }
 .slot-grid:has(> .is-banknote):not(:has(> .is-coin)) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); }
-.slot-grid:has(> .is-banknote):not(:has(> .is-coin)) > .slot { grid-column: auto; }
+
 .album-book:not(.is-single) .slot-grid:has(> .is-banknote):not(:has(> .is-coin)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .cover-heading { margin: 18px 0 14px; color: var(--foil); font: italic 600 18px Georgia, serif; }
+
+/* «La tengo» a un toque */
+.slot-cell { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 6px; }
+.slot-cell > .slot { width: 100%; }
+.slot-grid > .slot-cell.is-banknote { grid-column: span 2; }
+.slot-grid:has(> .is-banknote):not(:has(> .is-coin)) > .slot-cell { grid-column: auto; }
+.slot-mark { min-height: 36px; margin-top: auto; padding: 6px 10px; border: 1px solid #a98f5f; border-radius: 99px; color: #4a1f1b; background: #fffaf0; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.slot-mark:hover { color: #fff; background: #4a1f1b; }
+.toast { position: fixed; z-index: 15; bottom: calc(92px + env(safe-area-inset-bottom)); left: 50%; display: flex; width: max-content; max-width: calc(100% - 24px); align-items: center; gap: 16px; padding: 8px 8px 8px 18px; border-radius: 99px; color: #f6e6c4; background: #2a0f0d; box-shadow: 0 8px 24px rgb(0 0 0 / 45%); font-size: 14px; transform: translateX(-50%); }
+.toast button { min-height: 40px; padding: 6px 16px; border: 0; border-radius: 99px; color: #3f1815; background: #e3c47e; font-weight: 700; }
+.mark-action { width: 100%; min-height: 52px; font-size: 16px; }
+.owned-row { display: flex; width: 100%; flex-wrap: wrap; align-items: center; gap: 10px; }
+.owned-row .card-action { min-height: 44px; }
+.stepper { display: inline-flex; align-items: center; gap: 4px; }
+.stepper button { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); background: transparent; font-size: 20px; }
+.stepper button:disabled { opacity: .35; }
+.stepper output { min-width: 28px; text-align: center; font-weight: 700; }
+.owned-row .card-action.is-secondary { flex: 1 1 auto; border: 1px solid var(--line); color: var(--ink); background: transparent; }
