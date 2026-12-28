@@ -2,8 +2,9 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import type { OwnPiece, OwnPieceValues, PhotoChanges, UserPhoto } from "../data/ownPieces";
 import { PhotoFields } from "./PhotoFields";
-import { identifyPiece, matchCountry } from "../data/identify";
-import type { Identification } from "../data/identify";
+import { IdentifyHelper } from "./IdentifyHelper";
+import { matchCountry } from "../data/identify";
+import type { Answer } from "../data/identify";
 
 type Props = {
   piece: OwnPiece | null;
@@ -28,33 +29,13 @@ export function OwnPieceEditor({ piece, photos, countries, initial, onSave, onDe
   const [busy, setBusy] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [identifying, setIdentifying] = useState(false);
-  const [proposal, setProposal] = useState<Identification | null>(null);
-  // Las fotos que se verían ahora: la recién elegida o, si no se ha tocado, la guardada.
-  const identifiable = (["obverse", "reverse"] as const).flatMap((side) => {
-    const change = changes[side];
-    const source = change === undefined ? photos.find((photo) => photo.side === side)?.url : change;
-    return source ? [source] : [];
-  });
+  const firstPhoto = changes.obverse ?? changes.reverse ?? photos[0]?.url ?? undefined;
 
-  async function identify() {
-    setIdentifying(true);
-    setError(null);
-    setProposal(null);
-    try {
-      const blobs = await Promise.all(identifiable.map(async (source) => typeof source === "string" ? (await fetch(source)).blob() : source));
-      const result = await identifyPiece(blobs);
-      setProposal(result);
-      if (result.is_money) {
-        setItemType(result.item_type);
-        if (result.country_name) setCountry(matchCountry(result.country_name, countries).slice(0, 120));
-        if (result.denomination) setDenomination(result.denomination.slice(0, 120));
-        if (result.year !== null) setYear(String(result.year));
-      }
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "No se pudo identificar la pieza.");
-    }
-    setIdentifying(false);
+  function fill(answer: Answer) {
+    if (answer.itemType) setItemType(answer.itemType);
+    if (answer.country) setCountry(matchCountry(answer.country, countries));
+    if (answer.denomination) setDenomination(answer.denomination);
+    if (answer.year) setYear(answer.year);
   }
 
   async function run(action: () => Promise<void>, fallback: string) {
@@ -91,14 +72,8 @@ export function OwnPieceEditor({ piece, photos, countries, initial, onSave, onDe
     <form className="collection-editor" onSubmit={submit} noValidate>
       <h3>{piece ? "Editar pieza propia" : "Añadir pieza propia"}</h3>
       <p>Para monedas y billetes que no están en el catálogo. Solo tú la ves.</p>
-      <PhotoFields photos={photos} changes={changes} onChange={(next) => { setChanges(next); setProposal(null); }} />
-      {identifiable.length ? <button type="button" className="identify-button" disabled={busy || identifying} onClick={() => void identify()}>{identifying ? "Identificando…" : "Identificar con la foto"}</button> : null}
-      {proposal ? <div className="identify-result" role="status">{proposal.is_money ? <>
-        <strong>Propuesta (confianza {proposal.confidence}). Compruébala antes de guardar.</strong>
-        <p>{proposal.reason}</p>
-        {proposal.visible_text ? <p>Se lee: <span dir="auto">{proposal.visible_text}</span></p> : null}
-        {proposal.alternatives.length ? <p>También podría ser: {proposal.alternatives.join("; ")}.</p> : null}
-      </> : <p>No parece una moneda ni un billete. Prueba con otra foto.</p>}</div> : null}
+      <PhotoFields photos={photos} changes={changes} onChange={setChanges} />
+      <IdentifyHelper photo={firstPhoto} disabled={busy} onAnswer={fill} />
       <div className="editor-grid">
         <label>Tipo<select value={itemType} onChange={(event) => setItemType(event.target.value as OwnPieceValues["item_type"])}><option value="coin">Moneda</option><option value="banknote">Billete</option></select></label>
         <label>País<input list="own-piece-countries" maxLength={120} value={country} onChange={(event) => setCountry(event.target.value)} /></label>

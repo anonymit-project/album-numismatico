@@ -1,21 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { MAX_IMAGE_CHARS, isAllowed, parseImages } from "../../supabase/functions/identify-piece/core";
-import { matchCountry } from "./identify";
+import { matchCountry, parseAnswer } from "./identify";
 
-describe("identificación por foto", () => {
-  it("acepta una o dos fotos en base64 y rechaza el resto", () => {
-    expect(parseImages({ images: ["aGk="] })).toEqual(["aGk="]);
-    for (const images of [[], ["a", "b", "c"], [1], ["data:image/jpeg;base64,aGk="], ["a".repeat(MAX_IMAGE_CHARS + 1)]]) {
-      expect(parseImages({ images })).toBeNull();
-    }
-    expect(parseImages(null)).toBeNull();
+describe("identificación con una IA externa", () => {
+  it("lee la respuesta aunque venga con formato", () => {
+    expect(parseAnswer("**Tipo:** Moneda\n- **País:** Tailandia.\nValor: 10 bahts\nAño: 2008 (era budista 2551)\nSe basa en la escritura."))
+      .toEqual({ itemType: "coin", country: "Tailandia", denomination: "10 bahts", year: "2008" });
   });
 
-  it("solo deja gastar a las cuentas de la lista", () => {
-    expect(isAllowed("A@x.es", "a@x.es, b@x.es")).toBe(true);
-    expect(isAllowed("c@x.es", "a@x.es")).toBe(false);
-    expect(isAllowed("a@x.es", undefined)).toBe(false);
-    expect(isAllowed(undefined, "")).toBe(false);
+  it("no inventa lo que no viene", () => {
+    expect(parseAnswer("Tipo: billete\nPaís: desconocido\nValor:\nAño: no se ve"))
+      .toEqual({ itemType: "banknote", country: undefined, denomination: undefined, year: undefined });
+    expect(parseAnswer("Creo que es de Japón.").country).toBeUndefined();
   });
 
   it("reutiliza el nombre del país de la lista", () => {

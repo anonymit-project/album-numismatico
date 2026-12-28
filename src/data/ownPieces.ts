@@ -20,7 +20,7 @@ export function fitWithin(width: number, height: number, max = MAX_SIDE_PX): { w
 }
 
 /** Vuelve a codificar la foto antes de subirla: así no salen del móvil ni la ubicación ni otros metadatos. */
-export async function preparePhoto(file: Blob, maxSide = MAX_SIDE_PX): Promise<Blob> {
+export async function preparePhoto(file: File, maxSide = MAX_SIDE_PX): Promise<Blob> {
   const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" }).catch(() => {
     throw new Error("No se puede leer esa imagen. Usa una foto JPEG o PNG.");
   });

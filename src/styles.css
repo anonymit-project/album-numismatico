@@ -256,8 +256,10 @@ html { background: #3f1815; }
 
 .album-book:not(.is-single) .slot-grid:has(> .is-banknote):not(:has(> .is-coin)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .cover-heading { margin: 18px 0 14px; color: var(--foil); font: italic 600 18px Georgia, serif; }
-.identify-result { padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 12px; line-height: 1.5; }
-.identify-result p { margin: 4px 0 0; overflow-wrap: anywhere; }
+.identify-helper { padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 12px; line-height: 1.5; }
+.identify-helper summary { min-height: 28px; font-weight: 700; cursor: pointer; }
+.identify-helper .identify-button { width: 100%; margin-bottom: 8px; }
+.identify-prompt { color: var(--muted); white-space: pre-line; user-select: all; }
 .collection-editor .identify-button { min-height: 44px; border: 1px solid var(--line); border-radius: 7px; background: transparent; color: var(--ink); font-size: 13px; font-weight: 700; cursor: pointer; }
 
 /* «La tengo» a un toque */
