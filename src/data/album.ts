@@ -453,7 +453,7 @@ export async function createCollectionEntry(input: {
   specificYear: number | null;
   conditionGrade: number | null;
   notes: string | null;
-}): Promise<string> {
+}): Promise<CollectionEntry> {
   const { data, error } = await requireClient().from("user_collection_entry").insert({
     catalog_design_id: input.designId,
     catalog_issue_id: null,
@@ -461,9 +461,9 @@ export async function createCollectionEntry(input: {
     specific_year: input.specificYear,
     condition_grade: input.conditionGrade,
     notes: input.notes,
-  }).select("id").single();
+  }).select("*").single();
   ensureNoError(error);
-  return data!.id;
+  return data!;
 }
 
 export async function updateCollectionEntry(id: string, input: {

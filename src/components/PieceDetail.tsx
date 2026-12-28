@@ -43,8 +43,23 @@ function DetailSide({ piece, side, denomination }: { piece: AlbumPiece; side: Al
   );
 }
 
-export function PieceDetail({ piece, photos, onClose, onEdit }: { piece: AlbumPiece; photos: UserPhoto[]; onClose: () => void; onEdit: (entry: CollectionEntry | null) => void }) {
+type PieceDetailProps = {
+  piece: AlbumPiece;
+  photos: UserPhoto[];
+  busy: boolean;
+  error: string | null;
+  onClose: () => void;
+  onMark: () => void;
+  onRemove: (entry: CollectionEntry) => void;
+  onQuantity: (entry: CollectionEntry, quantity: number) => void;
+  onEdit: (entry: CollectionEntry) => void;
+};
+
+export function PieceDetail({ piece, photos, busy, error, onClose, onMark, onRemove, onQuantity, onEdit }: PieceDetailProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [confirming, setConfirming] = useState<string | null>(null);
+  // Solo se pide confirmación si al quitarla se perdería algo que escribiste o fotografiaste.
+  const hasDetails = (entry: CollectionEntry) => Boolean(entry.notes || entry.condition_grade || entry.specific_year || photos.some((photo) => photo.entry_id === entry.id));
   useEffect(() => {
     const dialog = dialogRef.current;
     if (dialog && !dialog.open) dialog.showModal();
@@ -70,9 +85,22 @@ export function PieceDetail({ piece, photos, onClose, onEdit }: { piece: AlbumPi
         <button type="button" className="piece-detail-close" onClick={() => dialogRef.current?.close()}>Cerrar</button>
       </header>
       <div className="piece-detail-actions">
-        {piece.entries.length
-          ? piece.entries.map((entry) => <button key={entry.id} type="button" className="card-action is-secondary" onClick={() => onEdit(entry)}>En tu colección ({entry.quantity}) · Editar</button>)
-          : <button type="button" className="card-action" onClick={() => onEdit(null)}>La tengo</button>}
+        {piece.entries.length === 0 ? <button type="button" className="card-action mark-action" disabled={busy} onClick={onMark}>✓ La tengo</button> : null}
+        {piece.entries.map((entry) => (
+          <div className="owned-row" key={entry.id}>
+            <strong>✓ En tu colección</strong>
+            <div className="stepper" role="group" aria-label="Cantidad">
+              <button type="button" aria-label="Una menos" disabled={entry.quantity <= 1} onClick={() => onQuantity(entry, entry.quantity - 1)}>−</button>
+              <output>{entry.quantity}</output>
+              <button type="button" aria-label="Una más" onClick={() => onQuantity(entry, entry.quantity + 1)}>+</button>
+            </div>
+            <button type="button" className="card-action is-secondary" onClick={() => onEdit(entry)}>Detalles y fotos</button>
+            <button type="button" className="card-action is-secondary" onClick={() => hasDetails(entry) && confirming !== entry.id ? setConfirming(entry.id) : onRemove(entry)}>
+              {confirming === entry.id ? "¿Seguro? Se borran detalles y fotos" : "Quitar"}
+            </button>
+          </div>
+        ))}
+        {error ? <p className="form-error" role="alert">{error}</p> : null}
       </div>
       <div className={`piece-detail-sides ${isBanknote ? "is-banknote" : ""}`}>
         <DetailSide piece={piece} side="obverse" denomination={denomination} />
