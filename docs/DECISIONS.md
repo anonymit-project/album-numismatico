@@ -556,3 +556,10 @@ A petición de Cristian, la cabecera muestra el valor facial de todo lo que se t
 ## D-061 — Moneda de las piezas propias (2026-12-28)
 
 Las piezas añadidas a mano pueden indicar su moneda (ISO 4217, opcional) para sumar al valor de la colección. Sin la migración `20261228200000_own_piece_currency.sql` la app no muestra el campo ni lo guarda. No se deduce del país: un billete antiguo puede ser de una moneda que ya no existe.
+
+## D-062 — Ver la colección por país y en globo (2026-12-28)
+
+- Pestañas «Álbumes», «Países» y «Globo» (petición de Cristian).
+- Monedas por país y fechas: Unicode CLDR (licencia Unicode), generado en `src/data/countries.json` con `scripts/build_countries.mjs`. Mapa: Natural Earth (dominio público) vía `world-atlas`.
+- En el globo se distingue el país con pieza propia del cubierto por una moneda compartida (euro, francos CFA y CFP, dólar del Caribe Oriental, florín caribeño). El uso de la moneda de otro país (p. ej. dólar de EE. UU. en Ecuador) no cubre.
+- Límite: CLDR no recoge muchas monedas antiguas ni algunos estados desaparecidos.
