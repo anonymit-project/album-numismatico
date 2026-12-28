@@ -530,3 +530,9 @@ esperan revisión visual. Detalle en `docs/IMPORTER.md`.
 - En el formulario de pieza propia, «¿No sabes qué pieza es?»: comparte o copia una pregunta preparada para la IA que la persona ya use, y la respuesta pegada rellena tipo, país, valor y año. Nada se guarda sin confirmarlo.
 - Descartado: API de Claude (pago por uso); búsqueda por imagen de Numista (cuota mensual); API gratuita de Gemini, porque sus condiciones exigen la de pago para aplicaciones usadas en el EEE y excluyen el uso de consumo (https://ai.google.dev/gemini-api/terms).
 - Al dar de alta, país, tipo y valor (y año, si acota) se cotejan con el catálogo. «Es esta» marca el diseño como tuyo, con las fotos; si no coincide ninguna, «Guardar» crea la pieza propia. Si ya hay una propia igual, se avisa.
+
+## D-055 — La pieza que falta se reconoce (2026-12-28)
+
+- **Estado:** pedida por el usuario; sustituye la atenuación de D-047.
+- La que falta se ve casi a todo color (saturación .55, opacidad .82), con borde discontinuo y el botón «La tengo». La conseguida lleva marco blanco, sombra y una marca verde.
+- Se quitan los números sobre los huecos; sin imagen se indica «Sin foto».

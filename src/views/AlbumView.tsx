@@ -54,7 +54,8 @@ function Slot({ number, label, caption, owned, quantity, itemType, image, onOpen
     <button type="button" className={`slot ${owned ? "is-owned" : "is-missing"} is-${itemType}`} style={{ "--tilt": `${tilt}deg` } as CSSProperties} onClick={onOpen} aria-label={`${label}, ${caption}: ${owned ? "la tienes" : "te falta"}`}>
       <span className="slot-hole">
         {image ? <SideArtwork side="obverse" image={image} itemType={itemType} denomination={label} /> : null}
-        {owned && image ? null : <b>{number}</b>}
+        {image ? null : <b>Sin foto</b>}
+        {owned ? <i aria-hidden="true">✓</i> : null}
         {quantity > 1 ? <em>×{quantity}</em> : null}
       </span>
       <span className="slot-label">{label}</span>
