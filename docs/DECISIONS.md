@@ -523,3 +523,9 @@ esperan revisión visual. Detalle en `docs/IMPORTER.md`.
 - Las fotos propias se suben con miniatura de 400 px (`.thumb.jpg`, junto a la original) y solo se firman las visibles.
 - Las piezas propias se agrupan en un álbum por país. «Guardar y añadir otra» conserva país y tipo.
 - La pantalla abierta vive en el historial: «atrás» cierra la ficha, el formulario o el álbum, y recargar mantiene el álbum.
+
+## D-055 — Identificar una pieza sin pagar (2026-12-28)
+
+- **Contexto:** hay piezas cuyo país no se puede saber por la escritura. Cristian no quiere pagar nada.
+- En el formulario de pieza propia, «¿No sabes qué pieza es?»: comparte o copia una pregunta preparada para la IA que la persona ya use, y la respuesta pegada rellena tipo, país, valor y año. Nada se guarda sin confirmarlo.
+- Descartado: API de Claude (pago por uso); búsqueda por imagen de Numista (cuota mensual); API gratuita de Gemini, porque sus condiciones exigen la de pago para aplicaciones usadas en el EEE y excluyen el uso de consumo (https://ai.google.dev/gemini-api/terms).

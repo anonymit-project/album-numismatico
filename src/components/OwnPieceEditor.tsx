@@ -2,6 +2,9 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import type { OwnPiece, OwnPieceValues, PhotoChanges, UserPhoto } from "../data/ownPieces";
 import { PhotoFields } from "./PhotoFields";
+import { IdentifyHelper } from "./IdentifyHelper";
+import { matchCountry } from "../data/identify";
+import type { Answer } from "../data/identify";
 
 type Props = {
   piece: OwnPiece | null;
@@ -26,6 +29,14 @@ export function OwnPieceEditor({ piece, photos, countries, initial, onSave, onDe
   const [busy, setBusy] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const firstPhoto = changes.obverse ?? changes.reverse ?? photos[0]?.url ?? undefined;
+
+  function fill(answer: Answer) {
+    if (answer.itemType) setItemType(answer.itemType);
+    if (answer.country) setCountry(matchCountry(answer.country, countries));
+    if (answer.denomination) setDenomination(answer.denomination);
+    if (answer.year) setYear(answer.year);
+  }
 
   async function run(action: () => Promise<void>, fallback: string) {
     setBusy(true);
@@ -61,6 +72,8 @@ export function OwnPieceEditor({ piece, photos, countries, initial, onSave, onDe
     <form className="collection-editor" onSubmit={submit} noValidate>
       <h3>{piece ? "Editar pieza propia" : "Añadir pieza propia"}</h3>
       <p>Para monedas y billetes que no están en el catálogo. Solo tú la ves.</p>
+      <PhotoFields photos={photos} changes={changes} onChange={setChanges} />
+      <IdentifyHelper photo={firstPhoto} disabled={busy} onAnswer={fill} />
       <div className="editor-grid">
         <label>Tipo<select value={itemType} onChange={(event) => setItemType(event.target.value as OwnPieceValues["item_type"])}><option value="coin">Moneda</option><option value="banknote">Billete</option></select></label>
         <label>País<input list="own-piece-countries" maxLength={120} value={country} onChange={(event) => setCountry(event.target.value)} /></label>
@@ -70,7 +83,6 @@ export function OwnPieceEditor({ piece, photos, countries, initial, onSave, onDe
         <label>Conservación<select value={grade} onChange={(event) => setGrade(event.target.value)}><option value="">Sin evaluar</option>{[1,2,3,4,5].map((value) => <option key={value} value={value}>{value}</option>)}</select></label>
       </div>
       <datalist id="own-piece-countries">{countries.map((name) => <option key={name} value={name} />)}</datalist>
-      <PhotoFields photos={photos} changes={changes} onChange={setChanges} />
       <label>Notas privadas<textarea rows={3} value={notes} onChange={(event) => setNotes(event.target.value)} /></label>
       {error ? <p className="form-error" role="alert">{error}</p> : null}
       <div className="editor-actions">
