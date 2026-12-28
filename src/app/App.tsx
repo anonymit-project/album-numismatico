@@ -59,6 +59,7 @@ export function App() {
           >
             {isBusy ? "Saliendo…" : "Cerrar sesión"}
           </button>
+          <div id="header-value" />
         </div>
       </header>
 

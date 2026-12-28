@@ -28,6 +28,20 @@ h1, h2, h3, p, figure { margin: 0; }
 .brand strong { font: 500 italic 21px var(--serif); }
 .brand small { display: none; }
 .sign-out-button { min-height: 44px; border: 0; color: var(--muted); background: none; font-size: 12px; }
+.session-controls { display: flex; align-items: center; gap: 14px; }
+.value-button { display: flex; min-height: 44px; flex-direction: column; align-items: flex-end; justify-content: center; padding: 4px 16px; border: 1px solid #d8bc7766; border-radius: 99px; color: var(--gold); background: none; white-space: nowrap; }
+.value-button strong { font: 600 20px/1.1 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+.value-button small { color: var(--muted); font-size: 10px; }
+.value-panel { position: fixed; inset: 68px max(12px, calc((100vw - 1180px) / 2 + 48px)) auto auto; width: min(340px, calc(100vw - 24px)); max-height: calc(100dvh - 90px); margin: 0; padding: 20px; overflow-y: auto; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); background: var(--surface); box-shadow: 0 30px 60px #000c; font-size: 13px; }
+.value-panel h2 { color: var(--gold); font: 500 italic 20px var(--serif); }
+.value-total { margin: 4px 0 12px; font: 300 40px var(--serif); font-variant-numeric: lining-nums; }
+.value-panel h3 { margin-top: 16px; color: var(--muted); font-size: 11px; font-weight: 400; letter-spacing: .2em; text-transform: uppercase; }
+.value-panel ul { margin: 0; padding: 0; list-style: none; }
+.value-panel li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); }
+.value-panel li small { display: block; color: var(--muted); font-size: 11px; }
+.value-panel li b { font-weight: 500; white-space: nowrap; }
+.value-note { margin-top: 14px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.value-note a { color: var(--gold); }
 .global-auth-error { margin: 0; padding: 10px 20px; color: var(--danger); text-align: center; font-size: 13px; }
 .main-content { width: min(100%, 1180px); margin: 0 auto; padding: 18px clamp(16px, 4vw, 48px) calc(32px + env(safe-area-inset-bottom)); }
 .album-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 24px; margin-bottom: 14px; }
@@ -231,6 +245,7 @@ h1, h2, h3, p, figure { margin: 0; }
 @media (max-width: 420px) {
   .slot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cover-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .brand > span:last-child { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 /* En escritorio el texto va a la izquierda y las piezas a la derecha. */

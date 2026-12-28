@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { useRoute } from "../app/useRoute";
+import { CollectionValue } from "../components/CollectionValue";
 import { CollectionEntryEditor } from "../components/CollectionEntryEditor";
 import { SideArtwork, ownPhotoImage } from "../components/ItemArtwork";
 import type { DisplayImage } from "../components/ItemArtwork";
@@ -328,6 +329,7 @@ export function AlbumView() {
   </div>;
 
   return <>
+    <CollectionValue pieces={pieces} ownPieces={own.pieces} />
     <div className="album-bar">
       {openKey ? <button type="button" className="album-back" onClick={back}>‹ Mis álbumes</button> : null}
       <div className="album-title">

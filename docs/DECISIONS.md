@@ -548,3 +548,7 @@ Pedido por Cristian, sustituye el tratamiento de D-056: la pieza que falta se ve
 ## D-059 — La portada enseña la unidad de la moneda (2026-12-28)
 
 Pedido por Cristian: cada portada usa la pieza de valor 1 (1 €, 1 dólar) o la más cercana con foto; a igualdad, moneda antes que billete, la que se tiene y la más reciente. Un álbum solo de billetes muestra un billete.
+
+## D-060 — Valor de la colección en la cabecera (2026-12-28)
+
+A petición de Cristian, la cabecera muestra el valor facial de todo lo que se tiene, en euros y al cambio del día (Frankfurter, gratuito y sin clave), con desglose al tocarlo. Lo que no suma se enseña aparte con su número de piezas: monedas sustituidas por el euro, monedas sin cambio y piezas añadidas a mano que no dicen ser euros (no guardan la moneda). No es valor de coleccionista.
