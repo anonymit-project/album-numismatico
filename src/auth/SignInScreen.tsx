@@ -25,7 +25,7 @@ export function SignInScreen() {
           {isBusy ? "Conectando…" : "Iniciar sesión con Google"}
         </button>
         {error ? <p className="welcome-error" role="alert">{error}</p> : null}
-        <small>Álbum privado. Solo entran las cuentas autorizadas.</small>
+        <small>Cada cuenta ve solo su propia colección.</small>
       </section>
     </main>
   );
