@@ -523,3 +523,9 @@ esperan revisión visual. Detalle en `docs/IMPORTER.md`.
 - Las fotos propias se suben con miniatura de 400 px (`.thumb.jpg`, junto a la original) y solo se firman las visibles.
 - Las piezas propias se agrupan en un álbum por país. «Guardar y añadir otra» conserva país y tipo.
 - La pantalla abierta vive en el historial: «atrás» cierra la ficha, el formulario o el álbum, y recargar mantiene el álbum.
+
+## D-055 — La pieza que falta se reconoce (2026-12-28)
+
+- **Estado:** pedida por el usuario; sustituye la atenuación de D-047.
+- La que falta se ve casi a todo color (saturación .55, opacidad .82), con borde discontinuo y el botón «La tengo». La conseguida lleva marco blanco, sombra y una marca verde.
+- Se quitan los números sobre los huecos; sin imagen se indica «Sin foto».

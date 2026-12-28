@@ -172,8 +172,9 @@ button { cursor: pointer; }
 .slot.is-owned .slot-hole { background: #fff; box-shadow: 0 4px 9px rgb(58 34 0 / 32%); transform: rotate(var(--tilt)); transition: transform .15s ease; }
 .slot.is-owned:hover .slot-hole { transform: rotate(0) scale(1.05); }
 .slot.is-missing .slot-hole { border: 2px dashed #a98f5f; }
-.slot.is-missing .artwork-image-frame img { opacity: .28; filter: grayscale(1); }
-.slot-hole b { position: absolute; inset: 0; display: grid; place-content: center; color: #6d5836; font: 600 21px Georgia, serif; }
+.slot.is-missing .artwork-image-frame img { opacity: .82; filter: saturate(.55); }
+.slot-hole i { position: absolute; top: -2px; right: -2px; display: grid; width: 24px; height: 24px; place-items: center; border: 2px solid #fff; border-radius: 50%; color: #fff; background: #3d6b4f; font-size: 13px; font-style: normal; font-weight: 700; }
+.slot-hole b { position: absolute; inset: 0; display: grid; place-content: center; color: #6d5836; font: 600 12px system-ui, sans-serif; }
 .slot-hole em { position: absolute; right: -2px; bottom: -2px; padding: 2px 7px; border-radius: 99px; color: #fff; background: #6b2f2a; font-size: 11px; font-style: normal; }
 .page-turner { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 16px; color: #f7ecd8; font-size: 13px; text-align: center; }
 .page-turner button { min-height: 44px; padding: 8px 12px; border: 0; border-radius: 8px; color: inherit; background: #4a1f1b; }
