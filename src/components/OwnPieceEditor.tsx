@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { CatalogMatches } from "./CatalogMatches";
+import type { AlbumPiece } from "../data/album";
+import { matchCatalog, matchOwn } from "../data/match";
 import type { FormEvent } from "react";
 import type { OwnPiece, OwnPieceValues, PhotoChanges, UserPhoto } from "../data/ownPieces";
 import { PhotoFields } from "./PhotoFields";
@@ -10,6 +13,10 @@ type Props = {
   piece: OwnPiece | null;
   photos: UserPhoto[];
   countries: string[];
+  catalog: AlbumPiece[];
+  ownPieces: OwnPiece[];
+  onShowCatalog: (designIds: string[]) => void;
+  onPickCatalog: (piece: AlbumPiece, changes: PhotoChanges, details: { quantity: number; conditionGrade: number | null; notes: string | null }) => Promise<void>;
   /** País y tipo de partida al añadir varias seguidas. */
   initial?: { country: string; itemType: OwnPieceValues["item_type"] };
   onSave: (values: OwnPieceValues, changes: PhotoChanges, another: boolean) => Promise<void>;
@@ -17,7 +24,7 @@ type Props = {
   onCancel: () => void;
 };
 
-export function OwnPieceEditor({ piece, photos, countries, initial, onSave, onDelete, onCancel }: Props) {
+export function OwnPieceEditor({ piece, photos, countries, catalog, ownPieces, onShowCatalog, onPickCatalog, initial, onSave, onDelete, onCancel }: Props) {
   const [itemType, setItemType] = useState<OwnPieceValues["item_type"]>(piece?.item_type ?? initial?.itemType ?? "banknote");
   const [country, setCountry] = useState(piece?.country_name ?? initial?.country ?? "");
   const [denomination, setDenomination] = useState(piece?.denomination ?? "");
@@ -31,11 +38,17 @@ export function OwnPieceEditor({ piece, photos, countries, initial, onSave, onDe
   const [error, setError] = useState<string | null>(null);
   const firstPhoto = changes.obverse ?? changes.reverse ?? photos[0]?.url ?? undefined;
 
+  // Solo al dar de alta: mientras se escribe o al pegar la respuesta, se coteja con lo que ya hay.
+  const query = { itemType, country, denomination, year: year ? Number(year) : null };
+  const matches = piece ? [] : matchCatalog(catalog, query);
+  const repeated = piece ? [] : matchOwn(ownPieces, query);
+
   function fill(answer: Answer) {
     if (answer.itemType) setItemType(answer.itemType);
     if (answer.country) setCountry(matchCountry(answer.country, countries));
     if (answer.denomination) setDenomination(answer.denomination);
-    if (answer.year) setYear(answer.year);
+    // Un año de una consulta anterior no vale para otra pieza.
+    if (answer.country || answer.denomination) setYear(answer.year ?? "");
   }
 
   async function run(action: () => Promise<void>, fallback: string) {
@@ -71,7 +84,7 @@ export function OwnPieceEditor({ piece, photos, countries, initial, onSave, onDe
   return (
     <form className="collection-editor" onSubmit={submit} noValidate>
       <h3>{piece ? "Editar pieza propia" : "Añadir pieza propia"}</h3>
-      <p>Para monedas y billetes que no están en el catálogo. Solo tú la ves.</p>
+      <p>{piece ? "Solo tú la ves." : "Si está en el catálogo, te lo propongo; si no, se crea como pieza tuya."}</p>
       <PhotoFields photos={photos} changes={changes} onChange={setChanges} />
       <IdentifyHelper photo={firstPhoto} disabled={busy} onAnswer={fill} />
       <div className="editor-grid">
@@ -82,6 +95,8 @@ export function OwnPieceEditor({ piece, photos, countries, initial, onSave, onDe
         <label>Cantidad<input type="number" min="1" value={quantity} onChange={(event) => setQuantity(event.target.value)} /></label>
         <label>Conservación<select value={grade} onChange={(event) => setGrade(event.target.value)}><option value="">Sin evaluar</option>{[1,2,3,4,5].map((value) => <option key={value} value={value}>{value}</option>)}</select></label>
       </div>
+      <CatalogMatches matches={matches} disabled={busy} onShown={onShowCatalog} onPick={(found) => void run(() => onPickCatalog(found, changes, { quantity: Math.max(1, Math.trunc(Number(quantity)) || 1), conditionGrade: grade ? Number(grade) : null, notes: notes.trim() || null }), "No se pudo guardar la pieza.")} />
+      {repeated.length ? <p className="form-error">Ya tienes una pieza propia igual ({repeated[0]!.denomination}, {repeated[0]!.country_name}). Si es la misma, sube su cantidad en vez de crear otra.</p> : null}
       <datalist id="own-piece-countries">{countries.map((name) => <option key={name} value={name} />)}</datalist>
       <label>Notas privadas<textarea rows={3} value={notes} onChange={(event) => setNotes(event.target.value)} /></label>
       {error ? <p className="form-error" role="alert">{error}</p> : null}

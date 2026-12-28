@@ -529,3 +529,4 @@ esperan revisión visual. Detalle en `docs/IMPORTER.md`.
 - **Contexto:** hay piezas cuyo país no se puede saber por la escritura. Cristian no quiere pagar nada.
 - En el formulario de pieza propia, «¿No sabes qué pieza es?»: comparte o copia una pregunta preparada para la IA que la persona ya use, y la respuesta pegada rellena tipo, país, valor y año. Nada se guarda sin confirmarlo.
 - Descartado: API de Claude (pago por uso); búsqueda por imagen de Numista (cuota mensual); API gratuita de Gemini, porque sus condiciones exigen la de pago para aplicaciones usadas en el EEE y excluyen el uso de consumo (https://ai.google.dev/gemini-api/terms).
+- Al dar de alta, país, tipo y valor (y año, si acota) se cotejan con el catálogo. «Es esta» marca el diseño como tuyo, con las fotos; si no coincide ninguna, «Guardar» crea la pieza propia. Si ya hay una propia igual, se avisa.

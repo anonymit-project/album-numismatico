@@ -279,3 +279,8 @@ html { background: #3f1815; }
 .stepper button:disabled { opacity: .35; }
 .stepper output { min-width: 28px; text-align: center; font-weight: 700; }
 .owned-row .card-action.is-secondary { flex: 1 1 auto; border: 1px solid var(--line); color: var(--ink); background: transparent; }
+.catalog-matches { padding: 10px 12px; border: 2px solid #a98f5f; border-radius: 8px; font-size: 12px; line-height: 1.5; }
+.catalog-matches ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin: 8px 0; padding: 0; list-style: none; }
+.collection-editor .catalog-matches button { display: grid; width: 100%; height: 100%; justify-items: center; align-content: start; gap: 4px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: transparent; font-size: 11px; cursor: pointer; }
+.catalog-matches img { max-width: 100%; max-height: 80px; object-fit: contain; }
+.catalog-matches em { font-style: normal; font-weight: 700; }
