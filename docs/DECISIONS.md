@@ -523,3 +523,12 @@ esperan revisión visual. Detalle en `docs/IMPORTER.md`.
 - Las fotos propias se suben con miniatura de 400 px (`.thumb.jpg`, junto a la original) y solo se firman las visibles.
 - Las piezas propias se agrupan en un álbum por país. «Guardar y añadir otra» conserva país y tipo.
 - La pantalla abierta vive en el historial: «atrás» cierra la ficha, el formulario o el álbum, y recargar mantiene el álbum.
+
+## D-055 — Identificar una pieza por foto (2026-12-28, sin activar)
+
+- **Contexto:** hay piezas cuyo país no se puede saber por la escritura. Pedido por Cristian.
+- El formulario de pieza propia tiene «Identificar con la foto». La Edge Function `identify-piece` envía las fotos (re-codificadas, sin metadatos) a la API de Claude y devuelve país, valor, año, confianza y alternativas. Solo rellena el formulario; nada se guarda ni entra en el catálogo sin confirmarlo.
+- Descartado: la búsqueda por imagen de Numista (100 € de alta y 100 € mínimos al mes, https://en.numista.com/api/pricing.php).
+- **Pendiente de decisión:** activar implica enviar las fotos a un servicio externo y pagar por uso.
+- Activar: `supabase secrets set ANTHROPIC_API_KEY=… IDENTIFY_ALLOWED_EMAILS=a@…,b@…` (opcional `IDENTIFY_MODEL`; por defecto `claude-opus-5-6`) y `supabase functions deploy identify-piece`. Poner un límite de gasto en la consola de Anthropic.
+- No medido: acierto con fotos reales.
