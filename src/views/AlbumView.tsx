@@ -8,7 +8,7 @@ import { OwnPieceEditor } from "../components/OwnPieceEditor";
 import { PieceDetail } from "../components/PieceDetail";
 import { useAuth } from "../auth/AuthProvider";
 import {
-  albumKey, createCollectionEntry, filterAlbumPieces, getIssuePeriod, getPieceFaceValues, listAlbums,
+  albumKey, createCollectionEntry, filterAlbumPieces, getIssuePeriod, getPieceFaceValues, coverCandidates, unitDistance, writtenValue, listAlbums,
   paginateAlbum, updateCollectionEntry,
 } from "../data/album";
 import type { AlbumMode, AlbumPiece, CollectionEntry } from "../data/album";
@@ -150,8 +150,8 @@ export function AlbumView() {
   const designsOf = (items: AlbumPiece[]) => items.flatMap((piece) => piece.issues.map((issue) => issue.design_id));
   const coverPieces = openKey || searching ? [] : shownAlbums.flatMap((item) => {
     const group = pieces.filter((piece) => albumKey(piece) === item.key && (kind === "all" || piece.design.item_type === kind));
-    const cover = group.find((piece) => piece.entries.length > 0) ?? group[0];
-    return cover ? [cover] : [];
+    // Varias candidatas, por si la preferida no tiene foto.
+    return coverCandidates(group).slice(0, 6);
   });
   const wanted = designsOf(openKey ? albumPieces : searching ? found.slice(0, SEARCH_LIMIT) : coverPieces);
   const wantedKey = wanted.join("|");
@@ -362,7 +362,8 @@ export function AlbumView() {
           <span className="progress-track"><span style={{ width: `${item.owned / item.total * 100}%` }} /></span>
         </button>)}
         {section.groups.map((group) => {
-          const pictured = group.pieces.find((piece) => ownPhotos(piece.id).length > 0) ?? group.pieces.find((piece) => piece.item_type === "banknote") ?? group.pieces[0]!;
+          const ranked = [...group.pieces].sort((a, b) => unitDistance(writtenValue(a.denomination)) - unitDistance(writtenValue(b.denomination)) || Number(a.item_type !== "coin") - Number(b.item_type !== "coin"));
+          const pictured = ranked.find((piece) => ownPhotos(piece.id).length > 0) ?? ranked[0]!;
           const image = thumbImage(firstPhoto(ownPhotos(pictured.id)));
           return <button type="button" className="cover" key={group.key} aria-label={`${group.name}: ${group.pieces.length} añadidas por ti`} onClick={() => open(OWN_PREFIX + group.key)}>
             <span className={`cover-coin is-${pictured.item_type}`}>{image ? <SideArtwork side="obverse" image={image} itemType={pictured.item_type} denomination={group.name} /> : null}</span>

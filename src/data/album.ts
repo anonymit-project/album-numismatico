@@ -413,12 +413,40 @@ export function albumKey(piece: AlbumPiece): string {
   return `${piece.issuer.id}:${piece.currency.id}`;
 }
 
-/** Un álbum por emisor y moneda; la portada usa la primera pieza conseguida o, si no hay, la primera con imagen. */
+/** Cuánto se aleja un valor de la unidad que da nombre a la moneda (1 € = 0; 50 céntimos y 2 € empatan). */
+export function unitDistance(value: number): number {
+  return value > 0 ? Math.abs(Math.log(value)) : Number.POSITIVE_INFINITY;
+}
+
+/** Valor de una denominación escrita a mano («50 céntimos» = 0,5). */
+export function writtenValue(denomination: string): number {
+  const amount = Number.parseFloat(denomination.replace(/\.(?=\d{3})/g, "").replace(",", "."));
+  return /c[eé]nt|centavo|\bcents?\b/i.test(denomination) ? amount / 100 : amount;
+}
+
+/**
+ * Orden de preferencia para ilustrar la portada: la pieza de valor 1 o la más cercana;
+ * a igualdad, moneda antes que billete, la que tienes y la más reciente.
+ */
+export function coverCandidates(group: AlbumPiece[]): AlbumPiece[] {
+  const rank = (piece: AlbumPiece) => [
+    unitDistance(faceValue(piece)),
+    piece.design.item_type === "coin" ? 0 : 1,
+    piece.entries.length ? 0 : 1,
+    -Math.max(0, ...piece.issues.map((issue) => issue.year ?? 0)),
+  ];
+  return group.map((piece) => ({ piece, key: rank(piece) }))
+    .sort((a, b) => { const i = a.key.findIndex((value, index) => value !== b.key[index]); return i < 0 ? 0 : a.key[i]! < b.key[i]! ? -1 : 1; })
+    .map(({ piece }) => piece);
+}
+
+/** Un álbum por emisor y moneda. */
 export function listAlbums(pieces: AlbumPiece[]): AlbumCover[] {
   const groups = new Map<string, AlbumPiece[]>();
   for (const piece of pieces) groups.set(albumKey(piece), [...(groups.get(albumKey(piece)) ?? []), piece]);
   return [...groups].map(([key, group]) => {
-    const pictured = group.find((piece) => piece.entries.length > 0 && piece.images.obverse) ?? group.find((piece) => piece.images.obverse) ?? group.find((piece) => piece.images.reverse);
+    const ranked = coverCandidates(group);
+    const pictured = ranked.find((piece) => piece.images.obverse) ?? ranked.find((piece) => piece.images.reverse);
     // Sin imagen, la portada toma la forma de lo que más abunda en el álbum.
     const notes = group.filter((piece) => piece.design.item_type === "banknote").length;
     return {
