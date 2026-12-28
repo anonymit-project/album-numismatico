@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateProgress, fetchAllRows, filterAlbumPieces, getCatalogImageKind, getCatalogImageScope, getCatalogImageSideId, getPieceFaceValues, isImageIssueCompatible, isCatalogImageDisplayable, isCommonSideGenerationCompatible, sortAlbumPieces, groupAlbumPieces, mergeSameFacePieces, listAlbums, paginateAlbum, inBatches, coverCandidates, writtenValue } from "./album";
+import { calculateProgress, fetchAllRows, filterAlbumPieces, getCatalogImageKind, getCatalogImageScope, getCatalogImageSideId, getPieceFaceValues, isImageIssueCompatible, isCatalogImageDisplayable, isCommonSideGenerationCompatible, sortAlbumPieces, groupAlbumPieces, mergeSameFacePieces, listAlbums, paginateAlbum, inBatches, coverCandidates, writtenValue, pieceName } from "./album";
 import type { AlbumPiece } from "./album";
 import { getCoinFraming } from "./imageFraming";
 
@@ -253,6 +253,15 @@ describe("album cover", () => {
 
   it("reads hand written values", () => {
     expect([writtenValue("1 dólar"), writtenValue("50 céntimos"), writtenValue("1.000 pesos")]).toEqual([1, 0.5, 1000]);
+  });
+});
+
+describe("pieces without a picture", () => {
+  it("shows the design name without the value or the unconfirmed mark", () => {
+    expect(pieceName('1 Mon "Engi Tsūhō" - Daigo (sin confirmar)')).toBe("Engi Tsūhō · Daigo");
+    expect(pieceName("1 Paisa - Shah Alam II (sin confirmar)")).toBe("Shah Alam II");
+    expect(pieceName("Tinoquitos (sin confirmar)")).toBe("Tinoquitos");
+    expect(pieceName("25 Pesos Oro (sin confirmar)")).toBeNull();
   });
 });
 

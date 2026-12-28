@@ -563,3 +563,9 @@ Las piezas añadidas a mano pueden indicar su moneda (ISO 4217, opcional) para s
 - Monedas por país y fechas: Unicode CLDR (licencia Unicode), generado en `src/data/countries.json` con `scripts/build_countries.mjs`. Mapa: Natural Earth (dominio público) vía `world-atlas`.
 - En el globo se distingue el país con pieza propia del cubierto por una moneda compartida (euro, francos CFA y CFP, dólar del Caribe Oriental, florín caribeño). El uso de la moneda de otro país (p. ej. dólar de EE. UU. en Ecuador) no cubre.
 - Límite: CLDR no recoge muchas monedas antiguas ni algunos estados desaparecidos.
+
+## D-063 — Piezas sin foto y carga con el catálogo mundial (2026-12-28)
+
+- Sin foto, el hueco muestra el nombre del diseño (sin el valor ni «sin confirmar») y, bajo él, el periodo de `catalog_issue_date` si falta el año. La ficha enlaza la ficha de origen.
+- Unas 1.200 de las 3.596 de Wikidata no tienen nada que las distinga (mismo país, valor, nombre y fecha): siguen como «Sin foto». No se inventan datos.
+- Al entrar se descargan solo las columnas usadas; las portadas piden imágenes solo de piezas con foto.

@@ -1,8 +1,11 @@
 import { supabase } from "../auth/supabase";
 import type { Database } from "./database.types";
 
-type DesignRow = Database["public"]["Tables"]["catalog_design"]["Row"];
-type IssueRow = Database["public"]["Tables"]["catalog_issue"]["Row"];
+// Solo las columnas que usa la app: el índice se descarga entero al entrar.
+const DESIGN_COLUMNS = "id,item_type,currency_id,primary_issuer_id,obverse_side_id,reverse_side_id,description";
+const ISSUE_COLUMNS = "id,design_id,currency_id,issuer_id,year,series,mintage,face_value_original,face_value_numerator,face_value_denominator,metal,diameter_mm";
+type DesignRow = Pick<Database["public"]["Tables"]["catalog_design"]["Row"], "id" | "item_type" | "currency_id" | "primary_issuer_id" | "obverse_side_id" | "reverse_side_id" | "description">;
+type IssueRow = Pick<Database["public"]["Tables"]["catalog_issue"]["Row"], "id" | "design_id" | "currency_id" | "issuer_id" | "year" | "series" | "mintage" | "face_value_original" | "face_value_numerator" | "face_value_denominator" | "metal" | "diameter_mm">;
 type IssuerRow = Database["public"]["Tables"]["issuer"]["Row"];
 type CurrencyRow = Database["public"]["Tables"]["currency"]["Row"];
 type EvidenceRow = Database["public"]["Tables"]["catalog_evidence"]["Row"];
@@ -31,6 +34,10 @@ export type AlbumPiece = {
   entries: CollectionEntry[];
   images: Record<AlbumSide, CatalogSideImage | null>;
   sideDescriptions: Record<AlbumSide, string | null>;
+  /** Periodo según las fechas del catálogo, para emisiones sin año propio. */
+  period?: string | null;
+  /** Ficha externa de la que salen los datos sin confirmar. */
+  sourceUrl?: string | null;
 };
 
 export type AlbumFilters = {
@@ -147,12 +154,16 @@ export async function fetchAllRows<Row>(
   pageSize = CATALOG_PAGE_SIZE,
 ): Promise<Row[]> {
   const rows: Row[] = [];
-  for (;;) {
-    const { data, error } = await fetchPage(rows.length, rows.length + pageSize - 1);
-    ensureNoError(error);
-    const page = data ?? [];
-    rows.push(...page);
-    if (page.length < pageSize) return rows;
+  // La primera página va sola (casi todo cabe en ella); el resto, de cuatro en cuatro.
+  for (let parallel = 1; ; parallel = 4) {
+    const start = rows.length;
+    const results = await Promise.all(Array.from({ length: parallel }, (_, i) => fetchPage(start + i * pageSize, start + (i + 1) * pageSize - 1)));
+    for (const { data, error } of results) {
+      ensureNoError(error);
+      const page = data ?? [];
+      rows.push(...page);
+      if (page.length < pageSize) return rows;
+    }
   }
 }
 
@@ -164,13 +175,21 @@ export type CatalogIndex = {
   issuers: AlbumPiece["issuer"][];
   currencies: Pick<CurrencyRow, "id" | "name" | "symbol" | "iso4217_code">[];
   entries: CollectionEntry[];
+  /** Emisiones con foto propia: solo estas pueden ilustrar una portada. */
+  imageIssueIds: ReadonlySet<string>;
 };
 
 type ImageRow = Pick<Database["public"]["Tables"]["catalog_image"]["Row"], "id" | "design_side_id" | "catalog_issue_id" | "storage_uri" | "author" | "reference_uri" | "license" | "attribution" | "restrictions" | "license_verified_on">;
 type ImageEvidence = Pick<EvidenceRow, "subject_type" | "subject_id" | "field_name" | "excerpt" | "verification_status">;
-export type CatalogMedia = { images: ImageRow[]; evidence: ImageEvidence[]; sides: { id: string; description: string }[] };
+export type CatalogMedia = {
+  images: ImageRow[];
+  evidence: ImageEvidence[];
+  sides: { id: string; description: string }[];
+  dates: { catalog_issue_id: string; year_from: number | null; year_to: number | null }[];
+  links: { subject_id: string; uri: string | null }[];
+};
 
-export const EMPTY_MEDIA: CatalogMedia = { images: [], evidence: [], sides: [] };
+export const EMPTY_MEDIA: CatalogMedia = { images: [], evidence: [], sides: [], dates: [], links: [] };
 
 const DATABASE_PAGE_SIZE = 1000;
 // Los identificadores viajan en la dirección de la consulta: en lotes para no pasarse de largo.
@@ -179,14 +198,16 @@ const IMAGE_COLUMNS = "id,design_side_id,catalog_issue_id,storage_uri,author,ref
 
 export async function loadCatalogIndex(): Promise<CatalogIndex> {
   const client = requireClient();
-  const [designs, issues, issuers, currencies, entries] = await Promise.all([
-    fetchAllRows((from, to) => client.from("catalog_design").select("*").order("id").range(from, to), DATABASE_PAGE_SIZE),
-    fetchAllRows((from, to) => client.from("catalog_issue").select("*").order("id").range(from, to), DATABASE_PAGE_SIZE),
+  const [designs, issues, issuers, currencies, entries, images] = await Promise.all([
+    fetchAllRows((from, to) => client.from("catalog_design").select(DESIGN_COLUMNS).order("id").range(from, to), DATABASE_PAGE_SIZE),
+    fetchAllRows((from, to) => client.from("catalog_issue").select(ISSUE_COLUMNS).order("id").range(from, to), DATABASE_PAGE_SIZE),
     fetchAllRows((from, to) => client.from("issuer").select("id,name,iso3166_1_alpha2").order("id").range(from, to), DATABASE_PAGE_SIZE),
     fetchAllRows((from, to) => client.from("currency").select("id,name,symbol,iso4217_code").order("id").range(from, to), DATABASE_PAGE_SIZE),
     fetchAllRows((from, to) => client.from("user_collection_entry").select("*").order("id").range(from, to), DATABASE_PAGE_SIZE),
+    fetchAllRows((from, to) => client.from("catalog_image").select("catalog_issue_id").order("id").range(from, to), DATABASE_PAGE_SIZE),
   ]);
-  return { designs, issues, issuers, currencies, entries };
+  const imageIssueIds = new Set(images.flatMap((image) => image.catalog_issue_id ? [image.catalog_issue_id] : []));
+  return { designs, issues, issuers, currencies, entries, imageIssueIds };
 }
 
 export function inBatches<Item>(items: Item[], size = ID_BATCH): Item[][] {
@@ -203,10 +224,15 @@ export async function loadCatalogMedia(index: CatalogIndex, designIds: string[])
   const collect = async <Row,>(ids: string[], fetchPage: (batch: string[], from: number, to: number) => PromiseLike<{ data: Row[] | null; error: { message: string; code?: string } | null }>) =>
     (await Promise.all(inBatches(ids).map((batch) => fetchAllRows((from, to) => fetchPage(batch, from, to), DATABASE_PAGE_SIZE)))).flat();
 
-  const [ownImages, sharedEvidence, sides] = await Promise.all([
+  const [ownImages, sharedEvidence, sides, dates, links] = await Promise.all([
     collect(issueIds, (batch, from, to) => client.from("catalog_image").select(IMAGE_COLUMNS).in("catalog_issue_id", batch).order("id").range(from, to)),
     fetchAllRows((from, to) => client.from("catalog_evidence").select("subject_id").eq("subject_type", "catalog_image").eq("field_name", "image_scope").eq("excerpt", "shared_design_side").order("id").range(from, to), DATABASE_PAGE_SIZE),
     collect(sideIds, (batch, from, to) => client.from("design_side").select("id,description").in("id", batch).order("id").range(from, to)),
+    // Fechas y ficha de origen solo hacen falta donde no hay año ni foto que distinga la pieza.
+    collect(index.issues.filter((issue) => wanted.has(issue.design_id) && issue.year === null).map((issue) => issue.id), (batch, from, to) =>
+      client.from("catalog_issue_date").select("catalog_issue_id,year_from,year_to").in("catalog_issue_id", batch).order("id").range(from, to)),
+    collect(designIds.filter((id) => !index.issues.some((issue) => issue.design_id === id && index.imageIssueIds.has(issue.id))), (batch, from, to) =>
+      client.from("external_identifier").select("subject_id,uri").eq("subject_type", "catalog_design").in("subject_id", batch).order("id").range(from, to)),
   ]);
   const have = new Set(ownImages.map((image) => image.id));
   const sharedIds = [...new Set(sharedEvidence.map((row) => row.subject_id))].filter((id) => !have.has(id));
@@ -214,7 +240,7 @@ export async function loadCatalogMedia(index: CatalogIndex, designIds: string[])
   const images = [...ownImages, ...sharedImages].sort((a, b) => a.id.localeCompare(b.id));
   const evidence = await collect(images.map((image) => image.id), (batch, from, to) =>
     client.from("catalog_evidence").select("subject_type,subject_id,field_name,excerpt,verification_status").eq("subject_type", "catalog_image").in("subject_id", batch).order("id").range(from, to));
-  return { images, evidence, sides };
+  return { images, evidence, sides, dates, links };
 }
 
 export function buildAlbumPieces(index: CatalogIndex, media: CatalogMedia = EMPTY_MEDIA): AlbumPiece[] {
@@ -251,6 +277,13 @@ export function buildAlbumPieces(index: CatalogIndex, media: CatalogMedia = EMPT
     entriesByDesign.set(entry.catalog_design_id, current);
   }
 
+  const datesByIssue = new Map<string, number[]>();
+  for (const date of media.dates) {
+    const years = [date.year_from, date.year_to].filter((year): year is number => year !== null);
+    datesByIssue.set(date.catalog_issue_id, [...(datesByIssue.get(date.catalog_issue_id) ?? []), ...years]);
+  }
+  const linkByDesign = new Map(media.links.map((link) => [link.subject_id, link.uri]));
+
   const pieces = index.designs.flatMap((design): AlbumPiece[] => {
     const issuer = issuerById.get(design.primary_issuer_id);
     const currency = currencyById.get(design.currency_id);
@@ -283,6 +316,8 @@ export function buildAlbumPieces(index: CatalogIndex, media: CatalogMedia = EMPT
       issuer,
       currency,
       issues: pieceIssues,
+      period: yearSpan(pieceIssues.flatMap((issue) => datesByIssue.get(issue.id) ?? [])),
+      sourceUrl: linkByDesign.get(design.id) ?? null,
       entries: entriesByDesign.get(design.id) ?? [],
       images: { obverse: verifiedImage(design.obverse_side_id), reverse: verifiedImage(design.reverse_side_id) },
       sideDescriptions: {
@@ -387,12 +422,27 @@ export function groupAlbumPieces(pieces: AlbumPiece[]): { title: string; pieces:
   ].filter((group) => group.pieces.length > 0);
 }
 
-export function getIssuePeriod(piece: AlbumPiece): string | null {
-  const years = piece.issues.map((issue) => issue.year).filter((year): year is number => year !== null);
+function yearSpan(years: number[]): string | null {
   if (!years.length) return null;
   const first = Math.min(...years);
   const last = Math.max(...years);
   return first === last ? String(first) : `${first}–${last}`;
+}
+
+export function getIssuePeriod(piece: AlbumPiece): string | null {
+  return yearSpan(piece.issues.map((issue) => issue.year).filter((year): year is number => year !== null)) ?? piece.period ?? null;
+}
+
+/**
+ * Lo que distingue a una pieza sin foto de otras del mismo valor: el nombre del diseño sin el valor
+ * ni la marca «sin confirmar». Null si el catálogo no trae más que el valor.
+ */
+export function pieceName(description: string | null): string | null {
+  const text = (description ?? "").replace(/\s*\(sin confirmar\)\s*$/i, "").trim();
+  if (!/^[\d.,/½¼¾]+\s/.test(text)) return text || null;
+  const from = text.search(/["“«(]|\s[-–—]\s|,\s/);
+  if (from < 0) return null;
+  return text.slice(from).replace(/^[\s\-–—,]+/, "").replace(/["“”«»]/g, "").replace(/\s[-–—]\s/g, " · ").replace(/^\((.*)\)$/, "$1").trim() || null;
 }
 
 export function calculateProgress(pieces: AlbumPiece[]) {

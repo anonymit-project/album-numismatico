@@ -81,6 +81,7 @@ export function PieceDetail({ piece, photos, busy, error, onClose, onMark, onRem
           <span className="eyebrow">{piece.issuer.name} · {piece.currency.name}</span>
           <h2 id="piece-detail-title">{denomination}</h2>
           <p>{piece.design.description}</p>
+          {piece.sourceUrl && !piece.images.obverse ? <p><a href={piece.sourceUrl} target="_blank" rel="noreferrer">Ver la ficha de origen</a></p> : null}
         </div>
         <button type="button" className="piece-detail-close" onClick={() => dialogRef.current?.close()}>Cerrar</button>
       </header>
