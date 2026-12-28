@@ -23,7 +23,8 @@ INSERT INTO rule VALUES
  ('Q190951','Nueva Zelanda','Q1472704',NULL,1,1),
  ('Q21634156',NULL,'UAH',NULL,1,1), ('Q115216722',NULL,'MVR',NULL,1,1), ('Q111583773',NULL,'HTG',NULL,1,1),
  ('Q14961002',NULL,'TRY',NULL,1,1), ('Q622599',NULL,'CSK',NULL,1,1), ('Q24249808',NULL,'BOB',NULL,1,1),
- ('Q8351983',NULL,'Q32361',NULL,1,1), ('Q111182874',NULL,'MZN','metical mozambiqueño',1,100);
+ ('Q8351983',NULL,'Q32361',NULL,1,1), ('Q111182874',NULL,'MZN','metical mozambiqueño',1,100),
+ ('Q191830','Irak','IQD',NULL,1,1);
 
 INSERT INTO currency (name, iso4217_code)
 SELECT DISTINCT r.to_name, r.to_ref FROM rule r WHERE r.to_name IS NOT NULL
@@ -65,7 +66,8 @@ FROM external_identifier e, (VALUES
  ('Q117325064','peso chileno antiguo'), ('Q110981396','peso mexicano antiguo'), ('Q10366257','real antiguo (réis)'),
  ('Q32361','cruzeiro de 1942'), ('Q10261894','cruzeiro de 1967'), ('Q10261896','cruzeiro de 1990'),
  ('Q110899833','peso uruguayo antiguo'), ('Q1606309','sol de oro'), ('Q115236002','peso argentino antiguo'),
- ('Q111080352','chelín austríaco'), ('Q2399673','qiran iraní (con dinar, shahi y tomán)')) AS v(q, name)
+ ('Q111080352','chelín austríaco'), ('Q2399673','qiran iraní (con dinar, shahi y tomán)'),
+ ('Q15788','rublo imperial y soviético'), ('Q112309425','rublo de 1992')) AS v(q, name)
 WHERE e.subject_type = 'currency' AND e.subject_id = c.id AND e.external_id = v.q AND c.name <> v.name;
 
 -- Un marco de Alemania Oriental es de Alemania Oriental.
@@ -88,9 +90,11 @@ UNION
 SELECT c.id FROM candidate c WHERE c.description ~ '^\d+ (Dollar|Franc|Pfennig|Yen|Pound|Yuan)s? - (Beijing|Bern|Paris|Berlin|Tokyo|Rome|Vienna|Madrid|London) \(|Merki|Tio Patinhas|Polish Radio'
 UNION
 -- billete genérico cuando ya hay uno oficial del mismo valor
-SELECT c.id FROM candidate c JOIN catalog_issue s ON s.design_id = c.id WHERE c.item_type = 'banknote' AND EXISTS (
+SELECT c.id FROM candidate c JOIN catalog_issue s ON s.design_id = c.id WHERE c.item_type = 'banknote'
+  AND NOT EXISTS (SELECT 1 FROM catalog_image g WHERE g.catalog_issue_id = s.id) AND EXISTS (
   SELECT 1 FROM catalog_design o JOIN catalog_issue os ON os.design_id = o.id
-  WHERE o.item_type = 'banknote' AND o.description NOT LIKE '%(sin confirmar)' AND o.primary_issuer_id = c.primary_issuer_id
+  WHERE o.item_type = 'banknote' AND (o.description NOT LIKE '%(sin confirmar)' OR EXISTS (SELECT 1 FROM catalog_image g WHERE g.catalog_issue_id = os.id))
+    AND o.id <> c.id AND o.primary_issuer_id = c.primary_issuer_id
     AND o.currency_id = c.currency_id AND os.face_value_numerator * s.face_value_denominator = os.face_value_denominator * s.face_value_numerator)
 UNION
 -- misma casilla repetida: mismo emisor, moneda, tipo, nombre, valor y años
