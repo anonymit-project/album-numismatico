@@ -1,6 +1,6 @@
-// Publica dist/ como un Worker de Cloudflare protegido con clave.
+// Publica dist/ como un Worker de Cloudflare.
 // Uso: npm run build && npm run deploy
-// Variables: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID y, la primera vez o para cambiarla, ACCESS_KEY.
+// Variables: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
 import { readFile, readdir } from "node:fs/promises";
 import { extname, join, relative } from "node:path";
 
@@ -15,7 +15,7 @@ const TYPES = {
   ".jpg": "image/jpeg",
 };
 
-const { CLOUDFLARE_API_TOKEN: token, CLOUDFLARE_ACCOUNT_ID: account, ACCESS_KEY } = process.env;
+const { CLOUDFLARE_API_TOKEN: token, CLOUDFLARE_ACCOUNT_ID: account } = process.env;
 if (!token || !account) throw new Error("Faltan CLOUDFLARE_API_TOKEN o CLOUDFLARE_ACCOUNT_ID.");
 
 const files = {};
@@ -44,8 +44,6 @@ form.set(
   JSON.stringify({
     main_module: "worker.js",
     compatibility_date: "2026-12-01",
-    keep_bindings: ["secret_text"],
-    bindings: ACCESS_KEY ? [{ type: "secret_text", name: "ACCESS_KEY", text: ACCESS_KEY }] : [],
   }),
 );
 form.set("worker.js", new Blob([script], { type: "application/javascript+module" }), "worker.js");
