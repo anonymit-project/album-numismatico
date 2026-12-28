@@ -73,3 +73,5 @@ Las migraciones versionadas están en `supabase/migrations/`. La prueba de integ
 ## Publicar en Cloudflare
 
 `npm run build && npm run deploy` publica `dist/` como el Worker `album-numismatico`, protegido con clave. Requiere `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` y, la primera vez, `ACCESS_KEY`. El build necesita las variables `VITE_SUPABASE_*`.
+
+Con el secreto `CLOUDFLARE_API_TOKEN` en GitHub Actions, `.github/workflows/publish.yml` publica solo en cada push a `main` o a `claude/project-thread-lpk8am`.
