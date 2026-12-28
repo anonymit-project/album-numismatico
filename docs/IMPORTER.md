@@ -102,3 +102,11 @@ Primer lote (2026-12-28): EE. UU. 7, Japón 7, Suiza 6, Australia 10.
 
 Sin lectura automática el 2026-12-28: México, Canadá y Chile (bloqueo), Venezuela (certificado),
 Brasil (la página se genera en el navegador). Reino Unido: solo anverso.
+
+## Carga mundial sin foto (Wikidata)
+
+Cristian (2026-12-28): quiere más piezas aunque no tengan imagen. `world-bulk.mjs <base local>`
+carga lo que Wikidata da con valor y divisa, marcado «(sin confirmar)» y sin foto; deja fuera
+euros, pesetas, patrones, fantasías y monedas de colección. Resultado:
+`supabase/data/20261228_world_wikidata.sql` (3.560 monedas y 36 billetes).
+Límite: los datos vienen casi siempre sin años y varios tipos comparten valor y moneda.
