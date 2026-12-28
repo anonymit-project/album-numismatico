@@ -99,3 +99,11 @@ it('billetes del euro: trece diseños, con anverso y reverso revisados', async (
     for (const image of item.officialImages) expect(reviewed[image.url]).toBeDefined()
   }
 })
+
+it('billetes oficiales: cada uno con las dos caras revisadas', async () => {
+  const { officialBanknotes } = await import('./sources/official-banknotes.mjs')
+  const reviewed = JSON.parse(await (await import('node:fs/promises')).readFile(new URL('reviewed-images.json', import.meta.url), 'utf8'))
+  const items = officialBanknotes().flatMap(batch => batch.items)
+  expect(new Set(items.map(item => item.externalId)).size).toBe(30)
+  for (const item of items) for (const image of item.officialImages) expect(reviewed[image.url]).toBeDefined()
+})

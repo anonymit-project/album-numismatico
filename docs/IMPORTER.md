@@ -91,3 +91,14 @@ node scripts/importer/export-sql.mjs <base> <salida.sql> <base de partida>
 SQL generado sobre el catálogo con las monedas del euro: `supabase/data/20261227_euro_banknotes.sql`.
 Aplicado en la base real el 2026-12-27. Para repetirlo: crear el bucket público, subir las 26 imágenes (con una política de subida temporal
 que se borra al terminar) y aplicar el SQL.
+
+## Billetes de otros países
+
+`banknotes-official.json` + `sources/official-banknotes.mjs`: un diseño por cara, con las dos
+imágenes enlazadas desde la web del emisor (no se copian). Años solo donde la web los indica.
+Primer lote (2026-12-28): EE. UU. 7, Japón 7, Suiza 6, Australia 10.
+`node scripts/importer/banknotes.mjs <base local> official` y `export-sql.mjs`
+(`supabase/data/20261228_banknotes_us_jp_ch_au.sql`, sin aplicar hasta que Cristian lo apruebe).
+
+Sin lectura automática el 2026-12-28: México, Canadá y Chile (bloqueo), Venezuela (certificado),
+Brasil (la página se genera en el navegador). Reino Unido: solo anverso.
