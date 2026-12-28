@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateProgress, fetchAllRows, filterAlbumPieces, getCatalogImageKind, getCatalogImageScope, getCatalogImageSideId, getPieceFaceValues, isImageIssueCompatible, isCatalogImageDisplayable, isCommonSideGenerationCompatible, sortAlbumPieces, groupAlbumPieces, mergeSameFacePieces, listAlbums, paginateAlbum } from "./album";
+import { calculateProgress, fetchAllRows, filterAlbumPieces, getCatalogImageKind, getCatalogImageScope, getCatalogImageSideId, getPieceFaceValues, isImageIssueCompatible, isCatalogImageDisplayable, isCommonSideGenerationCompatible, sortAlbumPieces, groupAlbumPieces, mergeSameFacePieces, listAlbums, paginateAlbum, inBatches } from "./album";
 import type { AlbumPiece } from "./album";
 import { getCoinFraming } from "./imageFraming";
 
@@ -242,5 +242,12 @@ describe("album pages", () => {
 
   it("builds one cover per issuer and currency", () => {
     expect(listAlbums(pieces)).toMatchObject([{ key: "es:eur", total: 4, owned: 2 }]);
+  });
+});
+
+describe("loading in batches", () => {
+  it("splits identifiers so the query address stays short", () => {
+    expect(inBatches([1, 2, 3, 4, 5], 2)).toEqual([[1, 2], [3, 4], [5]]);
+    expect(inBatches([])).toEqual([]);
   });
 });

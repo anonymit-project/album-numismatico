@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { useRoute } from "../app/useRoute";
 import { CollectionEntryEditor } from "../components/CollectionEntryEditor";
 import { SideArtwork, ownPhotoImage } from "../components/ItemArtwork";
 import type { DisplayImage } from "../components/ItemArtwork";
@@ -7,16 +8,22 @@ import { OwnPieceEditor } from "../components/OwnPieceEditor";
 import { PieceDetail } from "../components/PieceDetail";
 import { useAuth } from "../auth/AuthProvider";
 import {
-  albumKey, createCollectionEntry, filterAlbumPieces, getPieceFaceValues, listAlbums, loadAlbumSnapshot,
+  albumKey, createCollectionEntry, filterAlbumPieces, getIssuePeriod, getPieceFaceValues, listAlbums,
   paginateAlbum, updateCollectionEntry,
 } from "../data/album";
-import type { AlbumMode, AlbumPiece, AlbumSide, CollectionEntry } from "../data/album";
-import { createOwnPiece, deleteEntryWithPhotos, deleteOwnPiece, filterOwnPieces, loadOwnCollection, savePhotos, updateOwnPiece } from "../data/ownPieces";
+import type { AlbumMode, AlbumPiece, CollectionEntry } from "../data/album";
+import {
+  countryNames, createOwnPiece, deleteEntryWithPhotos, deleteOwnPiece, filterOwnPieces, groupByCountry, savePhotos, updateOwnPiece,
+} from "../data/ownPieces";
 import type { OwnPiece, OwnPieceValues, PhotoChanges, PhotoSubject, UserPhoto } from "../data/ownPieces";
+import { useAlbumData, usePhotoUrls } from "../data/useAlbumData";
 
 const SHEET_SIZE = 12;
-const OWN_ALBUM = "own";
+const SEARCH_LIMIT = 60;
+const OWN_PREFIX = "own:";
 const MODES: [AlbumMode, string][] = [["all", "Todas"], ["missing", "Me faltan"], ["repeated", "Repetidas"]];
+type Kind = "all" | "coin" | "banknote";
+const KINDS: [Kind, string][] = [["all", "Todo"], ["banknote", "Billetes"], ["coin", "Monedas"]];
 const WIDE = "(min-width: 900px)";
 
 function useWideScreen(): boolean {
@@ -52,62 +59,118 @@ function Slot({ number, label, caption, owned, quantity, itemType, image, onOpen
   );
 }
 
+type Sheet = { id: string; title: string; slots: ReactNode[] };
+
+/** Las hojas de un álbum: dos a la vista en pantallas anchas; se pasan con los botones o deslizando. */
+function AlbumBook({ sheets, summary, empty }: { sheets: Sheet[]; summary: string; empty: string }) {
+  const wide = useWideScreen();
+  const [sheet, setSheet] = useState(0);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const perSpread = wide ? 2 : 1;
+  const last = Math.max(0, Math.ceil(sheets.length / perSpread) - 1);
+  const spread = Math.min(Math.floor(sheet / perSpread), last);
+  const turn = (step: number) => {
+    setSheet(Math.min(Math.max(spread + step, 0), last) * perSpread);
+    window.scrollTo({ top: 0 });
+  };
+  return <>
+    <div
+      className={`album-book ${wide ? "" : "is-single"}`}
+      onTouchStart={(event) => { const touch = event.touches[0]; touchStart.current = touch ? { x: touch.clientX, y: touch.clientY } : null; }}
+      onTouchEnd={(event) => {
+        const start = touchStart.current;
+        const touch = event.changedTouches[0];
+        touchStart.current = null;
+        if (!start || !touch) return;
+        const x = touch.clientX - start.x;
+        if (Math.abs(x) > 60 && Math.abs(x) > 1.5 * Math.abs(touch.clientY - start.y)) turn(x < 0 ? 1 : -1);
+      }}
+    >
+      {sheets.length === 0 ? <section className="album-sheet"><p className="sheet-note">{empty}</p></section>
+        : sheets.slice(spread * perSpread, (spread + 1) * perSpread).map((page) => (
+          <section className="album-sheet" key={page.id}>
+            <h2>{page.title}</h2>
+            <div className="slot-grid">{page.slots}</div>
+          </section>
+        ))}
+      {wide && sheets.length > 0 && (spread + 1) * 2 > sheets.length ? <section className="album-sheet" aria-hidden="true" /> : null}
+    </div>
+    <nav className="page-turner" aria-label="Hojas del álbum">
+      <button type="button" disabled={spread === 0} onClick={() => turn(-1)}>‹ Anterior</button>
+      <span>{last > 0 ? <>Hoja {spread + 1} de {last + 1}<br /></> : null}{summary}</span>
+      <button type="button" disabled={spread >= last} onClick={() => turn(1)}>Siguiente ›</button>
+    </nav>
+  </>;
+}
+
+const kindName = (itemType: "coin" | "banknote") => itemType === "coin" ? "Monedas" : "Billetes";
+
 export function AlbumView() {
   const { session } = useAuth();
-  const wide = useWideScreen();
-  const [pieces, setPieces] = useState<AlbumPiece[]>([]);
-  const [own, setOwn] = useState<{ available: boolean; pieces: OwnPiece[]; photos: UserPhoto[] }>({ available: false, pieces: [], photos: [] });
-  const [openKey, setOpenKey] = useState<string | null>(null);
-  const [sheet, setSheet] = useState(0);
-  const [mode, setMode] = useState<AlbumMode>("all");
-  const [query, setQuery] = useState("");
-  const [detailId, setDetailId] = useState<string | null>(null);
-  const [selected, setSelected] = useState<{ pieceId: string; entry: CollectionEntry | null } | null>(null);
-  const [ownSelected, setOwnSelected] = useState<{ piece: OwnPiece | null } | null>(null);
-  const [loading, setLoading] = useState(true);
+  const { route, go, back } = useRoute();
   const [error, setError] = useState<string | null>(null);
-  const touchStart = useRef<number | null>(null);
+  const { pieces, own, loading, refresh, requestMedia } = useAlbumData(session?.user.id, setError);
+  const [mode, setMode] = useState<AlbumMode>("all");
+  const [kind, setKind] = useState<Kind>("all");
+  const [query, setQuery] = useState("");
+  const [another, setAnother] = useState<{ count: number; country: string; itemType: "coin" | "banknote" } | null>(null);
+  const countries = useMemo(countryNames, []);
 
-  async function refresh() {
-    const [snapshot, collection] = await Promise.all([loadAlbumSnapshot(), loadOwnCollection()]);
-    setPieces(snapshot.pieces);
-    setOwn(collection);
-  }
+  const ofKind = <T extends { item_type: "coin" | "banknote" }>(items: T[]) => items.filter((item) => kind === "all" || item.item_type === kind);
+  const albums = useMemo(() => listAlbums(pieces.filter((piece) => kind === "all" || piece.design.item_type === kind)), [pieces, kind]);
+  const ownGroups = useMemo(() => groupByCountry(own.pieces.filter((piece) => kind === "all" || piece.item_type === kind)), [own.pieces, kind]);
 
-  useEffect(() => {
-    let active = true;
-    Promise.all([loadAlbumSnapshot(), loadOwnCollection()])
-      .then(([snapshot, collection]) => {
-        if (!active) return;
-        setPieces(snapshot.pieces);
-        setOwn(collection);
-      })
-      .catch((cause: unknown) => { if (active) setError(cause instanceof Error ? cause.message : "No se pudo cargar el álbum."); })
-      .finally(() => { if (active) setLoading(false); });
-    return () => { active = false; };
-  }, [session?.user.id]);
-
-  const albums = useMemo(() => listAlbums(pieces), [pieces]);
+  const openKey = route.album;
+  const ownGroup = openKey?.startsWith(OWN_PREFIX) ? ownGroups.find((group) => OWN_PREFIX + group.key === openKey) ?? null : null;
+  const albumPieces = useMemo(() => pieces.filter((piece) => albumKey(piece) === openKey && (kind === "all" || piece.design.item_type === kind)), [pieces, openKey, kind]);
   const album = albums.find((item) => item.key === openKey) ?? null;
-  const albumPieces = useMemo(() => pieces.filter((piece) => albumKey(piece) === openKey), [pieces, openKey]);
-  const sheets = useMemo(() => paginateAlbum(albumPieces, mode, SHEET_SIZE), [albumPieces, mode]);
-  const perSpread = wide ? 2 : 1;
-  const lastSpread = Math.max(0, Math.ceil(sheets.length / perSpread) - 1);
-  const spread = Math.min(Math.floor(sheet / perSpread), lastSpread);
-  const turn = (step: number) => setSheet(Math.min(Math.max(spread + step, 0), lastSpread) * perSpread);
+
+  const needle = query.trim().toLocaleLowerCase("es");
+  const searching = needle.length > 0 && !openKey;
+  const shownAlbums = albums.filter((item) => !needle || item.issuer.toLocaleLowerCase("es").includes(needle));
+  const shownGroups = ownGroups.filter((group) => !needle || group.key.includes(needle));
+  const found = searching ? filterAlbumPieces(pieces, { issuerId: "", currencyId: "", itemType: kind, ownership: "all", query }) : [];
+  const foundOwn = searching ? ofKind(filterOwnPieces(own.pieces, query)) : [];
+
+  // Solo se piden las imágenes de lo que hay en pantalla: el álbum abierto, los resultados o las portadas.
+  const designsOf = (items: AlbumPiece[]) => items.flatMap((piece) => piece.issues.map((issue) => issue.design_id));
+  const coverPieces = openKey || searching ? [] : shownAlbums.flatMap((item) => {
+    const group = pieces.filter((piece) => albumKey(piece) === item.key && (kind === "all" || piece.design.item_type === kind));
+    const cover = group.find((piece) => piece.entries.length > 0) ?? group[0];
+    return cover ? [cover] : [];
+  });
+  const wanted = designsOf(openKey ? albumPieces : searching ? found.slice(0, SEARCH_LIMIT) : coverPieces);
+  const wantedKey = wanted.join("|");
+  useEffect(() => { requestMedia(wantedKey ? wantedKey.split("|") : []); }, [wantedKey, requestMedia]);
 
   const entryPhotos = (entryId: string) => own.photos.filter((photo) => photo.entry_id === entryId);
   const piecePhotos = (piece: AlbumPiece) => piece.entries.flatMap((entry) => entryPhotos(entry.id));
   const ownPhotos = (pieceId: string) => own.photos.filter((photo) => photo.own_piece_id === pieceId);
-  const photoImage = (photos: UserPhoto[], side: AlbumSide) => { const url = photos.find((photo) => photo.side === side)?.url; return url ? ownPhotoImage(url) : null; };
-  // La casilla enseña el anverso del catálogo; una foto propia solo cubre el hueco si falta.
-  const slotImage = (piece: AlbumPiece) => piece.images.obverse ?? photoImage(piecePhotos(piece), "obverse") ?? piece.images.reverse;
+  const firstPhoto = (photos: UserPhoto[]) => photos.find((photo) => photo.side === "obverse") ?? photos[0];
 
-  function open(key: string | null) {
-    setOpenKey(key);
-    setSheet(0);
+  const detailPiece = route.detail ? pieces.find((piece) => piece.design.id === route.detail) ?? null : null;
+  const editorPiece = route.editor ? pieces.find((piece) => piece.design.id === route.editor!.pieceId) ?? null : null;
+  const editorEntry = editorPiece?.entries.find((entry) => entry.id === route.editor?.entryId) ?? null;
+  const ownPiece = route.own?.pieceId ? own.pieces.find((piece) => piece.id === route.own!.pieceId) ?? null : null;
+
+  const slotPhotos = [
+    ...(openKey ? albumPieces : found.slice(0, SEARCH_LIMIT)).filter((piece) => !piece.images.obverse).map((piece) => firstPhoto(piecePhotos(piece))),
+    ...(ownGroup?.pieces ?? foundOwn).map((piece) => firstPhoto(ownPhotos(piece.id))),
+    ...shownGroups.map((group) => firstPhoto(group.pieces.flatMap((piece) => ownPhotos(piece.id)))),
+  ].filter((photo): photo is UserPhoto => Boolean(photo));
+  const thumbnail = usePhotoUrls(slotPhotos, "thumbnail");
+  const openPhotos = detailPiece ? piecePhotos(detailPiece) : editorEntry ? entryPhotos(editorEntry.id) : ownPiece ? ownPhotos(ownPiece.id) : [];
+  const fullUrl = usePhotoUrls(openPhotos, "full");
+  const signed = (photos: UserPhoto[]) => photos.map((photo) => ({ ...photo, url: fullUrl(photo) }));
+  const thumbImage = (photo: UserPhoto | undefined) => { const url = thumbnail(photo); return url ? ownPhotoImage(url) : null; };
+
+  // La casilla enseña el anverso del catálogo; una foto propia solo cubre el hueco si falta.
+  const slotImage = (piece: AlbumPiece) => piece.images.obverse ?? thumbImage(firstPhoto(piecePhotos(piece))) ?? piece.images.reverse;
+
+  function open(album: string | null) {
     setMode("all");
     setQuery("");
+    go({ album, detail: null, editor: null, own: null });
     window.scrollTo(0, 0);
   }
 
@@ -119,41 +182,42 @@ export function AlbumView() {
     } catch (cause) {
       photoError = `Se ha guardado la pieza, pero no todas las fotos. ${cause instanceof Error ? cause.message : ""}`;
     }
-    setSelected(null);
-    setOwnSelected(null);
     await refresh();
     setError(photoError);
   }
 
   async function save(values: { quantity: number; specificYear: number | null; conditionGrade: number | null; notes: string | null }, changes: PhotoChanges) {
-    if (!selected) return;
-    let entryId = selected.entry?.id;
+    if (!route.editor) return;
+    let entryId = editorEntry?.id;
     if (entryId) await updateCollectionEntry(entryId, values);
-    else entryId = await createCollectionEntry({ designId: selected.pieceId, ...values });
+    else entryId = await createCollectionEntry({ designId: route.editor.pieceId, ...values });
     await finishSave({ entry_id: entryId }, changes, entryPhotos(entryId));
+    back();
   }
 
   async function remove(entry: CollectionEntry) {
     await deleteEntryWithPhotos(entry.id);
-    setSelected(null);
     await refresh();
+    back();
   }
 
-  async function saveOwn(values: OwnPieceValues, changes: PhotoChanges) {
-    let id = ownSelected?.piece?.id;
+  async function saveOwn(values: OwnPieceValues, changes: PhotoChanges, addAnother: boolean) {
+    let id = ownPiece?.id;
     if (id) await updateOwnPiece(id, values);
     else id = await createOwnPiece(values);
     await finishSave({ own_piece_id: id }, changes, ownPhotos(id));
+    if (addAnother) setAnother((current) => ({ count: (current?.count ?? 0) + 1, country: values.country_name, itemType: values.item_type }));
+    else back();
   }
 
   async function removeOwn(piece: OwnPiece) {
     await deleteOwnPiece(piece.id, ownPhotos(piece.id));
-    setOwnSelected(null);
     await refresh();
+    back();
   }
 
   if (loading) return <p className="loading-state">Abriendo tu álbum…</p>;
-  if (error && pieces.length === 0) return <div className="empty-state"><h2>No se pudo cargar el álbum</h2><p>{error}</p></div>;
+  if (error && pieces.length === 0 && own.pieces.length === 0) return <div className="empty-state"><h2>No se pudo cargar el álbum</h2><p>{error}</p></div>;
 
   const catalogSlot = (piece: AlbumPiece, number: number, caption: string) => (
     <Slot
@@ -165,107 +229,99 @@ export function AlbumView() {
       quantity={piece.entries.reduce((sum, entry) => sum + entry.quantity, 0)}
       itemType={piece.design.item_type}
       image={slotImage(piece)}
-      onOpen={() => setDetailId(piece.design.id)}
+      onOpen={() => go({ ...route, detail: piece.design.id })}
     />
   );
-  const ownSlot = (piece: OwnPiece, number: number) => (
+  const ownSlot = (piece: OwnPiece, number: number, caption: string) => (
     <Slot
       key={piece.id}
       number={number}
       label={piece.denomination}
-      caption={[piece.country_name, piece.year].filter(Boolean).join(" · ")}
+      caption={caption}
       owned
       quantity={piece.quantity}
       itemType={piece.item_type}
-      image={photoImage(ownPhotos(piece.id), "obverse") ?? photoImage(ownPhotos(piece.id), "reverse")}
-      onOpen={() => setOwnSelected({ piece })}
+      image={thumbImage(firstPhoto(ownPhotos(piece.id)))}
+      onOpen={() => { setAnother(null); go({ ...route, own: { pieceId: piece.id } }); }}
     />
   );
-  const periodOf = (piece: AlbumPiece) => {
-    const year = piece.issues.find((issue) => issue.year !== null)?.year;
-    return year ? String(year) : "";
-  };
 
-  const searching = query.trim().length > 0;
-  const found = searching ? filterAlbumPieces(pieces, { issuerId: "", currencyId: "", itemType: "all", ownership: "all", query }) : [];
-  const foundOwn = searching ? filterOwnPieces(own.pieces, query) : [];
-  const detailPiece = detailId ? pieces.find((piece) => piece.design.id === detailId) ?? null : null;
-  const selectedPiece = selected ? pieces.find((piece) => piece.design.id === selected.pieceId) ?? null : null;
-  const addButton = own.available ? <button type="button" className="chip" onClick={() => setOwnSelected({ piece: null })}>+ Añadir pieza propia</button> : null;
+  const catalogSheets: Sheet[] = paginateAlbum(albumPieces, mode, SHEET_SIZE).map((page) => ({
+    id: `${page.title}-${page.slots[0]!.number}`,
+    title: page.title,
+    slots: page.slots.map(({ piece, number }) => catalogSlot(piece, number, getIssuePeriod(piece) ?? "")),
+  }));
+  const ownSheets: Sheet[] = (["banknote", "coin"] as const).flatMap((itemType) => {
+    const items = (ownGroup?.pieces ?? []).map((piece, index) => ({ piece, number: index + 1 }))
+      .filter(({ piece }) => piece.item_type === itemType && (mode !== "repeated" || piece.quantity > 1));
+    return Array.from({ length: Math.ceil(items.length / SHEET_SIZE) }, (_, sheet) => ({
+      id: `${itemType}-${sheet}`,
+      title: kindName(itemType),
+      slots: items.slice(sheet * SHEET_SIZE, (sheet + 1) * SHEET_SIZE).map(({ piece, number }) => ownSlot(piece, number, piece.year ? String(piece.year) : "")),
+    }));
+  });
+
+  const addButton = own.available ? <button type="button" className="chip add-chip" onClick={() => { setAnother(null); go({ ...route, own: { pieceId: null } }); }}>+ Añadir pieza</button> : null;
+  const kindChips = <div className="chip-row" role="group" aria-label="Monedas o billetes">
+    {KINDS.map(([value, label]) => <button key={value} type="button" className="chip" aria-pressed={kind === value} onClick={() => setKind(value)}>{label}</button>)}
+    {addButton}
+  </div>;
 
   return <>
     <div className="album-bar">
-      {openKey || searching ? <button type="button" className="album-back" onClick={() => open(null)}>‹ Álbumes</button> : null}
-      <h1>{searching ? "Búsqueda" : openKey === OWN_ALBUM ? "Piezas propias" : album ? `${album.issuer} · ${album.currency}` : "Mis álbumes"}</h1>
-      <input type="search" aria-label="Buscar monedas y billetes" placeholder="Buscar…" value={query} onChange={(event) => setQuery(event.target.value)} />
+      {openKey ? <button type="button" className="album-back" onClick={back}>‹ Volver</button> : null}
+      <h1>{openKey ? ownGroup?.name ?? (album ? `${album.issuer} · ${album.currency}` : "Álbum") : "Mis álbumes"}</h1>
+      {openKey ? null : <input type="search" enterKeyHint="search" aria-label="Buscar país, moneda o billete" placeholder="Buscar país o pieza…" value={query} onChange={(event) => setQuery(event.target.value)} />}
     </div>
     {error ? <p className="form-error" role="alert">{error}</p> : null}
 
-    {searching ? (
-      <div className="album-book is-single">
-        <section className="album-sheet">
-          <h2>{found.length + foundOwn.length === 1 ? "1 resultado" : `${found.length + foundOwn.length} resultados`}</h2>
-          <div className="slot-grid">
-            {found.slice(0, 60).map((piece, index) => catalogSlot(piece, index + 1, piece.issuer.name))}
-            {foundOwn.map((piece, index) => ownSlot(piece, index + 1))}
-          </div>
-          {found.length > 60 ? <p className="sheet-note">Se muestran las 60 primeras. Escribe algo más para acotar.</p> : null}
-        </section>
-      </div>
-    ) : openKey === OWN_ALBUM ? <>
-      <div className="chip-row">{addButton}</div>
-      <div className="album-book is-single">
-        <section className="album-sheet">
-          <h2>Fuera del catálogo</h2>
-          {own.pieces.length ? <div className="slot-grid">{own.pieces.map((piece, index) => ownSlot(piece, index + 1))}</div> : <p className="sheet-note">Todavía no has añadido ninguna.</p>}
-        </section>
-      </div>
-    </> : album ? <>
+    {openKey ? <>
       <div className="chip-row" role="group" aria-label="Qué huecos ver">
-        {MODES.map(([value, label]) => <button key={value} type="button" className="chip" aria-pressed={mode === value} onClick={() => { setMode(value); setSheet(0); }}>{label}</button>)}
+        {MODES.filter(([value]) => !ownGroup || value !== "missing").map(([value, label]) => <button key={value} type="button" className="chip" aria-pressed={mode === value} onClick={() => setMode(value)}>{label}</button>)}
+        {ownGroup ? addButton : null}
       </div>
-      <div
-        className={`album-book ${wide ? "" : "is-single"}`}
-        onTouchStart={(event) => { touchStart.current = event.touches[0]?.clientX ?? null; }}
-        onTouchEnd={(event) => {
-          const moved = (event.changedTouches[0]?.clientX ?? 0) - (touchStart.current ?? 0);
-          if (touchStart.current !== null && Math.abs(moved) > 60) turn(moved < 0 ? 1 : -1);
-          touchStart.current = null;
-        }}
-      >
-        {sheets.length === 0 ? <section className="album-sheet"><p className="sheet-note">{mode === "missing" ? "No te falta ninguna. ¡Álbum completo!" : "No tienes ninguna repetida."}</p></section>
-          : sheets.slice(spread * perSpread, (spread + 1) * perSpread).map((page) => (
-            <section className="album-sheet" key={`${page.title}-${page.slots[0]!.number}`}>
-              <h2>{page.title}</h2>
-              <div className="slot-grid">{page.slots.map(({ piece, number }) => catalogSlot(piece, number, periodOf(piece)))}</div>
-            </section>
-          ))}
-        {wide && sheets.length > 0 && (spread + 1) * 2 > sheets.length ? <section className="album-sheet" aria-hidden="true" /> : null}
-      </div>
-      <nav className="page-turner" aria-label="Hojas del álbum">
-        <button type="button" disabled={spread === 0} onClick={() => turn(-1)}>‹ Anterior</button>
-        <span>{lastSpread > 0 ? `${spread + 1} de ${lastSpread + 1} · ` : ""}Tienes {album.owned} de {album.total}</span>
-        <button type="button" disabled={spread >= lastSpread} onClick={() => turn(1)}>Siguiente ›</button>
-      </nav>
+      {ownGroup
+        ? <AlbumBook key={`${openKey}-${mode}`} sheets={ownSheets} summary={`${ownGroup.pieces.length} fuera del catálogo`} empty="No tienes ninguna repetida." />
+        : <AlbumBook key={`${openKey}-${mode}`} sheets={catalogSheets} summary={album ? `Tienes ${album.owned} de ${album.total}` : ""} empty={mode === "missing" ? "No te falta ninguna. ¡Álbum completo!" : mode === "repeated" ? "No tienes ninguna repetida." : "Este álbum está vacío."} />}
     </> : <>
-      <div className="chip-row">{addButton}</div>
-      {albums.length === 0 && !own.pieces.length ? <div className="empty-state"><h2>Catálogo vacío</h2><p>Todavía no hay registros disponibles en el catálogo.</p></div> : null}
-      <div className="cover-grid">
-        {own.available && own.pieces.length ? <button type="button" className="cover" onClick={() => open(OWN_ALBUM)}>
-          <span className="cover-coin">★</span>
-          <strong>Piezas propias</strong><span>Fuera del catálogo</span><b>{own.pieces.length}</b>
-        </button> : null}
-        {albums.map((item) => <button type="button" className="cover" key={item.key} onClick={() => open(item.key)}>
+      {kindChips}
+      {[
+        { title: "En tu colección", albums: shownAlbums.filter((item) => item.owned > 0), groups: shownGroups },
+        { title: "Por empezar", albums: shownAlbums.filter((item) => item.owned === 0), groups: [] },
+      ].filter((section) => section.albums.length + section.groups.length > 0).map((section) => <section key={section.title} aria-label={section.title}>
+        <h2 className="cover-heading">{section.title}</h2>
+        <div className="cover-grid">
+        {section.albums.map((item) => <button type="button" className="cover" key={item.key} aria-label={`${item.issuer}, ${item.currency}: tienes ${item.owned} de ${item.total}`} onClick={() => open(item.key)}>
           <span className="cover-coin">{item.image ? <SideArtwork side="obverse" image={item.image} itemType="coin" denomination={item.issuer} /> : null}</span>
           <strong>{item.issuer}</strong><span>{item.currency}</span>
           <b>{item.owned} / {item.total}</b>
           <span className="progress-track"><span style={{ width: `${item.owned / item.total * 100}%` }} /></span>
         </button>)}
-      </div>
+        {section.groups.map((group) => {
+          const image = thumbImage(firstPhoto(group.pieces.flatMap((piece) => ownPhotos(piece.id))));
+          return <button type="button" className="cover" key={group.key} aria-label={`${group.name}: ${group.pieces.length} añadidas por ti`} onClick={() => open(OWN_PREFIX + group.key)}>
+            <span className="cover-coin">{image ? <SideArtwork side="obverse" image={image} itemType="coin" denomination={group.name} /> : null}</span>
+            <strong>{group.name}</strong><span>Añadidas por ti</span>
+            <b>{group.pieces.length}</b>
+          </button>;
+        })}
+        </div>
+      </section>)}
+      {searching && found.length + foundOwn.length > 0 ? <div className="album-book is-single search-book">
+        <section className="album-sheet">
+          <h2>Piezas</h2>
+          <div className="slot-grid">
+            {found.slice(0, SEARCH_LIMIT).map((piece, index) => catalogSlot(piece, index + 1, piece.issuer.name))}
+            {foundOwn.slice(0, SEARCH_LIMIT).map((piece, index) => ownSlot(piece, index + 1, piece.country_name))}
+          </div>
+          {found.length > SEARCH_LIMIT || foundOwn.length > SEARCH_LIMIT ? <p className="sheet-note">Hay más. Escribe algo más para acotar.</p> : null}
+        </section>
+      </div> : null}
+      {!shownAlbums.length && !shownGroups.length && !found.length && !foundOwn.length ? <div className="empty-state"><h2>{needle ? "Sin resultados" : "Todavía no hay nada aquí"}</h2><p>{needle ? "Prueba con otro nombre." : "Cambia de Monedas a Billetes o añade tu primera pieza."}</p></div> : null}
     </>}
 
-    {detailPiece && !selected ? <PieceDetail key={detailPiece.design.id} piece={detailPiece} photos={piecePhotos(detailPiece)} onClose={() => setDetailId(null)} onEdit={(entry) => setSelected({ pieceId: detailPiece.design.id, entry })} /> : null}
-    {ownSelected ? <div className="editor-overlay"><OwnPieceEditor piece={ownSelected.piece} photos={ownSelected.piece ? ownPhotos(ownSelected.piece.id) : []} countries={[...new Set(albums.map((item) => item.issuer))]} onSave={saveOwn} onDelete={ownSelected.piece ? () => removeOwn(ownSelected.piece as OwnPiece) : undefined} onCancel={() => setOwnSelected(null)} /></div> : null}
-    {selected && selectedPiece ? <div className="editor-overlay"><CollectionEntryEditor piece={selectedPiece} entry={selected.entry} photos={own.available ? (selected.entry ? entryPhotos(selected.entry.id) : []) : null} onSave={save} onDelete={selected.entry ? () => remove(selected.entry as CollectionEntry) : undefined} onCancel={() => setSelected(null)} /></div> : null}
+    {detailPiece && !route.editor ? <PieceDetail key={detailPiece.design.id} piece={detailPiece} photos={signed(piecePhotos(detailPiece))} onClose={back} onEdit={(entry) => go({ ...route, editor: { pieceId: detailPiece.design.id, entryId: entry?.id ?? null } })} /> : null}
+    {route.own ? <div className="editor-overlay"><OwnPieceEditor key={another?.count ?? 0} piece={ownPiece} initial={another ?? (ownGroup ? { country: ownGroup.name, itemType: ownGroup.pieces[0]!.item_type } : undefined)} photos={ownPiece ? signed(ownPhotos(ownPiece.id)) : []} countries={countries} onSave={saveOwn} onDelete={ownPiece ? () => removeOwn(ownPiece) : undefined} onCancel={back} /></div> : null}
+    {route.editor && editorPiece ? <div className="editor-overlay"><CollectionEntryEditor piece={editorPiece} entry={editorEntry} photos={own.available ? signed(editorEntry ? entryPhotos(editorEntry.id) : []) : null} onSave={save} onDelete={editorEntry ? () => remove(editorEntry) : undefined} onCancel={back} /></div> : null}
   </>;
 }

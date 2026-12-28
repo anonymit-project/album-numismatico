@@ -156,31 +156,80 @@ export async function fetchAllRows<Row>(
   }
 }
 
-export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issuers: Pick<IssuerRow, "id" | "name">[]; currencies: Pick<CurrencyRow, "id" | "name">[] }> {
-  const client = requireClient();
-  const [designRows, issueRows, issuerRows, currencyRows, entryRows, imageRows, imageEvidenceRows, sideRows] = await Promise.all([
-    fetchAllRows((from, to) => client.from("catalog_design").select("*").order("id").range(from, to)),
-    fetchAllRows((from, to) => client.from("catalog_issue").select("*").order("id").range(from, to)),
-    fetchAllRows((from, to) => client.from("issuer").select("id,name").order("id").range(from, to)),
-    fetchAllRows((from, to) => client.from("currency").select("id,name,symbol,iso4217_code").order("id").range(from, to)),
-    fetchAllRows((from, to) => client.from("user_collection_entry").select("*").order("id").range(from, to)),
-    fetchAllRows((from, to) => client.from("catalog_image").select("id,design_side_id,catalog_issue_id,storage_uri,author,reference_uri,license,attribution,restrictions,license_verified_on").order("id").range(from, to)),
-    fetchAllRows((from, to) => client.from("catalog_evidence").select("subject_type,subject_id,field_name,excerpt,verification_status").eq("subject_type", "catalog_image").order("id").range(from, to)),
-    fetchAllRows((from, to) => client.from("design_side").select("id,description").order("id").range(from, to)),
-  ]);
+// El índice (diseños, emisiones y posesiones) basta para portadas, progreso y búsqueda.
+// Imágenes, evidencias y descripciones solo se piden para las piezas que se van a enseñar.
+export type CatalogIndex = {
+  designs: DesignRow[];
+  issues: IssueRow[];
+  issuers: Pick<IssuerRow, "id" | "name">[];
+  currencies: Pick<CurrencyRow, "id" | "name" | "symbol" | "iso4217_code">[];
+  entries: CollectionEntry[];
+};
 
-  const sideDescriptionById = new Map(sideRows.map((side) => [side.id, side.description]));
-  const issuerById = new Map(issuerRows.map((issuer) => [issuer.id, issuer]));
-  const currencyById = new Map(currencyRows.map((currency) => [currency.id, currency]));
-  const issueByIdGlobal = new Map(issueRows.map((issue) => [issue.id, issue]));
-  const evidenceByImage = new Map<string, typeof imageEvidenceRows>();
-  for (const evidence of imageEvidenceRows) {
+type ImageRow = Pick<Database["public"]["Tables"]["catalog_image"]["Row"], "id" | "design_side_id" | "catalog_issue_id" | "storage_uri" | "author" | "reference_uri" | "license" | "attribution" | "restrictions" | "license_verified_on">;
+type ImageEvidence = Pick<EvidenceRow, "subject_type" | "subject_id" | "field_name" | "excerpt" | "verification_status">;
+export type CatalogMedia = { images: ImageRow[]; evidence: ImageEvidence[]; sides: { id: string; description: string }[] };
+
+export const EMPTY_MEDIA: CatalogMedia = { images: [], evidence: [], sides: [] };
+
+const DATABASE_PAGE_SIZE = 1000;
+// Los identificadores viajan en la dirección de la consulta: en lotes para no pasarse de largo.
+const ID_BATCH = 100;
+const IMAGE_COLUMNS = "id,design_side_id,catalog_issue_id,storage_uri,author,reference_uri,license,attribution,restrictions,license_verified_on";
+
+export async function loadCatalogIndex(): Promise<CatalogIndex> {
+  const client = requireClient();
+  const [designs, issues, issuers, currencies, entries] = await Promise.all([
+    fetchAllRows((from, to) => client.from("catalog_design").select("*").order("id").range(from, to), DATABASE_PAGE_SIZE),
+    fetchAllRows((from, to) => client.from("catalog_issue").select("*").order("id").range(from, to), DATABASE_PAGE_SIZE),
+    fetchAllRows((from, to) => client.from("issuer").select("id,name").order("id").range(from, to), DATABASE_PAGE_SIZE),
+    fetchAllRows((from, to) => client.from("currency").select("id,name,symbol,iso4217_code").order("id").range(from, to), DATABASE_PAGE_SIZE),
+    fetchAllRows((from, to) => client.from("user_collection_entry").select("*").order("id").range(from, to), DATABASE_PAGE_SIZE),
+  ]);
+  return { designs, issues, issuers, currencies, entries };
+}
+
+export function inBatches<Item>(items: Item[], size = ID_BATCH): Item[][] {
+  return Array.from({ length: Math.ceil(items.length / size) }, (_, index) => items.slice(index * size, (index + 1) * size));
+}
+
+/** Imágenes y descripciones de unos diseños concretos, más las caras compartidas (la común del euro). */
+export async function loadCatalogMedia(index: CatalogIndex, designIds: string[]): Promise<CatalogMedia> {
+  if (!designIds.length) return EMPTY_MEDIA;
+  const client = requireClient();
+  const wanted = new Set(designIds);
+  const issueIds = index.issues.filter((issue) => wanted.has(issue.design_id)).map((issue) => issue.id);
+  const sideIds = [...new Set(index.designs.filter((design) => wanted.has(design.id)).flatMap((design) => [design.obverse_side_id, design.reverse_side_id]))];
+  const collect = async <Row,>(ids: string[], fetchPage: (batch: string[], from: number, to: number) => PromiseLike<{ data: Row[] | null; error: { message: string; code?: string } | null }>) =>
+    (await Promise.all(inBatches(ids).map((batch) => fetchAllRows((from, to) => fetchPage(batch, from, to), DATABASE_PAGE_SIZE)))).flat();
+
+  const [ownImages, sharedEvidence, sides] = await Promise.all([
+    collect(issueIds, (batch, from, to) => client.from("catalog_image").select(IMAGE_COLUMNS).in("catalog_issue_id", batch).order("id").range(from, to)),
+    fetchAllRows((from, to) => client.from("catalog_evidence").select("subject_id").eq("subject_type", "catalog_image").eq("field_name", "image_scope").eq("excerpt", "shared_design_side").order("id").range(from, to), DATABASE_PAGE_SIZE),
+    collect(sideIds, (batch, from, to) => client.from("design_side").select("id,description").in("id", batch).order("id").range(from, to)),
+  ]);
+  const have = new Set(ownImages.map((image) => image.id));
+  const sharedIds = [...new Set(sharedEvidence.map((row) => row.subject_id))].filter((id) => !have.has(id));
+  const sharedImages = await collect(sharedIds, (batch, from, to) => client.from("catalog_image").select(IMAGE_COLUMNS).in("id", batch).order("id").range(from, to));
+  const images = [...ownImages, ...sharedImages].sort((a, b) => a.id.localeCompare(b.id));
+  const evidence = await collect(images.map((image) => image.id), (batch, from, to) =>
+    client.from("catalog_evidence").select("subject_type,subject_id,field_name,excerpt,verification_status").eq("subject_type", "catalog_image").in("subject_id", batch).order("id").range(from, to));
+  return { images, evidence, sides };
+}
+
+export function buildAlbumPieces(index: CatalogIndex, media: CatalogMedia = EMPTY_MEDIA): AlbumPiece[] {
+  const sideDescriptionById = new Map(media.sides.map((side) => [side.id, side.description]));
+  const issuerById = new Map(index.issuers.map((issuer) => [issuer.id, issuer]));
+  const currencyById = new Map(index.currencies.map((currency) => [currency.id, currency]));
+  const issueByIdGlobal = new Map(index.issues.map((issue) => [issue.id, issue]));
+  const evidenceByImage = new Map<string, ImageEvidence[]>();
+  for (const evidence of media.evidence) {
     const current = evidenceByImage.get(evidence.subject_id) ?? [];
     current.push(evidence);
     evidenceByImage.set(evidence.subject_id, current);
   }
-  const imagesBySide = new Map<string, { image: (typeof imageRows)[number]; kind: CatalogImageKind | null; scope: CatalogImageScope; evidenceSideId: string | null }[]>();
-  for (const image of imageRows) {
+  const imagesBySide = new Map<string, { image: ImageRow; kind: CatalogImageKind | null; scope: CatalogImageScope; evidenceSideId: string | null }[]>();
+  for (const image of media.images) {
     const evidence = evidenceByImage.get(image.id) ?? [];
     const evidenceSideId = getCatalogImageSideId(image.id, evidence);
     const sideId = image.design_side_id ?? evidenceSideId;
@@ -190,19 +239,19 @@ export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issue
     imagesBySide.set(sideId, current);
   }
   const issuesByDesign = new Map<string, IssueRow[]>();
-  for (const issue of issueRows) {
+  for (const issue of index.issues) {
     const current = issuesByDesign.get(issue.design_id) ?? [];
     current.push(issue);
     issuesByDesign.set(issue.design_id, current);
   }
   const entriesByDesign = new Map<string, CollectionEntry[]>();
-  for (const entry of entryRows) {
+  for (const entry of index.entries) {
     const current = entriesByDesign.get(entry.catalog_design_id) ?? [];
     current.push(entry);
     entriesByDesign.set(entry.catalog_design_id, current);
   }
 
-  const pieces = designRows.flatMap((design): AlbumPiece[] => {
+  const pieces = index.designs.flatMap((design): AlbumPiece[] => {
     const issuer = issuerById.get(design.primary_issuer_id);
     const currency = currencyById.get(design.currency_id);
     if (!issuer || !currency) return [];
@@ -242,7 +291,7 @@ export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issue
       },
     }];
   });
-  return { pieces: sortAlbumPieces(mergeSameFacePieces(pieces)), issuers: [...issuerRows].sort((a, b) => a.name.localeCompare(b.name, "es")), currencies: [...currencyRows].sort((a, b) => a.name.localeCompare(b.name, "es")) };
+  return sortAlbumPieces(mergeSameFacePieces(pieces));
 }
 
 // D-051: el álbum tiene una casilla por cara distintiva, no por emisión ni generación de diseño.
@@ -358,7 +407,7 @@ export function calculateProgress(pieces: AlbumPiece[]) {
   return [...progress.values()].sort((a, b) => a.issuer.localeCompare(b.issuer, "es") || a.currency.localeCompare(b.currency, "es"));
 }
 
-export type AlbumCover = { key: string; issuer: string; currency: string; total: number; owned: number; image: CatalogSideImage | null };
+export type AlbumCover = { key: string; issuer: string; currency: string; total: number; owned: number; image: CatalogSideImage | null; itemTypes: DesignRow["item_type"][] };
 
 export function albumKey(piece: AlbumPiece): string {
   return `${piece.issuer.id}:${piece.currency.id}`;
@@ -374,6 +423,7 @@ export function listAlbums(pieces: AlbumPiece[]): AlbumCover[] {
     currency: group[0]!.currency.name,
     total: group.length,
     owned: group.filter((piece) => piece.entries.length > 0).length,
+    itemTypes: [...new Set(group.map((piece) => piece.design.item_type))],
     image: (group.find((piece) => piece.entries.length > 0 && piece.images.obverse) ?? group.find((piece) => piece.images.obverse))?.images.obverse ?? group.find((piece) => piece.images.reverse)?.images.reverse ?? null,
   })).sort((a, b) => Number(b.owned > 0) - Number(a.owned > 0) || a.issuer.localeCompare(b.issuer, "es") || a.currency.localeCompare(b.currency, "es"));
 }

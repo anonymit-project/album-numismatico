@@ -7,14 +7,16 @@ type Props = {
   piece: OwnPiece | null;
   photos: UserPhoto[];
   countries: string[];
-  onSave: (values: OwnPieceValues, changes: PhotoChanges) => Promise<void>;
+  /** País y tipo de partida al añadir varias seguidas. */
+  initial?: { country: string; itemType: OwnPieceValues["item_type"] };
+  onSave: (values: OwnPieceValues, changes: PhotoChanges, another: boolean) => Promise<void>;
   onDelete?: () => Promise<void>;
   onCancel: () => void;
 };
 
-export function OwnPieceEditor({ piece, photos, countries, onSave, onDelete, onCancel }: Props) {
-  const [itemType, setItemType] = useState<OwnPieceValues["item_type"]>(piece?.item_type ?? "coin");
-  const [country, setCountry] = useState(piece?.country_name ?? "");
+export function OwnPieceEditor({ piece, photos, countries, initial, onSave, onDelete, onCancel }: Props) {
+  const [itemType, setItemType] = useState<OwnPieceValues["item_type"]>(piece?.item_type ?? initial?.itemType ?? "banknote");
+  const [country, setCountry] = useState(piece?.country_name ?? initial?.country ?? "");
   const [denomination, setDenomination] = useState(piece?.denomination ?? "");
   const [year, setYear] = useState(piece?.year?.toString() ?? "");
   const [quantity, setQuantity] = useState(String(piece?.quantity ?? 1));
@@ -38,6 +40,7 @@ export function OwnPieceEditor({ piece, photos, countries, onSave, onDelete, onC
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const another = (event.nativeEvent as SubmitEvent).submitter?.getAttribute("data-another") === "true";
     const parsedYear = year ? Number(year) : null;
     const parsedQuantity = Number(quantity);
     if (!country.trim() || !denomination.trim()) return setError("Indica el país y el valor.");
@@ -51,7 +54,7 @@ export function OwnPieceEditor({ piece, photos, countries, onSave, onDelete, onC
       quantity: parsedQuantity,
       condition_grade: grade ? Number(grade) : null,
       notes: notes.trim() || null,
-    }, changes), "No se pudo guardar la pieza.");
+    }, changes, another), "No se pudo guardar la pieza.");
   }
 
   return (
@@ -72,6 +75,7 @@ export function OwnPieceEditor({ piece, photos, countries, onSave, onDelete, onC
       {error ? <p className="form-error" role="alert">{error}</p> : null}
       <div className="editor-actions">
         <button type="submit" disabled={busy}>{busy ? "Guardando…" : "Guardar"}</button>
+        {piece ? null : <button type="submit" className="secondary-button" data-another="true" disabled={busy}>Guardar y añadir otra</button>}
         {piece && onDelete ? <button className="secondary-button danger-button" type="button" disabled={busy} onClick={() => confirmDelete ? void run(onDelete, "No se pudo eliminar.") : setConfirmDelete(true)}>{confirmDelete ? "Confirmar: se borran también las fotos" : "Eliminar"}</button> : null}
         <button className="secondary-button" type="button" disabled={busy} onClick={onCancel}>Cancelar</button>
       </div>

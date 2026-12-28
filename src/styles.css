@@ -226,3 +226,33 @@ html { background: #3f1815; }
 .cover .progress-track span { background: linear-gradient(90deg, #b8924a, #f3dca0); }
 .auth-screen { background: radial-gradient(ellipse at top, #8a3d35, #3f1815 75%); }
 .cover-coin:empty::before { color: #a87f36; content: "★"; }
+
+/* Móvil: controles al alcance del pulgar y diálogos a pantalla completa */
+.search-book { margin-top: 20px; }
+.add-chip { border-style: dashed; }
+.cover-grid { align-items: stretch; }
+.collection-editor input, .collection-editor select, .collection-editor textarea, .album-bar input { font-size: 16px; }
+.slot-grid > .slot.is-banknote { grid-column: span 2; }
+@media (max-width: 760px) {
+  .app-shell .app-header { padding-block: 10px 8px; }
+  .app-header .brand small { display: none; }
+  .app-header .brand-mark { width: 36px; height: 36px; }
+  .main-content { padding-top: 10px; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+  .chip-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .chip-row > * { flex: none; }
+  .chip { min-height: 44px; padding-inline: 14px; }
+  .album-sheet { min-height: 320px; }
+  .page-turner { position: sticky; z-index: 4; bottom: 0; margin: 12px -10px 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: #3f1815f2; box-shadow: 0 -8px 18px rgb(0 0 0 / 35%); }
+  .page-turner button { min-width: 96px; min-height: 48px; }
+  .editor-overlay { display: block; padding: 0; background: var(--surface); }
+  .editor-overlay .collection-editor { width: 100%; min-height: 100dvh; align-content: start; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+  .editor-actions { position: sticky; bottom: 0; margin: 0 -18px -18px; padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); }
+  .editor-actions button { min-height: 48px; flex: 1 1 auto; font-size: 14px; }
+  .piece-detail { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; border: 0; border-radius: 0; }
+  .piece-detail-header { position: sticky; z-index: 2; top: -18px; margin: -18px -18px 0; padding: 14px 18px 8px; background: var(--surface); }
+  .piece-detail-close { min-height: 44px; }
+}
+.slot-grid:has(> .is-banknote):not(:has(> .is-coin)) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); }
+.slot-grid:has(> .is-banknote):not(:has(> .is-coin)) > .slot { grid-column: auto; }
+.album-book:not(.is-single) .slot-grid:has(> .is-banknote):not(:has(> .is-coin)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cover-heading { margin: 18px 0 14px; color: var(--foil); font: italic 600 18px Georgia, serif; }

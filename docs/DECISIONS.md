@@ -515,3 +515,11 @@ esperan revisión visual. Detalle en `docs/IMPORTER.md`.
 - Portada con un álbum por emisor y moneda; cada álbum se hojea en hojas de 12 huecos numerados (dos a la vista en pantallas anchas).
 - Vistas: Todas, Me faltan y Repetidas; la búsqueda recorre todos los álbumes.
 - Desaparecen Inicio, Mapamundi, Buscar y Ajustes. Los filtros ya no se guardan en `user_preferences`.
+
+## D-054 — Escala y móvil (2026-12-28)
+
+- **Contexto:** uso privado de dos personas; una tiene billetes de casi todos los países.
+- Al entrar se carga el índice (diseños, emisiones, posesiones y piezas propias); imágenes y evidencias, solo del álbum abierto, los resultados y las portadas.
+- Las fotos propias se suben con miniatura de 400 px (`.thumb.jpg`, junto a la original) y solo se firman las visibles.
+- Las piezas propias se agrupan en un álbum por país. «Guardar y añadir otra» conserva país y tipo.
+- La pantalla abierta vive en el historial: «atrás» cierra la ficha, el formulario o el álbum, y recargar mantiene el álbum.
