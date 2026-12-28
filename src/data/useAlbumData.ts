@@ -6,6 +6,8 @@ import type { OwnPiece, UserPhoto } from "./ownPieces";
 
 type Own = { available: boolean; currencies: boolean; pieces: OwnPiece[]; photos: UserPhoto[] };
 
+const NO_IMAGES: ReadonlySet<string> = new Set();
+
 function mergeById<Row>(current: Row[], next: Row[], key: (row: Row) => string): Row[] {
   const rows = new Map(current.map((row) => [key(row), row]));
   for (const row of next) rows.set(key(row), row);
@@ -47,6 +49,8 @@ export function useAlbumData(userId: string | undefined, onError: (message: stri
         images: mergeById(current.images, next.images, (row) => row.id).sort((a, b) => a.id.localeCompare(b.id)),
         evidence: mergeById(current.evidence, next.evidence, (row) => `${row.subject_id}:${row.field_name}:${row.excerpt}:${row.verification_status}`),
         sides: mergeById(current.sides, next.sides, (row) => row.id),
+        dates: mergeById(current.dates, next.dates, (row) => `${row.catalog_issue_id}:${row.year_from}:${row.year_to}`),
+        links: mergeById(current.links, next.links, (row) => row.subject_id),
       })))
       .catch((cause: unknown) => {
         missing.forEach((id) => requested.current.delete(id));
@@ -60,7 +64,7 @@ export function useAlbumData(userId: string | undefined, onError: (message: stri
     setIndex((current) => current && { ...current, entries: [...current.entries.filter((row) => row.id !== id), ...(entry ? [entry] : [])] });
   }, []);
 
-  return { pieces, own, loading, refresh, requestMedia, patchEntry };
+  return { pieces, own, loading, refresh, requestMedia, patchEntry, imageIssueIds: index?.imageIssueIds ?? NO_IMAGES };
 }
 
 /** Enlaces temporales de las fotos propias visibles; se piden una vez y se reutilizan. */

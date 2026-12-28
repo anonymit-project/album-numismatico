@@ -288,3 +288,7 @@ h1, h2, h3, p, figure { margin: 0; }
 /* Las fotos oficiales de monedas traen un filo blanco que aquí se vería como un aro. */
 .cover-coin.is-coin .artwork-image-frame:not(.is-own-photo), .is-coin .artwork-image-frame:not(.is-own-photo), .piece-detail-side:not(.is-banknote) .artwork-image-frame:not(.is-own-photo) { clip-path: circle(48.3%); }
 .slot.is-owned .slot-hole:has(> b) { outline: 1px solid #d8bc7799; }
+/* Piezas sin foto: el nombre del diseño ocupa el hueco. */
+.slot-name { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4; padding: 0 8px; color: var(--ink); font: 500 15px/1.15 var(--serif); text-align: center; overflow-wrap: anywhere; }
+/* Cientos de portadas: el navegador solo pinta las que se acercan a la pantalla. */
+.cover { content-visibility: auto; contain-intrinsic-size: auto 236px; }

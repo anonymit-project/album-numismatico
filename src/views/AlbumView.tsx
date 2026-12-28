@@ -12,7 +12,7 @@ import { OwnPieceEditor } from "../components/OwnPieceEditor";
 import { PieceDetail } from "../components/PieceDetail";
 import { useAuth } from "../auth/AuthProvider";
 import {
-  albumKey, createCollectionEntry, filterAlbumPieces, getIssuePeriod, getPieceFaceValues, coverCandidates, unitDistance, writtenValue, listAlbums,
+  albumKey, createCollectionEntry, filterAlbumPieces, getIssuePeriod, getPieceFaceValues, coverCandidates, pieceName, unitDistance, writtenValue, listAlbums,
   paginateAlbum, updateCollectionEntry,
 } from "../data/album";
 import type { AlbumMode, AlbumPiece, CollectionEntry } from "../data/album";
@@ -43,6 +43,8 @@ function useWideScreen(): boolean {
 type SlotProps = {
   number: number;
   label: string;
+  /** Se escribe dentro del hueco cuando no hay foto. */
+  name?: string | null;
   caption: string;
   owned: boolean;
   quantity: number;
@@ -54,21 +56,21 @@ type SlotProps = {
   marking?: boolean;
 };
 
-function Slot({ number, label, caption, owned, quantity, itemType, image, onOpen, onMark, marking }: SlotProps) {
+function Slot({ number, label, caption, name, owned, quantity, itemType, image, onOpen, onMark, marking }: SlotProps) {
   const tilt = [-2, 1.5, -1, 2, 0, -1.5][number % 6];
   return (
     <div className={`slot-cell is-${itemType}`}>
-    <button type="button" className={`slot ${owned ? "is-owned" : "is-missing"} is-${itemType}`} style={{ "--tilt": `${tilt}deg` } as CSSProperties} onClick={onOpen} aria-label={`${label}, ${caption}: ${owned ? "la tienes" : "te falta"}`}>
+    <button type="button" className={`slot ${owned ? "is-owned" : "is-missing"} is-${itemType}`} style={{ "--tilt": `${tilt}deg` } as CSSProperties} onClick={onOpen} aria-label={`${label}${name && !image ? ` ${name}` : ""}, ${caption}: ${owned ? "la tienes" : "te falta"}`}>
       <span className="slot-hole">
         {image ? <SideArtwork side="obverse" image={image} itemType={itemType} denomination={label} /> : null}
-        {image ? null : <b>Sin foto</b>}
+        {image ? null : <b>{name ? <span className="slot-name">{name}</span> : "Sin foto"}</b>}
         {owned ? <i aria-hidden="true">✓</i> : null}
         {quantity > 1 ? <em>×{quantity}</em> : null}
       </span>
       <span className="slot-label">{label}</span>
       <small>{caption}</small>
     </button>
-    {onMark ? <button type="button" className="slot-mark" disabled={marking} aria-label={`La tengo: ${label}, ${caption}`} onClick={onMark}>✓ La tengo</button> : null}
+    {onMark ? <button type="button" className="slot-mark" disabled={marking} aria-label={`La tengo: ${label}${name ? ` ${name}` : ""}, ${caption}`} onClick={onMark}>✓ La tengo</button> : null}
     </div>
   );
 }
@@ -123,7 +125,7 @@ export function AlbumView() {
   const { session } = useAuth();
   const { route, go, back } = useRoute();
   const [error, setError] = useState<string | null>(null);
-  const { pieces, own, loading, refresh, requestMedia, patchEntry } = useAlbumData(session?.user.id, setError);
+  const { pieces, own, loading, refresh, requestMedia, patchEntry, imageIssueIds } = useAlbumData(session?.user.id, setError);
   const [mode, setMode] = useState<AlbumMode>("all");
   const [kind, setKind] = useState<Kind>("all");
   const [query, setQuery] = useState("");
@@ -161,7 +163,8 @@ export function AlbumView() {
   const coverPieces = openKey || searching || view !== "albums" ? [] : shownAlbums.flatMap((item) => {
     const group = pieces.filter((piece) => albumKey(piece) === item.key && (kind === "all" || piece.design.item_type === kind));
     // Varias candidatas, por si la preferida no tiene foto.
-    return coverCandidates(group).slice(0, 6);
+    // Solo las que tienen foto: pedir las demás sería descargar para nada.
+    return coverCandidates(group.filter((piece) => piece.issues.some((issue) => imageIssueIds.has(issue.id)))).slice(0, 2);
   });
   const wanted = designsOf(openKey ? albumPieces : searching ? found.slice(0, SEARCH_LIMIT) : coverPieces);
   const wantedKey = wanted.join("|");
@@ -299,6 +302,7 @@ export function AlbumView() {
       key={piece.design.id}
       number={number}
       label={getPieceFaceValues(piece)[0] ?? piece.currency.name}
+      name={pieceName(piece.design.description)}
       caption={caption}
       owned={piece.entries.length > 0}
       quantity={piece.entries.reduce((sum, entry) => sum + entry.quantity, 0)}
