@@ -524,8 +524,12 @@ esperan revisión visual. Detalle en `docs/IMPORTER.md`.
 - Las piezas propias se agrupan en un álbum por país. «Guardar y añadir otra» conserva país y tipo.
 - La pantalla abierta vive en el historial: «atrás» cierra la ficha, el formulario o el álbum, y recargar mantiene el álbum.
 
-## D-055 — La pieza que falta se reconoce (2026-12-28)
+## D-056 — La pieza que falta se reconoce (2026-12-28)
 
 - **Estado:** pedida por el usuario; sustituye la atenuación de D-047.
 - La que falta se ve casi a todo color (saturación .55, opacidad .82), con borde discontinuo y el botón «La tengo». La conseguida lleva marco blanco, sombra y una marca verde.
 - Se quitan los números sobre los huecos; sin imagen se indica «Sin foto».
+
+## D-057 — Estilo «Museo» (2026-12-28)
+
+Cristian lo eligió entre tres propuestas. Fondo oscuro, piezas bajo un foco, oro, Cormorant Garamond e Inter autoalojadas (OFL, paquetes `@fontsource`). Sustituye el tema de cuero de D-053. La entrada enlaza dos imágenes reales (BCE y catálogo propio) sin copiarlas al repositorio. El despliegue debe servir `.woff2`.

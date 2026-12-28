@@ -319,9 +319,13 @@ export function AlbumView() {
 
   return <>
     <div className="album-bar">
-      {openKey ? <button type="button" className="album-back" onClick={back}>‹ Volver</button> : null}
-      <h1>{openKey ? ownGroup?.name ?? (album ? `${album.issuer} · ${album.currency}` : "Álbum") : "Mis álbumes"}</h1>
+      {openKey ? <button type="button" className="album-back" onClick={back}>‹ Mis álbumes</button> : null}
+      <div className="album-title">
+        <h1>{openKey ? ownGroup?.name ?? album?.issuer ?? "Álbum" : "Mis álbumes"}</h1>
+        {ownGroup ? <p className="album-kicker">Añadidas por ti · {ownGroup.pieces.length}</p> : album ? <p className="album-kicker">{album.currency} · tienes {album.owned} de {album.total}</p> : null}
+      </div>
       {openKey ? null : <input type="search" enterKeyHint="search" aria-label="Buscar país, moneda o billete" placeholder="Buscar país o pieza…" value={query} onChange={(event) => setQuery(event.target.value)} />}
+      {album ? <span className="progress-track"><span style={{ width: `${album.owned / album.total * 100}%` }} /></span> : null}
     </div>
     {error ? <p className="form-error" role="alert">{error}</p> : null}
 
@@ -331,8 +335,8 @@ export function AlbumView() {
         {ownGroup ? addButton : null}
       </div>
       {ownGroup
-        ? <AlbumBook key={`${openKey}-${mode}`} sheets={ownSheets} summary={`${ownGroup.pieces.length} fuera del catálogo`} empty="No tienes ninguna repetida." />
-        : <AlbumBook key={`${openKey}-${mode}`} sheets={catalogSheets} summary={album ? `Tienes ${album.owned} de ${album.total}` : ""} empty={mode === "missing" ? "No te falta ninguna. ¡Álbum completo!" : mode === "repeated" ? "No tienes ninguna repetida." : "Este álbum está vacío."} />}
+        ? <AlbumBook key={`${openKey}-${mode}`} sheets={ownSheets} summary="Fuera del catálogo" empty="No tienes ninguna repetida." />
+        : <AlbumBook key={`${openKey}-${mode}`} sheets={catalogSheets} summary="" empty={mode === "missing" ? "No te falta ninguna. ¡Álbum completo!" : mode === "repeated" ? "No tienes ninguna repetida." : "Este álbum está vacío."} />}
     </> : <>
       {kindChips}
       {[
