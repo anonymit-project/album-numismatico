@@ -9,15 +9,28 @@ type EvidenceRow = Database["public"]["Tables"]["catalog_evidence"]["Row"];
 export type CatalogImageKind = "photograph" | "official_image" | "digital_reproduction" | "ai_recreation";
 export type CollectionEntry = Database["public"]["Tables"]["user_collection_entry"]["Row"];
 
+export type CatalogSideImage = {
+  url: string;
+  kind: CatalogImageKind;
+  /** Año de la emisión fotografiada; null cuando la imagen vale para toda la cara compartida. */
+  year: number | null;
+  author: string | null;
+  referenceUrl: string | null;
+  license: string | null;
+  attribution: string | null;
+  restrictions: string | null;
+};
+
+export type AlbumSide = "obverse" | "reverse";
+
 export type AlbumPiece = {
   design: DesignRow;
   issuer: Pick<IssuerRow, "id" | "name">;
   currency: Pick<CurrencyRow, "id" | "name" | "symbol" | "iso4217_code">;
   issues: IssueRow[];
   entries: CollectionEntry[];
-  images: { obverse: string | null; reverse: string | null };
-  imageKinds: { obverse: CatalogImageKind | null; reverse: CatalogImageKind | null };
-  imageYears: { obverse: number | null; reverse: number | null };
+  images: Record<AlbumSide, CatalogSideImage | null>;
+  sideDescriptions: Record<AlbumSide, string | null>;
 };
 
 export type AlbumFilters = {
@@ -131,35 +144,57 @@ function ensureNoError(error: { message: string; code?: string } | null): void {
   if (error) throw new Error(error.message);
 }
 
+// Supabase recorta en silencio las respuestas a 1.000 filas: sin paginar, el catálogo
+// perdería piezas al crecer sin mostrar ningún error.
+const CATALOG_PAGE_SIZE = 500;
+
+export async function fetchAllRows<Row>(
+  fetchPage: (from: number, to: number) => PromiseLike<{ data: Row[] | null; error: { message: string; code?: string } | null }>,
+  pageSize = CATALOG_PAGE_SIZE,
+): Promise<Row[]> {
+  const rows: Row[] = [];
+  for (;;) {
+    const { data, error } = await fetchPage(rows.length, rows.length + pageSize - 1);
+    ensureNoError(error);
+    const page = data ?? [];
+    rows.push(...page);
+    if (page.length < pageSize) return rows;
+  }
+}
+
 export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issuers: Pick<IssuerRow, "id" | "name">[]; currencies: Pick<CurrencyRow, "id" | "name">[] }> {
   const client = requireClient();
-  const [designs, issues, issuers, currencies, entries, images, imageEvidence] = await Promise.all([
-    client.from("catalog_design").select("*"),
-    client.from("catalog_issue").select("*"),
-    client.from("issuer").select("id,name"),
-    client.from("currency").select("id,name,symbol,iso4217_code"),
-    client.from("user_collection_entry").select("*"),
-    client.from("catalog_image").select("id,design_side_id,catalog_issue_id,storage_uri,author,reference_uri,license,attribution,restrictions,license_verified_on"),
-    client.from("catalog_evidence").select("subject_type,subject_id,field_name,excerpt,verification_status").eq("subject_type", "catalog_image"),
+  const [designRows, issueRows, issuerRows, currencyRows, entryRows, imageRows, imageEvidenceRows, sideRows] = await Promise.all([
+    fetchAllRows((from, to) => client.from("catalog_design").select("*").order("id").range(from, to)),
+    fetchAllRows((from, to) => client.from("catalog_issue").select("*").order("id").range(from, to)),
+    fetchAllRows((from, to) => client.from("issuer").select("id,name").order("id").range(from, to)),
+    fetchAllRows((from, to) => client.from("currency").select("id,name,symbol,iso4217_code").order("id").range(from, to)),
+    fetchAllRows((from, to) => client.from("user_collection_entry").select("*").order("id").range(from, to)),
+    fetchAllRows((from, to) => client.from("catalog_image").select("id,design_side_id,catalog_issue_id,storage_uri,author,reference_uri,license,attribution,restrictions,license_verified_on").order("id").range(from, to)),
+    fetchAllRows((from, to) => client.from("catalog_evidence").select("subject_type,subject_id,field_name,excerpt,verification_status").eq("subject_type", "catalog_image").order("id").range(from, to)),
+    fetchAllRows((from, to) => client.from("design_side").select("id,description").order("id").range(from, to)),
   ]);
-  ensureNoError(designs.error);
-  ensureNoError(issues.error);
-  ensureNoError(issuers.error);
-  ensureNoError(currencies.error);
-  ensureNoError(entries.error);
-  ensureNoError(images.error);
-  ensureNoError(imageEvidence.error);
 
-  const designRows = designs.data ?? [];
-  const issueRows = issues.data ?? [];
-  const issuerRows = issuers.data ?? [];
-  const currencyRows = currencies.data ?? [];
-  const entryRows = entries.data ?? [];
-  const imageRows = images.data ?? [];
-  const imageEvidenceRows = imageEvidence.data ?? [];
+  const sideDescriptionById = new Map(sideRows.map((side) => [side.id, side.description]));
   const issuerById = new Map(issuerRows.map((issuer) => [issuer.id, issuer]));
   const currencyById = new Map(currencyRows.map((currency) => [currency.id, currency]));
   const issueByIdGlobal = new Map(issueRows.map((issue) => [issue.id, issue]));
+  const evidenceByImage = new Map<string, typeof imageEvidenceRows>();
+  for (const evidence of imageEvidenceRows) {
+    const current = evidenceByImage.get(evidence.subject_id) ?? [];
+    current.push(evidence);
+    evidenceByImage.set(evidence.subject_id, current);
+  }
+  const imagesBySide = new Map<string, { image: (typeof imageRows)[number]; kind: CatalogImageKind | null; scope: CatalogImageScope; evidenceSideId: string | null }[]>();
+  for (const image of imageRows) {
+    const evidence = evidenceByImage.get(image.id) ?? [];
+    const evidenceSideId = getCatalogImageSideId(image.id, evidence);
+    const sideId = image.design_side_id ?? evidenceSideId;
+    if (!sideId) continue;
+    const current = imagesBySide.get(sideId) ?? [];
+    current.push({ image, kind: getCatalogImageKind(image.id, evidence), scope: getCatalogImageScope(image.id, evidence), evidenceSideId });
+    imagesBySide.set(sideId, current);
+  }
   const issuesByDesign = new Map<string, IssueRow[]>();
   for (const issue of issueRows) {
     const current = issuesByDesign.get(issue.design_id) ?? [];
@@ -179,42 +214,37 @@ export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issue
     if (!issuer || !currency) return [];
     const pieceIssues = (issuesByDesign.get(design.id) ?? []).sort((a, b) => (a.year ?? 0) - (b.year ?? 0));
     const allowedIssueIds = pieceIssues.map((issue) => issue.id);
-    const issueById = new Map(pieceIssues.map((issue) => [issue.id, issue]));
-    const verifiedImage = (sideId: string): { url: string; kind: CatalogImageKind; year: number | null } | null => {
-      const image = imageRows.find((candidate) => {
-        const kind = getCatalogImageKind(candidate.id, imageEvidenceRows);
-        const evidenceSideId = getCatalogImageSideId(candidate.id, imageEvidenceRows);
-        const scope = getCatalogImageScope(candidate.id, imageEvidenceRows);
-        const imageIssue = candidate.catalog_issue_id ? issueByIdGlobal.get(candidate.catalog_issue_id) : undefined;
+    const verifiedImage = (sideId: string): CatalogSideImage | null => {
+      const match = (imagesBySide.get(sideId) ?? []).find(({ image, kind, scope, evidenceSideId }) => {
+        const imageIssue = image.catalog_issue_id ? issueByIdGlobal.get(image.catalog_issue_id) : undefined;
         if (!imageIssue || !isImageIssueCompatible(imageIssue, pieceIssues)) return false;
-        if (!isCommonSideGenerationCompatible(candidate.storage_uri ?? "", evidenceSideId, imageIssue.year)) return false;
-        return isCatalogImageDisplayable(candidate, sideId, kind, allowedIssueIds, evidenceSideId, scope);
+        if (!isCommonSideGenerationCompatible(image.storage_uri ?? "", evidenceSideId, imageIssue.year)) return false;
+        return isCatalogImageDisplayable(image, sideId, kind, allowedIssueIds, evidenceSideId, scope);
       });
-      if (!image?.storage_uri) return null;
-      const kind = getCatalogImageKind(image.id, imageEvidenceRows);
-      const scope = getCatalogImageScope(image.id, imageEvidenceRows);
-      const year = scope === "shared_design_side" ? null : image.catalog_issue_id ? issueById.get(image.catalog_issue_id)?.year ?? null : null;
-      return kind ? { url: image.storage_uri, kind, year } : null;
+      if (!match?.image.storage_uri || !match.kind) return null;
+      const { image, kind, scope } = match;
+      const year = scope === "shared_design_side" || !image.catalog_issue_id ? null : issueByIdGlobal.get(image.catalog_issue_id)?.year ?? null;
+      return {
+        url: match.image.storage_uri,
+        kind,
+        year,
+        author: image.author,
+        referenceUrl: image.reference_uri,
+        license: image.license,
+        attribution: image.attribution,
+        restrictions: image.restrictions,
+      };
     };
-    const obverseImage = verifiedImage(design.obverse_side_id);
-    const reverseImage = verifiedImage(design.reverse_side_id);
     return [{
       design,
       issuer,
       currency,
       issues: pieceIssues,
       entries: entriesByDesign.get(design.id) ?? [],
-      images: {
-        obverse: obverseImage?.url ?? null,
-        reverse: reverseImage?.url ?? null,
-      },
-      imageKinds: {
-        obverse: obverseImage?.kind ?? null,
-        reverse: reverseImage?.kind ?? null,
-      },
-      imageYears: {
-        obverse: obverseImage?.year ?? null,
-        reverse: reverseImage?.year ?? null,
+      images: { obverse: verifiedImage(design.obverse_side_id), reverse: verifiedImage(design.reverse_side_id) },
+      sideDescriptions: {
+        obverse: sideDescriptionById.get(design.obverse_side_id) ?? null,
+        reverse: sideDescriptionById.get(design.reverse_side_id) ?? null,
       },
     }];
   });
@@ -267,6 +297,14 @@ export function filterAlbumPieces(pieces: AlbumPiece[], filters: AlbumFilters): 
 
 export function getPieceFaceValues(piece: AlbumPiece): string[] {
   return [...new Set(piece.issues.map((issue) => issue.face_value_original.trim()).filter(Boolean))];
+}
+
+export function getIssuePeriod(piece: AlbumPiece): string | null {
+  const years = piece.issues.map((issue) => issue.year).filter((year): year is number => year !== null);
+  if (!years.length) return null;
+  const first = Math.min(...years);
+  const last = Math.max(...years);
+  return first === last ? String(first) : `${first}–${last}`;
 }
 
 export function calculateProgress(pieces: AlbumPiece[]) {
