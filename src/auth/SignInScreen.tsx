@@ -1,4 +1,9 @@
+import { useState } from "react";
 import { useAuth } from "./AuthProvider";
+
+// Antes de entrar no hay acceso al catálogo: estas dos piezas reales se enlazan directamente.
+const COIN_URL = "https://www.ecb.europa.eu/euro/coins/comm/html/comm_2016/comm_2016_spain.jpg";
+const NOTE_URL = "https://cjwbupbdwnekngbgdfok.supabase.co/storage/v1/object/public/catalog-images/euro-banknotes/es1-200-front.jpg";
 
 function GoogleLogo() {
   return (
@@ -13,20 +18,26 @@ function GoogleLogo() {
 
 export function SignInScreen() {
   const { signInWithGoogle, isBusy, error } = useAuth();
+  const [failed, setFailed] = useState<string[]>([]);
+  const piece = (url: string, className: string) => failed.includes(url) ? null
+    : <img className={className} src={url} alt="" onError={() => setFailed((current) => [...current, url])} />;
 
   return (
-    <main className="auth-screen">
-      <section className="welcome-cover">
-        <div className="welcome-coins" aria-hidden="true"><span className="is-copper">1</span><span className="is-gold">A</span><span className="is-silver">5</span></div>
-        <h1>Álbum numismático</h1>
-        <p>Tus monedas y billetes, hueco a hueco.</p>
+    <main className="welcome">
+      <div className="welcome-pieces" aria-hidden="true">
+        <div className="welcome-coin">{piece(COIN_URL, "")}</div>
+        {piece(NOTE_URL, "welcome-note")}
+      </div>
+      <div className="welcome-copy">
+        <span className="eyebrow">Colección privada</span>
+        <h1>Álbum <i>numismático</i></h1>
+        <p>Cada pieza, en su vitrina.</p>
         <button className="google-sign-in" disabled={isBusy} onClick={() => void signInWithGoogle()} type="button">
           <GoogleLogo />
           {isBusy ? "Conectando…" : "Iniciar sesión con Google"}
         </button>
         {error ? <p className="welcome-error" role="alert">{error}</p> : null}
-        <small>Cada cuenta ve solo su propia colección.</small>
-      </section>
+      </div>
     </main>
   );
 }

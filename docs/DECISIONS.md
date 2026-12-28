@@ -531,8 +531,12 @@ esperan revisión visual. Detalle en `docs/IMPORTER.md`.
 - Descartado: API de Claude (pago por uso); búsqueda por imagen de Numista (cuota mensual); API gratuita de Gemini, porque sus condiciones exigen la de pago para aplicaciones usadas en el EEE y excluyen el uso de consumo (https://ai.google.dev/gemini-api/terms).
 - Al dar de alta, país, tipo y valor (y año, si acota) se cotejan con el catálogo. «Es esta» marca el diseño como tuyo, con las fotos; si no coincide ninguna, «Guardar» crea la pieza propia. Si ya hay una propia igual, se avisa.
 
-## D-055 — La pieza que falta se reconoce (2026-12-28)
+## D-056 — La pieza que falta se reconoce (2026-12-28)
 
 - **Estado:** pedida por el usuario; sustituye la atenuación de D-047.
 - La que falta se ve casi a todo color (saturación .55, opacidad .82), con borde discontinuo y el botón «La tengo». La conseguida lleva marco blanco, sombra y una marca verde.
 - Se quitan los números sobre los huecos; sin imagen se indica «Sin foto».
+
+## D-057 — Estilo «Museo» (2026-12-28)
+
+Cristian lo eligió entre tres propuestas. Fondo oscuro, piezas bajo un foco, oro, Cormorant Garamond e Inter autoalojadas (OFL, paquetes `@fontsource`). Sustituye el tema de cuero de D-053. La entrada enlaza dos imágenes reales (BCE y catálogo propio) sin copiarlas al repositorio. El despliegue debe servir `.woff2`.
