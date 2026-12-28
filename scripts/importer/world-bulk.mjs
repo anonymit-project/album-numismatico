@@ -1,6 +1,7 @@
 // Every coin type and banknote Wikidata has, as unconfirmed boxes without picture.
 // node scripts/importer/world-bulk.mjs <local album_ database>; then export-sql.mjs.
 // Only records that state value and currency enter; identical names share one box.
+import { readFile } from 'node:fs/promises'
 import { Client } from 'pg'
 import { createFetcher } from './http.mjs'
 import { fromWikidata } from './normalize.mjs'
@@ -65,6 +66,8 @@ try {
       }
     }
   }
+  // Subunidades que no son moneda, monedas repetidas y casillas sobrantes.
+  await db.query(await readFile(new URL('tidy.sql', import.meta.url), 'utf8'))
 } finally {
   await db.end()
 }

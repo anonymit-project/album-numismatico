@@ -110,3 +110,11 @@ carga lo que Wikidata da con valor y divisa, marcado «(sin confirmar)» y sin f
 euros, pesetas, patrones, fantasías y monedas de colección. Resultado:
 `supabase/data/20261228_world_wikidata.sql` (3.560 monedas y 36 billetes).
 Límite: los datos vienen casi siempre sin años y varios tipos comparten valor y moneda.
+
+## Limpieza tras Wikidata (`scripts/importer/tidy.sql`)
+
+`world-bulk.mjs` la ejecuta al final; también se puede lanzar sola contra la base. Junta subunidades
+(céntimo, øre, paisa…) y alias con su moneda, renombra monedas distintas que se llamaban igual y marca
+`rejected` las casillas repetidas, los euros sueltos y las fantasías. No borra nada y nunca oculta una
+casilla marcada. La migración `20261228210000_hide_rejected_designs.sql` hace que la app no las lea.
+Aplicada a la base real el 2026-12-28 (copia previa en el esquema `backup_20261228`).
