@@ -69,3 +69,7 @@ La estructura PWA incluye `public/manifest.webmanifest` e icono propio. No se re
 ## Esquema PostgreSQL (F1-02)
 
 Las migraciones versionadas están en `supabase/migrations/`. La prueba de integración necesita PostgreSQL local accesible por `PGHOST`, `PGPORT`, `PGDATABASE` y `PGUSER` y se ejecuta con `npm run test:db`. En GitHub Actions se levanta una instancia efímera PostgreSQL 17 y se ejecuta la misma migración y el mismo script. Los fixtures se revierten al terminar.
+
+## Publicar en Cloudflare
+
+`npm run build && npm run deploy` publica `dist/` como el Worker `album-numismatico`, protegido con clave. Requiere `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` y, la primera vez, `ACCESS_KEY`. El build necesita las variables `VITE_SUPABASE_*`.

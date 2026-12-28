@@ -17,7 +17,8 @@
     "test:db": "node scripts/test-postgres-schema.mjs",
     "test:importer-db": "node scripts/importer/test-db.mjs",
     "import": "node scripts/importer/run.mjs",
-    "check": "npm run lint && npm run typecheck && npm run test && npm run build"
+    "check": "npm run lint && npm run typecheck && npm run test && npm run build",
+    "deploy": "node scripts/deploy-cloudflare.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.120.0",
