@@ -24,6 +24,8 @@ export async function assertOwnPieces(client, rejected) {
   await rejected(addPhoto, '23514', [piece, 'reverse', `${userB}/stolen.jpg`])
   await rejected(addObject, '42501', [`${userB}/stolen.jpg`])
   await rejected("INSERT INTO user_own_piece (item_type, country_name, denomination) VALUES ('coin',' ','1')", '23514')
+  await client.query("UPDATE user_own_piece SET currency_code='JPY' WHERE id=$1", [piece])
+  await rejected("UPDATE user_own_piece SET currency_code='yen' WHERE id=$1", '23514', [piece])
   await rejected("INSERT INTO user_photo (side, storage_path) VALUES ('obverse', $1)", '23514', [`${userA}/orphan.jpg`])
 
   await signIn(userB)

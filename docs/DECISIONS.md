@@ -552,3 +552,7 @@ Pedido por Cristian: cada portada usa la pieza de valor 1 (1 €, 1 dólar) o la
 ## D-060 — Valor de la colección en la cabecera (2026-12-28)
 
 A petición de Cristian, la cabecera muestra el valor facial de todo lo que se tiene, en euros y al cambio del día (Frankfurter, gratuito y sin clave), con desglose al tocarlo. Lo que no suma se enseña aparte con su número de piezas: monedas sustituidas por el euro, monedas sin cambio y piezas añadidas a mano que no dicen ser euros (no guardan la moneda). No es valor de coleccionista.
+
+## D-061 — Moneda de las piezas propias (2026-12-28)
+
+Las piezas añadidas a mano pueden indicar su moneda (ISO 4217, opcional) para sumar al valor de la colección. Sin la migración `20261228200000_own_piece_currency.sql` la app no muestra el campo ni lo guarda. No se deduce del país: un billete antiguo puede ser de una moneda que ya no existe.

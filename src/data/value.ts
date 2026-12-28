@@ -48,12 +48,25 @@ export async function loadRates(): Promise<Rates | null> {
   }
 }
 
-// Las piezas añadidas a mano no guardan la moneda: solo suman las que dicen claramente que son euros.
-function ownEuros(denomination: string): number | null {
-  const text = denomination.trim().replace(/^€\s*/, "").replace(/^(.*?)\s*€$/, "$1 euros");
-  if (!/^\d[\d.,]*\s*(euros?|c[eé]ntimos? de euro|cents? de euro)\b/i.test(text) && !/^€\s*\d/.test(denomination.trim())) return null;
-  const value = writtenValue(text);
-  return Number.isFinite(value) ? value : null;
+const HUNDREDTHS = /c[eé]nt|centavo|\bcents?\b|pence|penny|peniques?|rappen|kop[eé]|paisa|öre|øre|satang|\bsen\b/i;
+/** Milésimas y otras fracciones: no se adivinan. */
+const OTHER_FRACTIONS = /fils|mill?[ií]m|baisa/i;
+const EURO_TEXT = /^(€\s*\d[\d.,]*|\d[\d.,]*\s*(€|euros?\b|c[eé]ntimos? de euro|cents? de euro))/i;
+
+/** La moneda elegida; sin ella, solo se reconoce lo que dice claramente que son euros. */
+function ownValue({ denomination, currency_code }: OwnPiece): { code: string; amount: number } | null {
+  const text = denomination.trim().replace(/(\d) (?=\d{3}(\D|$))/g, "$1");
+  const code = currency_code || (EURO_TEXT.test(text) ? "EUR" : null);
+  const number = /\d[\d.,]*/.exec(text)?.[0];
+  if (!code || !number || OTHER_FRACTIONS.test(text)) return null;
+  const amount = writtenValue(number) / (HUNDREDTHS.test(text) ? 100 : 1);
+  return Number.isFinite(amount) ? { code, amount } : null;
+}
+
+const names = new Intl.DisplayNames(["es"], { type: "currency" });
+export function currencyName(code: string): string {
+  const name = names.of(code) ?? code;
+  return name.charAt(0).toLocaleUpperCase("es") + name.slice(1);
 }
 
 const format = (value: number) => value.toLocaleString("es-ES", { maximumFractionDigits: 2 });
@@ -79,23 +92,25 @@ export function collectionValue(pieces: AlbumPiece[], ownPieces: OwnPiece[], rat
     outside.set(label, line);
   };
 
-  for (const piece of pieces) {
-    const units = piece.entries.reduce((sum, entry) => sum + entry.quantity, 0);
-    if (!units) continue;
-    const { iso4217_code: code, name } = piece.currency;
-    const issue = piece.issues.find((item) => item.face_value_numerator !== null && item.face_value_denominator);
-    const amount = issue ? (issue.face_value_numerator! / issue.face_value_denominator!) * units : null;
-    if (amount === null) leaveOut(`${name}: ${getPieceFaceValues(piece)[0] ?? "sin valor"} (sin valor facial)`, units);
-    else if (code === "ESP") leaveOut("Pesetas (ya no se canjean)", units, amount, (total) => `${format(total)} ptas = ${formatEuros(total / PESETAS_PER_EURO)} al cambio fijo`);
+  const count = (code: string | null, name: string, amount: number, units: number) => {
+    if (code === "ESP") leaveOut("Pesetas (ya no se canjean)", units, amount, (total) => `${format(total)} ptas = ${formatEuros(total / PESETAS_PER_EURO)} al cambio fijo`);
     else if (code && REPLACED_BY_EURO.has(code)) leaveOut(`${name} (ya no circula)`, units, amount, (total) => `${format(total)} ${code}`);
     else if (code && (code === "EUR" || rates?.perEuro[code])) add(code, name, amount, units);
     else leaveOut(`${name} (sin cambio disponible)`, units, amount, (total) => `${format(total)} ${code ?? ""}`.trim());
+  };
+
+  for (const piece of pieces) {
+    const units = piece.entries.reduce((sum, entry) => sum + entry.quantity, 0);
+    if (!units) continue;
+    const issue = piece.issues.find((item) => item.face_value_numerator !== null && item.face_value_denominator);
+    if (!issue) leaveOut(`${piece.currency.name}: ${getPieceFaceValues(piece)[0] ?? "sin valor"} (sin valor facial)`, units);
+    else count(piece.currency.iso4217_code, piece.currency.name, (issue.face_value_numerator! / issue.face_value_denominator!) * units, units);
   }
 
   for (const piece of ownPieces) {
-    const each = ownEuros(piece.denomination);
-    if (each === null) leaveOut("Añadidas a mano sin moneda reconocida", piece.quantity);
-    else add("EUR", "Euro", each * piece.quantity, piece.quantity);
+    const value = ownValue(piece);
+    if (!value) leaveOut("Añadidas a mano sin moneda o valor reconocido", piece.quantity);
+    else count(value.code, value.code === "EUR" ? "Euro" : currencyName(value.code), value.amount * piece.quantity, piece.quantity);
   }
 
   const sorted = [...lines.values()].sort((a, b) => b.euros - a.euros);

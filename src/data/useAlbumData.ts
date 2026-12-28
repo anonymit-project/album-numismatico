@@ -4,7 +4,7 @@ import type { CatalogIndex, CatalogMedia, CollectionEntry } from "./album";
 import { loadOwnCollection, signPhotos } from "./ownPieces";
 import type { OwnPiece, UserPhoto } from "./ownPieces";
 
-type Own = { available: boolean; pieces: OwnPiece[]; photos: UserPhoto[] };
+type Own = { available: boolean; currencies: boolean; pieces: OwnPiece[]; photos: UserPhoto[] };
 
 function mergeById<Row>(current: Row[], next: Row[], key: (row: Row) => string): Row[] {
   const rows = new Map(current.map((row) => [key(row), row]));
@@ -16,7 +16,7 @@ function mergeById<Row>(current: Row[], next: Row[], key: (row: Row) => string):
 export function useAlbumData(userId: string | undefined, onError: (message: string) => void) {
   const [index, setIndex] = useState<CatalogIndex | null>(null);
   const [media, setMedia] = useState<CatalogMedia>(EMPTY_MEDIA);
-  const [own, setOwn] = useState<Own>({ available: false, pieces: [], photos: [] });
+  const [own, setOwn] = useState<Own>({ available: false, currencies: false, pieces: [], photos: [] });
   const [loading, setLoading] = useState(true);
   const requested = useRef(new Set<string>());
   const report = useRef(onError);

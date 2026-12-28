@@ -43,16 +43,20 @@ export function isMissingTable(error: { code?: string } | null): boolean {
   return error?.code === "PGRST205" || error?.code === "42P01";
 }
 
-export async function loadOwnCollection(): Promise<{ available: boolean; pieces: OwnPiece[]; photos: UserPhoto[] }> {
+export async function loadOwnCollection(): Promise<{ available: boolean; currencies: boolean; pieces: OwnPiece[]; photos: UserPhoto[] }> {
   const client = requireClient();
   const probe = await client.from("user_photo").select("id").limit(1);
-  if (isMissingTable(probe.error)) return { available: false, pieces: [], photos: [] };
+  if (isMissingTable(probe.error)) return { available: false, currencies: false, pieces: [], photos: [] };
   ensureNoError(probe.error);
+  // Igual con la columna de la moneda: sin ella, no se pregunta ni se guarda.
+  const column = await client.from("user_own_piece").select("currency_code").limit(1);
+  const currencies = column.error?.code !== "42703";
+  if (currencies) ensureNoError(column.error);
   const [pieces, photos] = await Promise.all([
     fetchAllRows((from, to) => client.from("user_own_piece").select("*").order("created_at").order("id").range(from, to), 1000),
     fetchAllRows((from, to) => client.from("user_photo").select("*").order("id").range(from, to), 1000),
   ]);
-  return { available: true, pieces, photos };
+  return { available: true, currencies, pieces, photos };
 }
 
 export function thumbnailPath(path: string): string {

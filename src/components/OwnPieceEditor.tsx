@@ -7,12 +7,19 @@ import type { OwnPiece, OwnPieceValues, PhotoChanges, UserPhoto } from "../data/
 import { PhotoFields } from "./PhotoFields";
 import { IdentifyHelper } from "./IdentifyHelper";
 import { matchCountry } from "../data/identify";
+import { currencyName } from "../data/value";
 import type { Answer } from "../data/identify";
+
+const CURRENCIES = Intl.supportedValuesOf("currency")
+  .map((code) => [code, currencyName(code)] as const)
+  .sort((a, b) => a[1].localeCompare(b[1], "es"));
 
 type Props = {
   piece: OwnPiece | null;
   photos: UserPhoto[];
   countries: string[];
+  /** Falso mientras la base no tenga la columna: no se pregunta lo que no se puede guardar. */
+  askCurrency: boolean;
   catalog: AlbumPiece[];
   ownPieces: OwnPiece[];
   onShowCatalog: (designIds: string[]) => void;
@@ -24,10 +31,11 @@ type Props = {
   onCancel: () => void;
 };
 
-export function OwnPieceEditor({ piece, photos, countries, catalog, ownPieces, onShowCatalog, onPickCatalog, initial, onSave, onDelete, onCancel }: Props) {
+export function OwnPieceEditor({ piece, photos, countries, askCurrency, catalog, ownPieces, onShowCatalog, onPickCatalog, initial, onSave, onDelete, onCancel }: Props) {
   const [itemType, setItemType] = useState<OwnPieceValues["item_type"]>(piece?.item_type ?? initial?.itemType ?? "banknote");
   const [country, setCountry] = useState(piece?.country_name ?? initial?.country ?? "");
   const [denomination, setDenomination] = useState(piece?.denomination ?? "");
+  const [currency, setCurrency] = useState(piece?.currency_code ?? "");
   const [year, setYear] = useState(piece?.year?.toString() ?? "");
   const [quantity, setQuantity] = useState(String(piece?.quantity ?? 1));
   const [grade, setGrade] = useState(piece?.condition_grade?.toString() ?? "");
@@ -78,6 +86,7 @@ export function OwnPieceEditor({ piece, photos, countries, catalog, ownPieces, o
       quantity: parsedQuantity,
       condition_grade: grade ? Number(grade) : null,
       notes: notes.trim() || null,
+      ...(askCurrency ? { currency_code: currency || null } : {}),
     }, changes, another), "No se pudo guardar la pieza.");
   }
 
@@ -91,6 +100,7 @@ export function OwnPieceEditor({ piece, photos, countries, catalog, ownPieces, o
         <label>Tipo<select value={itemType} onChange={(event) => setItemType(event.target.value as OwnPieceValues["item_type"])}><option value="coin">Moneda</option><option value="banknote">Billete</option></select></label>
         <label>País<input list="own-piece-countries" maxLength={120} value={country} onChange={(event) => setCountry(event.target.value)} /></label>
         <label>Valor<input maxLength={120} placeholder="100 yenes" value={denomination} onChange={(event) => setDenomination(event.target.value)} /></label>
+        {askCurrency ? <label>Moneda (para el valor)<select value={currency} onChange={(event) => setCurrency(event.target.value)}><option value="">No lo sé</option>{CURRENCIES.map(([code, name]) => <option key={code} value={code}>{name} ({code})</option>)}</select></label> : null}
         <label>Año (opcional)<input type="number" value={year} onChange={(event) => setYear(event.target.value)} /></label>
         <label>Cantidad<input type="number" min="1" value={quantity} onChange={(event) => setQuantity(event.target.value)} /></label>
         <label>Conservación<select value={grade} onChange={(event) => setGrade(event.target.value)}><option value="">Sin evaluar</option>{[1,2,3,4,5].map((value) => <option key={value} value={value}>{value}</option>)}</select></label>

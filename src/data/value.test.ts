@@ -37,6 +37,13 @@ describe("collectionValue", () => {
     expect(value.total).toBeCloseTo(19.5);
     expect(value.outsideUnits).toBe(5);
   });
+
+  it("suma las añadidas a mano con la moneda elegida", () => {
+    const usd = (denomination: string) => ({ ...own(denomination), currency_code: "USD" }) as OwnPiece;
+    const value = collectionValue([], [usd("100 dólares"), usd("50 cents"), usd("1 000 dólares"), usd("cinco dólares"), usd("500 fils"), { ...own("25 pesetas"), currency_code: "ESP" } as OwnPiece], rates);
+    expect(value.total).toBeCloseTo(1100.5 / 1.25);
+    expect(value.outside.map((line) => line.units)).toEqual([2, 1]);
+  });
 });
 
 describe("parseRates", () => {
