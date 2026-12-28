@@ -16,7 +16,8 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      # Se admite también el nombre sin la "L" con el que se guardó el secreto.
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN || secrets.CLOUDFARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: 9797110653aea90e5df13861b01cddcb
       # Valores públicos: van dentro del JavaScript publicado.
       VITE_SUPABASE_URL: https://cjwbupbdwnekngbgdfok.supabase.co
