@@ -98,7 +98,7 @@ que se borra al terminar) y aplicar el SQL.
 imágenes enlazadas desde la web del emisor (no se copian). Años solo donde la web los indica.
 Primer lote (2026-12-28): EE. UU. 7, Japón 7, Suiza 6, Australia 10.
 `node scripts/importer/banknotes.mjs <base local> official` y `export-sql.mjs`
-(`supabase/data/20261228_banknotes_us_jp_ch_au.sql`, sin aplicar hasta que Cristian lo apruebe).
+(`supabase/data/20261228_banknotes_us_jp_ch_au.sql`, aplicado el 2026-12-28 con permiso de Cristian).
 
 Sin lectura automática el 2026-12-28: México, Canadá y Chile (bloqueo), Venezuela (certificado),
 Brasil (la página se genera en el navegador). Reino Unido: solo anverso.
