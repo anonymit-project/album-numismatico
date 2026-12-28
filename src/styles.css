@@ -42,8 +42,6 @@ button { cursor: pointer; }
 .auth-panel h1 { margin: 12px 0; font: 500 clamp(28px, 6vw, 38px)/1.12 Georgia, serif; letter-spacing: -.03em; }
 .auth-description { margin: 0 auto; color: var(--muted); font-size: 14px; line-height: 1.7; }
 .auth-detail { margin: 18px 0 0; padding: 12px; border-radius: 8px; color: #586873; background: #f5f2eb; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
-.google-sign-in { width: 100%; min-height: 48px; margin-top: 26px; border: 0; border-radius: 8px; color: white; background: var(--ink); font-weight: 600; }
-.google-sign-in:hover:not(:disabled) { background: #29475b; }
 .auth-footnote { margin: 20px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
 .auth-error { margin: 16px 0 0; color: #a0332b; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
 :focus-visible { outline: 3px solid rgb(169 130 72 / 55%); outline-offset: 3px; }
@@ -274,3 +272,21 @@ html { background: #3f1815; }
 .stepper button:disabled { opacity: .35; }
 .stepper output { min-width: 28px; text-align: center; font-weight: 700; }
 .owned-row .card-action.is-secondary { flex: 1 1 auto; border: 1px solid var(--line); color: var(--ink); background: transparent; }
+
+/* Pantalla de entrada: la tapa del álbum */
+.welcome-cover { position: relative; display: flex; width: min(100%, 420px); min-height: min(640px, calc(100dvh - 48px)); flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 48px 34px 40px 42px; border-radius: 8px 18px 18px 8px; color: #f1dfb8; background: linear-gradient(90deg, rgb(0 0 0 / 40%) 0 16px, rgb(255 255 255 / 10%) 19px, transparent 26px), radial-gradient(ellipse at 45% 25%, #7f342c, #4a1b18 85%); box-shadow: 0 28px 60px rgb(0 0 0 / 55%), inset -4px -4px 10px rgb(0 0 0 / 35%); text-align: center; }
+.welcome-cover::before, .welcome-cover::after { position: absolute; border: 1px solid rgb(227 196 126 / 70%); border-radius: 4px 11px 11px 4px; content: ""; pointer-events: none; }
+.welcome-cover::before { inset: 14px 14px 14px 30px; }
+.welcome-cover::after { inset: 19px 19px 19px 35px; border-color: rgb(227 196 126 / 35%); }
+.welcome-cover h1 { margin: 10px 0 0; color: var(--foil); font: 700 clamp(32px, 9vw, 42px)/1.1 Georgia, serif; text-shadow: 0 2px 4px rgb(0 0 0 / 50%); }
+.welcome-cover p { margin: 0; font: italic 17px Georgia, serif; }
+.welcome-cover small { color: #c9a98c; font-size: 12px; }
+.welcome-coins { display: flex; align-items: center; justify-content: center; }
+.welcome-coins span { display: grid; width: 74px; height: 74px; place-items: center; margin: 0 -7px; border-radius: 50%; font: 700 30px Georgia, serif; box-shadow: inset 0 0 0 5px rgb(255 255 255 / 28%), inset 0 0 0 7px rgb(0 0 0 / 18%), 0 8px 16px rgb(0 0 0 / 45%); }
+.welcome-coins .is-gold { z-index: 1; width: 108px; height: 108px; font-size: 46px; color: #5a3d0e; background: radial-gradient(circle at 32% 28%, #fff1c4, #d9b260 45%, #8f6a25); }
+.welcome-coins .is-copper { color: #5b2b12; background: radial-gradient(circle at 32% 28%, #ffd9bd, #c67a4a 48%, #82431f); transform: rotate(-10deg); }
+.welcome-coins .is-silver { color: #3d4246; background: radial-gradient(circle at 32% 28%, #fff, #bfc5c9 48%, #777f85); transform: rotate(10deg); }
+.google-sign-in { display: flex; width: 100%; max-width: 300px; min-height: 52px; align-items: center; justify-content: center; gap: 12px; margin-top: 18px; border: 0; border-radius: 99px; color: #1f1f1f; background: #fff; font-size: 16px; font-weight: 600; box-shadow: 0 6px 16px rgb(0 0 0 / 40%); }
+.google-sign-in:hover:not(:disabled) { background: #f2f2f2; }
+.welcome-cover .welcome-error { color: #ffd2cc; font: 13px/1.5 system-ui, sans-serif; overflow-wrap: anywhere; }
+@media (max-height: 620px) { .welcome-cover { min-height: 0; gap: 10px; padding-block: 34px 30px; } .welcome-coins span { width: 56px; height: 56px; font-size: 22px; } .welcome-coins .is-gold { width: 80px; height: 80px; font-size: 34px; } }
