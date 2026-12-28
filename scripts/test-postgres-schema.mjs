@@ -51,6 +51,13 @@ try {
     await client.query(await readFile(resolve(migrationDirectory, file), 'utf8'))
   }
 
+  // The production catalogue snapshot must load into an empty migrated database.
+  await client.query('SAVEPOINT snapshot')
+  await client.query(await readFile(resolve('supabase/snapshot/catalog.sql'), 'utf8'))
+  const loaded = await client.query('SELECT (SELECT count(*) FROM catalog_design)::int AS designs, (SELECT count(*) FROM catalog_image)::int AS images, (SELECT count(*) FROM user_collection_entry)::int AS entries')
+  assert.deepEqual(loaded.rows[0], { designs: 68, images: 60, entries: 0 })
+  await client.query('ROLLBACK TO SAVEPOINT snapshot')
+
   const source = await client.query(`INSERT INTO catalog_source (title, source_type) VALUES ('F1-02 structural fixture', 'official_institutional') RETURNING id`)
   const createIssuer = async (name, issuer_type = 'sovereign_state') => (await client.query('INSERT INTO issuer (name, issuer_type) VALUES ($1, $2) RETURNING id', [name, issuer_type])).rows[0].id
   const createAuthority = async name => (await client.query("INSERT INTO monetary_authority (name, authority_type) VALUES ($1, 'central_bank') RETURNING id", [name])).rows[0].id

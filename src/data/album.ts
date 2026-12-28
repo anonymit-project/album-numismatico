@@ -248,7 +248,39 @@ export async function loadAlbumSnapshot(): Promise<{ pieces: AlbumPiece[]; issue
       },
     }];
   });
-  return { pieces: sortAlbumPieces(pieces), issuers: [...issuerRows].sort((a, b) => a.name.localeCompare(b.name, "es")), currencies: [...currencyRows].sort((a, b) => a.name.localeCompare(b.name, "es")) };
+  return { pieces: sortAlbumPieces(mergeSameFacePieces(pieces)), issuers: [...issuerRows].sort((a, b) => a.name.localeCompare(b.name, "es")), currencies: [...currencyRows].sort((a, b) => a.name.localeCompare(b.name, "es")) };
+}
+
+// D-051: el álbum tiene una casilla por cara distintiva, no por emisión ni generación de diseño.
+// Las caras comunes del euro (globo y mapas) no distinguen piezas.
+const COMMON_SIDE_IDS = new Set(["037", "067", "068"].map((n) => `30000000-0000-4000-8000-000000000${n}`));
+export function albumFaceKey(piece: AlbumPiece): string {
+  const { design } = piece;
+  const faces = [design.obverse_side_id, design.reverse_side_id]
+    .filter((id) => !COMMON_SIDE_IDS.has(id));
+  return [design.item_type, design.primary_issuer_id, design.currency_id, faceValue(piece), ...faces].join("|");
+}
+
+// Las posesiones de todos los diseños agrupados se conservan en la casilla resultante.
+export function mergeSameFacePieces(pieces: AlbumPiece[]): AlbumPiece[] {
+  const groups = new Map<string, AlbumPiece[]>();
+  for (const piece of pieces) {
+    const key = albumFaceKey(piece);
+    groups.set(key, [...(groups.get(key) ?? []), piece]);
+  }
+  return [...groups.values()].map((group) => {
+    // La generación más reciente representa la casilla; las anteriores solo rellenan imágenes que falten.
+    const [latest, ...older] = [...group].sort((a, b) => firstIssueYear(b) - firstIssueYear(a)) as [AlbumPiece, ...AlbumPiece[]];
+    if (older.length === 0) return latest;
+    const image = (side: AlbumSide) => [latest, ...older].map((piece) => piece.images[side]).find(Boolean) ?? null;
+    return {
+      ...latest,
+      design: { ...latest.design, description: latest.design.description ? `${latest.design.description.split(",")[0]!.replace(/\.$/, "")}.` : null },
+      issues: group.flatMap((piece) => piece.issues).sort((a, b) => (a.year ?? 0) - (b.year ?? 0)),
+      entries: group.flatMap((piece) => piece.entries),
+      images: { obverse: image("obverse"), reverse: image("reverse") },
+    };
+  });
 }
 
 function faceValue(piece: AlbumPiece): number {
@@ -297,6 +329,19 @@ export function filterAlbumPieces(pieces: AlbumPiece[], filters: AlbumFilters): 
 
 export function getPieceFaceValues(piece: AlbumPiece): string[] {
   return [...new Set(piece.issues.map((issue) => issue.face_value_original.trim()).filter(Boolean))];
+}
+
+// El catálogo aún no rellena un tipo de emisión: las series ordinarias se nombran por su fecha de cuño
+// y las conmemorativas por su motivo. Sustituir por catalog_issue.issue_type cuando tenga datos.
+export function isCommemorative(piece: AlbumPiece): boolean {
+  return piece.issues.some((issue) => Boolean(issue.series?.trim()) && !/^(Acuñación con fecha de cuño|Emisión ordinaria)/i.test(issue.series as string));
+}
+
+export function groupAlbumPieces(pieces: AlbumPiece[]): { title: string; pieces: AlbumPiece[] }[] {
+  return [
+    { title: "Circulación ordinaria", pieces: pieces.filter((piece) => !isCommemorative(piece)) },
+    { title: "Conmemorativas", pieces: pieces.filter(isCommemorative) },
+  ].filter((group) => group.pieces.length > 0);
 }
 
 export function getIssuePeriod(piece: AlbumPiece): string | null {

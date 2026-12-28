@@ -4,7 +4,7 @@ import { ItemArtwork } from "../components/ItemArtwork";
 import { PieceDetail } from "../components/PieceDetail";
 import { useAuth } from "../auth/AuthProvider";
 import {
-  calculateProgress, createCollectionEntry, deleteCollectionEntry, getIssuePeriod, getPieceFaceValues,
+  calculateProgress, createCollectionEntry, deleteCollectionEntry, getIssuePeriod, groupAlbumPieces, getPieceFaceValues,
   filterAlbumPieces, loadAlbumSnapshot, updateCollectionEntry,
 } from "../data/album";
 import type { AlbumPiece, AlbumPreferences, CollectionEntry } from "../data/album";
@@ -109,31 +109,34 @@ export function AlbumView() {
     {error ? <p className="form-error" role="alert">{error}</p> : null}
     <div className="album-results-heading"><strong>{visible.length} diseños</strong><span>Denominación y cronología ascendente</span></div>
     {visible.length === 0 ? <div className="empty-state"><h2>{pieces.length ? "No hay piezas que coincidan" : "Catálogo vacío"}</h2><p>{pieces.length ? "Prueba a cambiar los filtros." : "Todavía no hay registros disponibles en el catálogo."}</p></div> :
-      <section className={preferences.layout === "grid" ? "album-grid" : "album-list"} aria-label="Piezas del catálogo">
-        {visible.map((piece) => {
-          const owned = piece.entries.length > 0;
-          const values = getPieceFaceValues(piece);
-          const period = getIssuePeriod(piece);
-          return <article className={`coin-card ${owned ? "is-owned" : "is-missing"}`} key={piece.design.id}>
-            <ItemArtwork itemType={piece.design.item_type} denomination={values[0] ?? "—"} owned={owned} images={piece.images} />
-            <div className="piece-content">
-              <div className="coin-card-top"><span>{piece.design.item_type === "coin" ? "Moneda" : "Billete"}</span><span>{piece.issuer.name}</span></div>
-              <h2>{values[0] ?? piece.currency.name}</h2>
-              <p className="piece-description">{piece.design.description || piece.currency.name}</p>
-              <div className="piece-facts">
-                <span>{piece.currency.name}{piece.currency.iso4217_code ? ` · ${piece.currency.iso4217_code}` : ""}</span>
-                {period ? <span>Emisiones: {period}</span> : null}
+      groupAlbumPieces(visible).map((group) => <section key={group.title} aria-label={group.title}>
+        <div className="album-results-heading"><h2>{group.title}</h2><span>{group.pieces.length} diseños</span></div>
+        <div className={preferences.layout === "grid" ? "album-grid" : "album-list"}>
+          {group.pieces.map((piece) => {
+            const owned = piece.entries.length > 0;
+            const values = getPieceFaceValues(piece);
+            const period = getIssuePeriod(piece);
+            return <article className={`coin-card ${owned ? "is-owned" : "is-missing"}`} key={piece.design.id}>
+              <ItemArtwork itemType={piece.design.item_type} denomination={values[0] ?? "—"} owned={owned} images={piece.images} />
+              <div className="piece-content">
+                <div className="coin-card-top"><span>{piece.design.item_type === "coin" ? "Moneda" : "Billete"}</span><span>{piece.issuer.name}</span></div>
+                <h2>{values[0] ?? piece.currency.name}</h2>
+                <p className="piece-description">{piece.design.description || piece.currency.name}</p>
+                <div className="piece-facts">
+                  <span>{piece.currency.name}{piece.currency.iso4217_code ? ` · ${piece.currency.iso4217_code}` : ""}</span>
+                  {period ? <span>Emisiones: {period}</span> : null}
+                </div>
+                <div className="piece-actions">
+                  {owned
+                    ? piece.entries.map((entry) => <div className="entry-row" key={entry.id}><span>{entry.quantity === 1 ? "1 ejemplar" : `${entry.quantity} ejemplares`}</span><button type="button" className="text-button" onClick={() => setSelected({ pieceId: piece.design.id, entry })}>Editar</button></div>)
+                    : <button type="button" className="card-action" onClick={() => setSelected({ pieceId: piece.design.id, entry: null })}>La tengo</button>}
+                  <button type="button" className="card-action is-secondary" aria-label={`Ver ficha: ${values[0] ?? piece.currency.name}${period ? `, ${period}` : ""}`} onClick={() => setDetailId(piece.design.id)}>Ver ficha</button>
+                </div>
               </div>
-              <div className="piece-actions">
-                {owned
-                  ? piece.entries.map((entry) => <div className="entry-row" key={entry.id}><span>{entry.quantity === 1 ? "1 ejemplar" : `${entry.quantity} ejemplares`}</span><button type="button" className="text-button" onClick={() => setSelected({ pieceId: piece.design.id, entry })}>Editar</button></div>)
-                  : <button type="button" className="card-action" onClick={() => setSelected({ pieceId: piece.design.id, entry: null })}>La tengo</button>}
-                <button type="button" className="card-action is-secondary" aria-label={`Ver ficha: ${values[0] ?? piece.currency.name}${period ? `, ${period}` : ""}`} onClick={() => setDetailId(piece.design.id)}>Ver ficha</button>
-              </div>
-            </div>
-          </article>;
-        })}
-      </section>}
+            </article>;
+          })}
+        </div>
+      </section>)}
     {detailPiece ? <PieceDetail piece={detailPiece} onClose={() => setDetailId(null)} /> : null}
     {selected && selectedPiece ? <div className="editor-overlay"><CollectionEntryEditor piece={selectedPiece} entry={selected.entry} onSave={save} onDelete={selected.entry ? () => remove(selected.entry as CollectionEntry) : undefined} onCancel={() => setSelected(null)} /></div> : null}
   </>;
