@@ -24,6 +24,12 @@ const COIN_BOXES: Record<string, CoinBox> = {
   "https://www.fnmt.es/documents/10179/30529/2023%2B-%2B2EuroPresidenciaEU.jpg/bbe354a2-7c25-2419-1301-881459d5fb8d?t=1700219989014": { width: 440, height: 458, x: 5, y: 11, w: 432, h: 431 },
   "https://www.fnmt.es/documents/10179/30529/2023%2Bmoneda2E%2BC%C3%A1ceres.jpg/840912f4-318c-70e4-5453-ad8ebf487118?t=1700206974495": { width: 839, height: 849, x: 11, y: 15, w: 811, h: 811 },
   "https://www.fnmt.es/documents/d/fnmt/2-anv-2025-salamanca-san-esteban": { width: 924, height: 924, x: 53, y: 44, w: 823, h: 820 },
+  "https://www.museunacional.cat/sites/default/files/images/art_piece/first_gallery/151506/305989-000_100636.jpg#anverso": { width: 3000, height: 1560, x: 79, y: 100, w: 1327, h: 1340 },
+  "https://www.museunacional.cat/sites/default/files/images/art_piece/first_gallery/151506/305989-000_100636.jpg#reverso": { width: 3000, height: 1560, x: 1544, y: 92, w: 1328, h: 1339 },
+  "https://www.museunacional.cat/sites/default/files/images/art_piece/first_gallery/130162/331976-000_100848.jpg#anverso": { width: 3000, height: 1584, x: 83, y: 78, w: 1407, h: 1406 },
+  "https://www.museunacional.cat/sites/default/files/images/art_piece/first_gallery/130162/331976-000_100848.jpg#reverso": { width: 3000, height: 1584, x: 1520, y: 94, w: 1407, h: 1406 },
+  "https://www.museunacional.cat/sites/default/files/images/art_piece/first_gallery/130171/331977-000_100850.jpg#anverso": { width: 3000, height: 1599, x: 69, y: 104, w: 1413, h: 1422 },
+  "https://www.museunacional.cat/sites/default/files/images/art_piece/first_gallery/130171/331977-000_100850.jpg#reverso": { width: 3000, height: 1599, x: 1526, y: 98, w: 1406, h: 1419 },
 };
 
 /** Aire alrededor del canto, para no rozar el borde del marco. */
