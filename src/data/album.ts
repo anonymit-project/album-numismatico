@@ -25,7 +25,7 @@ export type AlbumSide = "obverse" | "reverse";
 
 export type AlbumPiece = {
   design: DesignRow;
-  issuer: Pick<IssuerRow, "id" | "name">;
+  issuer: Pick<IssuerRow, "id" | "name"> & { iso3166_1_alpha2?: string | null };
   currency: Pick<CurrencyRow, "id" | "name" | "symbol" | "iso4217_code">;
   issues: IssueRow[];
   entries: CollectionEntry[];
@@ -161,7 +161,7 @@ export async function fetchAllRows<Row>(
 export type CatalogIndex = {
   designs: DesignRow[];
   issues: IssueRow[];
-  issuers: Pick<IssuerRow, "id" | "name">[];
+  issuers: AlbumPiece["issuer"][];
   currencies: Pick<CurrencyRow, "id" | "name" | "symbol" | "iso4217_code">[];
   entries: CollectionEntry[];
 };
@@ -182,7 +182,7 @@ export async function loadCatalogIndex(): Promise<CatalogIndex> {
   const [designs, issues, issuers, currencies, entries] = await Promise.all([
     fetchAllRows((from, to) => client.from("catalog_design").select("*").order("id").range(from, to), DATABASE_PAGE_SIZE),
     fetchAllRows((from, to) => client.from("catalog_issue").select("*").order("id").range(from, to), DATABASE_PAGE_SIZE),
-    fetchAllRows((from, to) => client.from("issuer").select("id,name").order("id").range(from, to), DATABASE_PAGE_SIZE),
+    fetchAllRows((from, to) => client.from("issuer").select("id,name,iso3166_1_alpha2").order("id").range(from, to), DATABASE_PAGE_SIZE),
     fetchAllRows((from, to) => client.from("currency").select("id,name,symbol,iso4217_code").order("id").range(from, to), DATABASE_PAGE_SIZE),
     fetchAllRows((from, to) => client.from("user_collection_entry").select("*").order("id").range(from, to), DATABASE_PAGE_SIZE),
   ]);

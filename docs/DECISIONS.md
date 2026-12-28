@@ -548,3 +548,10 @@ Pedido por Cristian, sustituye el tratamiento de D-056: la pieza que falta se ve
 ## D-059 — La portada enseña la unidad de la moneda (2026-12-28)
 
 Pedido por Cristian: cada portada usa la pieza de valor 1 (1 €, 1 dólar) o la más cercana con foto; a igualdad, moneda antes que billete, la que se tiene y la más reciente. Un álbum solo de billetes muestra un billete.
+
+## D-062 — Ver la colección por país y en globo (2026-12-28)
+
+- Pestañas «Álbumes», «Países» y «Globo» (petición de Cristian).
+- Monedas por país y fechas: Unicode CLDR (licencia Unicode), generado en `src/data/countries.json` con `scripts/build_countries.mjs`. Mapa: Natural Earth (dominio público) vía `world-atlas`.
+- En el globo se distingue el país con pieza propia del cubierto por una moneda compartida (euro, francos CFA y CFP, dólar del Caribe Oriental, florín caribeño). El uso de la moneda de otro país (p. ej. dólar de EE. UU. en Ecuador) no cubre.
+- Límite: CLDR no recoge muchas monedas antiguas ni algunos estados desaparecidos.

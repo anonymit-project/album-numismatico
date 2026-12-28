@@ -1,6 +1,9 @@
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { Suspense, lazy, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { useRoute } from "../app/useRoute";
+import type { View } from "../app/useRoute";
+import { holdings } from "../data/world";
+import { CountriesView } from "./CountriesView";
 import { CollectionEntryEditor } from "../components/CollectionEntryEditor";
 import { SideArtwork, ownPhotoImage } from "../components/ItemArtwork";
 import type { DisplayImage } from "../components/ItemArtwork";
@@ -24,6 +27,9 @@ const OWN_PREFIX = "own:";
 const MODES: [AlbumMode, string][] = [["all", "Todas"], ["missing", "Me faltan"], ["repeated", "Repetidas"]];
 type Kind = "all" | "coin" | "banknote";
 const KINDS: [Kind, string][] = [["all", "Todo"], ["banknote", "Billetes"], ["coin", "Monedas"]];
+const VIEWS: [View, string][] = [["albums", "Álbumes"], ["countries", "Países"], ["globe", "Globo"]];
+// El mapa del mundo pesa: solo se descarga al abrir el globo.
+const GlobeView = lazy(() => import("./GlobeView"));
 const WIDE = "(min-width: 900px)";
 
 function useWideScreen(): boolean {
@@ -129,18 +135,21 @@ export function AlbumView() {
     return () => window.clearTimeout(timer);
   }, [marked]);
   const countries = useMemo(countryNames, []);
+  const [focusCountry, setFocusCountry] = useState<string | null>(null);
+  const held = useMemo(() => holdings(pieces, own.pieces), [pieces, own.pieces]);
 
   const ofKind = <T extends { item_type: "coin" | "banknote" }>(items: T[]) => items.filter((item) => kind === "all" || item.item_type === kind);
   const albums = useMemo(() => listAlbums(pieces.filter((piece) => kind === "all" || piece.design.item_type === kind)), [pieces, kind]);
   const ownGroups = useMemo(() => groupByCountry(own.pieces.filter((piece) => kind === "all" || piece.item_type === kind)), [own.pieces, kind]);
 
   const openKey = route.album;
+  const view = openKey ? "albums" : route.view;
   const ownGroup = openKey?.startsWith(OWN_PREFIX) ? ownGroups.find((group) => OWN_PREFIX + group.key === openKey) ?? null : null;
   const albumPieces = useMemo(() => pieces.filter((piece) => albumKey(piece) === openKey && (kind === "all" || piece.design.item_type === kind)), [pieces, openKey, kind]);
   const album = albums.find((item) => item.key === openKey) ?? null;
 
   const needle = query.trim().toLocaleLowerCase("es");
-  const searching = needle.length > 0 && !openKey;
+  const searching = needle.length > 0 && !openKey && view === "albums";
   const shownAlbums = albums.filter((item) => !needle || item.issuer.toLocaleLowerCase("es").includes(needle));
   const shownGroups = ownGroups.filter((group) => !needle || group.key.includes(needle));
   const found = searching ? filterAlbumPieces(pieces, { issuerId: "", currencyId: "", itemType: kind, ownership: "all", query }) : [];
@@ -148,7 +157,7 @@ export function AlbumView() {
 
   // Solo se piden las imágenes de lo que hay en pantalla: el álbum abierto, los resultados o las portadas.
   const designsOf = (items: AlbumPiece[]) => items.flatMap((piece) => piece.issues.map((issue) => issue.design_id));
-  const coverPieces = openKey || searching ? [] : shownAlbums.flatMap((item) => {
+  const coverPieces = openKey || searching || view !== "albums" ? [] : shownAlbums.flatMap((item) => {
     const group = pieces.filter((piece) => albumKey(piece) === item.key && (kind === "all" || piece.design.item_type === kind));
     // Varias candidatas, por si la preferida no tiene foto.
     return coverCandidates(group).slice(0, 6);
@@ -184,7 +193,7 @@ export function AlbumView() {
   function open(album: string | null) {
     setMode("all");
     setQuery("");
-    go({ album, detail: null, editor: null, own: null });
+    go({ view: route.view, album, detail: null, editor: null, own: null });
     window.scrollTo(0, 0);
   }
 
@@ -265,13 +274,20 @@ export function AlbumView() {
       patchEntry(entry.id, entry);
       await finishSave({ entry_id: entry.id }, changes, []);
     }
-    go({ album: albumKey(piece), detail: piece.design.id, editor: null, own: null }, true);
+    go({ view: route.view, album: albumKey(piece), detail: piece.design.id, editor: null, own: null }, true);
   }
 
   async function removeOwn(piece: OwnPiece) {
     await deleteOwnPiece(piece.id, ownPhotos(piece.id));
     await refresh();
     back();
+  }
+
+  function show(next: View, country: string | null = null) {
+    setQuery("");
+    setFocusCountry(country);
+    go({ ...route, view: next });
+    window.scrollTo(0, 0);
   }
 
   if (loading) return <p className="loading-state">Abriendo tu álbum…</p>;
@@ -329,12 +345,12 @@ export function AlbumView() {
 
   return <>
     <div className="album-bar">
-      {openKey ? <button type="button" className="album-back" onClick={back}>‹ Mis álbumes</button> : null}
+      {openKey ? <button type="button" className="album-back" onClick={back}>‹ Volver</button> : null}
       <div className="album-title">
-        <h1>{openKey ? ownGroup?.name ?? album?.issuer ?? "Álbum" : "Mis álbumes"}</h1>
+        <h1>{openKey ? ownGroup?.name ?? album?.issuer ?? "Álbum" : view === "countries" ? "Países y monedas" : view === "globe" ? "Tu colección en el mundo" : "Mis álbumes"}</h1>
         {ownGroup ? <p className="album-kicker">Añadidas por ti · {ownGroup.pieces.length}</p> : album ? <p className="album-kicker">{album.currency} · tienes {album.owned} de {album.total}</p> : null}
       </div>
-      {openKey ? null : <input type="search" enterKeyHint="search" aria-label="Buscar país, moneda o billete" placeholder="Buscar país o pieza…" value={query} onChange={(event) => setQuery(event.target.value)} />}
+      {openKey || view === "globe" ? null : <input type="search" enterKeyHint="search" aria-label="Buscar país, moneda o billete" placeholder={view === "countries" ? "Buscar país o moneda…" : "Buscar país o pieza…"} value={query} onChange={(event) => setQuery(event.target.value)} />}
       {album ? <span className="progress-track"><span style={{ width: `${album.owned / album.total * 100}%` }} /></span> : null}
     </div>
     {error ? <p className="form-error" role="alert">{error}</p> : null}
@@ -348,6 +364,12 @@ export function AlbumView() {
         ? <AlbumBook key={`${openKey}-${mode}`} sheets={ownSheets} summary="Fuera del catálogo" empty="No tienes ninguna repetida." />
         : <AlbumBook key={`${openKey}-${mode}`} sheets={catalogSheets} summary="" empty={mode === "missing" ? "No te falta ninguna. ¡Álbum completo!" : mode === "repeated" ? "No tienes ninguna repetida." : "Este álbum está vacío."} />}
     </> : <>
+      <nav className="view-tabs" aria-label="Formas de ver la colección">
+        {VIEWS.map(([value, label]) => <button key={value} type="button" aria-current={view === value ? "page" : undefined} onClick={() => show(value)}>{label}</button>)}
+      </nav>
+      {view === "countries" ? <CountriesView pieces={pieces} held={held} query={query} focus={focusCountry} onOpenAlbum={open} />
+        : view === "globe" ? <Suspense fallback={<p className="loading-state">Cargando el globo…</p>}><GlobeView held={held} onShowCountry={(code) => show("countries", code)} /></Suspense>
+        : <>
       {kindChips}
       {[
         { title: "En tu colección", albums: shownAlbums.filter((item) => item.owned > 0), groups: shownGroups },
@@ -384,6 +406,7 @@ export function AlbumView() {
         </section>
       </div> : null}
       {!shownAlbums.length && !shownGroups.length && !found.length && !foundOwn.length ? <div className="empty-state"><h2>{needle ? "Sin resultados" : "Todavía no hay nada aquí"}</h2><p>{needle ? "Prueba con otro nombre." : "Cambia de Monedas a Billetes o añade tu primera pieza."}</p></div> : null}
+      </>}
     </>}
 
     {marked && !detailPiece ? <div className="toast" role="status"><span>Marcada: {marked.label}</span><button type="button" onClick={() => void unmark(marked.entryId)}>Deshacer</button></div> : null}
