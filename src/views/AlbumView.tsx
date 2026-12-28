@@ -257,6 +257,16 @@ export function AlbumView() {
     else back();
   }
 
+  /** La pieza del formulario es una del catálogo: se marca como tuya, con sus fotos, y se abre su ficha. */
+  async function pickCatalog(piece: AlbumPiece, changes: PhotoChanges, details: { quantity: number; conditionGrade: number | null; notes: string | null }) {
+    if (!piece.entries.length) {
+      const entry = await createCollectionEntry({ designId: piece.design.id, specificYear: null, ...details });
+      patchEntry(entry.id, entry);
+      await finishSave({ entry_id: entry.id }, changes, []);
+    }
+    go({ album: albumKey(piece), detail: piece.design.id, editor: null, own: null }, true);
+  }
+
   async function removeOwn(piece: OwnPiece) {
     await deleteOwnPiece(piece.id, ownPhotos(piece.id));
     await refresh();
@@ -371,7 +381,7 @@ export function AlbumView() {
 
     {marked && !detailPiece ? <div className="toast" role="status"><span>Marcada: {marked.label}</span><button type="button" onClick={() => void unmark(marked.entryId)}>Deshacer</button></div> : null}
     {detailPiece && !route.editor ? <PieceDetail key={detailPiece.design.id} piece={detailPiece} photos={signed(piecePhotos(detailPiece))} onClose={back} busy={marking.has(detailPiece.design.id)} error={error} onMark={() => void mark(detailPiece)} onRemove={(entry) => void unmark(entry.id)} onQuantity={(entry, quantity) => void setQuantity(entry, quantity)} onEdit={(entry) => go({ ...route, editor: { pieceId: detailPiece.design.id, entryId: entry?.id ?? null } })} /> : null}
-    {route.own ? <div className="editor-overlay"><OwnPieceEditor key={another?.count ?? 0} piece={ownPiece} initial={another ?? (ownGroup ? { country: ownGroup.name, itemType: ownGroup.pieces[0]!.item_type } : undefined)} photos={ownPiece ? signed(ownPhotos(ownPiece.id)) : []} countries={countries} onSave={saveOwn} onDelete={ownPiece ? () => removeOwn(ownPiece) : undefined} onCancel={back} /></div> : null}
+    {route.own ? <div className="editor-overlay"><OwnPieceEditor key={another?.count ?? 0} piece={ownPiece} initial={another ?? (ownGroup ? { country: ownGroup.name, itemType: ownGroup.pieces[0]!.item_type } : undefined)} photos={ownPiece ? signed(ownPhotos(ownPiece.id)) : []} countries={countries} catalog={pieces} ownPieces={own.pieces} onShowCatalog={requestMedia} onPickCatalog={pickCatalog} onSave={saveOwn} onDelete={ownPiece ? () => removeOwn(ownPiece) : undefined} onCancel={back} /></div> : null}
     {route.editor && editorPiece ? <div className="editor-overlay"><CollectionEntryEditor piece={editorPiece} entry={editorEntry} photos={own.available ? signed(editorEntry ? entryPhotos(editorEntry.id) : []) : null} onSave={save} onDelete={editorEntry ? () => remove(editorEntry) : undefined} onCancel={back} /></div> : null}
   </>;
 }

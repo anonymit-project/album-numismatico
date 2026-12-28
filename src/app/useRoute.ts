@@ -34,9 +34,12 @@ export function useRoute() {
     return () => window.removeEventListener("popstate", restore);
   }, []);
 
-  const go = useCallback((next: Route) => {
+  /** Con `replace`, la pantalla nueva sustituye a la actual: «atrás» no vuelve a ella. */
+  const go = useCallback((next: Route, replace = false) => {
     const depth = (window.history.state as { depth?: number } | null)?.depth ?? 0;
-    window.history.pushState({ route: next, depth: depth + 1 }, "", next.album ? HASH + encodeURIComponent(next.album) : window.location.pathname);
+    const url = next.album ? HASH + encodeURIComponent(next.album) : window.location.pathname;
+    if (replace) window.history.replaceState({ route: next, depth }, "", url);
+    else window.history.pushState({ route: next, depth: depth + 1 }, "", url);
     setRoute(next);
   }, []);
 
