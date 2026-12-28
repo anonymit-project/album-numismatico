@@ -407,7 +407,7 @@ export function calculateProgress(pieces: AlbumPiece[]) {
   return [...progress.values()].sort((a, b) => a.issuer.localeCompare(b.issuer, "es") || a.currency.localeCompare(b.currency, "es"));
 }
 
-export type AlbumCover = { key: string; issuer: string; currency: string; total: number; owned: number; image: CatalogSideImage | null; itemTypes: DesignRow["item_type"][] };
+export type AlbumCover = { key: string; issuer: string; currency: string; total: number; owned: number; image: CatalogSideImage | null; itemTypes: DesignRow["item_type"][]; coverType: DesignRow["item_type"] };
 
 export function albumKey(piece: AlbumPiece): string {
   return `${piece.issuer.id}:${piece.currency.id}`;
@@ -417,15 +417,20 @@ export function albumKey(piece: AlbumPiece): string {
 export function listAlbums(pieces: AlbumPiece[]): AlbumCover[] {
   const groups = new Map<string, AlbumPiece[]>();
   for (const piece of pieces) groups.set(albumKey(piece), [...(groups.get(albumKey(piece)) ?? []), piece]);
-  return [...groups].map(([key, group]) => ({
+  return [...groups].map(([key, group]) => {
+    const pictured = group.find((piece) => piece.entries.length > 0 && piece.images.obverse) ?? group.find((piece) => piece.images.obverse) ?? group.find((piece) => piece.images.reverse);
+    // Sin imagen, la portada toma la forma de lo que más abunda en el álbum.
+    const notes = group.filter((piece) => piece.design.item_type === "banknote").length;
+    return {
     key,
     issuer: group[0]!.issuer.name,
     currency: group[0]!.currency.name,
     total: group.length,
     owned: group.filter((piece) => piece.entries.length > 0).length,
     itemTypes: [...new Set(group.map((piece) => piece.design.item_type))],
-    image: (group.find((piece) => piece.entries.length > 0 && piece.images.obverse) ?? group.find((piece) => piece.images.obverse))?.images.obverse ?? group.find((piece) => piece.images.reverse)?.images.reverse ?? null,
-  })).sort((a, b) => Number(b.owned > 0) - Number(a.owned > 0) || a.issuer.localeCompare(b.issuer, "es") || a.currency.localeCompare(b.currency, "es"));
+    image: pictured?.images.obverse ?? pictured?.images.reverse ?? null,
+    coverType: pictured?.design.item_type ?? (notes * 2 > group.length ? "banknote" as const : "coin" as const),
+  }; }).sort((a, b) => Number(b.owned > 0) - Number(a.owned > 0) || a.issuer.localeCompare(b.issuer, "es") || a.currency.localeCompare(b.currency, "es"));
 }
 
 export type AlbumMode = "all" | "missing" | "repeated";

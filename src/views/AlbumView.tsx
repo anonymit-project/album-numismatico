@@ -356,15 +356,16 @@ export function AlbumView() {
         <h2 className="cover-heading">{section.title}</h2>
         <div className="cover-grid">
         {section.albums.map((item) => <button type="button" className="cover" key={item.key} aria-label={`${item.issuer}, ${item.currency}: tienes ${item.owned} de ${item.total}`} onClick={() => open(item.key)}>
-          <span className="cover-coin">{item.image ? <SideArtwork side="obverse" image={item.image} itemType="coin" denomination={item.issuer} /> : null}</span>
+          <span className={`cover-coin is-${item.coverType}${item.owned ? "" : " is-missing"}`}>{item.image ? <SideArtwork side="obverse" image={item.image} itemType={item.coverType} denomination={item.issuer} /> : null}</span>
           <strong>{item.issuer}</strong><span>{item.currency}</span>
           <b>{item.owned} / {item.total}</b>
           <span className="progress-track"><span style={{ width: `${item.owned / item.total * 100}%` }} /></span>
         </button>)}
         {section.groups.map((group) => {
-          const image = thumbImage(firstPhoto(group.pieces.flatMap((piece) => ownPhotos(piece.id))));
+          const pictured = group.pieces.find((piece) => ownPhotos(piece.id).length > 0) ?? group.pieces.find((piece) => piece.item_type === "banknote") ?? group.pieces[0]!;
+          const image = thumbImage(firstPhoto(ownPhotos(pictured.id)));
           return <button type="button" className="cover" key={group.key} aria-label={`${group.name}: ${group.pieces.length} añadidas por ti`} onClick={() => open(OWN_PREFIX + group.key)}>
-            <span className="cover-coin">{image ? <SideArtwork side="obverse" image={image} itemType="coin" denomination={group.name} /> : null}</span>
+            <span className={`cover-coin is-${pictured.item_type}`}>{image ? <SideArtwork side="obverse" image={image} itemType={pictured.item_type} denomination={group.name} /> : null}</span>
             <strong>{group.name}</strong><span>Añadidas por ti</span>
             <b>{group.pieces.length}</b>
           </button>;

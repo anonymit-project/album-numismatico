@@ -540,3 +540,7 @@ esperan revisión visual. Detalle en `docs/IMPORTER.md`.
 ## D-057 — Estilo «Museo» (2026-12-28)
 
 Cristian lo eligió entre tres propuestas. Fondo oscuro, piezas bajo un foco, oro, Cormorant Garamond e Inter autoalojadas (OFL, paquetes `@fontsource`). Sustituye el tema de cuero de D-053. La entrada enlaza dos imágenes reales (BCE y catálogo propio) sin copiarlas al repositorio. El despliegue debe servir `.woff2`.
+
+## D-058 — La que falta, atenuada; el billete, rectangular (2026-12-28)
+
+Pedido por Cristian, sustituye el tratamiento de D-056: la pieza que falta se ve en gris y oscurecida (grayscale 1, brillo .55); la ficha la muestra a todo color. La portada de un álbum toma la forma (círculo o rectángulo) de la pieza que enseña.
