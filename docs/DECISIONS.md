@@ -537,3 +537,7 @@ Cristian lo eligió entre tres propuestas. Fondo oscuro, piezas bajo un foco, or
 ## D-058 — La que falta, atenuada; el billete, rectangular (2026-12-28)
 
 Pedido por Cristian, sustituye el tratamiento de D-056: la pieza que falta se ve en gris y oscurecida (grayscale 1, brillo .55); la ficha la muestra a todo color. La portada de un álbum toma la forma (círculo o rectángulo) de la pieza que enseña.
+
+## D-059 — La portada enseña la unidad de la moneda (2026-12-28)
+
+Pedido por Cristian: cada portada usa la pieza de valor 1 (1 €, 1 dólar) o la más cercana con foto; a igualdad, moneda antes que billete, la que se tiene y la más reciente. Un álbum solo de billetes muestra un billete.

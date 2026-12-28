@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateProgress, fetchAllRows, filterAlbumPieces, getCatalogImageKind, getCatalogImageScope, getCatalogImageSideId, getPieceFaceValues, isImageIssueCompatible, isCatalogImageDisplayable, isCommonSideGenerationCompatible, sortAlbumPieces, groupAlbumPieces, mergeSameFacePieces, listAlbums, paginateAlbum, inBatches } from "./album";
+import { calculateProgress, fetchAllRows, filterAlbumPieces, getCatalogImageKind, getCatalogImageScope, getCatalogImageSideId, getPieceFaceValues, isImageIssueCompatible, isCatalogImageDisplayable, isCommonSideGenerationCompatible, sortAlbumPieces, groupAlbumPieces, mergeSameFacePieces, listAlbums, paginateAlbum, inBatches, coverCandidates, writtenValue } from "./album";
 import type { AlbumPiece } from "./album";
 import { getCoinFraming } from "./imageFraming";
 
@@ -242,6 +242,17 @@ describe("album pages", () => {
 
   it("builds one cover per issuer and currency", () => {
     expect(listAlbums(pieces)).toMatchObject([{ key: "es:eur", total: 4, owned: 2 }]);
+  });
+});
+
+describe("album cover", () => {
+  it("shows the piece of value 1, or the closest one", () => {
+    const pieces = ([["cent", 0.01], ["two", 2], ["one", 1]] as const).map(([id, faceValueAmount]) => piece({ id, faceValueAmount, issueYears: [2000] }));
+    expect(coverCandidates(pieces).map((item) => item.design.id)).toEqual(["one", "two", "cent"]);
+  });
+
+  it("reads hand written values", () => {
+    expect([writtenValue("1 dólar"), writtenValue("50 céntimos"), writtenValue("1.000 pesos")]).toEqual([1, 0.5, 1000]);
   });
 });
 
