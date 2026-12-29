@@ -34,7 +34,7 @@ for n in select * from jsonb_array_elements($j$__ROWS__$j$::jsonb) loop
  end if;
  for k in 6..7 loop
   p := n->k; continue when p is null or p='null'::jsonb;
-  f := p->>0; h := md5(f);
+  f := p->>0;
   u := 'https://commons.wikimedia.org/wiki/Special:FilePath/'||replace(replace(replace(replace(f,'(','%28'),')','%29'),',','%2C'),'''','%27')||'?width=330';
   insert into catalog_image(catalog_issue_id,storage_uri,reference_uri,author,attribution,license,restrictions,license_verified_on,side,image_kind,image_scope,validation_status,confidence)
    values (isu,u,'https://commons.wikimedia.org/wiki/File:'||f,coalesce(nullif(p->>2,''),'Autor no indicado en la ficha'),coalesce(nullif(p->>2,''),'Autor no indicado en la ficha'),p->>1,
