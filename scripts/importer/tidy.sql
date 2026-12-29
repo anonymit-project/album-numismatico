@@ -24,7 +24,8 @@ INSERT INTO rule VALUES
  ('Q21634156',NULL,'UAH',NULL,1,1), ('Q115216722',NULL,'MVR',NULL,1,1), ('Q111583773',NULL,'HTG',NULL,1,1),
  ('Q14961002',NULL,'TRY',NULL,1,1), ('Q622599',NULL,'CSK',NULL,1,1), ('Q24249808',NULL,'BOB',NULL,1,1),
  ('Q8351983',NULL,'Q32361',NULL,1,1), ('Q111182874',NULL,'MZN','metical mozambiqueño',1,100),
- ('Q191830','Irak','IQD',NULL,1,1);
+ ('Q191830','Irak','IQD',NULL,1,1),
+ ('Q203607',NULL,'NLG',NULL,1,1), ('Q111079828',NULL,'GRD',NULL,1,1);
 
 INSERT INTO currency (name, iso4217_code)
 SELECT DISTINCT r.to_name, r.to_ref FROM rule r WHERE r.to_name IS NOT NULL
@@ -77,6 +78,16 @@ WITH moved AS (
   RETURNING d.id, d.primary_issuer_id)
 UPDATE catalog_issue s SET issuer_id = m.primary_issuer_id FROM moved m WHERE s.design_id = m.id;
 
+-- Un mismo país no sale dos veces con el nombre de una etapa histórica.
+WITH moved AS (
+  UPDATE catalog_design d SET primary_issuer_id = n.id FROM issuer o, issuer n, (VALUES
+    ('Hong Kong británico','Hong Kong'), ('isla de Irlanda','Irlanda'), ('Primer Imperio francés','Francia'),
+    ('Tercera República Francesa','Francia'), ('Alemania nazi','Alemania'), ('República de Weimar','Alemania'),
+    ('Imperio ruso','Rusia'), ('Zarato de Polonia (1815-1915)','Polonia'), ('República de las Dos Naciones','Polonia'),
+    ('shogunato Tokugawa','Japón')) AS v(old, new)
+  WHERE d.primary_issuer_id = o.id AND o.name = v.old AND n.name = v.new RETURNING d.id, d.primary_issuer_id)
+UPDATE catalog_issue s SET issuer_id = m.primary_issuer_id FROM moved m WHERE s.design_id = m.id;
+
 -- Nunca se oculta una casilla marcada o con pieza propia.
 CREATE TEMP TABLE candidate ON COMMIT DROP AS
 SELECT d.* FROM catalog_design d WHERE d.description LIKE '%(sin confirmar)'
@@ -97,12 +108,34 @@ SELECT c.id FROM candidate c JOIN catalog_issue s ON s.design_id = c.id WHERE c.
     AND o.id <> c.id AND o.primary_issuer_id = c.primary_issuer_id
     AND o.currency_id = c.currency_id AND os.face_value_numerator * s.face_value_denominator = os.face_value_denominator * s.face_value_numerator)
 UNION
--- misma casilla repetida: mismo emisor, moneda, tipo, nombre, valor y años
+-- misma casilla repetida. En monedas el año, el metal y la palabra «coin» no hacen otro anverso.
 SELECT id FROM (
-  SELECT c.id, row_number() OVER (PARTITION BY c.primary_issuer_id, c.currency_id, c.item_type, lower(c.description),
-    (SELECT string_agg(face_value_numerator || '/' || face_value_denominator || ':' || coalesce(year::text, ''), ',' ORDER BY year, face_value_numerator)
-     FROM catalog_issue WHERE design_id = c.id) ORDER BY c.id) AS n
-  FROM candidate c WHERE c.validation_status <> 'rejected') x WHERE n > 1;
+  SELECT c.id, row_number() OVER (PARTITION BY c.primary_issuer_id, c.currency_id, c.item_type,
+    CASE WHEN c.item_type = 'coin' THEN regexp_replace(regexp_replace(regexp_replace(lower(replace(c.description, ' (sin confirmar)', '')),
+        '\s*\(([\d\s–,/-]+|((non[- ]?)?magnetic|steel|copper|nickel|brass|bronze|aluminium|aluminum|plated|clad|zinc|iron|[ ;,-])+)\)', '', 'g'),
+        '\s+coin\M', '', 'g'), '[\s,]+(1[5-9]|20)\d\d\s*$', '') ELSE lower(c.description) END,
+    (SELECT string_agg(DISTINCT face_value_numerator || '/' || face_value_denominator
+       || CASE WHEN c.item_type = 'coin' THEN '' ELSE ':' || coalesce(year::text, '') END, ',') FROM catalog_issue WHERE design_id = c.id)
+    ORDER BY length(c.description), c.id) AS n
+  FROM candidate c JOIN currency m ON m.id = c.currency_id
+  WHERE c.validation_status <> 'rejected' AND m.iso4217_code IS DISTINCT FROM 'ESP') x WHERE n > 1
+UNION
+-- ficha genérica de una denominación («Moneda de un yen», «Canadian fifty-cent coin») si ya hay monedas de ese valor
+SELECT c.id FROM candidate c JOIN catalog_issue s ON s.design_id = c.id
+WHERE c.item_type = 'coin' AND c.description ~ '^(Moneda de |(Australian|Bangladeshi|Canadian|Hong Kong|Indian|New Zealand) [^()]*coin |(Five|One) [Gg]uilder coin|(quarter|dime|nickel|penny)( de Roosevelt)? \()'
+  AND EXISTS (SELECT 1 FROM catalog_design o JOIN catalog_issue os ON os.design_id = o.id
+    WHERE o.id <> c.id AND o.validation_status <> 'rejected' AND o.item_type = 'coin' AND o.primary_issuer_id = c.primary_issuer_id AND o.currency_id = c.currency_id
+      AND o.description !~ '^(Moneda de |(Australian|Bangladeshi|Canadian|Hong Kong|Indian|New Zealand) |(Five|One) [Gg]uilder coin|(quarter|dime|nickel|penny)( de Roosevelt)? \()'
+      AND os.face_value_numerator * s.face_value_denominator = os.face_value_denominator * s.face_value_numerator)
+UNION
+-- el mismo billete ya está desde el banco emisor, con otro nombre de serie
+SELECT c.id FROM candidate c JOIN issuer i ON i.id = c.primary_issuer_id JOIN catalog_issue s ON s.design_id = c.id
+JOIN catalog_image g ON g.catalog_issue_id = s.id AND g.side = 'obverse'
+WHERE c.item_type = 'banknote' AND EXISTS (SELECT 1 FROM catalog_design o JOIN catalog_issue os ON os.design_id = o.id
+  WHERE o.item_type = 'banknote' AND o.description NOT LIKE '%(sin confirmar)' AND o.primary_issuer_id = c.primary_issuer_id
+    AND o.currency_id = c.currency_id AND os.face_value_numerator = s.face_value_numerator AND os.face_value_denominator = s.face_value_denominator
+    AND ((i.name = 'Japón' AND g.storage_uri ~ ('Series_' || substring(o.description FROM 'serie ([A-F])$') || '_'))
+      OR (i.name = 'Australia' AND c.description LIKE '%2.ª serie (1992–2016)%' AND o.description LIKE '%primera serie de polímero%')));
 
 UPDATE catalog_design d SET validation_status = 'rejected' FROM hide h WHERE d.id = h.id AND d.validation_status <> 'rejected';
 

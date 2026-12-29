@@ -126,3 +126,7 @@ valor, serie, anverso y reverso, con la licencia de cada ficha) y ejecuta `tidy.
 contraste: casillas «(sin confirmar)», imágenes enlazadas y en `pending_review`, sin revisión visual (Wikimedia
 limita la descarga). Aplicado a la base real con `supabase/data/20261228_banknotes_wikipedia.sql`
 (exportado sobre la base ya limpiada; los ids de cinco monedas creadas por `tidy.sql` son los de la base real).
+
+Revisión 2026-12-29: `tidy.sql` junta además etapas históricas en su país (Tokugawa→Japón, imperios→país),
+florín/dracma repetidos, monedas que solo cambian en año o metal, fichas genéricas de una denominación y
+billetes que ya están desde el emisor (Japón, Australia). No toca pesetas. Copia previa en `backup_20261229`.
