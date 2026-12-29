@@ -755,4 +755,23 @@ INSERT INTO public.catalog_evidence (id,source_id,subject_type,subject_id,field_
 ('8ddeda03-da6a-5072-9b7a-a4bad9fb6ad5','20000000-0000-4000-8000-000000001228','catalog_image','e4d47b1e-de5f-5b9e-946a-e2bfc8a50c74','image_type','https://www.museunacional.cat/en/colleccio/500-pesetas/juan-carlos-i-king-espana/306009-000','Fotografía de la pieza.','verified')
 ON CONFLICT (id) DO NOTHING;
 
+-- Sin estos dos datos la app no enlaza cada foto con su cara y no la muestra.
+INSERT INTO public.catalog_evidence (source_id,subject_type,subject_id,field_name,excerpt,verification_status,reviewed_at,reviewer)
+SELECT '20000000-0000-4000-8000-000000001228','catalog_image',im.id,f.field,
+  CASE f.field WHEN 'image_scope' THEN 'issue_specific' ELSE (CASE im.side WHEN 'obverse' THEN d.obverse_side_id ELSE d.reverse_side_id END)::text END,
+  'verified',now(),'visual-audit-2026-12-28'
+FROM public.catalog_image im
+JOIN public.catalog_issue i ON i.id=im.catalog_issue_id
+JOIN public.catalog_design d ON d.id=i.design_id
+CROSS JOIN (VALUES ('design_side_id'),('image_scope')) f(field)
+WHERE d.currency_id='10000000-0000-4000-8000-000000000002' AND im.reference_uri LIKE 'https://www.museunacional.cat/%'
+  AND NOT EXISTS (SELECT 1 FROM public.catalog_evidence x WHERE x.subject_id=im.id AND x.field_name=f.field);
+-- Corrige el tipo de imagen y deja un nombre corto para las casillas sin foto.
+UPDATE public.catalog_evidence SET excerpt='photograph' WHERE subject_type='catalog_image' AND field_name='image_type' AND excerpt='Fotografía de la pieza.';
+UPDATE public.catalog_design SET description = replace(
+  CASE WHEN description LIKE '% conmemorativa: %'
+    THEN regexp_replace(description,'^(.*?) conmemorativa: ([^:]+): .*?( \(sin confirmar, una sola fuente\))?\.$','\1, \2\3')
+    ELSE regexp_replace(description,'^(.*?) de \d{4}: (.*?)( \(sin confirmar, una sola fuente\))?\.$','\1, \2\3') END,
+  ' (sin confirmar, una sola fuente)',' (sin confirmar)')
+WHERE currency_id='10000000-0000-4000-8000-000000000002' AND description ~ '^[0-9][0-9.,]* (céntimos?|pesetas?)( de [0-9]{4}| conmemorativa): ';
 COMMIT;
