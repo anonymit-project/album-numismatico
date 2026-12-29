@@ -298,3 +298,7 @@ h1, h2, h3, p, figure { margin: 0; }
 .slot.is-banknote .artwork-image-frame img, .cover-coin.is-banknote img { object-fit: cover; }
 .slot.is-banknote .artwork-image-frame.is-portrait img, .cover-coin.is-banknote .is-portrait img { object-fit: contain; }
 .piece-detail-side.is-banknote .artwork-image-frame.is-portrait, .piece-detail-own .artwork-image-frame.is-portrait { max-width: 260px; }
+/* Una sola cara de una foto que trae las dos. */
+.artwork-crop { position: absolute; top: 50%; left: 50%; overflow: hidden; translate: -50% -50%; }
+.artwork-crop.is-by-width { width: 100%; }
+.artwork-crop.is-by-height { height: 100%; }
