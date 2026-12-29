@@ -7,6 +7,7 @@ const rows = JSON.parse(readFileSync(new URL('../banknotes-wikipedia.json', impo
 
 // article: [issuer, alpha2, currency, ISO, singular, plural]
 const CURRENCIES = {
+  Spanish_peseta: ['España', 'ES', 'Peseta española', 'ESP', 'peseta', 'pesetas'],
   Romanian_leu: ['Rumania', 'RO', 'leu rumano', 'RON', 'leu', 'lei'],
   Turkish_lira: ['Turquía', 'TR', 'lira turca', 'TRY', 'lira', 'liras'],
   Philippine_peso: ['Filipinas', 'PH', 'peso filipino', 'PHP', 'peso', 'pesos'],

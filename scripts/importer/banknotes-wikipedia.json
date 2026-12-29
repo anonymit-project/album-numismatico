@@ -19886,5 +19886,269 @@
 "w": 330,
 "h": 162
 }
+},
+{
+"cur": "Spanish_peseta",
+"value": 10,
+"series": "certificado de plata, 1935",
+"page": "https://es.wikipedia.org/wiki/Peseta",
+"front": {
+"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Certificado_de_plata_10_pesetas_-_anverso.jpg/330px-Certificado_de_plata_10_pesetas_-_anverso.jpg",
+"page": "https://es.wikipedia.org/wiki/Archivo:Certificado_de_plata_10_pesetas_-_anverso.jpg",
+"license": "CC BY-SA 4.0",
+"author": "Rafandalucia",
+"nonfree": false,
+"w": null,
+"h": null
+},
+"back": null
+},
+{
+"cur": "Spanish_peseta",
+"value": 1000,
+"series": "1957",
+"page": "https://es.wikipedia.org/wiki/Peseta",
+"front": {
+"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/1000_Spanish_pesetas.jpg/330px-1000_Spanish_pesetas.jpg",
+"page": "https://es.wikipedia.org/wiki/Archivo:1000_Spanish_pesetas.jpg",
+"license": "Public domain",
+"author": "Bank of Spain",
+"nonfree": false,
+"w": null,
+"h": null
+},
+"back": null
+},
+{
+"cur": "Spanish_peseta",
+"value": 100,
+"series": "1970",
+"page": "https://es.wikipedia.org/wiki/Peseta",
+"front": {
+"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Spain-franco_bank_notes_0009.jpg/330px-Spain-franco_bank_notes_0009.jpg",
+"page": "https://es.wikipedia.org/wiki/Archivo:Spain-franco_bank_notes_0009.jpg",
+"license": "GFDL",
+"author": "",
+"nonfree": false,
+"w": null,
+"h": null
+},
+"back": {
+"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Billet_100_Pesetas_Verso_Falla.jpg/330px-Billet_100_Pesetas_Verso_Falla.jpg",
+"page": "https://es.wikipedia.org/wiki/Archivo:Billet_100_Pesetas_Verso_Falla.jpg",
+"license": "GFDL",
+"author": "Jean Michel Etchecolonea",
+"nonfree": false,
+"w": null,
+"h": null
+}
+},
+{
+"cur": "Spanish_peseta",
+"value": 200,
+"series": "1980",
+"page": "https://es.wikipedia.org/wiki/Peseta",
+"front": {
+"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/200pelas.JPG/330px-200pelas.JPG",
+"page": "https://es.wikipedia.org/wiki/Archivo:200pelas.JPG",
+"license": "GFDL",
+"author": "Iu96",
+"nonfree": false,
+"w": null,
+"h": null
+},
+"back": {
+"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Billet_200_Pesetas_Verso_Alas.jpg/330px-Billet_200_Pesetas_Verso_Alas.jpg",
+"page": "https://es.wikipedia.org/wiki/Archivo:Billet_200_Pesetas_Verso_Alas.jpg",
+"license": "GFDL",
+"author": "Jean Michel Etchecolonea",
+"nonfree": false,
+"w": null,
+"h": null
+}
+},
+{
+"cur": "Spanish_peseta",
+"value": 500,
+"series": "1979",
+"page": "https://es.wikipedia.org/wiki/Peseta",
+"front": {
+"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/500pelas.JPG/330px-500pelas.JPG",
+"page": "https://es.wikipedia.org/wiki/Archivo:500pelas.JPG",
+"license": "GFDL",
+"author": "José María Cruz Novillo",
+"nonfree": false,
+"w": null,
+"h": null
+},
+"back": {
+"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Billet_500_Pesetas_Verso_Castro.jpg/330px-Billet_500_Pesetas_Verso_Castro.jpg",
+"page": "https://es.wikipedia.org/wiki/Archivo:Billet_500_Pesetas_Verso_Castro.jpg",
+"license": "GFDL",
+"author": "",
+"nonfree": false,
+"w": null,
+"h": null
+}
+},
+{
+"cur": "Spanish_peseta",
+"value": 1000,
+"series": "1979",
+"page": "https://es.wikipedia.org/wiki/Peseta",
+"front": {
+"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/1000_pesetas_del_79.jpg/330px-1000_pesetas_del_79.jpg",
+"page": "https://es.wikipedia.org/wiki/Archivo:1000_pesetas_del_79.jpg",
+"license": "GFDL",
+"author": "Iu96",
+"nonfree": false,
+"w": null,
+"h": null
+},
+"back": {
+"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Billet_1000_Pesetas_Verso_Galdos.jpg/330px-Billet_1000_Pesetas_Verso_Galdos.jpg",
+"page": "https://es.wikipedia.org/wiki/Archivo:Billet_1000_Pesetas_Verso_Galdos.jpg",
+"license": "GFDL",
+"author": "Originalmente José María Cruz Novillo. Jean Michel Etchecolonea",
+"nonfree": false,
+"w": null,
+"h": null
+}
+},
+{
+"cur": "Spanish_peseta",
+"value": 2000,
+"series": "1980",
+"page": "https://es.wikipedia.org/wiki/Peseta",
+"front": {
+"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Billete_de_2000_pesetas_de_1980_%28anverso%29.jpg/330px-Billete_de_2000_pesetas_de_1980_%28anverso%29.jpg",
+"page": "https://es.wikipedia.org/wiki/Archivo:Billete_de_2000_pesetas_de_1980_%28anverso%29.jpg",
+"license": "CC0",
+"author": "Manchego",
+"nonfree": false,
+"w": null,
+"h": null
+},
+"back": {
+"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Billete_de_2000_pesetas_de_1980_%28reverso%29.jpg/330px-Billete_de_2000_pesetas_de_1980_%28reverso%29.jpg",
+"page": "https://es.wikipedia.org/wiki/Archivo:Billete_de_2000_pesetas_de_1980_%28reverso%29.jpg",
+"license": "CC0",
+"author": "Manchego",
+"nonfree": false,
+"w": null,
+"h": null
+}
+},
+{
+"cur": "Spanish_peseta",
+"value": 5000,
+"series": "1979",
+"page": "https://es.wikipedia.org/wiki/Peseta",
+"front": {
+"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/5000pelas.JPG/330px-5000pelas.JPG",
+"page": "https://es.wikipedia.org/wiki/Archivo:5000pelas.JPG",
+"license": "GFDL",
+"author": "Iu96",
+"nonfree": false,
+"w": null,
+"h": null
+},
+"back": {
+"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Billet_5000_Pesetas_Verso_Juan-Carlos.jpg/330px-Billet_5000_Pesetas_Verso_Juan-Carlos.jpg",
+"page": "https://es.wikipedia.org/wiki/Archivo:Billet_5000_Pesetas_Verso_Juan-Carlos.jpg",
+"license": "GFDL",
+"author": "Jean Michel Etchecolonea",
+"nonfree": false,
+"w": null,
+"h": null
+}
+},
+{
+"cur": "Spanish_peseta",
+"value": 10000,
+"series": "1985",
+"page": "https://es.wikipedia.org/wiki/Peseta",
+"front": {
+"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/10000pelas.JPG/330px-10000pelas.JPG",
+"page": "https://es.wikipedia.org/wiki/Archivo:10000pelas.JPG",
+"license": "GFDL",
+"author": "Originalmente, José María Cruz Novillo. Iu96",
+"nonfree": false,
+"w": null,
+"h": null
+},
+"back": {
+"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Reverso_10000_Pesetas_1980.jpg/330px-Reverso_10000_Pesetas_1980.jpg",
+"page": "https://es.wikipedia.org/wiki/Archivo:Reverso_10000_Pesetas_1980.jpg",
+"license": "Public domain",
+"author": "Stiven David Licon Contreras",
+"nonfree": false,
+"w": null,
+"h": null
+}
+},
+{
+"cur": "Spanish_peseta",
+"value": 1000,
+"series": "1992",
+"page": "https://es.wikipedia.org/wiki/Peseta",
+"front": {
+"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Billete_de_mil_pesetas_-_Hern%C3%A1n_Cortes.jpg/330px-Billete_de_mil_pesetas_-_Hern%C3%A1n_Cortes.jpg",
+"page": "https://es.wikipedia.org/wiki/Archivo:Billete_de_mil_pesetas_-_Hern%C3%A1n_Cortes.jpg",
+"license": "CC BY 4.0",
+"author": "Amfeli",
+"nonfree": false,
+"w": null,
+"h": null
+},
+"back": null
+},
+{
+"cur": "Spanish_peseta",
+"value": 2000,
+"series": "1992",
+"page": "https://es.wikipedia.org/wiki/Peseta",
+"front": {
+"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Billete_de_dos_mil_pesetas_-_Jos%C3%A9_Celestino_Mutis.jpg/330px-Billete_de_dos_mil_pesetas_-_Jos%C3%A9_Celestino_Mutis.jpg",
+"page": "https://es.wikipedia.org/wiki/Archivo:Billete_de_dos_mil_pesetas_-_Jos%C3%A9_Celestino_Mutis.jpg",
+"license": "CC BY 4.0",
+"author": "Amfeli",
+"nonfree": false,
+"w": null,
+"h": null
+},
+"back": null
+},
+{
+"cur": "Spanish_peseta",
+"value": 5000,
+"series": "1992",
+"page": "https://es.wikipedia.org/wiki/Peseta",
+"front": {
+"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Billete_de_cinco_mil_pesetas_-_Crist%C3%B3bal_Colon.jpg/330px-Billete_de_cinco_mil_pesetas_-_Crist%C3%B3bal_Colon.jpg",
+"page": "https://es.wikipedia.org/wiki/Archivo:Billete_de_cinco_mil_pesetas_-_Crist%C3%B3bal_Colon.jpg",
+"license": "CC BY 4.0",
+"author": "Amfeli",
+"nonfree": false,
+"w": null,
+"h": null
+},
+"back": null
+},
+{
+"cur": "Spanish_peseta",
+"value": 10000,
+"series": "1992",
+"page": "https://es.wikipedia.org/wiki/Peseta",
+"front": {
+"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/10000_pesetas_de_Espa%C3%B1a.jpg/330px-10000_pesetas_de_Espa%C3%B1a.jpg",
+"page": "https://es.wikipedia.org/wiki/Archivo:10000_pesetas_de_Espa%C3%B1a.jpg",
+"license": "Public domain",
+"author": "Amfeli",
+"nonfree": false,
+"w": null,
+"h": null
+},
+"back": null
 }
 ]
