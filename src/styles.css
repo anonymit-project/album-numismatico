@@ -83,14 +83,12 @@ h1, h2, h3, p, figure { margin: 0; }
 .cover .progress-track { width: 70%; margin-top: 8px; }
 
 /* Hojas y huecos */
-.album-book { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
-.album-book.is-single { grid-template-columns: minmax(0, 1fr); }
+.album-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; }
 .album-sheet { min-width: 0; }
 .album-sheet h2 { margin: 0 0 20px; color: var(--gold); font: 500 italic 24px var(--serif); }
 .sheet-note { margin: 40px 0; color: var(--muted); text-align: center; }
 .search-book { margin-top: 28px; }
 .slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); align-content: start; gap: 24px 16px; }
-.album-book:not(.is-single) .slot-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .slot-cell { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 6px; }
 .slot { display: flex; width: 100%; min-width: 0; flex-direction: column; align-items: center; gap: 3px; padding: 0; border: 0; background: none; line-height: 1.25; }
 .slot-label { margin-top: 12px; font: 500 17px/1.2 var(--serif); }
@@ -112,10 +110,7 @@ h1, h2, h3, p, figure { margin: 0; }
 .slot-grid > .slot-cell.is-banknote { grid-column: span 2; }
 .slot-grid:has(> .is-banknote):not(:has(> .is-coin)) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); }
 .slot-grid:has(> .is-banknote):not(:has(> .is-coin)) > .slot-cell { grid-column: auto; }
-.album-book:not(.is-single) .slot-grid:has(> .is-banknote):not(:has(> .is-coin)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.page-turner { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 28px; color: var(--muted); font-size: 12px; text-align: center; }
-.page-turner button { min-height: 48px; padding: 8px 14px; border: 0; color: var(--gold); background: none; font: 500 18px var(--serif); }
-.toast { position: fixed; z-index: 15; bottom: calc(92px + env(safe-area-inset-bottom)); left: 50%; display: flex; width: max-content; max-width: calc(100% - 24px); align-items: center; gap: 16px; padding: 8px 8px 8px 18px; border: 1px solid #d8bc7766; border-radius: 99px; background: #1d1e23; box-shadow: 0 12px 30px #000a; font-size: 14px; transform: translateX(-50%); }
+.toast { position: fixed; z-index: 15; bottom: calc(20px + env(safe-area-inset-bottom)); left: 50%; display: flex; width: max-content; max-width: calc(100% - 24px); align-items: center; gap: 16px; padding: 8px 8px 8px 18px; border: 1px solid #d8bc7766; border-radius: 99px; background: #1d1e23; box-shadow: 0 12px 30px #000a; font-size: 14px; transform: translateX(-50%); }
 .toast button { min-height: 40px; padding: 6px 16px; border: 0; border-radius: 99px; color: var(--on-gold); background: var(--gold); font-weight: 600; }
 
 /* Imágenes de cada cara */
@@ -262,12 +257,10 @@ h1, h2, h3, p, figure { margin: 0; }
   .welcome-copy { width: 100%; padding: 16px 24px calc(30px + env(safe-area-inset-bottom)); }
   .welcome h1 { font-size: clamp(48px, 15vw, 64px); }
   .google-sign-in { width: 100%; margin: 24px 0 0; }
-  .album-book { gap: 0; }
   .chip-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .chip-row > * { flex: none; }
   .album-bar input { width: 100%; }
   .editor-grid { grid-template-columns: 1fr; }
-  .page-turner { position: sticky; z-index: 4; bottom: 0; margin: 20px -16px 0; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: #0b0c0ff2; }
   .editor-overlay { display: block; padding: 0; background: var(--surface); }
   .collection-editor { width: 100%; min-height: 100dvh; align-content: start; margin: 0; padding: 18px; border: 0; border-radius: 0; }
   .editor-actions { position: sticky; bottom: 0; margin: 0 -18px -18px; padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); }
@@ -302,3 +295,5 @@ h1, h2, h3, p, figure { margin: 0; }
 .artwork-crop { position: absolute; top: 50%; left: 50%; overflow: hidden; translate: -50% -50%; }
 .artwork-crop.is-by-width { width: 100%; }
 .artwork-crop.is-by-height { height: 100%; }
+/* En pantallas anchas caben billetes más grandes. */
+@media (min-width: 761px) { .slot-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); } .slot-grid:has(> .is-banknote):not(:has(> .is-coin)) { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); } }

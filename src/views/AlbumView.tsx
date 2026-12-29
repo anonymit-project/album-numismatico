@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { useRoute } from "../app/useRoute";
 import { CollectionValue } from "../components/CollectionValue";
@@ -22,7 +22,8 @@ import {
 import type { OwnPiece, OwnPieceValues, PhotoChanges, PhotoSubject, UserPhoto } from "../data/ownPieces";
 import { useAlbumData, usePhotoUrls } from "../data/useAlbumData";
 
-const SHEET_SIZE = 12;
+/** Sin hojas: cada sección entera. */
+const SECTION_SIZE = Number.MAX_SAFE_INTEGER;
 const SEARCH_LIMIT = 60;
 const OWN_PREFIX = "own:";
 const MODES: [AlbumMode, string][] = [["owned", "Tengo"], ["all", "Todas"], ["missing", "Me faltan"], ["repeated", "Repetidas"]];
@@ -31,14 +32,6 @@ const KINDS: [Kind, string][] = [["all", "Todo"], ["banknote", "Billetes"], ["co
 const VIEWS: [View, string][] = [["albums", "Álbumes"], ["countries", "Países"], ["globe", "Globo"]];
 // El mapa del mundo pesa: solo se descarga al abrir el globo.
 const GlobeView = lazy(() => import("./GlobeView"));
-const WIDE = "(min-width: 900px)";
-
-function useWideScreen(): boolean {
-  return useSyncExternalStore(
-    (notify) => { const media = window.matchMedia(WIDE); media.addEventListener("change", notify); return () => media.removeEventListener("change", notify); },
-    () => window.matchMedia(WIDE).matches,
-  );
-}
 
 type SlotProps = {
   number: number;
@@ -77,46 +70,16 @@ function Slot({ number, label, caption, name, owned, quantity, itemType, image, 
 
 type Sheet = { id: string; title: string; slots: ReactNode[] };
 
-/** Las hojas de un álbum: dos a la vista en pantallas anchas; se pasan con los botones o deslizando. */
-function AlbumBook({ sheets, summary, empty }: { sheets: Sheet[]; summary: string; empty: string }) {
-  const wide = useWideScreen();
-  const [sheet, setSheet] = useState(0);
-  const touchStart = useRef<{ x: number; y: number } | null>(null);
-  const perSpread = wide ? 2 : 1;
-  const last = Math.max(0, Math.ceil(sheets.length / perSpread) - 1);
-  const spread = Math.min(Math.floor(sheet / perSpread), last);
-  const turn = (step: number) => {
-    setSheet(Math.min(Math.max(spread + step, 0), last) * perSpread);
-    window.scrollTo({ top: 0 });
-  };
-  return <>
-    <div
-      className={`album-book ${wide ? "" : "is-single"}`}
-      onTouchStart={(event) => { const touch = event.touches[0]; touchStart.current = touch ? { x: touch.clientX, y: touch.clientY } : null; }}
-      onTouchEnd={(event) => {
-        const start = touchStart.current;
-        const touch = event.changedTouches[0];
-        touchStart.current = null;
-        if (!start || !touch) return;
-        const x = touch.clientX - start.x;
-        if (Math.abs(x) > 60 && Math.abs(x) > 1.5 * Math.abs(touch.clientY - start.y)) turn(x < 0 ? 1 : -1);
-      }}
-    >
-      {sheets.length === 0 ? <section className="album-sheet"><p className="sheet-note">{empty}</p></section>
-        : sheets.slice(spread * perSpread, (spread + 1) * perSpread).map((page) => (
-          <section className="album-sheet" key={page.id}>
-            <h2>{page.title}</h2>
-            <div className="slot-grid">{page.slots}</div>
-          </section>
-        ))}
-      {wide && sheets.length > 0 && (spread + 1) * 2 > sheets.length ? <section className="album-sheet" aria-hidden="true" /> : null}
-    </div>
-    <nav className="page-turner" aria-label="Hojas del álbum">
-      <button type="button" disabled={spread === 0} onClick={() => turn(-1)}>‹ Anterior</button>
-      <span>{last > 0 ? <>Hoja {spread + 1} de {last + 1}<br /></> : null}{summary}</span>
-      <button type="button" disabled={spread >= last} onClick={() => turn(1)}>Siguiente ›</button>
-    </nav>
-  </>;
+/** Todas las piezas de un álbum seguidas, por secciones, en una sola página. */
+function AlbumList({ sheets, empty }: { sheets: Sheet[]; empty: string }) {
+  return <div className="album-list">
+    {sheets.length === 0 ? <p className="sheet-note">{empty}</p> : sheets.map((section) => (
+      <section className="album-sheet" key={section.id}>
+        <h2>{section.title}</h2>
+        <div className="slot-grid">{section.slots}</div>
+      </section>
+    ))}
+  </div>;
 }
 
 const kindName = (itemType: "coin" | "banknote") => itemType === "coin" ? "Monedas" : "Billetes";
@@ -341,7 +304,7 @@ export function AlbumView() {
     />
   );
 
-  const catalogSheets: Sheet[] = paginateAlbum(albumPieces, mode, SHEET_SIZE).map((page) => ({
+  const catalogSheets: Sheet[] = paginateAlbum(albumPieces, mode, SECTION_SIZE).map((page) => ({
     id: `${page.title}-${page.slots[0]!.number}`,
     title: page.title,
     slots: page.slots.map(({ piece, number }) => catalogSlot(piece, number, getIssuePeriod(piece) ?? "")),
@@ -350,11 +313,7 @@ export function AlbumView() {
     const items = (ownGroup?.pieces ?? []).map((piece, index) => ({ piece, number: index + 1 }))
       .filter(({ piece }) => piece.item_type === itemType && (mode !== "repeated" || piece.quantity > 1))
       .sort((a, b) => (writtenValue(a.piece.denomination) || 0) - (writtenValue(b.piece.denomination) || 0));
-    return Array.from({ length: Math.ceil(items.length / SHEET_SIZE) }, (_, sheet) => ({
-      id: `${itemType}-${sheet}`,
-      title: kindName(itemType),
-      slots: items.slice(sheet * SHEET_SIZE, (sheet + 1) * SHEET_SIZE).map(({ piece, number }) => ownSlot(piece, number, piece.year ? String(piece.year) : "")),
-    }));
+    return items.length ? [{ id: itemType, title: kindName(itemType), slots: items.map(({ piece, number }) => ownSlot(piece, number, piece.year ? String(piece.year) : "")) }] : [];
   });
 
   const addButton = own.available ? <button type="button" className="chip add-chip" onClick={() => { setAnother(null); go({ ...route, own: { pieceId: null } }); }}>+ Añadir pieza</button> : null;
@@ -382,8 +341,8 @@ export function AlbumView() {
         {ownGroup ? addButton : null}
       </div>
       {ownGroup
-        ? <AlbumBook key={`${openKey}-${mode}`} sheets={ownSheets} summary="Fuera del catálogo" empty="No tienes ninguna repetida." />
-        : <AlbumBook key={`${openKey}-${mode}`} sheets={catalogSheets} summary="" empty={mode === "owned" ? "Aún no tienes ninguna de este álbum." : mode === "missing" ? "No te falta ninguna. ¡Álbum completo!" : mode === "repeated" ? "No tienes ninguna repetida." : "Este álbum está vacío."} />}
+        ? <AlbumList sheets={ownSheets} empty="No tienes ninguna repetida." />
+        : <AlbumList sheets={catalogSheets} empty={mode === "owned" ? "Aún no tienes ninguna de este álbum." : mode === "missing" ? "No te falta ninguna. ¡Álbum completo!" : mode === "repeated" ? "No tienes ninguna repetida." : "Este álbum está vacío."} />}
     </> : <>
       <nav className="view-tabs" aria-label="Formas de ver la colección">
         {VIEWS.map(([value, label]) => <button key={value} type="button" aria-current={view === value ? "page" : undefined} onClick={() => show(value)}>{label}</button>)}
@@ -421,7 +380,7 @@ export function AlbumView() {
         })}
         </div>
       </section>)}
-      {searching && found.length + foundOwn.length > 0 ? <div className="album-book is-single search-book">
+      {searching && found.length + foundOwn.length > 0 ? <div className="album-list search-book">
         <section className="album-sheet">
           <h2>Piezas</h2>
           <div className="slot-grid">
