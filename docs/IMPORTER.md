@@ -130,3 +130,7 @@ limita la descarga). Aplicado a la base real con `supabase/data/20261228_banknot
 Revisión 2026-12-29: `tidy.sql` junta además etapas históricas en su país (Tokugawa→Japón, imperios→país),
 florín/dracma repetidos, monedas que solo cambian en año o metal, fichas genéricas de una denominación y
 billetes que ya están desde el emisor (Japón, Australia). No toca pesetas. Copia previa en `backup_20261229`.
+
+Billetes de peseta: `supabase/data/20261229_banknotes_peseta.sql` (13, de 1935 a 1992). Desde el 2026-12-29
+(decisión de Cristian) las monedas sin foto van a una casilla por país, moneda y valor, salvo euros y pesetas;
+lo hace el final de `tidy.sql`. Copia previa en `backup_20261229b`.

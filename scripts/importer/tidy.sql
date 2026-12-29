@@ -139,4 +139,22 @@ WHERE c.item_type = 'banknote' AND EXISTS (SELECT 1 FROM catalog_design o JOIN c
 
 UPDATE catalog_design d SET validation_status = 'rejected' FROM hide h WHERE d.id = h.id AND d.validation_status <> 'rejected';
 
+-- Monedas sin foto: una casilla por país, moneda y valor (decisión de Cristian, 2026-12-29).
+CREATE TEMP TABLE one_box ON COMMIT DROP AS
+SELECT *, bool_or(pic OR marked) OVER g AS covered, count(*) OVER g AS size, row_number() OVER (g ORDER BY pic DESC, marked DESC, (description ~ ' - '), length(description), id) AS n
+FROM (SELECT d.id, d.primary_issuer_id, d.currency_id, d.description, s.v, s.label,
+    EXISTS (SELECT 1 FROM catalog_image i JOIN catalog_issue x ON x.id = i.catalog_issue_id WHERE x.design_id = d.id)
+      OR EXISTS (SELECT 1 FROM catalog_image i WHERE i.design_side_id = d.obverse_side_id) AS pic,
+    EXISTS (SELECT 1 FROM user_collection_entry u WHERE u.catalog_design_id = d.id) AS marked
+  FROM catalog_design d JOIN currency c ON c.id = d.currency_id
+  JOIN LATERAL (SELECT face_value_numerator::numeric / face_value_denominator AS v, face_value_original AS label
+    FROM catalog_issue WHERE design_id = d.id ORDER BY 1, id LIMIT 1) s ON true
+  WHERE d.item_type = 'coin' AND d.validation_status <> 'rejected' AND c.iso4217_code IS DISTINCT FROM 'EUR' AND c.iso4217_code IS DISTINCT FROM 'ESP') x
+WINDOW g AS (PARTITION BY primary_issuer_id, currency_id, v);
+-- La que queda no puede llevar el nombre de un gobernante o de un año concreto.
+UPDATE catalog_design d SET description = o.label || ' (sin confirmar)' FROM one_box o
+WHERE d.id = o.id AND o.n = 1 AND o.size > 1 AND NOT o.pic AND NOT o.marked AND d.description LIKE '%(sin confirmar)';
+UPDATE catalog_design d SET validation_status = 'rejected' FROM one_box o
+WHERE d.id = o.id AND NOT o.pic AND NOT o.marked AND (o.covered OR o.n > 1) AND d.description LIKE '%(sin confirmar)';
+
 COMMIT;
