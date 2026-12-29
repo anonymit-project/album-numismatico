@@ -511,9 +511,10 @@ export function listAlbums(pieces: AlbumPiece[]): AlbumCover[] {
   }; }).sort((a, b) => Number(b.owned > 0) - Number(a.owned > 0) || a.issuer.localeCompare(b.issuer, "es") || a.currency.localeCompare(b.currency, "es"));
 }
 
-export type AlbumMode = "all" | "missing" | "repeated";
+export type AlbumMode = "all" | "owned" | "missing" | "repeated";
 
 export function matchesMode(piece: AlbumPiece, mode: AlbumMode): boolean {
+  if (mode === "owned") return piece.entries.length > 0;
   if (mode === "missing") return piece.entries.length === 0;
   if (mode === "repeated") return piece.entries.reduce((sum, entry) => sum + entry.quantity, 0) > 1;
   return true;

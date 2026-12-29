@@ -573,3 +573,7 @@ Las piezas añadidas a mano pueden indicar su moneda (ISO 4217, opcional) para s
 ## D-064 — Cada billete con sus proporciones (2026-12-29)
 
 Pedido por Cristian: los billetes verticales (Suiza) se veían recortados. La miniatura, la portada y la ficha toman las proporciones reales de la imagen; el hueco de un billete vertical es cuadrado para que se vea de pie y entero.
+
+## D-065 — Un álbum se abre por lo que tienes (2026-12-29)
+
+Pedido por Cristian: filtro «Tengo», abierto por defecto en los álbumes con alguna pieza marcada; sin ninguna, se abre «Todas». El filtro se fija al abrir el álbum, para que marcar la primera no esconda las demás.

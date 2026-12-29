@@ -25,7 +25,7 @@ import { useAlbumData, usePhotoUrls } from "../data/useAlbumData";
 const SHEET_SIZE = 12;
 const SEARCH_LIMIT = 60;
 const OWN_PREFIX = "own:";
-const MODES: [AlbumMode, string][] = [["all", "Todas"], ["missing", "Me faltan"], ["repeated", "Repetidas"]];
+const MODES: [AlbumMode, string][] = [["owned", "Tengo"], ["all", "Todas"], ["missing", "Me faltan"], ["repeated", "Repetidas"]];
 type Kind = "all" | "coin" | "banknote";
 const KINDS: [Kind, string][] = [["all", "Todo"], ["banknote", "Billetes"], ["coin", "Monedas"]];
 const VIEWS: [View, string][] = [["albums", "Álbumes"], ["countries", "Países"], ["globe", "Globo"]];
@@ -126,7 +126,7 @@ export function AlbumView() {
   const { route, go, back } = useRoute();
   const [error, setError] = useState<string | null>(null);
   const { pieces, own, loading, refresh, requestMedia, patchEntry, imageIssueIds } = useAlbumData(session?.user.id, setError);
-  const [mode, setMode] = useState<AlbumMode>("all");
+  const [chosen, setChosen] = useState<{ key: string; mode: AlbumMode } | null>(null);
   const [kind, setKind] = useState<Kind>("all");
   const [query, setQuery] = useState("");
   const [another, setAnother] = useState<{ count: number; country: string; itemType: "coin" | "banknote" } | null>(null);
@@ -150,6 +150,11 @@ export function AlbumView() {
   const ownGroup = openKey?.startsWith(OWN_PREFIX) ? ownGroups.find((group) => OWN_PREFIX + group.key === openKey) ?? null : null;
   const albumPieces = useMemo(() => pieces.filter((piece) => albumKey(piece) === openKey && (kind === "all" || piece.design.item_type === kind)), [pieces, openKey, kind]);
   const album = albums.find((item) => item.key === openKey) ?? null;
+  // Un álbum se abre por lo que tienes (o entero si no tienes nada). Se fija al abrirlo,
+  // para que marcar la primera pieza no esconda de golpe las demás.
+  if (openKey && album && chosen?.key !== openKey) setChosen({ key: openKey, mode: album.owned > 0 ? "owned" : "all" });
+  const mode: AlbumMode = chosen && chosen.key === openKey ? chosen.mode : "all";
+  const setMode = (next: AlbumMode) => { if (openKey) setChosen({ key: openKey, mode: next }); };
 
   const needle = query.trim().toLocaleLowerCase("es");
   const searching = needle.length > 0 && !openKey && view === "albums";
@@ -195,7 +200,7 @@ export function AlbumView() {
   const slotImage = (piece: AlbumPiece) => piece.images.obverse ?? thumbImage(firstPhoto(piecePhotos(piece))) ?? piece.images.reverse;
 
   function open(album: string | null) {
-    setMode("all");
+    setChosen(null);
     setQuery("");
     go({ view: route.view, album, detail: null, editor: null, own: null });
     window.scrollTo(0, 0);
@@ -363,12 +368,12 @@ export function AlbumView() {
 
     {openKey ? <>
       <div className="chip-row" role="group" aria-label="Qué huecos ver">
-        {MODES.filter(([value]) => !ownGroup || value !== "missing").map(([value, label]) => <button key={value} type="button" className="chip" aria-pressed={mode === value} onClick={() => setMode(value)}>{label}</button>)}
+        {MODES.filter(([value]) => !ownGroup || value === "all" || value === "repeated").map(([value, label]) => <button key={value} type="button" className="chip" aria-pressed={mode === value} onClick={() => setMode(value)}>{label}</button>)}
         {ownGroup ? addButton : null}
       </div>
       {ownGroup
         ? <AlbumBook key={`${openKey}-${mode}`} sheets={ownSheets} summary="Fuera del catálogo" empty="No tienes ninguna repetida." />
-        : <AlbumBook key={`${openKey}-${mode}`} sheets={catalogSheets} summary="" empty={mode === "missing" ? "No te falta ninguna. ¡Álbum completo!" : mode === "repeated" ? "No tienes ninguna repetida." : "Este álbum está vacío."} />}
+        : <AlbumBook key={`${openKey}-${mode}`} sheets={catalogSheets} summary="" empty={mode === "owned" ? "Aún no tienes ninguna de este álbum." : mode === "missing" ? "No te falta ninguna. ¡Álbum completo!" : mode === "repeated" ? "No tienes ninguna repetida." : "Este álbum está vacío."} />}
     </> : <>
       <nav className="view-tabs" aria-label="Formas de ver la colección">
         {VIEWS.map(([value, label]) => <button key={value} type="button" aria-current={view === value ? "page" : undefined} onClick={() => show(value)}>{label}</button>)}

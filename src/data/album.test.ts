@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateProgress, fetchAllRows, filterAlbumPieces, getCatalogImageKind, getCatalogImageScope, getCatalogImageSideId, getPieceFaceValues, isImageIssueCompatible, isCatalogImageDisplayable, isCommonSideGenerationCompatible, sortAlbumPieces, groupAlbumPieces, mergeSameFacePieces, listAlbums, paginateAlbum, inBatches, coverCandidates, writtenValue, pieceName } from "./album";
+import { calculateProgress, fetchAllRows, filterAlbumPieces, getCatalogImageKind, getCatalogImageScope, getCatalogImageSideId, getPieceFaceValues, isImageIssueCompatible, isCatalogImageDisplayable, isCommonSideGenerationCompatible, sortAlbumPieces, groupAlbumPieces, mergeSameFacePieces, listAlbums, paginateAlbum, inBatches, coverCandidates, writtenValue, pieceName, matchesMode } from "./album";
 import type { AlbumPiece } from "./album";
 import { getCoinFraming } from "./imageFraming";
 
@@ -262,6 +262,13 @@ describe("pieces without a picture", () => {
     expect(pieceName("1 Paisa - Shah Alam II (sin confirmar)")).toBe("Shah Alam II");
     expect(pieceName("Tinoquitos (sin confirmar)")).toBe("Tinoquitos");
     expect(pieceName("25 Pesos Oro (sin confirmar)")).toBeNull();
+  });
+});
+
+describe("owned mode", () => {
+  it("keeps only the pieces in the collection", () => {
+    const pieces = [piece({ id: "have", owned: true }), piece({ id: "lack" })];
+    expect(pieces.filter((item) => matchesMode(item, "owned")).map((item) => item.design.id)).toEqual(["have"]);
   });
 });
 
