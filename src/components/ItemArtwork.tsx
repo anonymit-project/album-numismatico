@@ -29,6 +29,8 @@ type SideArtworkProps = {
 export function SideArtwork({ side, image, itemType, denomination, onResolution }: SideArtworkProps) {
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const label = SIDE_LABELS[side];
+  // Cada billete se enmarca con sus proporciones: los hay verticales (Suiza) y recortarlos los desfigura.
+  const [shape, setShape] = useState<{ url: string; ratio: number } | null>(null);
   if (!image || failedUrl === image.url) {
     return (
       <div className={`artwork-side-pending-art ${itemType === "banknote" ? "is-banknote" : "is-coin"}`}>
@@ -37,8 +39,12 @@ export function SideArtwork({ side, image, itemType, denomination, onResolution 
     );
   }
   const framing = itemType === "coin" ? getCoinFraming(image.url) : null;
+  const ratio = itemType === "banknote" && shape?.url === image.url ? shape.ratio : null;
   return (
-    <div className={`artwork-image-frame ${image.kind === "own_photo" ? "is-own-photo" : ""}`}>
+    <div
+      className={`artwork-image-frame ${image.kind === "own_photo" ? "is-own-photo" : ""} ${ratio === null ? "" : ratio < 1 ? "is-portrait" : ratio < 1.85 ? "is-tall" : "is-wide"}`}
+      style={ratio === null ? undefined : { aspectRatio: ratio }}
+    >
       <img
         src={image.url}
         style={framing ?? undefined}
@@ -46,7 +52,11 @@ export function SideArtwork({ side, image, itemType, denomination, onResolution 
         loading="lazy"
         decoding="async"
         onError={() => setFailedUrl(image.url)}
-        onLoad={(event) => onResolution?.(Math.min(event.currentTarget.naturalWidth, event.currentTarget.naturalHeight))}
+        onLoad={(event) => {
+          const { naturalWidth: width, naturalHeight: height } = event.currentTarget;
+          if (width && height) setShape({ url: image.url, ratio: width / height });
+          onResolution?.(Math.min(width, height));
+        }}
       />
     </div>
   );

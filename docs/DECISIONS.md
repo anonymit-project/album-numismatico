@@ -569,3 +569,15 @@ Las piezas añadidas a mano pueden indicar su moneda (ISO 4217, opcional) para s
 - Sin foto, el hueco muestra el nombre del diseño (sin el valor ni «sin confirmar») y, bajo él, el periodo de `catalog_issue_date` si falta el año. La ficha enlaza la ficha de origen.
 - Unas 1.200 de las 3.596 de Wikidata no tienen nada que las distinga (mismo país, valor, nombre y fecha): siguen como «Sin foto». No se inventan datos.
 - Al entrar se descargan solo las columnas usadas; las portadas piden imágenes solo de piezas con foto.
+
+## D-064 — Cada billete con sus proporciones (2026-12-29)
+
+Pedido por Cristian: los billetes verticales (Suiza) se veían recortados. La miniatura, la portada y la ficha toman las proporciones reales de la imagen; el hueco de un billete vertical es cuadrado para que se vea de pie y entero.
+
+## D-065 — Un álbum se abre por lo que tienes (2026-12-29)
+
+Pedido por Cristian: filtro «Tengo», abierto por defecto en los álbumes con alguna pieza marcada; sin ninguna, se abre «Todas». El filtro se fija al abrir el álbum, para que marcar la primera no esconda las demás.
+
+## D-066 — La portada enseña una pieza tuya (2026-12-29)
+
+Pedido por Cristian; ajusta D-059. Si tienes la pieza de valor 1, sale esa; si no, la de mayor valor de las que tienes (con tu foto si el catálogo no tiene). Sin ninguna, la de valor 1 o la más cercana.

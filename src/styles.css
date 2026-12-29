@@ -292,3 +292,8 @@ h1, h2, h3, p, figure { margin: 0; }
 .slot-name { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4; padding: 0 8px; color: var(--ink); font: 500 15px/1.15 var(--serif); text-align: center; overflow-wrap: anywhere; }
 /* Cientos de portadas: el navegador solo pinta las que se acercan a la pantalla. */
 .cover { content-visibility: auto; contain-intrinsic-size: auto 236px; }
+/* Billetes con sus proporciones reales: los verticales y los poco apaisados se ajustan por altura. */
+.slot.is-banknote .slot-hole .artwork-image-frame:is(.is-tall, .is-portrait) { width: auto; height: 100%; }
+.slot.is-banknote .slot-hole:has(.is-portrait) { aspect-ratio: 1; }
+.cover-coin.is-banknote .artwork-image-frame:is(.is-tall, .is-portrait) { width: auto; height: 100%; }
+.piece-detail-side.is-banknote .artwork-image-frame.is-portrait, .piece-detail-own .artwork-image-frame.is-portrait { max-width: 260px; }

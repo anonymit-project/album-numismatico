@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateProgress, fetchAllRows, filterAlbumPieces, getCatalogImageKind, getCatalogImageScope, getCatalogImageSideId, getPieceFaceValues, isImageIssueCompatible, isCatalogImageDisplayable, isCommonSideGenerationCompatible, sortAlbumPieces, groupAlbumPieces, mergeSameFacePieces, listAlbums, paginateAlbum, inBatches, coverCandidates, writtenValue, pieceName } from "./album";
+import { calculateProgress, fetchAllRows, filterAlbumPieces, getCatalogImageKind, getCatalogImageScope, getCatalogImageSideId, getPieceFaceValues, isImageIssueCompatible, isCatalogImageDisplayable, isCommonSideGenerationCompatible, sortAlbumPieces, groupAlbumPieces, mergeSameFacePieces, listAlbums, paginateAlbum, inBatches, coverCandidates, writtenValue, pieceName, matchesMode } from "./album";
 import type { AlbumPiece } from "./album";
 import { getCoinFraming } from "./imageFraming";
 
@@ -251,6 +251,12 @@ describe("album cover", () => {
     expect(coverCandidates(pieces).map((item) => item.design.id)).toEqual(["one", "two", "cent"]);
   });
 
+  it("prefers what you own: the unit, else the highest value", () => {
+    const make = (id: string, faceValueAmount: number, owned: boolean) => piece({ id, faceValueAmount, owned, issueYears: [2000] });
+    expect(coverCandidates([make("one", 1, false), make("cent", 0.1, true), make("two", 2, true)])[0]!.design.id).toBe("two");
+    expect(coverCandidates([make("two", 2, true), make("one", 1, true)])[0]!.design.id).toBe("one");
+  });
+
   it("reads hand written values", () => {
     expect([writtenValue("1 dólar"), writtenValue("50 céntimos"), writtenValue("1.000 pesos")]).toEqual([1, 0.5, 1000]);
   });
@@ -262,6 +268,13 @@ describe("pieces without a picture", () => {
     expect(pieceName("1 Paisa - Shah Alam II (sin confirmar)")).toBe("Shah Alam II");
     expect(pieceName("Tinoquitos (sin confirmar)")).toBe("Tinoquitos");
     expect(pieceName("25 Pesos Oro (sin confirmar)")).toBeNull();
+  });
+});
+
+describe("owned mode", () => {
+  it("keeps only the pieces in the collection", () => {
+    const pieces = [piece({ id: "have", owned: true }), piece({ id: "lack" })];
+    expect(pieces.filter((item) => matchesMode(item, "owned")).map((item) => item.design.id)).toEqual(["have"]);
   });
 });
 

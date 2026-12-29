@@ -475,16 +475,19 @@ export function writtenValue(denomination: string): number {
 }
 
 /**
- * Orden de preferencia para ilustrar la portada: la pieza de valor 1 o la más cercana;
- * a igualdad, moneda antes que billete, la que tienes y la más reciente.
+ * Orden de preferencia para ilustrar la portada. Primero las que tienes: la de valor 1 o, si no la
+ * tienes, la de mayor valor. Si no tienes ninguna, la de valor 1 o la más cercana.
+ * A igualdad, moneda antes que billete y la más reciente.
  */
 export function coverCandidates(group: AlbumPiece[]): AlbumPiece[] {
-  const rank = (piece: AlbumPiece) => [
-    unitDistance(faceValue(piece)),
-    piece.design.item_type === "coin" ? 0 : 1,
-    piece.entries.length ? 0 : 1,
-    -Math.max(0, ...piece.issues.map((issue) => issue.year ?? 0)),
-  ];
+  const rank = (piece: AlbumPiece) => {
+    const value = faceValue(piece);
+    return [
+      ...(piece.entries.length ? [0, value === 1 ? 0 : 1, Number.isFinite(value) ? -value : 0] : [1, unitDistance(value), 0]),
+      piece.design.item_type === "coin" ? 0 : 1,
+      -Math.max(0, ...piece.issues.map((issue) => issue.year ?? 0)),
+    ];
+  };
   return group.map((piece) => ({ piece, key: rank(piece) }))
     .sort((a, b) => { const i = a.key.findIndex((value, index) => value !== b.key[index]); return i < 0 ? 0 : a.key[i]! < b.key[i]! ? -1 : 1; })
     .map(({ piece }) => piece);
@@ -511,9 +514,10 @@ export function listAlbums(pieces: AlbumPiece[]): AlbumCover[] {
   }; }).sort((a, b) => Number(b.owned > 0) - Number(a.owned > 0) || a.issuer.localeCompare(b.issuer, "es") || a.currency.localeCompare(b.currency, "es"));
 }
 
-export type AlbumMode = "all" | "missing" | "repeated";
+export type AlbumMode = "all" | "owned" | "missing" | "repeated";
 
 export function matchesMode(piece: AlbumPiece, mode: AlbumMode): boolean {
+  if (mode === "owned") return piece.entries.length > 0;
   if (mode === "missing") return piece.entries.length === 0;
   if (mode === "repeated") return piece.entries.reduce((sum, entry) => sum + entry.quantity, 0) > 1;
   return true;
