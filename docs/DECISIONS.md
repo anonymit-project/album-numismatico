@@ -581,3 +581,7 @@ Pedido por Cristian: filtro «Tengo», abierto por defecto en los álbumes con a
 ## D-066 — La portada enseña una pieza tuya (2026-12-29)
 
 Pedido por Cristian; ajusta D-059. Si tienes la pieza de valor 1, sale esa; si no, la de mayor valor de las que tienes (con tu foto si el catálogo no tiene). Sin ninguna, la de valor 1 o la más cercana.
+
+## D-067 — Monedas primero y billetes uniformes (2026-12-29)
+
+Pedido por Cristian. Cada álbum muestra primero las monedas y después los billetes, por valor y en hojas separadas. En álbum y portada todos los billetes tienen el mismo hueco, con la foto entera (los verticales incluidos); sustituye el hueco por proporciones de D-064, que queda solo en la ficha.

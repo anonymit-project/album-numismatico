@@ -278,6 +278,15 @@ describe("owned mode", () => {
   });
 });
 
+describe("album order", () => {
+  it("puts every coin before the banknotes, on separate sheets", () => {
+    const note = piece({ id: "note" });
+    note.design = { ...note.design, item_type: "banknote" };
+    const pages = paginateAlbum([note, piece({ id: "coin" })], "all", 12);
+    expect(pages.map((page) => [page.title, page.slots.map((slot) => slot.piece.design.id)])).toEqual([["Monedas", ["coin"]], ["Billetes", ["note"]]]);
+  });
+});
+
 describe("loading in batches", () => {
   it("splits identifiers so the query address stays short", () => {
     expect(inBatches([1, 2, 3, 4, 5], 2)).toEqual([[1, 2], [3, 4], [5]]);

@@ -160,7 +160,7 @@ export function AlbumView() {
   const searching = needle.length > 0 && !openKey && view === "albums";
   const shownAlbums = albums.filter((item) => !needle || item.issuer.toLocaleLowerCase("es").includes(needle));
   const shownGroups = ownGroups.filter((group) => !needle || group.key.includes(needle));
-  const found = searching ? filterAlbumPieces(pieces, { issuerId: "", currencyId: "", itemType: kind, ownership: "all", query }) : [];
+  const found = searching ? filterAlbumPieces(pieces, { issuerId: "", currencyId: "", itemType: kind, ownership: "all", query }).sort((a, b) => Number(a.design.item_type === "banknote") - Number(b.design.item_type === "banknote")) : [];
   const foundOwn = searching ? ofKind(filterOwnPieces(own.pieces, query)) : [];
 
   // Solo se piden las imágenes de lo que hay en pantalla: el álbum abierto, los resultados o las portadas.
@@ -346,9 +346,10 @@ export function AlbumView() {
     title: page.title,
     slots: page.slots.map(({ piece, number }) => catalogSlot(piece, number, getIssuePeriod(piece) ?? "")),
   }));
-  const ownSheets: Sheet[] = (["banknote", "coin"] as const).flatMap((itemType) => {
+  const ownSheets: Sheet[] = (["coin", "banknote"] as const).flatMap((itemType) => {
     const items = (ownGroup?.pieces ?? []).map((piece, index) => ({ piece, number: index + 1 }))
-      .filter(({ piece }) => piece.item_type === itemType && (mode !== "repeated" || piece.quantity > 1));
+      .filter(({ piece }) => piece.item_type === itemType && (mode !== "repeated" || piece.quantity > 1))
+      .sort((a, b) => (writtenValue(a.piece.denomination) || 0) - (writtenValue(b.piece.denomination) || 0));
     return Array.from({ length: Math.ceil(items.length / SHEET_SIZE) }, (_, sheet) => ({
       id: `${itemType}-${sheet}`,
       title: kindName(itemType),
