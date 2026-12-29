@@ -577,3 +577,7 @@ Pedido por Cristian: los billetes verticales (Suiza) se veían recortados. La mi
 ## D-065 — Un álbum se abre por lo que tienes (2026-12-29)
 
 Pedido por Cristian: filtro «Tengo», abierto por defecto en los álbumes con alguna pieza marcada; sin ninguna, se abre «Todas». El filtro se fija al abrir el álbum, para que marcar la primera no esconda las demás.
+
+## D-066 — La portada enseña una pieza tuya (2026-12-29)
+
+Pedido por Cristian; ajusta D-059. Si tienes la pieza de valor 1, sale esa; si no, la de mayor valor de las que tienes (con tu foto si el catálogo no tiene). Sin ninguna, la de valor 1 o la más cercana.

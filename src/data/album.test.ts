@@ -251,6 +251,12 @@ describe("album cover", () => {
     expect(coverCandidates(pieces).map((item) => item.design.id)).toEqual(["one", "two", "cent"]);
   });
 
+  it("prefers what you own: the unit, else the highest value", () => {
+    const make = (id: string, faceValueAmount: number, owned: boolean) => piece({ id, faceValueAmount, owned, issueYears: [2000] });
+    expect(coverCandidates([make("one", 1, false), make("cent", 0.1, true), make("two", 2, true)])[0]!.design.id).toBe("two");
+    expect(coverCandidates([make("two", 2, true), make("one", 1, true)])[0]!.design.id).toBe("one");
+  });
+
   it("reads hand written values", () => {
     expect([writtenValue("1 dólar"), writtenValue("50 céntimos"), writtenValue("1.000 pesos")]).toEqual([1, 0.5, 1000]);
   });

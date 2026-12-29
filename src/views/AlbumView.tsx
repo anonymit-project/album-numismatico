@@ -12,7 +12,7 @@ import { OwnPieceEditor } from "../components/OwnPieceEditor";
 import { PieceDetail } from "../components/PieceDetail";
 import { useAuth } from "../auth/AuthProvider";
 import {
-  albumKey, createCollectionEntry, filterAlbumPieces, getIssuePeriod, getPieceFaceValues, coverCandidates, pieceName, unitDistance, writtenValue, listAlbums,
+  albumKey, createCollectionEntry, filterAlbumPieces, getIssuePeriod, getPieceFaceValues, coverCandidates, pieceName, writtenValue, listAlbums,
   paginateAlbum, updateCollectionEntry,
 } from "../data/album";
 import type { AlbumMode, AlbumPiece, CollectionEntry } from "../data/album";
@@ -185,7 +185,16 @@ export function AlbumView() {
   const editorEntry = editorPiece?.entries.find((entry) => entry.id === route.editor?.entryId) ?? null;
   const ownPiece = route.own?.pieceId ? own.pieces.find((piece) => piece.id === route.own!.pieceId) ?? null : null;
 
+  // Si tu pieza de portada no tiene foto de catálogo, la portada usa la tuya.
+  const coverPhotos = new Map(openKey || searching || view !== "albums" ? [] : shownAlbums.filter((item) => item.owned > 0).flatMap((item) => {
+    const owned = pieces.filter((piece) => albumKey(piece) === item.key && piece.entries.length > 0 && (kind === "all" || piece.design.item_type === kind));
+    const hasCatalogImage = (piece: AlbumPiece) => piece.issues.some((issue) => imageIssueIds.has(issue.id));
+    const best = coverCandidates(owned).find((piece) => hasCatalogImage(piece) || piecePhotos(piece).length > 0);
+    const photo = best && !hasCatalogImage(best) ? firstPhoto(piecePhotos(best)) : undefined;
+    return best && photo ? [[item.key, { photo, itemType: best.design.item_type }] as const] : [];
+  }));
   const slotPhotos = [
+    ...[...coverPhotos.values()].map((cover) => cover.photo),
     ...(openKey ? albumPieces : found.slice(0, SEARCH_LIMIT)).filter((piece) => !piece.images.obverse).map((piece) => firstPhoto(piecePhotos(piece))),
     ...(ownGroup?.pieces ?? foundOwn).map((piece) => firstPhoto(ownPhotos(piece.id))),
     ...shownGroups.map((group) => firstPhoto(group.pieces.flatMap((piece) => ownPhotos(piece.id)))),
@@ -388,14 +397,19 @@ export function AlbumView() {
       ].filter((section) => section.albums.length + section.groups.length > 0).map((section) => <section key={section.title} aria-label={section.title}>
         <h2 className="cover-heading">{section.title}</h2>
         <div className="cover-grid">
-        {section.albums.map((item) => <button type="button" className="cover" key={item.key} aria-label={`${item.issuer}, ${item.currency}: tienes ${item.owned} de ${item.total}`} onClick={() => open(item.key)}>
-          <span className={`cover-coin is-${item.coverType}${item.owned ? "" : " is-missing"}`}>{item.image ? <SideArtwork side="obverse" image={item.image} itemType={item.coverType} denomination={item.issuer} /> : null}</span>
+        {section.albums.map((item) => {
+          const own = coverPhotos.get(item.key);
+          const image = (own ? thumbImage(own.photo) : null) ?? item.image;
+          const type = own?.itemType ?? item.coverType;
+          return <button type="button" className="cover" key={item.key} aria-label={`${item.issuer}, ${item.currency}: tienes ${item.owned} de ${item.total}`} onClick={() => open(item.key)}>
+          <span className={`cover-coin is-${type}${item.owned ? "" : " is-missing"}`}>{image ? <SideArtwork side="obverse" image={image} itemType={type} denomination={item.issuer} /> : null}</span>
           <strong>{item.issuer}</strong><span>{item.currency}</span>
           <b>{item.owned} / {item.total}</b>
           <span className="progress-track"><span style={{ width: `${item.owned / item.total * 100}%` }} /></span>
-        </button>)}
+        </button>;
+        })}
         {section.groups.map((group) => {
-          const ranked = [...group.pieces].sort((a, b) => unitDistance(writtenValue(a.denomination)) - unitDistance(writtenValue(b.denomination)) || Number(a.item_type !== "coin") - Number(b.item_type !== "coin"));
+          const ranked = [...group.pieces].sort((a, b) => Number(writtenValue(a.denomination) !== 1) - Number(writtenValue(b.denomination) !== 1) || (writtenValue(b.denomination) || 0) - (writtenValue(a.denomination) || 0) || Number(a.item_type !== "coin") - Number(b.item_type !== "coin"));
           const pictured = ranked.find((piece) => ownPhotos(piece.id).length > 0) ?? ranked[0]!;
           const image = thumbImage(firstPhoto(ownPhotos(pictured.id)));
           return <button type="button" className="cover" key={group.key} aria-label={`${group.name}: ${group.pieces.length} añadidas por ti`} onClick={() => open(OWN_PREFIX + group.key)}>
