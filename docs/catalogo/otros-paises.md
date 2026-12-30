@@ -9,3 +9,11 @@ Alta con `review.add_pieces`; lo sin foto va «(sin confirmar)». No es exhausti
 | Australia | 4 monedas predecimales sin foto | Wikipedia | billetes predecimales, fotos |
 | Estados Unidos | billetes de 500 a 10.000 dólares y fraccionarios, sin foto | Wikipedia | emisiones históricas y confederadas, fotos |
 | Tailandia | nada (ya cubierto en la pasada de Commons) | — | contrastar con referencia |
+
+## Segunda tanda (2026-12-30), billetes sin foto, fuente Wikipedia en inglés
+
+| País | Altas | Falta |
+| --- | --- | --- |
+| China, Canadá, Brasil (real 1994), México (s. XIX) | 50 | 2.ª serie china, 2.ª serie del real, México moderno anterior a 1993, provincias y bancos de Canadá, fotos |
+| Argentina, Irán, Filipinas, Rusia, Egipto, Sudáfrica | 71 | australes altos, series filipinas 1914-1984, URSS, fotos |
+| Japón, Reino Unido, Colombia, Turquía | 0 | revisar series con referencia (Colombia sin ningún billete) |
