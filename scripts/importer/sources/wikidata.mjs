@@ -11,7 +11,7 @@ export const connector = {
   usage_policy: 'Structured data under CC0.', license_notes: 'CC0 1.0', official: false,
 }
 
-async function select(fetcher, query) {
+export async function select(fetcher, query) {
   const body = await fetcher(ENDPOINT, { form: new URLSearchParams({ query }).toString(), accept: 'application/sparql-results+json' })
   return JSON.parse(body).results.bindings.map(row => Object.fromEntries(Object.entries(row).map(([key, cell]) => [key, cell.value])))
 }

@@ -163,11 +163,13 @@ export async function publish(db, run, { candidateId, decision, reviewed = {} })
     const checked = reviewed[picture.url]
     // `only` names the one record a picture belongs to when the source reuses it on another.
     if (!checked || (checked.only && checked.only !== item.title)) continue
-    const imageId = await insert(db, 'catalog_image', { catalog_issue_id: issueId, storage_uri: picture.url, reference_uri: item.uri, ...(item.imageTerms ?? IMAGE_TERMS),
+    const imageId = await insert(db, 'catalog_image', { catalog_issue_id: issueId, storage_uri: picture.url, reference_uri: picture.referenceUri ?? item.uri, ...(picture.terms ?? item.imageTerms ?? IMAGE_TERMS),
       license_verified_on: checked.reviewedOn, side: picture.side, image_kind: 'official_image', image_scope: 'issue_specific',
-      width_px: checked.width, height_px: checked.height, content_sha256: checked.sha256, validation_status: 'validated', confidence: 'high' })
+      width_px: checked.width, height_px: checked.height, content_sha256: checked.sha256, validation_status: checked.status ?? 'validated', confidence: checked.confidence ?? 'high' })
     for (const [field, value] of [['image_type', 'official_image'], ['design_side_id', picture.side === 'reverse' ? reverseId : obverseId], ['image_scope', 'issue_specific']]) {
-      await evidence('catalog_image', imageId, field, value)
+      // The app only places a picture whose side is verified: here, by the source's own front/back order.
+      await insert(db, 'catalog_evidence', { source_id: run.sourceId, subject_type: 'catalog_image', subject_id: imageId, field_name: field, excerpt: value,
+        locator: picture.referenceUri ?? item.uri, verification_status: picture.terms ? 'verified' : verification })
     }
   }
   for (const { system, id } of item.identifiers) {

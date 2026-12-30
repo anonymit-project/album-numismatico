@@ -1,0 +1,272 @@
+[
+ {
+  "c": "US",
+  "v": 1,
+  "s": "diseño actual",
+  "year": null,
+  "front": "https://www.uscurrency.gov/sites/default/files/styles/unscaled/public/denominations/notes/1_1963-present-front.jpg.jpg?itok=_iJKanle",
+  "back": "https://www.uscurrency.gov/sites/default/files/styles/unscaled/public/denominations/notes/1-back-web_0.jpg.jpg?itok=eR_z265T",
+  "page": "https://www.uscurrency.gov/denominations/1"
+ },
+ {
+  "c": "US",
+  "v": 2,
+  "s": "diseño actual",
+  "year": null,
+  "front": "https://www.uscurrency.gov/sites/default/files/styles/unscaled/public/denominations/notes/2-face-web_0.jpg.jpg?itok=6HjigAPm",
+  "back": "https://www.uscurrency.gov/sites/default/files/styles/unscaled/public/denominations/notes/2-back-web_0.jpg.jpg?itok=99x1ExEl",
+  "page": "https://www.uscurrency.gov/denominations/2"
+ },
+ {
+  "c": "US",
+  "v": 5,
+  "s": "diseño actual",
+  "year": null,
+  "front": "https://www.uscurrency.gov/sites/default/files/styles/unscaled/public/denominations/notes/5-face-web_0.jpg.jpg?itok=IdlzOlAF",
+  "back": "https://www.uscurrency.gov/sites/default/files/styles/unscaled/public/denominations/notes/5-back-web_0.jpg.jpg?itok=9DkPCoqt",
+  "page": "https://www.uscurrency.gov/denominations/5"
+ },
+ {
+  "c": "US",
+  "v": 10,
+  "s": "diseño actual",
+  "year": null,
+  "front": "https://www.uscurrency.gov/sites/default/files/styles/unscaled/public/denominations/notes/10-face-web_0.jpg.jpg?itok=iGbhEExl",
+  "back": "https://www.uscurrency.gov/sites/default/files/styles/unscaled/public/denominations/notes/10-back-web_0.jpg.jpg?itok=BgKE-XFn",
+  "page": "https://www.uscurrency.gov/denominations/10"
+ },
+ {
+  "c": "US",
+  "v": 20,
+  "s": "diseño actual",
+  "year": null,
+  "front": "https://www.uscurrency.gov/sites/default/files/styles/unscaled/public/denominations/notes/20-face-web_0.jpg.jpg?itok=pWM3XATm",
+  "back": "https://www.uscurrency.gov/sites/default/files/styles/unscaled/public/denominations/notes/20-back-web_0.jpg.jpg?itok=X3S9TOFo",
+  "page": "https://www.uscurrency.gov/denominations/20"
+ },
+ {
+  "c": "US",
+  "v": 50,
+  "s": "diseño actual",
+  "year": null,
+  "front": "https://www.uscurrency.gov/sites/default/files/styles/unscaled/public/denominations/notes/50-face-web_0.jpg.jpg?itok=BJ9ohxQJ",
+  "back": "https://www.uscurrency.gov/sites/default/files/styles/unscaled/public/denominations/notes/50-back-web_0.jpg.jpg?itok=ldwF5-SF",
+  "page": "https://www.uscurrency.gov/denominations/50"
+ },
+ {
+  "c": "US",
+  "v": 100,
+  "s": "diseño actual",
+  "year": null,
+  "front": "https://www.uscurrency.gov/sites/default/files/styles/unscaled/public/denominations/notes/100-face-web_0.jpg.jpg?itok=FOGrOPAN",
+  "back": "https://www.uscurrency.gov/sites/default/files/styles/unscaled/public/denominations/notes/100-back-web_0.jpg.jpg?itok=lABNcDKI",
+  "page": "https://www.uscurrency.gov/denominations/100"
+ },
+ {
+  "c": "JP",
+  "v": 1000,
+  "s": "serie E",
+  "year": null,
+  "front": "https://www.boj.or.jp/en/note_tfjgs/note/valid/img/bn_1000f_e.jpg",
+  "back": "https://www.boj.or.jp/en/note_tfjgs/note/valid/img/bn_1000b_e.jpg",
+  "page": "https://www.boj.or.jp/en/note_tfjgs/note/valid/issue.htm"
+ },
+ {
+  "c": "JP",
+  "v": 2000,
+  "s": "serie D",
+  "year": null,
+  "front": "https://www.boj.or.jp/en/note_tfjgs/note/valid/img/bn_2000f_d.jpg",
+  "back": "https://www.boj.or.jp/en/note_tfjgs/note/valid/img/bn_2000b_d.jpg",
+  "page": "https://www.boj.or.jp/en/note_tfjgs/note/valid/issue.htm"
+ },
+ {
+  "c": "JP",
+  "v": 5000,
+  "s": "serie E",
+  "year": null,
+  "front": "https://www.boj.or.jp/en/note_tfjgs/note/valid/img/bn_5000f_e.jpg",
+  "back": "https://www.boj.or.jp/en/note_tfjgs/note/valid/img/bn_5000b_e.jpg",
+  "page": "https://www.boj.or.jp/en/note_tfjgs/note/valid/issue.htm"
+ },
+ {
+  "c": "JP",
+  "v": 10000,
+  "s": "serie E",
+  "year": null,
+  "front": "https://www.boj.or.jp/en/note_tfjgs/note/valid/img/bn_10000f_e.jpg",
+  "back": "https://www.boj.or.jp/en/note_tfjgs/note/valid/img/bn_10000b_e.jpg",
+  "page": "https://www.boj.or.jp/en/note_tfjgs/note/valid/issue.htm"
+ },
+ {
+  "c": "JP",
+  "v": 1000,
+  "s": "serie F",
+  "year": 2024,
+  "front": "https://www.boj.or.jp/en/note_tfjgs/note/valid/img/f1000f.png",
+  "back": "https://www.boj.or.jp/en/note_tfjgs/note/valid/img/f1000b.png",
+  "page": "https://www.boj.or.jp/en/note_tfjgs/note/valid/issue.htm"
+ },
+ {
+  "c": "JP",
+  "v": 5000,
+  "s": "serie F",
+  "year": 2024,
+  "front": "https://www.boj.or.jp/en/note_tfjgs/note/valid/img/f5000f.png",
+  "back": "https://www.boj.or.jp/en/note_tfjgs/note/valid/img/f5000b.png",
+  "page": "https://www.boj.or.jp/en/note_tfjgs/note/valid/issue.htm"
+ },
+ {
+  "c": "JP",
+  "v": 10000,
+  "s": "serie F",
+  "year": 2024,
+  "front": "https://www.boj.or.jp/en/note_tfjgs/note/valid/img/f10000f.png",
+  "back": "https://www.boj.or.jp/en/note_tfjgs/note/valid/img/f10000b.png",
+  "page": "https://www.boj.or.jp/en/note_tfjgs/note/valid/issue.htm"
+ },
+ {
+  "c": "CH",
+  "v": 10,
+  "s": "novena serie",
+  "year": null,
+  "front": "https://www.snb.ch/.imaging/flex/jcr:479322ac-79a8-406a-a2e3-ec45b4c9c739/hash/5d4c8ac3a38f7fa7b229646834a3694a/mode/BOUNDED/ratio/827:1455/version/1527781594/width/608/banknote_widget_series_9_design_denomination_10_front.n.jpg",
+  "back": "https://www.snb.ch/.imaging/flex/jcr:9483b488-7f8b-43b7-b806-17fee5c9b2ab/hash/c15e1048fb0289b990fc2c2dfc67588b/mode/BOUNDED/ratio/827:1455/version/1527781586/width/608/banknote_widget_series_9_design_denomination_10_back.n.jpg",
+  "page": "https://www.snb.ch/en/the-snb/mandates-goals/cash/series-9"
+ },
+ {
+  "c": "CH",
+  "v": 20,
+  "s": "novena serie",
+  "year": null,
+  "front": "https://www.snb.ch/.imaging/flex/jcr:0c9038c8-be4c-43f3-b725-07fa476a2adb/hash/cf7790c0e48f889ae511023a82498c9e/mode/BOUNDED/ratio/827:1538/version/1527781617/width/608/banknote_widget_series_9_design_denomination_20_front.n.jpg",
+  "back": "https://www.snb.ch/.imaging/flex/jcr:767b1a30-bef7-4970-9d9d-7b62aad44b85/hash/34dee86691aa0998e2209baaf6bdd182/mode/BOUNDED/ratio/827:1535/version/1527781608/width/608/banknote_widget_series_9_design_denomination_20_back.n.jpg",
+  "page": "https://www.snb.ch/en/the-snb/mandates-goals/cash/series-9"
+ },
+ {
+  "c": "CH",
+  "v": 50,
+  "s": "novena serie",
+  "year": null,
+  "front": "https://www.snb.ch/.imaging/flex/jcr:9f40e3d8-b83d-4715-9655-50239a6e13db/hash/0132f79a517776e4659b9702b5e227bc/mode/BOUNDED/ratio/827:1626/version/1527781644/width/608/banknote_widget_series_9_design_denomination_50_front.n.jpg",
+  "back": "https://www.snb.ch/.imaging/flex/jcr:c0f0005f-46b5-42f2-8be1-e92b3148d4d9/hash/ebb54764557991664cd3f26b64af1b91/mode/BOUNDED/ratio/827:1620/version/1527781634/width/608/banknote_widget_series_9_design_denomination_50_back.n.jpg",
+  "page": "https://www.snb.ch/en/the-snb/mandates-goals/cash/series-9"
+ },
+ {
+  "c": "CH",
+  "v": 100,
+  "s": "novena serie",
+  "year": null,
+  "front": "https://www.snb.ch/.imaging/flex/jcr:2452788b-acc7-43c9-bf84-efe417b1e5e5/hash/d9a073791621cf66bbe6a419a71d8740/mode/BOUNDED/ratio/827:1701/version/1567497600/width/608/banknote_widget_series_9_design_denomination_100_front.n.jpg",
+  "back": "https://www.snb.ch/.imaging/flex/jcr:b5d6014b-ca2c-4617-842a-7eaa6e333b0c/hash/392a427969638e6e62d47efe6bed0f67/mode/BOUNDED/ratio/827:1701/version/1567497600/width/608/banknote_widget_series_9_design_denomination_100_back.n.jpg",
+  "page": "https://www.snb.ch/en/the-snb/mandates-goals/cash/series-9"
+ },
+ {
+  "c": "CH",
+  "v": 200,
+  "s": "novena serie",
+  "year": null,
+  "front": "https://www.snb.ch/.imaging/flex/jcr:e14782aa-f6e9-4f04-a84f-fc97503ab663/hash/58754fc221964531457e7fd15c1b4e64/mode/BOUNDED/ratio/827:1788/version/1534320000/width/608/banknote_widget_series_9_design_denomination_200_front.n.jpg",
+  "back": "https://www.snb.ch/.imaging/flex/jcr:3406de9a-f254-4b95-8b5a-de4ac12f6c94/hash/8b2c98482993f4b33d7fc313face4e0c/mode/BOUNDED/ratio/827:1789/version/1534320000/width/608/banknote_widget_series_9_design_denomination_200_back.n.jpg",
+  "page": "https://www.snb.ch/en/the-snb/mandates-goals/cash/series-9"
+ },
+ {
+  "c": "CH",
+  "v": 1000,
+  "s": "novena serie",
+  "year": null,
+  "front": "https://www.snb.ch/.imaging/flex/jcr:778b68b3-1344-4872-93d7-ed4e1b01acb7/hash/556992037248648057ff4ad642ef9535/mode/BOUNDED/ratio/827:1866/version/1551776400/width/608/banknote_widget_series_9_design_denomination_1000_front.n.jpg",
+  "back": "https://www.snb.ch/.imaging/flex/jcr:0b7471d0-76f0-4c69-b9a6-c7d46b40869f/hash/02490c9abd2350d1c4070c4525eb15c7/mode/BOUNDED/ratio/827:1866/version/1551776400/width/608/banknote_widget_series_9_design_denomination_1000_back.n.jpg",
+  "page": "https://www.snb.ch/en/the-snb/mandates-goals/cash/series-9"
+ },
+ {
+  "c": "AU",
+  "v": 5,
+  "s": "primera serie de polímero",
+  "year": 1992,
+  "front": "https://banknotes.rba.gov.au/assets/images/australias-banknotes/banknotes-in-circulation/five-dollar-note.jpg",
+  "back": "https://banknotes.rba.gov.au/assets/images/australias-banknotes/banknotes-in-circulation/five-dollar-note-b.jpg",
+  "page": "https://banknotes.rba.gov.au/australias-banknotes/banknotes-in-circulation/five-dollar/"
+ },
+ {
+  "c": "AU",
+  "v": 10,
+  "s": "primera serie de polímero",
+  "year": 1993,
+  "front": "https://banknotes.rba.gov.au/assets/images/australias-banknotes/banknotes-in-circulation/ten-dollar-note.jpg",
+  "back": "https://banknotes.rba.gov.au/assets/images/australias-banknotes/banknotes-in-circulation/ten-dollar-note-b.jpg",
+  "page": "https://banknotes.rba.gov.au/australias-banknotes/banknotes-in-circulation/ten-dollar/"
+ },
+ {
+  "c": "AU",
+  "v": 20,
+  "s": "primera serie de polímero",
+  "year": 1994,
+  "front": "https://banknotes.rba.gov.au/assets/images/australias-banknotes/banknotes-in-circulation/twenty-dollar-note.jpg",
+  "back": "https://banknotes.rba.gov.au/assets/images/australias-banknotes/banknotes-in-circulation/twenty-dollar-note-b.jpg",
+  "page": "https://banknotes.rba.gov.au/australias-banknotes/banknotes-in-circulation/twenty-dollar/"
+ },
+ {
+  "c": "AU",
+  "v": 50,
+  "s": "primera serie de polímero",
+  "year": 1995,
+  "front": "https://banknotes.rba.gov.au/assets/images/australias-banknotes/banknotes-in-circulation/fifty-dollar-note.jpg",
+  "back": "https://banknotes.rba.gov.au/assets/images/australias-banknotes/banknotes-in-circulation/fifty-dollar-note-b.jpg",
+  "page": "https://banknotes.rba.gov.au/australias-banknotes/banknotes-in-circulation/fifty-dollar/"
+ },
+ {
+  "c": "AU",
+  "v": 100,
+  "s": "primera serie de polímero",
+  "year": 1996,
+  "front": "https://banknotes.rba.gov.au/assets/images/australias-banknotes/banknotes-in-circulation/hundred-dollars-note.jpg",
+  "back": "https://banknotes.rba.gov.au/assets/images/australias-banknotes/banknotes-in-circulation/hundred-dollars-note-b.jpg",
+  "page": "https://banknotes.rba.gov.au/australias-banknotes/banknotes-in-circulation/hundred-dollar/"
+ },
+ {
+  "c": "AU",
+  "v": 5,
+  "s": "nueva serie",
+  "year": 2016,
+  "front": "https://banknotes.rba.gov.au/assets/images/australias-banknotes/banknotes-in-circulation/five-dollar-note-ngb.jpg",
+  "back": "https://banknotes.rba.gov.au/assets/images/australias-banknotes/banknotes-in-circulation/five-dollar-note-ngb-b.jpg",
+  "page": "https://banknotes.rba.gov.au/australias-banknotes/banknotes-in-circulation/five-dollar/"
+ },
+ {
+  "c": "AU",
+  "v": 10,
+  "s": "nueva serie",
+  "year": 2017,
+  "front": "https://banknotes.rba.gov.au/banknote-features/images/new-ten/new-ten-banknote.jpg",
+  "back": "https://banknotes.rba.gov.au/banknote-features/images/new-ten/new-ten-banknote-flipped.jpg",
+  "page": "https://banknotes.rba.gov.au/australias-banknotes/banknotes-in-circulation/ten-dollar/"
+ },
+ {
+  "c": "AU",
+  "v": 20,
+  "s": "nueva serie",
+  "year": 2019,
+  "front": "https://banknotes.rba.gov.au/banknote-features/images/new-twenty/new-twenty-banknote.jpg",
+  "back": "https://banknotes.rba.gov.au/banknote-features/images/new-twenty/new-twenty-banknote-flipped.jpg",
+  "page": "https://banknotes.rba.gov.au/australias-banknotes/banknotes-in-circulation/twenty-dollar/"
+ },
+ {
+  "c": "AU",
+  "v": 50,
+  "s": "nueva serie",
+  "year": 2018,
+  "front": "https://banknotes.rba.gov.au/banknote-features/images/new-fifty/new-fifty-banknote.jpg",
+  "back": "https://banknotes.rba.gov.au/banknote-features/images/new-fifty/new-fifty-banknote-flipped.jpg",
+  "page": "https://banknotes.rba.gov.au/australias-banknotes/banknotes-in-circulation/fifty-dollar/"
+ },
+ {
+  "c": "AU",
+  "v": 100,
+  "s": "nueva serie",
+  "year": 2020,
+  "front": "https://banknotes.rba.gov.au/assets/images/australias-banknotes/next-generation-banknotes-program/100-ngb-full-signature-side.jpg",
+  "back": "https://banknotes.rba.gov.au/assets/images/australias-banknotes/next-generation-banknotes-program/100-ngb-full-serial-side.jpg",
+  "page": "https://banknotes.rba.gov.au/australias-banknotes/banknotes-in-circulation/hundred-dollar/"
+ }
+]

@@ -91,3 +91,46 @@ node scripts/importer/export-sql.mjs <base> <salida.sql> <base de partida>
 SQL generado sobre el catálogo con las monedas del euro: `supabase/data/20261227_euro_banknotes.sql`.
 Aplicado en la base real el 2026-12-27. Para repetirlo: crear el bucket público, subir las 26 imágenes (con una política de subida temporal
 que se borra al terminar) y aplicar el SQL.
+
+## Billetes de otros países
+
+`banknotes-official.json` + `sources/official-banknotes.mjs`: un diseño por cara, con las dos
+imágenes enlazadas desde la web del emisor (no se copian). Años solo donde la web los indica.
+Primer lote (2026-12-28): EE. UU. 7, Japón 7, Suiza 6, Australia 10.
+`node scripts/importer/banknotes.mjs <base local> official` y `export-sql.mjs`
+(`supabase/data/20261228_banknotes_us_jp_ch_au.sql`, aplicado el 2026-12-28 con permiso de Cristian).
+
+Sin lectura automática el 2026-12-28: México, Canadá y Chile (bloqueo), Venezuela (certificado),
+Brasil (la página se genera en el navegador). Reino Unido: solo anverso.
+
+## Carga mundial sin foto (Wikidata)
+
+Cristian (2026-12-28): quiere más piezas aunque no tengan imagen. `world-bulk.mjs <base local>`
+carga lo que Wikidata da con valor y divisa, marcado «(sin confirmar)» y sin foto; deja fuera
+euros, pesetas, patrones, fantasías y monedas de colección. Resultado:
+`supabase/data/20261228_world_wikidata.sql` (3.560 monedas y 36 billetes).
+Límite: los datos vienen casi siempre sin años y varios tipos comparten valor y moneda.
+
+## Limpieza tras Wikidata (`scripts/importer/tidy.sql`)
+
+`world-bulk.mjs` la ejecuta al final; también se puede lanzar sola contra la base. Junta subunidades
+(céntimo, øre, paisa…) y alias con su moneda, renombra monedas distintas que se llamaban igual y marca
+`rejected` las casillas repetidas, los euros sueltos y las fantasías. No borra nada y nunca oculta una
+casilla marcada. La migración `20261228210000_hide_rejected_designs.sql` hace que la app no las lea.
+Aplicada a la base real el 2026-12-28 (copia previa en el esquema `backup_20261228`).
+
+## Billetes desde Wikipedia (2026-12-28)
+
+`node scripts/importer/banknotes.mjs <base album_> wikipedia` carga `banknotes-wikipedia.json` (846 billetes:
+valor, serie, anverso y reverso, con la licencia de cada ficha) y ejecuta `tidy.sql`. Fuente comunitaria sin
+contraste: casillas «(sin confirmar)», imágenes enlazadas y en `pending_review`, sin revisión visual (Wikimedia
+limita la descarga). Aplicado a la base real con `supabase/data/20261228_banknotes_wikipedia.sql`
+(exportado sobre la base ya limpiada; los ids de cinco monedas creadas por `tidy.sql` son los de la base real).
+
+Revisión 2026-12-29: `tidy.sql` junta además etapas históricas en su país (Tokugawa→Japón, imperios→país),
+florín/dracma repetidos, monedas que solo cambian en año o metal, fichas genéricas de una denominación y
+billetes que ya están desde el emisor (Japón, Australia). No toca pesetas. Copia previa en `backup_20261229`.
+
+Billetes de peseta: `supabase/data/20261229_banknotes_peseta.sql` (13, de 1935 a 1992). Desde el 2026-12-29
+(decisión de Cristian) las monedas sin foto van a una casilla por país, moneda y valor, salvo euros y pesetas;
+lo hace el final de `tidy.sql`. Copia previa en `backup_20261229b`.

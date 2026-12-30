@@ -4794,5 +4794,365 @@
 "width": 377,
 "height": 204,
 "reviewedOn": "2026-12-27"
+},
+"https://www.uscurrency.gov/sites/default/files/styles/unscaled/public/denominations/notes/1_1963-present-front.jpg.jpg?itok=_iJKanle": {
+"sha256": "1b746c7bf87f6a8c80c8634316f4b84a03065989e2e77eff40f7733443627d6c",
+"width": 1400,
+"height": 600,
+"reviewedOn": "2026-12-28"
+},
+"https://www.uscurrency.gov/sites/default/files/styles/unscaled/public/denominations/notes/1-back-web_0.jpg.jpg?itok=eR_z265T": {
+"sha256": "f50a24021819fd76c0a915a226996cf581549184c2cfed73bfb7c311465ca11f",
+"width": 640,
+"height": 276,
+"reviewedOn": "2026-12-28"
+},
+"https://www.uscurrency.gov/sites/default/files/styles/unscaled/public/denominations/notes/2-face-web_0.jpg.jpg?itok=6HjigAPm": {
+"sha256": "c1e7653e652969936a6539bac514ca2e350a10f842f5af21590f23d88099d04d",
+"width": 640,
+"height": 276,
+"reviewedOn": "2026-12-28"
+},
+"https://www.uscurrency.gov/sites/default/files/styles/unscaled/public/denominations/notes/2-back-web_0.jpg.jpg?itok=99x1ExEl": {
+"sha256": "3f364a7a7a46e78cca25487e8d780ceed03d1a0c291dd974538fd34869abe75a",
+"width": 640,
+"height": 276,
+"reviewedOn": "2026-12-28"
+},
+"https://www.uscurrency.gov/sites/default/files/styles/unscaled/public/denominations/notes/5-face-web_0.jpg.jpg?itok=IdlzOlAF": {
+"sha256": "4d84344b7be8a6f554af2960b225e419ec66cfe411615083315c16839fcfd5f6",
+"width": 640,
+"height": 273,
+"reviewedOn": "2026-12-28"
+},
+"https://www.uscurrency.gov/sites/default/files/styles/unscaled/public/denominations/notes/5-back-web_0.jpg.jpg?itok=9DkPCoqt": {
+"sha256": "6bd91367af2a2e71798392197244bda8d731677b13a46f73c4d4a2a052392f51",
+"width": 640,
+"height": 273,
+"reviewedOn": "2026-12-28"
+},
+"https://www.uscurrency.gov/sites/default/files/styles/unscaled/public/denominations/notes/10-face-web_0.jpg.jpg?itok=iGbhEExl": {
+"sha256": "124f49fd73c76e7f58cfcf6cb7628ad10bc2a6c67675830a1233bb4c667cdfd6",
+"width": 640,
+"height": 274,
+"reviewedOn": "2026-12-28"
+},
+"https://www.uscurrency.gov/sites/default/files/styles/unscaled/public/denominations/notes/10-back-web_0.jpg.jpg?itok=BgKE-XFn": {
+"sha256": "08f544519957e468a3b2a8c87c31d0e24c69b64aa9b08c06969df2fe1421ef82",
+"width": 640,
+"height": 274,
+"reviewedOn": "2026-12-28"
+},
+"https://www.uscurrency.gov/sites/default/files/styles/unscaled/public/denominations/notes/20-face-web_0.jpg.jpg?itok=pWM3XATm": {
+"sha256": "c63082f21204dd311114a962f8eb0f521d6a001c7d677de6000d2cd1dde06b8b",
+"width": 640,
+"height": 274,
+"reviewedOn": "2026-12-28"
+},
+"https://www.uscurrency.gov/sites/default/files/styles/unscaled/public/denominations/notes/20-back-web_0.jpg.jpg?itok=X3S9TOFo": {
+"sha256": "40c4a4cd2c27dd7796af471f63bffe494e0426a128932ef80d3d39ff6ee4594c",
+"width": 640,
+"height": 274,
+"reviewedOn": "2026-12-28"
+},
+"https://www.uscurrency.gov/sites/default/files/styles/unscaled/public/denominations/notes/50-face-web_0.jpg.jpg?itok=BJ9ohxQJ": {
+"sha256": "1e9fc0edf6e58689052549127cbefad12e605dea1f8aabd837cf468ffa6bf7a2",
+"width": 640,
+"height": 274,
+"reviewedOn": "2026-12-28"
+},
+"https://www.uscurrency.gov/sites/default/files/styles/unscaled/public/denominations/notes/50-back-web_0.jpg.jpg?itok=ldwF5-SF": {
+"sha256": "fde8eb787c5579c4abd86c8eb7ff4cfb93e6874b289a12055da086d11695f83c",
+"width": 640,
+"height": 274,
+"reviewedOn": "2026-12-28"
+},
+"https://www.uscurrency.gov/sites/default/files/styles/unscaled/public/denominations/notes/100-face-web_0.jpg.jpg?itok=FOGrOPAN": {
+"sha256": "4423245ed8f44e46d19d449b62d6f11305836972babc732db1939d9daab3fc55",
+"width": 1845,
+"height": 777,
+"reviewedOn": "2026-12-28"
+},
+"https://www.uscurrency.gov/sites/default/files/styles/unscaled/public/denominations/notes/100-back-web_0.jpg.jpg?itok=lABNcDKI": {
+"sha256": "442b5930566787fbe59a3d8ab7f7bb5c72a378bb261e07228b86c06487537428",
+"width": 640,
+"height": 271,
+"reviewedOn": "2026-12-28"
+},
+"https://www.boj.or.jp/en/note_tfjgs/note/valid/img/bn_1000f_e.jpg": {
+"sha256": "58ebf68cf54dbe94f038850cfc9f92b9f76a7190e856acd3f90ffbbca01e1eec",
+"width": 258,
+"height": 131,
+"reviewedOn": "2026-12-28"
+},
+"https://www.boj.or.jp/en/note_tfjgs/note/valid/img/bn_1000b_e.jpg": {
+"sha256": "ef588978ff67fa8f33e5e0ec1c413971927f049f3813cd431879301ca7f62c08",
+"width": 258,
+"height": 131,
+"reviewedOn": "2026-12-28"
+},
+"https://www.boj.or.jp/en/note_tfjgs/note/valid/img/bn_2000f_d.jpg": {
+"sha256": "ee6b19ea5905bbe6d80b39d3a692f871ae8bec4dbbf060b74535a200c6ca78a0",
+"width": 278,
+"height": 137,
+"reviewedOn": "2026-12-28"
+},
+"https://www.boj.or.jp/en/note_tfjgs/note/valid/img/bn_2000b_d.jpg": {
+"sha256": "a10ab03453f648f432ea35f0509e871bfdb4a803c717bf0a7ecc0a3cb6a3d72d",
+"width": 278,
+"height": 137,
+"reviewedOn": "2026-12-28"
+},
+"https://www.boj.or.jp/en/note_tfjgs/note/valid/img/bn_5000f_e.jpg": {
+"sha256": "82ae7727cee131539245fde4432a2d852639404984d0bb3c6019a69a31e25995",
+"width": 269,
+"height": 131,
+"reviewedOn": "2026-12-28"
+},
+"https://www.boj.or.jp/en/note_tfjgs/note/valid/img/bn_5000b_e.jpg": {
+"sha256": "5b4772b9b8e7799fb7fb29c1f96110951b67a38064c7314d18e32ccc58854c22",
+"width": 269,
+"height": 131,
+"reviewedOn": "2026-12-28"
+},
+"https://www.boj.or.jp/en/note_tfjgs/note/valid/img/bn_10000f_e.jpg": {
+"sha256": "2f042d374e57584488ddb6e246dd0e752b8b2cbc8945f0da8ee728ba5d477256",
+"width": 278,
+"height": 131,
+"reviewedOn": "2026-12-28"
+},
+"https://www.boj.or.jp/en/note_tfjgs/note/valid/img/bn_10000b_e.jpg": {
+"sha256": "1928e9b2618505eb326b9c4767df4b31d453e10ff3e7342c7638ce5445388e9a",
+"width": 278,
+"height": 131,
+"reviewedOn": "2026-12-28"
+},
+"https://www.boj.or.jp/en/note_tfjgs/note/valid/img/f1000f.png": {
+"sha256": "472161d7443cf339c9d2c276a85f54dd048185043f237c486989e68f22938919",
+"width": 259,
+"height": 131,
+"reviewedOn": "2026-12-28"
+},
+"https://www.boj.or.jp/en/note_tfjgs/note/valid/img/f1000b.png": {
+"sha256": "10fcc976779670050c2567f9fd094efe402c7930b53e1595256b41d112a2b1b3",
+"width": 259,
+"height": 131,
+"reviewedOn": "2026-12-28"
+},
+"https://www.boj.or.jp/en/note_tfjgs/note/valid/img/f5000f.png": {
+"sha256": "4c9aa55f0c7f2a7893b1a492fe1e99bdbff0f84902a63a74d760aed76c4e7b10",
+"width": 268,
+"height": 131,
+"reviewedOn": "2026-12-28"
+},
+"https://www.boj.or.jp/en/note_tfjgs/note/valid/img/f5000b.png": {
+"sha256": "59c0681d9e51e8a097f2d07d930d3fdb2b6cb98b3a072829ce8bc82b25f8b773",
+"width": 268,
+"height": 131,
+"reviewedOn": "2026-12-28"
+},
+"https://www.boj.or.jp/en/note_tfjgs/note/valid/img/f10000f.png": {
+"sha256": "8c18039a43d3f0989895c4e09188d3b339c63c54e328d1b9e572299d59c8c549",
+"width": 275,
+"height": 131,
+"reviewedOn": "2026-12-28"
+},
+"https://www.boj.or.jp/en/note_tfjgs/note/valid/img/f10000b.png": {
+"sha256": "a6037d18562ffdb682759e3a5b8ed0535695a1ac9a0064d99e4e3f2302673427",
+"width": 275,
+"height": 131,
+"reviewedOn": "2026-12-28"
+},
+"https://www.snb.ch/.imaging/flex/jcr:479322ac-79a8-406a-a2e3-ec45b4c9c739/hash/5d4c8ac3a38f7fa7b229646834a3694a/mode/BOUNDED/ratio/827:1455/version/1527781594/width/608/banknote_widget_series_9_design_denomination_10_front.n.jpg": {
+"sha256": "afbcd0ffa8f16a3b2940d48ce519b724c90cffdc3b1f833a549f9cbe04cace5e",
+"width": 608,
+"height": 1069,
+"reviewedOn": "2026-12-28"
+},
+"https://www.snb.ch/.imaging/flex/jcr:9483b488-7f8b-43b7-b806-17fee5c9b2ab/hash/c15e1048fb0289b990fc2c2dfc67588b/mode/BOUNDED/ratio/827:1455/version/1527781586/width/608/banknote_widget_series_9_design_denomination_10_back.n.jpg": {
+"sha256": "d427627ac2bc002990708fff3efb9c93a0e9fb33288b9d39291537a474a00157",
+"width": 608,
+"height": 1069,
+"reviewedOn": "2026-12-28"
+},
+"https://www.snb.ch/.imaging/flex/jcr:0c9038c8-be4c-43f3-b725-07fa476a2adb/hash/cf7790c0e48f889ae511023a82498c9e/mode/BOUNDED/ratio/827:1538/version/1527781617/width/608/banknote_widget_series_9_design_denomination_20_front.n.jpg": {
+"sha256": "5cf75c33090bd7f0625f0686e17c26622835a2e6dc1050a37d2c807fd5d4583c",
+"width": 608,
+"height": 1130,
+"reviewedOn": "2026-12-28"
+},
+"https://www.snb.ch/.imaging/flex/jcr:767b1a30-bef7-4970-9d9d-7b62aad44b85/hash/34dee86691aa0998e2209baaf6bdd182/mode/BOUNDED/ratio/827:1535/version/1527781608/width/608/banknote_widget_series_9_design_denomination_20_back.n.jpg": {
+"sha256": "aeec27377373a9d39a02b8fd4c54efae977d2a05cc9ee4692ad02fa436910cc6",
+"width": 608,
+"height": 1128,
+"reviewedOn": "2026-12-28"
+},
+"https://www.snb.ch/.imaging/flex/jcr:9f40e3d8-b83d-4715-9655-50239a6e13db/hash/0132f79a517776e4659b9702b5e227bc/mode/BOUNDED/ratio/827:1626/version/1527781644/width/608/banknote_widget_series_9_design_denomination_50_front.n.jpg": {
+"sha256": "26283e40c028314cf2fa01d4d471e9cd1426b00cc34434ce8829dcec4a12adf9",
+"width": 608,
+"height": 1195,
+"reviewedOn": "2026-12-28"
+},
+"https://www.snb.ch/.imaging/flex/jcr:c0f0005f-46b5-42f2-8be1-e92b3148d4d9/hash/ebb54764557991664cd3f26b64af1b91/mode/BOUNDED/ratio/827:1620/version/1527781634/width/608/banknote_widget_series_9_design_denomination_50_back.n.jpg": {
+"sha256": "172f05960ab1ee25bf4bb1f0739b6c04072cbb8cd5122d1bcc00615b53218775",
+"width": 608,
+"height": 1191,
+"reviewedOn": "2026-12-28"
+},
+"https://www.snb.ch/.imaging/flex/jcr:2452788b-acc7-43c9-bf84-efe417b1e5e5/hash/d9a073791621cf66bbe6a419a71d8740/mode/BOUNDED/ratio/827:1701/version/1567497600/width/608/banknote_widget_series_9_design_denomination_100_front.n.jpg": {
+"sha256": "b83ec4f0f0b035dbfd44f899735806a41413fec3bbd04df222d8252a6dd2d779",
+"width": 608,
+"height": 1250,
+"reviewedOn": "2026-12-28"
+},
+"https://www.snb.ch/.imaging/flex/jcr:b5d6014b-ca2c-4617-842a-7eaa6e333b0c/hash/392a427969638e6e62d47efe6bed0f67/mode/BOUNDED/ratio/827:1701/version/1567497600/width/608/banknote_widget_series_9_design_denomination_100_back.n.jpg": {
+"sha256": "f4cb1bc21bbf6c837708f7485f6758fc44258b036f5eff8f020f16986ec56159",
+"width": 608,
+"height": 1250,
+"reviewedOn": "2026-12-28"
+},
+"https://www.snb.ch/.imaging/flex/jcr:e14782aa-f6e9-4f04-a84f-fc97503ab663/hash/58754fc221964531457e7fd15c1b4e64/mode/BOUNDED/ratio/827:1788/version/1534320000/width/608/banknote_widget_series_9_design_denomination_200_front.n.jpg": {
+"sha256": "127182d08ee2c42b463b1d81d6bd59cbb9c7372ffc8d2f3d1023b63b5e68e76e",
+"width": 608,
+"height": 1314,
+"reviewedOn": "2026-12-28"
+},
+"https://www.snb.ch/.imaging/flex/jcr:3406de9a-f254-4b95-8b5a-de4ac12f6c94/hash/8b2c98482993f4b33d7fc313face4e0c/mode/BOUNDED/ratio/827:1789/version/1534320000/width/608/banknote_widget_series_9_design_denomination_200_back.n.jpg": {
+"sha256": "e6ebba30be82cb4237be2dd80a3b3fbfcf6a8b88d8e53837a3d9b4d3ea06bb44",
+"width": 608,
+"height": 1315,
+"reviewedOn": "2026-12-28"
+},
+"https://www.snb.ch/.imaging/flex/jcr:778b68b3-1344-4872-93d7-ed4e1b01acb7/hash/556992037248648057ff4ad642ef9535/mode/BOUNDED/ratio/827:1866/version/1551776400/width/608/banknote_widget_series_9_design_denomination_1000_front.n.jpg": {
+"sha256": "32c3f38ab5364c691609bdaee51c90e297e8a6889eb8a3905a731ebb4456f6f9",
+"width": 608,
+"height": 1371,
+"reviewedOn": "2026-12-28"
+},
+"https://www.snb.ch/.imaging/flex/jcr:0b7471d0-76f0-4c69-b9a6-c7d46b40869f/hash/02490c9abd2350d1c4070c4525eb15c7/mode/BOUNDED/ratio/827:1866/version/1551776400/width/608/banknote_widget_series_9_design_denomination_1000_back.n.jpg": {
+"sha256": "48391022ebbcd6f34b856bcb8ebeb16e06967197eb45b33fdad1dd94051c67af",
+"width": 608,
+"height": 1371,
+"reviewedOn": "2026-12-28"
+},
+"https://banknotes.rba.gov.au/assets/images/australias-banknotes/banknotes-in-circulation/five-dollar-note.jpg": {
+"sha256": "7365ac21d410f0760841b1ca2a2da87974f7f423a3b96cbe757831ed689be6c6",
+"width": 700,
+"height": 354,
+"reviewedOn": "2026-12-28"
+},
+"https://banknotes.rba.gov.au/assets/images/australias-banknotes/banknotes-in-circulation/five-dollar-note-b.jpg": {
+"sha256": "38741f9975a6cc60eeba162e3c2893ddc969f1ae38b3b490f7fd049986d1b556",
+"width": 700,
+"height": 354,
+"reviewedOn": "2026-12-28"
+},
+"https://banknotes.rba.gov.au/assets/images/australias-banknotes/banknotes-in-circulation/ten-dollar-note.jpg": {
+"sha256": "e79b887bb388ccdc6744167bf7c5ff5946b559f2d9fc1ef1c7e5a70deae40a08",
+"width": 700,
+"height": 331,
+"reviewedOn": "2026-12-28"
+},
+"https://banknotes.rba.gov.au/assets/images/australias-banknotes/banknotes-in-circulation/ten-dollar-note-b.jpg": {
+"sha256": "4201210c5eb67884a50cd9dca740dcd15260a7aa7d8b60ae18ee940c623cfecf",
+"width": 700,
+"height": 332,
+"reviewedOn": "2026-12-28"
+},
+"https://banknotes.rba.gov.au/assets/images/australias-banknotes/banknotes-in-circulation/twenty-dollar-note.jpg": {
+"sha256": "8a0cdcb2bed4f27f2571609ecbf85de6ede51f67c49dd9e4eac19a57de39b26e",
+"width": 700,
+"height": 306,
+"reviewedOn": "2026-12-28"
+},
+"https://banknotes.rba.gov.au/assets/images/australias-banknotes/banknotes-in-circulation/twenty-dollar-note-b.jpg": {
+"sha256": "9a5e83e44b93489aea161018619d66fffc13a0244c1fe8a83a27005aa9384934",
+"width": 700,
+"height": 308,
+"reviewedOn": "2026-12-28"
+},
+"https://banknotes.rba.gov.au/assets/images/australias-banknotes/banknotes-in-circulation/fifty-dollar-note.jpg": {
+"sha256": "9ccc2f5864d00f8302e60a17c060d8ee5f3a63e5ca9551e75fdb7ab295ed7a90",
+"width": 700,
+"height": 302,
+"reviewedOn": "2026-12-28"
+},
+"https://banknotes.rba.gov.au/assets/images/australias-banknotes/banknotes-in-circulation/fifty-dollar-note-b.jpg": {
+"sha256": "d4843c15af64d156edf3daffe7181a75dfb4bf448bf91696ea66dbb011f1960d",
+"width": 700,
+"height": 301,
+"reviewedOn": "2026-12-28"
+},
+"https://banknotes.rba.gov.au/assets/images/australias-banknotes/banknotes-in-circulation/hundred-dollars-note.jpg": {
+"sha256": "268079a5ba65df9c8054ad1fd0968f8cbbdd65c418720ecdbab4d503238cbfba",
+"width": 700,
+"height": 288,
+"reviewedOn": "2026-12-28"
+},
+"https://banknotes.rba.gov.au/assets/images/australias-banknotes/banknotes-in-circulation/hundred-dollars-note-b.jpg": {
+"sha256": "7976e00054bfdd6d8b67112ce18b7a6dc2619480bf5a81d2a0d2565c4f616896",
+"width": 700,
+"height": 289,
+"reviewedOn": "2026-12-28"
+},
+"https://banknotes.rba.gov.au/assets/images/australias-banknotes/banknotes-in-circulation/five-dollar-note-ngb.jpg": {
+"sha256": "e873a4d41c3d7d4c7336be0ab6d05f17190771243327ffae8c7f2b3acf1263b3",
+"width": 600,
+"height": 300,
+"reviewedOn": "2026-12-28"
+},
+"https://banknotes.rba.gov.au/assets/images/australias-banknotes/banknotes-in-circulation/five-dollar-note-ngb-b.jpg": {
+"sha256": "04f2e55112fa0d515439828820ea6cfc9a56d346fcc0cd55a034f6a4be57a454",
+"width": 600,
+"height": 300,
+"reviewedOn": "2026-12-28"
+},
+"https://banknotes.rba.gov.au/banknote-features/images/new-ten/new-ten-banknote.jpg": {
+"sha256": "07b700ffa39d98c62b2ea3eb5d2f364543bb3f8ff88f4be8baf6767c1f5f0304",
+"width": 633,
+"height": 300,
+"reviewedOn": "2026-12-28"
+},
+"https://banknotes.rba.gov.au/banknote-features/images/new-ten/new-ten-banknote-flipped.jpg": {
+"sha256": "aa457a218ce761df37511846d908cd36ab185b1cbbbfc5431b09d0d6e29254fa",
+"width": 633,
+"height": 300,
+"reviewedOn": "2026-12-28"
+},
+"https://banknotes.rba.gov.au/banknote-features/images/new-twenty/new-twenty-banknote.jpg": {
+"sha256": "43e192faeb6ef9b7ca5f84d09a28bfc95eeea5a06722b19413cca765758d04e3",
+"width": 665,
+"height": 300,
+"reviewedOn": "2026-12-28"
+},
+"https://banknotes.rba.gov.au/banknote-features/images/new-twenty/new-twenty-banknote-flipped.jpg": {
+"sha256": "b54868a987489a749fb19a4c522845d767e3a8b005d163f1beeb4cbf462cb229",
+"width": 665,
+"height": 300,
+"reviewedOn": "2026-12-28"
+},
+"https://banknotes.rba.gov.au/banknote-features/images/new-fifty/new-fifty-banknote.jpg": {
+"sha256": "fa5af92581cfe3be56294dfcd7ee72aa26aec461ae5898d852e8b2f98e7188b9",
+"width": 697,
+"height": 300,
+"reviewedOn": "2026-12-28"
+},
+"https://banknotes.rba.gov.au/banknote-features/images/new-fifty/new-fifty-banknote-flipped.jpg": {
+"sha256": "c17fae9d80e5f3b97ce10802a941e596f30c38cb70f65224db0a08c4aeac6e90",
+"width": 697,
+"height": 300,
+"reviewedOn": "2026-12-28"
+},
+"https://banknotes.rba.gov.au/assets/images/australias-banknotes/next-generation-banknotes-program/100-ngb-full-signature-side.jpg": {
+"sha256": "a4de12f11df8ea5e88e5d4e71d8c00d5fc0ca16cf0892ec050ade502209ace11",
+"width": 697,
+"height": 287,
+"reviewedOn": "2026-12-28"
+},
+"https://banknotes.rba.gov.au/assets/images/australias-banknotes/next-generation-banknotes-program/100-ngb-full-serial-side.jpg": {
+"sha256": "5e0324d844e7d42680122c771952be992d45b11ca91df31adb0dec42bcb454ff",
+"width": 697,
+"height": 287,
+"reviewedOn": "2026-12-28"
 }
 }
