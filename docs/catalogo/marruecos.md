@@ -14,14 +14,17 @@ Estado 2026-12-30. Lista de referencia provisional: Wikipedia en inglés (Morocc
 | 1987/1991 (Hassan II) | 10, 50, 100, 200 | 10, 50, 100 presentes; 200 por identificar |
 | 1996 (Hassan II) | 20 | presente |
 | 2002 (Mohammed VI) | 20, 50, 100, 200 | por identificar |
-| Conmemorativos | 25 (2012), 50 (2009), 20 (2019) | solo 25 |
+| Conmemorativos | 25 (2012), 50 (2009), 20 (2019) | presentes (50 y 20 sin foto) |
 | 2013 (Mohammed VI) | 20, 50, 100, 200 | por identificar |
-| 2023 (Mohammed VI) | 20, 50, 100, 200 | falta |
+| 2023 (Mohammed VI) | 20, 50, 100, 200 | casilla sin foto |
 
 ## Posibles repetidos o rótulos erróneos (comparar fotos)
 - `Front_100_Dirham` y `Front_200_Dirham` están rotulados "Mohammed VI"; Commons los clasifica también (100) o solo (200) como Hassan II.
 - `Front_200_Dirham` puede ser el mismo anverso que `200DhM`.
 - 100: `100_dirham` frente a `Front_100_Dirham`. 50: `50_dirham` (Hassan II) y `Front_50_Dirham` (Mohammed VI) deberían ser distintos.
+
+## Añadido sin foto (2026-12-30)
+- Serie 2023 (20, 50, 100, 200), conmemorativos 2009 (50) y 2019 (20), 1 santim.
 
 ## Falta
 - Monedas: 1 santim; series 2023. Franco y rial: solo lo que Commons nombra con claridad.

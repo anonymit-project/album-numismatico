@@ -1,0 +1,3 @@
+-- Marruecos: casillas sin foto para lo que falta (fuente: Wikipedia, Moroccan dirham). Aplicado el 2026-12-30.
+-- 20/50/100/200 DH serie 2023, 50 DH conmemorativo 2009, 20 DH conmemorativo 2019 y 1 santim.
+-- Además renombra «Billete de 200 dírhams, Mohammed VI» (Commons lo clasifica como Hassan II) a «serie sin identificar».
