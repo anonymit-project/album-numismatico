@@ -26,5 +26,9 @@ Estado 2026-12-30. Lista de referencia provisional: Wikipedia en inglés (Morocc
 ## Añadido sin foto (2026-12-30)
 - Serie 2023 (20, 50, 100, 200), conmemorativos 2009 (50) y 2019 (20), 1 santim.
 
-## Falta
+## Falta (según la revisión)
+- Billetes: 1959 (50, 100), 1960 (5, 10, 50), 1965 (50), 1970 (5, 10, 50, 100), segunda variante de 1987, franco, rial y Rif. Fuentes: bkam.ma y atsnotes.com (no accesibles desde el entorno todavía).
+- Monedas: 1 DH de 1960 y 1965, 5 DH de 1975. Unificar «1 dírham marroquí» del 1 DH de 1974.
+
+## Falta (primera pasada)
 - Monedas: 1 santim; series 2023. Franco y rial: solo lo que Commons nombra con claridad.
