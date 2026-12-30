@@ -18,10 +18,8 @@ Estado 2026-12-30. Lista de referencia provisional: Wikipedia en inglés (Morocc
 | 2013 (Mohammed VI) | 20, 50, 100, 200 | por identificar |
 | 2023 (Mohammed VI) | 20, 50, 100, 200 | casilla sin foto |
 
-## Posibles repetidos o rótulos erróneos (comparar fotos)
-- `Front_100_Dirham` y `Front_200_Dirham` están rotulados "Mohammed VI"; Commons los clasifica también (100) o solo (200) como Hassan II.
-- `Front_200_Dirham` puede ser el mismo anverso que `200DhM`.
-- 100: `100_dirham` frente a `Front_100_Dirham`. 50: `50_dirham` (Hassan II) y `Front_50_Dirham` (Mohammed VI) deberían ser distintos.
+## Rótulos (validación visual, 2026-12-30)
+- Sin repetidos en 20, 50, 100 y 200 DH. 200DhM es Mohammed VI (2002) y Front_200 es Hassan II (1987); rótulos corregidos y series anotadas.
 
 ## Añadido sin foto (2026-12-30)
 - Serie 2023 (20, 50, 100, 200), conmemorativos 2009 (50) y 2019 (20), 1 santim.
