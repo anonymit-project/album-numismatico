@@ -22,3 +22,5 @@ Alta con `review.add_pieces`; lo sin foto va «(sin confirmar)». No es exhausti
 
 Indonesia, Pakistán, Perú, Chile, Cuba, Venezuela, Noruega, Israel, Hungría, Argelia (series de Wikipedia) y unos 65 países sin ningún billete, con los valores de la ficha de su moneda (`scripts/importer/commons/infobox_notes.py`; 447 altas). Creados los emisores Vietnam, Sri Lanka, Kuwait, Serbia, Islandia, República Checa, Tanzania y Ruanda.
 Falta: series anteriores de esos países, billetes previos al euro, franco CFA, dólar del Caribe Oriental, y todas las fotos.
+- Además: Surinam, Trinidad y Tobago, Belice, Birmania (34) y billetes anteriores al euro de 14 países (98).
+Falta todavía: Grecia, franco CFA (UEMOA y CEMAC), dólar del Caribe Oriental.
