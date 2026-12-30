@@ -17,3 +17,8 @@ Alta con `review.add_pieces`; lo sin foto va «(sin confirmar)». No es exhausti
 | China, Canadá, Brasil (real 1994), México (s. XIX) | 50 | 2.ª serie china, 2.ª serie del real, México moderno anterior a 1993, provincias y bancos de Canadá, fotos |
 | Argentina, Irán, Filipinas, Rusia, Egipto, Sudáfrica | 71 | australes altos, series filipinas 1914-1984, URSS, fotos |
 | Japón, Reino Unido, Colombia, Turquía | 0 | revisar series con referencia (Colombia sin ningún billete) |
+
+## Tercera tanda (2026-12-30): billetes actuales
+
+Indonesia, Pakistán, Perú, Chile, Cuba, Venezuela, Noruega, Israel, Hungría, Argelia (series de Wikipedia) y unos 65 países sin ningún billete, con los valores de la ficha de su moneda (`scripts/importer/commons/infobox_notes.py`; 447 altas). Creados los emisores Vietnam, Sri Lanka, Kuwait, Serbia, Islandia, República Checa, Tanzania y Ruanda.
+Falta: series anteriores de esos países, billetes previos al euro, franco CFA, dólar del Caribe Oriental, y todas las fotos.
