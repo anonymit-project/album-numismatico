@@ -30,3 +30,4 @@ Falta todavía: Grecia, franco CFA (UEMOA y CEMAC), dólar del Caribe Oriental.
 - EE. UU.: United States Notes y Silver Certificates de tamaño pequeño (7 billetes). Vaticano: monedas en liras (10). Sin foto, una fuente (en.wikipedia).
 - Monedas anteriores al euro (última serie) en 17 países, sin foto. Falta Luxemburgo. «Ya existían» se saltaron por valor repetido.
 - Reino Unido: series D, E y F del Banco de Inglaterra (9 billetes sin foto). Japón ya tenía sus épocas. Pendiente: series anteriores de Canadá, China, Brasil y resto.
+- Canadá: series 1937, 1954, 1969, 1986, 2001 y vertical; Brasil 2.ª serie (sin foto). Falta la serie canadiense de 1935.
