@@ -29,3 +29,4 @@ Falta todavía: Grecia, franco CFA (UEMOA y CEMAC), dólar del Caribe Oriental.
 - Monedas actuales sin foto en 53 países que casi no tenían (276). Faltan: Jamaica, Seychelles, Siria, Turkmenistán, Vietnam, Birmania.
 - EE. UU.: United States Notes y Silver Certificates de tamaño pequeño (7 billetes). Vaticano: monedas en liras (10). Sin foto, una fuente (en.wikipedia).
 - Monedas anteriores al euro (última serie) en 17 países, sin foto. Falta Luxemburgo. «Ya existían» se saltaron por valor repetido.
+- Reino Unido: series D, E y F del Banco de Inglaterra (9 billetes sin foto). Japón ya tenía sus épocas. Pendiente: series anteriores de Canadá, China, Brasil y resto.
