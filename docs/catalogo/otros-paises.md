@@ -26,3 +26,4 @@ Falta: series anteriores de esos países, billetes previos al euro, franco CFA, 
 Falta todavía: Grecia, franco CFA (UEMOA y CEMAC), dólar del Caribe Oriental.
 - Franco CFA (UEMOA, CEMAC), dólar del Caribe Oriental y dracmas: 23 billetes sin foto.
 - Monedas anteriores (peso ley, rublo soviético, dinar yugoslavo, lira israelí, corona checoslovaca, marco RDA, sucre): billetes sin foto, sin fechas de serie.
+- Monedas actuales sin foto en 53 países que casi no tenían (276). Faltan: Jamaica, Seychelles, Siria, Turkmenistán, Vietnam, Birmania.
