@@ -24,3 +24,5 @@ Indonesia, Pakistán, Perú, Chile, Cuba, Venezuela, Noruega, Israel, Hungría, 
 Falta: series anteriores de esos países, billetes previos al euro, franco CFA, dólar del Caribe Oriental, y todas las fotos.
 - Además: Surinam, Trinidad y Tobago, Belice, Birmania (34) y billetes anteriores al euro de 14 países (98).
 Falta todavía: Grecia, franco CFA (UEMOA y CEMAC), dólar del Caribe Oriental.
+- Franco CFA (UEMOA, CEMAC), dólar del Caribe Oriental y dracmas: 23 billetes sin foto.
+- Monedas anteriores (peso ley, rublo soviético, dinar yugoslavo, lira israelí, corona checoslovaca, marco RDA, sucre): billetes sin foto, sin fechas de serie.
