@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateProgress, fetchAllRows, filterAlbumPieces, getCatalogImageKind, getCatalogImageScope, getCatalogImageSideId, getPieceFaceValues, isImageIssueCompatible, isCatalogImageDisplayable, isCommonSideGenerationCompatible, sortAlbumPieces } from "./album";
+import { calculateProgress, fetchAllRows, filterAlbumPieces, getCatalogImageKind, getCatalogImageScope, getCatalogImageSideId, getPieceFaceValues, isImageIssueCompatible, isCatalogImageDisplayable, isCommonSideGenerationCompatible, sortAlbumPieces, groupAlbumPieces, mergeSameFacePieces } from "./album";
 import type { AlbumPiece } from "./album";
 import { getCoinFraming } from "./imageFraming";
 
@@ -104,6 +104,8 @@ describe("album catalogue logic", () => {
     expect(isImageIssueCompatible(oneEuro, [twoEuro])).toBe(false);
     expect(isImageIssueCompatible(twoEuro, [twoEuro])).toBe(true);
     expect(isImageIssueCompatible(twoEuro, [frenchTwoEuro])).toBe(false);
+    expect(isImageIssueCompatible(twoEuro, [frenchTwoEuro], true)).toBe(true);
+    expect(isImageIssueCompatible(oneEuro, [frenchTwoEuro], true)).toBe(false);
   });
   it("rejects old/new common-side map mismatches by denomination generation", () => {
     const oldMap = "30000000-0000-4000-8000-000000000067";
@@ -190,4 +192,34 @@ describe("album catalogue logic", () => {
     expect(getCatalogImageSideId("image-2", sideEvidence)).toBeNull();
   });
 
+});
+
+describe("groupAlbumPieces", () => {
+  it("separa las series ordinarias de las conmemorativas", () => {
+    const withSeries = (id: string, series: string | null) => ({ design: { id }, issues: [{ series }] }) as unknown as AlbumPiece;
+    const groups = groupAlbumPieces([withSeries("a", "Acuñación con fecha de cuño 2007"), withSeries("b", "Alhambra"), withSeries("c", "Emisión ordinaria 2000"), withSeries("d", null)]);
+    expect(groups.map((group) => [group.title, group.pieces.map((p) => p.design.id)])).toEqual([["Circulación ordinaria", ["a", "c", "d"]], ["Conmemorativas", ["b"]]]);
+  });
+});
+
+describe("mergeSameFacePieces", () => {
+  const side = (n: string) => `30000000-0000-4000-8000-000000000${n}`;
+  const coin = (id: string, obverse: string, reverse: string, year: number, owned = false) => ({
+    design: { id, item_type: "coin", primary_issuer_id: "es", currency_id: "eur", obverse_side_id: side(obverse), reverse_side_id: side(reverse), description: "Moneda de 10 céntimos, diseño." },
+    issues: [{ year, face_value_numerator: 1, face_value_denominator: 10 }],
+    entries: owned ? [{ id: `entry-${id}` }] : [],
+    images: { obverse: null, reverse: null },
+  }) as unknown as AlbumPiece;
+
+  it("deja una casilla por cara nacional y conserva las posesiones", () => {
+    const merged = mergeSameFacePieces([coin("a", "034", "067", 2001, true), coin("b", "034", "068", 2007), coin("c", "034", "068", 2008, true)]);
+    expect(merged).toHaveLength(1);
+    expect(merged[0]!.design.id).toBe("c");
+    expect(merged[0]!.issues.map((issue) => issue.year)).toEqual([2001, 2007, 2008]);
+    expect(merged[0]!.entries.map((entry) => entry.id)).toEqual(["entry-a", "entry-c"]);
+  });
+
+  it("no agrupa caras distintas aunque compartan la otra", () => {
+    expect(mergeSameFacePieces([coin("a", "035", "068", 2007), coin("b", "071", "068", 2010), coin("c", "035", "099", 2007), coin("d", "069", "068", 2010), coin("e", "033", "068", 2009)])).toHaveLength(5);
+  });
 });
