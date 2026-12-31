@@ -31,3 +31,4 @@ Falta todavía: Grecia, franco CFA (UEMOA y CEMAC), dólar del Caribe Oriental.
 - Monedas anteriores al euro (última serie) en 17 países, sin foto. Falta Luxemburgo. «Ya existían» se saltaron por valor repetido.
 - Reino Unido: series D, E y F del Banco de Inglaterra (9 billetes sin foto). Japón ya tenía sus épocas. Pendiente: series anteriores de Canadá, China, Brasil y resto.
 - Canadá: series 1937, 1954, 1969, 1986, 2001 y vertical; Brasil 2.ª serie (sin foto). Falta la serie canadiense de 1935.
+- Sudáfrica (series 1966 y Mandela) y Argentina (peso moneda nacional y peso argentino), sin foto. México, Rusia, Turquía y Egipto ya tenían series; Canadá 1935 sin fuente leída.
