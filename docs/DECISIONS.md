@@ -499,3 +499,97 @@ esperan revisión visual. Detalle en `docs/IMPORTER.md`.
 - Los céntimos españoles anteriores y posteriores a 2010 son anversos distintos (aclaración del usuario): dos casillas, no una.
 - «Anverso» es la cara que distingue la pieza (en el euro, la nacional). Si dos piezas comparten una cara pero difieren en otra no común, son casillas distintas.
 - Implementación: `albumFaceKey` y `mergeSameFacePieces` en `src/data/album.ts`. El catálogo y las posesiones no se modifican.
+
+## D-052 — Piezas y fotos propias (2026-12-27)
+
+- **Estado:** propuesta; levanta para V1 la exclusión de fotografías personales de D-033/D-039.
+- Una pieza que no está en el catálogo se registra como `user_own_piece`: privada, sin mezclarse con el catálogo ni contar en el progreso.
+- Las fotos (`user_photo`) pertenecen a una pieza propia o a una posesión del catálogo, una por cara.
+- Los ficheros van al bucket privado `user-photos`, en una carpeta por usuario, y se ven con enlaces firmados de una hora. Antes de subir se recodifican (máx. 1600 px), lo que elimina EXIF y GPS.
+- En el álbum, una foto propia solo ocupa la cara para la que el catálogo no tiene imagen; la ficha las muestra todas aparte.
+- Límite conocido: borrar la cuenta elimina las filas en cascada, pero no los ficheros del almacenamiento.
+
+## D-053 — La web es un álbum de cromos (2026-12-27)
+
+- **Estado:** aprobada por el usuario sobre bocetos; sustituye la navegación por pestañas y los filtros anteriores.
+- Portada con un álbum por emisor y moneda; cada álbum se hojea en hojas de 12 huecos numerados (dos a la vista en pantallas anchas).
+- Vistas: Todas, Me faltan y Repetidas; la búsqueda recorre todos los álbumes.
+- Desaparecen Inicio, Mapamundi, Buscar y Ajustes. Los filtros ya no se guardan en `user_preferences`.
+
+## D-054 — Escala y móvil (2026-12-28)
+
+- **Contexto:** uso privado de dos personas; una tiene billetes de casi todos los países.
+- Al entrar se carga el índice (diseños, emisiones, posesiones y piezas propias); imágenes y evidencias, solo del álbum abierto, los resultados y las portadas.
+- Las fotos propias se suben con miniatura de 400 px (`.thumb.jpg`, junto a la original) y solo se firman las visibles.
+- Las piezas propias se agrupan en un álbum por país. «Guardar y añadir otra» conserva país y tipo.
+- La pantalla abierta vive en el historial: «atrás» cierra la ficha, el formulario o el álbum, y recargar mantiene el álbum.
+
+## D-055 — Identificar una pieza sin pagar (2026-12-28)
+
+- **Contexto:** hay piezas cuyo país no se puede saber por la escritura. Cristian no quiere pagar nada.
+- En el formulario de pieza propia, «¿No sabes qué pieza es?»: comparte o copia una pregunta preparada para la IA que la persona ya use, y la respuesta pegada rellena tipo, país, valor y año. Nada se guarda sin confirmarlo.
+- Descartado: API de Claude (pago por uso); búsqueda por imagen de Numista (cuota mensual); API gratuita de Gemini, porque sus condiciones exigen la de pago para aplicaciones usadas en el EEE y excluyen el uso de consumo (https://ai.google.dev/gemini-api/terms).
+- Al dar de alta, país, tipo y valor (y año, si acota) se cotejan con el catálogo. «Es esta» marca el diseño como tuyo, con las fotos; si no coincide ninguna, «Guardar» crea la pieza propia. Si ya hay una propia igual, se avisa.
+
+## D-056 — La pieza que falta se reconoce (2026-12-28)
+
+- **Estado:** pedida por el usuario; sustituye la atenuación de D-047.
+- La que falta se ve casi a todo color (saturación .55, opacidad .82), con borde discontinuo y el botón «La tengo». La conseguida lleva marco blanco, sombra y una marca verde.
+- Se quitan los números sobre los huecos; sin imagen se indica «Sin foto».
+
+## D-057 — Estilo «Museo» (2026-12-28)
+
+Cristian lo eligió entre tres propuestas. Fondo oscuro, piezas bajo un foco, oro, Cormorant Garamond e Inter autoalojadas (OFL, paquetes `@fontsource`). Sustituye el tema de cuero de D-053. La entrada enlaza dos imágenes reales (BCE y catálogo propio) sin copiarlas al repositorio. El despliegue debe servir `.woff2`.
+
+## D-058 — La que falta, atenuada; el billete, rectangular (2026-12-28)
+
+Pedido por Cristian, sustituye el tratamiento de D-056: la pieza que falta se ve en gris y oscurecida (grayscale 1, brillo .55); la ficha la muestra a todo color. La portada de un álbum toma la forma (círculo o rectángulo) de la pieza que enseña.
+
+## D-059 — La portada enseña la unidad de la moneda (2026-12-28)
+
+Pedido por Cristian: cada portada usa la pieza de valor 1 (1 €, 1 dólar) o la más cercana con foto; a igualdad, moneda antes que billete, la que se tiene y la más reciente. Un álbum solo de billetes muestra un billete.
+
+## D-060 — Valor de la colección en la cabecera (2026-12-28)
+
+A petición de Cristian, la cabecera muestra el valor facial de todo lo que se tiene, en euros y al cambio del día (Frankfurter, gratuito y sin clave), con desglose al tocarlo. Lo que no suma se enseña aparte con su número de piezas: monedas sustituidas por el euro, monedas sin cambio y piezas añadidas a mano que no dicen ser euros (no guardan la moneda). No es valor de coleccionista.
+
+## D-061 — Moneda de las piezas propias (2026-12-28)
+
+Las piezas añadidas a mano pueden indicar su moneda (ISO 4217, opcional) para sumar al valor de la colección. Sin la migración `20261228200000_own_piece_currency.sql` la app no muestra el campo ni lo guarda. No se deduce del país: un billete antiguo puede ser de una moneda que ya no existe.
+
+## D-062 — Ver la colección por país y en globo (2026-12-28)
+
+- Pestañas «Álbumes», «Países» y «Globo» (petición de Cristian).
+- Monedas por país y fechas: Unicode CLDR (licencia Unicode), generado en `src/data/countries.json` con `scripts/build_countries.mjs`. Mapa: Natural Earth (dominio público) vía `world-atlas`.
+- En el globo se distingue el país con pieza propia del cubierto por una moneda compartida (euro, francos CFA y CFP, dólar del Caribe Oriental, florín caribeño). El uso de la moneda de otro país (p. ej. dólar de EE. UU. en Ecuador) no cubre.
+- Límite: CLDR no recoge muchas monedas antiguas ni algunos estados desaparecidos.
+
+## D-063 — Piezas sin foto y carga con el catálogo mundial (2026-12-28)
+
+- Sin foto, el hueco muestra el nombre del diseño (sin el valor ni «sin confirmar») y, bajo él, el periodo de `catalog_issue_date` si falta el año. La ficha enlaza la ficha de origen.
+- Unas 1.200 de las 3.596 de Wikidata no tienen nada que las distinga (mismo país, valor, nombre y fecha): siguen como «Sin foto». No se inventan datos.
+- Al entrar se descargan solo las columnas usadas; las portadas piden imágenes solo de piezas con foto.
+
+## D-064 — Cada billete con sus proporciones (2026-12-29)
+
+Pedido por Cristian: los billetes verticales (Suiza) se veían recortados. La miniatura, la portada y la ficha toman las proporciones reales de la imagen; el hueco de un billete vertical es cuadrado para que se vea de pie y entero.
+
+## D-065 — Un álbum se abre por lo que tienes (2026-12-29)
+
+Pedido por Cristian: filtro «Tengo», abierto por defecto en los álbumes con alguna pieza marcada; sin ninguna, se abre «Todas». El filtro se fija al abrir el álbum, para que marcar la primera no esconda las demás.
+
+## D-066 — La portada enseña una pieza tuya (2026-12-29)
+
+Pedido por Cristian; ajusta D-059. Si tienes la pieza de valor 1, sale esa; si no, la de mayor valor de las que tienes (con tu foto si el catálogo no tiene). Sin ninguna, la de valor 1 o la más cercana.
+
+## D-067 — Monedas primero y billetes uniformes (2026-12-29)
+
+Pedido por Cristian. Cada álbum muestra primero las monedas y después los billetes, por valor y en hojas separadas. En álbum y portada todos los billetes tienen el mismo hueco: los apaisados lo llenan y los verticales se ven enteros; sustituye el hueco por proporciones de D-064, que queda solo en la ficha.
+
+## D-068 — Una sola cara cuando la foto trae las dos (2026-12-29)
+
+Pedido por Cristian. `catalog_image.storage_uri` admite el fragmento `#box=x,y,ancho,alto` (fracciones del fichero, desde arriba a la izquierda): la web enseña solo ese recorte. Una fila por cara, apuntando al mismo fichero.
+
+## D-069 — El álbum en una sola página (2026-12-29)
+
+Cristian dudaba de pasar hojas con «Siguiente»; se quita (fácil de revertir): todas las piezas del álbum seguidas con desplazamiento, mismos huecos, primero monedas y después billetes. Sustituye las hojas de D-053.

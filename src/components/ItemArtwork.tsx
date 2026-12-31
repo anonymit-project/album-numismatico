@@ -1,8 +1,17 @@
 import { useState } from "react";
-import { getCoinFraming } from "../data/imageFraming";
+import type { ReactNode } from "react";
+import { getCoinFraming, getImageCrop } from "../data/imageFraming";
+import type { ImageCrop } from "../data/imageFraming";
 import type { AlbumSide, CatalogImageKind, CatalogSideImage } from "../data/album";
 
-export const IMAGE_KIND_LABELS: Record<CatalogImageKind, string> = {
+export type DisplayImage = Omit<CatalogSideImage, "kind"> & { kind: CatalogImageKind | "own_photo" };
+
+export function ownPhotoImage(url: string): DisplayImage {
+  return { url, kind: "own_photo", year: null, author: null, referenceUrl: null, license: null, attribution: null, restrictions: null };
+}
+
+export const IMAGE_KIND_LABELS: Record<DisplayImage["kind"], string> = {
+  own_photo: "Tu foto",
   photograph: "Fotografía",
   official_image: "Imagen oficial",
   digital_reproduction: "Reproducción digital",
@@ -13,7 +22,7 @@ export const SIDE_LABELS: Record<AlbumSide, string> = { obverse: "Anverso", reve
 
 type SideArtworkProps = {
   side: AlbumSide;
-  image: CatalogSideImage | null;
+  image: DisplayImage | null;
   itemType: "coin" | "banknote";
   denomination: string;
   onResolution?: (shortestSidePx: number) => void;
@@ -22,6 +31,8 @@ type SideArtworkProps = {
 export function SideArtwork({ side, image, itemType, denomination, onResolution }: SideArtworkProps) {
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const label = SIDE_LABELS[side];
+  // Cada billete se enmarca con sus proporciones: los hay verticales (Suiza) y recortarlos los desfigura.
+  const [shape, setShape] = useState<{ url: string; ratio: number } | null>(null);
   if (!image || failedUrl === image.url) {
     return (
       <div className={`artwork-side-pending-art ${itemType === "banknote" ? "is-banknote" : "is-coin"}`}>
@@ -29,27 +40,47 @@ export function SideArtwork({ side, image, itemType, denomination, onResolution 
       </div>
     );
   }
-  const framing = itemType === "coin" ? getCoinFraming(image.url) : null;
+  const crop = getImageCrop(image.url);
+  const framing = !crop && itemType === "coin" ? getCoinFraming(image.url) : null;
+  // Proporción de lo que se enseña: la del fichero entero o la del recorte.
+  const shown = shape?.url === image.url ? shape.ratio : null;
+  const ratio = itemType === "banknote" ? shown : null;
   return (
-    <div className="artwork-image-frame">
+    <div
+      className={`artwork-image-frame ${image.kind === "own_photo" ? "is-own-photo" : ""} ${ratio === null ? "" : ratio < 1 ? "is-portrait" : ratio < 1.85 ? "is-tall" : "is-wide"}`}
+      style={ratio === null ? undefined : { aspectRatio: ratio }}
+    >
+      <Crop crop={crop} ratio={shown} slot={itemType === "banknote" ? 1.85 : 1}>
       <img
         src={image.url}
-        style={framing ?? undefined}
+        style={crop ? { width: `${100 / crop.w}%`, height: `${100 / crop.h}%`, left: `${-100 * crop.x / crop.w}%`, top: `${-100 * crop.y / crop.h}%`, objectFit: "fill", visibility: shown === null ? "hidden" : undefined } : framing ?? undefined}
         alt={`${label} de ${denomination}`}
         loading="lazy"
         decoding="async"
         onError={() => setFailedUrl(image.url)}
-        onLoad={(event) => onResolution?.(Math.min(event.currentTarget.naturalWidth, event.currentTarget.naturalHeight))}
+        onLoad={(event) => {
+          const { naturalWidth: width, naturalHeight: height } = event.currentTarget;
+          if (width && height) setShape({ url: image.url, ratio: width * (crop?.w ?? 1) / (height * (crop?.h ?? 1)) });
+          onResolution?.(Math.min(width, height));
+        }}
       />
+      </Crop>
     </div>
   );
+}
+
+/** Ventana sobre la cara recortada: llena el hueco, salvo las verticales, que se ven enteras. */
+function Crop({ crop, ratio, slot, children }: { crop: ImageCrop | null; ratio: number | null; slot: number; children: ReactNode }) {
+  if (!crop) return children;
+  const fill = ratio === null || (ratio >= 1 && ratio < slot) ? "is-by-width" : "is-by-height";
+  return <div className={`artwork-crop ${fill}`} style={{ aspectRatio: ratio ?? slot }}>{children}</div>;
 }
 
 type ItemArtworkProps = {
   itemType: "coin" | "banknote";
   denomination: string;
   owned: boolean;
-  images: Record<AlbumSide, CatalogSideImage | null>;
+  images: Record<AlbumSide, DisplayImage | null>;
 };
 
 export function ItemArtwork({ itemType, denomination, owned, images }: ItemArtworkProps) {

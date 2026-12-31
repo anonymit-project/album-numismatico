@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { calculateProgress, fetchAllRows, filterAlbumPieces, getCatalogImageKind, getCatalogImageScope, getCatalogImageSideId, getPieceFaceValues, isImageIssueCompatible, isCatalogImageDisplayable, isCommonSideGenerationCompatible, sortAlbumPieces, groupAlbumPieces, mergeSameFacePieces } from "./album";
+import { calculateProgress, fetchAllRows, filterAlbumPieces, getCatalogImageKind, getCatalogImageScope, getCatalogImageSideId, getPieceFaceValues, isImageIssueCompatible, isCatalogImageDisplayable, isCommonSideGenerationCompatible, sortAlbumPieces, groupAlbumPieces, mergeSameFacePieces, listAlbums, paginateAlbum, inBatches, coverCandidates, writtenValue, pieceName, matchesMode } from "./album";
 import type { AlbumPiece } from "./album";
-import { getCoinFraming } from "./imageFraming";
+import { getCoinFraming, getImageCrop } from "./imageFraming";
 
 function piece({
   id,
@@ -221,5 +221,83 @@ describe("mergeSameFacePieces", () => {
 
   it("no agrupa caras distintas aunque compartan la otra", () => {
     expect(mergeSameFacePieces([coin("a", "035", "068", 2007), coin("b", "071", "068", 2010), coin("c", "035", "099", 2007), coin("d", "069", "068", 2010), coin("e", "033", "068", 2009)])).toHaveLength(5);
+  });
+});
+
+describe("album pages", () => {
+  const piece = (id: string, quantities: number[], series: string | null = null) => ({
+    design: { id }, issuer: { id: "es", name: "España" }, currency: { id: "eur", name: "Euro" },
+    issues: [{ series }], entries: quantities.map((quantity) => ({ quantity })), images: { obverse: null, reverse: null },
+  }) as unknown as AlbumPiece;
+  const pieces = [piece("a", [1]), piece("b", []), piece("c", [2]), piece("d", [], "Catedral de Burgos")];
+
+  it("numbers slots across sheets and keeps groups apart", () => {
+    expect(paginateAlbum(pieces, "all", 2).map((page) => page.slots.map((slot) => slot.number))).toEqual([[1, 2], [3], [4]]);
+  });
+
+  it("keeps slot numbers when filtering", () => {
+    expect(paginateAlbum(pieces, "missing", 12).flatMap((page) => page.slots.map((slot) => slot.number))).toEqual([2, 4]);
+    expect(paginateAlbum(pieces, "repeated", 12).flatMap((page) => page.slots.map((slot) => slot.piece.design.id))).toEqual(["c"]);
+  });
+
+  it("builds one cover per issuer and currency", () => {
+    expect(listAlbums(pieces)).toMatchObject([{ key: "es:eur", total: 4, owned: 2 }]);
+  });
+});
+
+describe("album cover", () => {
+  it("shows the piece of value 1, or the closest one", () => {
+    const pieces = ([["cent", 0.01], ["two", 2], ["one", 1]] as const).map(([id, faceValueAmount]) => piece({ id, faceValueAmount, issueYears: [2000] }));
+    expect(coverCandidates(pieces).map((item) => item.design.id)).toEqual(["one", "two", "cent"]);
+  });
+
+  it("prefers what you own: the unit, else the highest value", () => {
+    const make = (id: string, faceValueAmount: number, owned: boolean) => piece({ id, faceValueAmount, owned, issueYears: [2000] });
+    expect(coverCandidates([make("one", 1, false), make("cent", 0.1, true), make("two", 2, true)])[0]!.design.id).toBe("two");
+    expect(coverCandidates([make("two", 2, true), make("one", 1, true)])[0]!.design.id).toBe("one");
+  });
+
+  it("reads hand written values", () => {
+    expect([writtenValue("1 dólar"), writtenValue("50 céntimos"), writtenValue("1.000 pesos")]).toEqual([1, 0.5, 1000]);
+  });
+});
+
+describe("pieces without a picture", () => {
+  it("shows the design name without the value or the unconfirmed mark", () => {
+    expect(pieceName('1 Mon "Engi Tsūhō" - Daigo (sin confirmar)')).toBe("Engi Tsūhō · Daigo");
+    expect(pieceName("1 Paisa - Shah Alam II (sin confirmar)")).toBe("Shah Alam II");
+    expect(pieceName("Tinoquitos (sin confirmar)")).toBe("Tinoquitos");
+    expect(pieceName("25 Pesos Oro (sin confirmar)")).toBeNull();
+  });
+});
+
+describe("owned mode", () => {
+  it("keeps only the pieces in the collection", () => {
+    const pieces = [piece({ id: "have", owned: true }), piece({ id: "lack" })];
+    expect(pieces.filter((item) => matchesMode(item, "owned")).map((item) => item.design.id)).toEqual(["have"]);
+  });
+});
+
+describe("album order", () => {
+  it("puts every coin before the banknotes, on separate sheets", () => {
+    const note = piece({ id: "note" });
+    note.design = { ...note.design, item_type: "banknote" };
+    const pages = paginateAlbum([note, piece({ id: "coin" })], "all", 12);
+    expect(pages.map((page) => [page.title, page.slots.map((slot) => slot.piece.design.id)])).toEqual([["Monedas", ["coin"]], ["Billetes", ["note"]]]);
+  });
+});
+
+describe("one face of a two-face photograph", () => {
+  it("reads the box from the address", () => {
+    expect(getImageCrop("https://x.test/a.jpg#box=0,0.5,1,0.5")).toEqual({ x: 0, y: 0.5, w: 1, h: 0.5 });
+    expect(getImageCrop("https://x.test/a.jpg#anverso")).toBeNull();
+    expect(getImageCrop("https://x.test/a.jpg#box=0.6,0,0.5,1")).toBeNull();
+  });
+});
+
+describe("loading in batches", () => {
+  it("splits identifiers so the query address stays short", () => {
+    expect(inBatches([1, 2, 3, 4, 5], 2)).toEqual([[1, 2], [3, 4], [5]]);
+    expect(inBatches([])).toEqual([]);
   });
 });

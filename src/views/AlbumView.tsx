@@ -1,143 +1,402 @@
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useState } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { useRoute } from "../app/useRoute";
+import { CollectionValue } from "../components/CollectionValue";
+import type { View } from "../app/useRoute";
+import { holdings } from "../data/world";
+import { CountriesView } from "./CountriesView";
 import { CollectionEntryEditor } from "../components/CollectionEntryEditor";
-import { ItemArtwork } from "../components/ItemArtwork";
+import { SideArtwork, ownPhotoImage } from "../components/ItemArtwork";
+import type { DisplayImage } from "../components/ItemArtwork";
+import { OwnPieceEditor } from "../components/OwnPieceEditor";
 import { PieceDetail } from "../components/PieceDetail";
 import { useAuth } from "../auth/AuthProvider";
 import {
-  calculateProgress, createCollectionEntry, deleteCollectionEntry, getIssuePeriod, groupAlbumPieces, getPieceFaceValues,
-  filterAlbumPieces, loadAlbumSnapshot, updateCollectionEntry,
+  albumKey, createCollectionEntry, filterAlbumPieces, getIssuePeriod, getPieceFaceValues, coverCandidates, pieceName, writtenValue, listAlbums,
+  paginateAlbum, updateCollectionEntry,
 } from "../data/album";
-import type { AlbumPiece, AlbumPreferences, CollectionEntry } from "../data/album";
-import { loadAlbumPreferences, saveAlbumPreferences } from "../data/preferences";
+import type { AlbumMode, AlbumPiece, CollectionEntry } from "../data/album";
+import {
+  countryNames, createOwnPiece, deleteEntryWithPhotos, deleteOwnPiece, filterOwnPieces, groupByCountry, savePhotos, updateOwnPiece,
+} from "../data/ownPieces";
+import type { OwnPiece, OwnPieceValues, PhotoChanges, PhotoSubject, UserPhoto } from "../data/ownPieces";
+import { useAlbumData, usePhotoUrls } from "../data/useAlbumData";
 
-const defaults: AlbumPreferences = { issuerId: "", currencyId: "", itemType: "all", ownership: "all", layout: "grid" };
+/** Sin hojas: cada sección entera. */
+const SECTION_SIZE = Number.MAX_SAFE_INTEGER;
+const SEARCH_LIMIT = 60;
+const OWN_PREFIX = "own:";
+const MODES: [AlbumMode, string][] = [["owned", "Tengo"], ["all", "Todas"], ["missing", "Me faltan"], ["repeated", "Repetidas"]];
+type Kind = "all" | "coin" | "banknote";
+const KINDS: [Kind, string][] = [["all", "Todo"], ["banknote", "Billetes"], ["coin", "Monedas"]];
+const VIEWS: [View, string][] = [["albums", "Álbumes"], ["countries", "Países"], ["globe", "Globo"]];
+// El mapa del mundo pesa: solo se descarga al abrir el globo.
+const GlobeView = lazy(() => import("./GlobeView"));
+
+type SlotProps = {
+  number: number;
+  label: string;
+  /** Se escribe dentro del hueco cuando no hay foto. */
+  name?: string | null;
+  caption: string;
+  owned: boolean;
+  quantity: number;
+  itemType: "coin" | "banknote";
+  image: DisplayImage | null;
+  onOpen: () => void;
+  /** Marca la pieza sin abrir nada; solo en los huecos que faltan. */
+  onMark?: () => void;
+  marking?: boolean;
+};
+
+function Slot({ number, label, caption, name, owned, quantity, itemType, image, onOpen, onMark, marking }: SlotProps) {
+  const tilt = [-2, 1.5, -1, 2, 0, -1.5][number % 6];
+  return (
+    <div className={`slot-cell is-${itemType}`}>
+    <button type="button" className={`slot ${owned ? "is-owned" : "is-missing"} is-${itemType}`} style={{ "--tilt": `${tilt}deg` } as CSSProperties} onClick={onOpen} aria-label={`${label}${name && !image ? ` ${name}` : ""}, ${caption}: ${owned ? "la tienes" : "te falta"}`}>
+      <span className="slot-hole">
+        {image ? <SideArtwork side="obverse" image={image} itemType={itemType} denomination={label} /> : null}
+        {image ? null : <b>{name ? <span className="slot-name">{name}</span> : "Sin foto"}</b>}
+        {owned ? <i aria-hidden="true">✓</i> : null}
+        {quantity > 1 ? <em>×{quantity}</em> : null}
+      </span>
+      <span className="slot-label">{label}</span>
+      <small>{caption}</small>
+    </button>
+    {onMark ? <button type="button" className="slot-mark" disabled={marking} aria-label={`La tengo: ${label}${name ? ` ${name}` : ""}, ${caption}`} onClick={onMark}>✓ La tengo</button> : null}
+    </div>
+  );
+}
+
+type Sheet = { id: string; title: string; slots: ReactNode[] };
+
+/** Todas las piezas de un álbum seguidas, por secciones, en una sola página. */
+function AlbumList({ sheets, empty }: { sheets: Sheet[]; empty: string }) {
+  return <div className="album-list">
+    {sheets.length === 0 ? <p className="sheet-note">{empty}</p> : sheets.map((section) => (
+      <section className="album-sheet" key={section.id}>
+        <h2>{section.title}</h2>
+        <div className="slot-grid">{section.slots}</div>
+      </section>
+    ))}
+  </div>;
+}
+
+const kindName = (itemType: "coin" | "banknote") => itemType === "coin" ? "Monedas" : "Billetes";
 
 export function AlbumView() {
   const { session } = useAuth();
-  const [pieces, setPieces] = useState<AlbumPiece[]>([]);
-  const [issuers, setIssuers] = useState<{ id: string; name: string }[]>([]);
-  const [currencies, setCurrencies] = useState<{ id: string; name: string }[]>([]);
-  const [preferences, setPreferences] = useState(defaults);
-  const [query, setQuery] = useState("");
-  const [selected, setSelected] = useState<{ pieceId: string; entry: CollectionEntry | null } | null>(null);
-  const [detailId, setDetailId] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const { route, go, back } = useRoute();
   const [error, setError] = useState<string | null>(null);
-
-  async function refresh() {
-    const snapshot = await loadAlbumSnapshot();
-    setPieces(snapshot.pieces);
-    setIssuers(snapshot.issuers);
-    setCurrencies(snapshot.currencies);
-  }
-
+  const { pieces, own, loading, refresh, requestMedia, patchEntry, imageIssueIds } = useAlbumData(session?.user.id, setError);
+  const [chosen, setChosen] = useState<{ key: string; mode: AlbumMode } | null>(null);
+  const [kind, setKind] = useState<Kind>("all");
+  const [query, setQuery] = useState("");
+  const [another, setAnother] = useState<{ count: number; country: string; itemType: "coin" | "banknote" } | null>(null);
+  const [marking, setMarking] = useState<ReadonlySet<string>>(new Set());
+  const [marked, setMarked] = useState<{ entryId: string; label: string } | null>(null);
   useEffect(() => {
-    let active = true;
-    Promise.all([loadAlbumSnapshot(), loadAlbumPreferences(session!.user.id)])
-      .then(([snapshot, saved]) => {
-        if (!active) return;
-        setPieces(snapshot.pieces);
-        setIssuers(snapshot.issuers);
-        setCurrencies(snapshot.currencies);
-        setPreferences(saved);
-      })
-      .catch((cause: unknown) => { if (active) setError(cause instanceof Error ? cause.message : "No se pudo cargar el álbum."); })
-      .finally(() => { if (active) setLoading(false); });
-    return () => { active = false; };
-  }, [session?.user.id]);
+    if (!marked) return;
+    const timer = window.setTimeout(() => setMarked(null), 6000);
+    return () => window.clearTimeout(timer);
+  }, [marked]);
+  const countries = useMemo(countryNames, []);
+  const [focusCountry, setFocusCountry] = useState<string | null>(null);
+  const held = useMemo(() => holdings(pieces, own.pieces), [pieces, own.pieces]);
 
-  const visible = useMemo(() => filterAlbumPieces(pieces, { ...preferences, query }), [pieces, preferences, query]);
-  const progress = useMemo(() => calculateProgress(pieces), [pieces]);
+  const ofKind = <T extends { item_type: "coin" | "banknote" }>(items: T[]) => items.filter((item) => kind === "all" || item.item_type === kind);
+  const albums = useMemo(() => listAlbums(pieces.filter((piece) => kind === "all" || piece.design.item_type === kind)), [pieces, kind]);
+  const ownGroups = useMemo(() => groupByCountry(own.pieces.filter((piece) => kind === "all" || piece.item_type === kind)), [own.pieces, kind]);
 
-  async function changePreferences(next: AlbumPreferences) {
-    setPreferences(next);
-    try {
-      await saveAlbumPreferences(session!.user.id, next);
-      setError(null);
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "No se pudieron guardar las preferencias.");
-    }
+  const openKey = route.album;
+  const view = openKey ? "albums" : route.view;
+  const ownGroup = openKey?.startsWith(OWN_PREFIX) ? ownGroups.find((group) => OWN_PREFIX + group.key === openKey) ?? null : null;
+  const albumPieces = useMemo(() => pieces.filter((piece) => albumKey(piece) === openKey && (kind === "all" || piece.design.item_type === kind)), [pieces, openKey, kind]);
+  const album = albums.find((item) => item.key === openKey) ?? null;
+  // Un álbum se abre por lo que tienes (o entero si no tienes nada). Se fija al abrirlo,
+  // para que marcar la primera pieza no esconda de golpe las demás.
+  if (openKey && album && chosen?.key !== openKey) setChosen({ key: openKey, mode: album.owned > 0 ? "owned" : "all" });
+  const mode: AlbumMode = chosen && chosen.key === openKey ? chosen.mode : "all";
+  const setMode = (next: AlbumMode) => { if (openKey) setChosen({ key: openKey, mode: next }); };
+
+  const needle = query.trim().toLocaleLowerCase("es");
+  const searching = needle.length > 0 && !openKey && view === "albums";
+  const shownAlbums = albums.filter((item) => !needle || item.issuer.toLocaleLowerCase("es").includes(needle));
+  const shownGroups = ownGroups.filter((group) => !needle || group.key.includes(needle));
+  const found = searching ? filterAlbumPieces(pieces, { issuerId: "", currencyId: "", itemType: kind, ownership: "all", query }).sort((a, b) => Number(a.design.item_type === "banknote") - Number(b.design.item_type === "banknote")) : [];
+  const foundOwn = searching ? ofKind(filterOwnPieces(own.pieces, query)) : [];
+
+  // Solo se piden las imágenes de lo que hay en pantalla: el álbum abierto, los resultados o las portadas.
+  const designsOf = (items: AlbumPiece[]) => items.flatMap((piece) => piece.issues.map((issue) => issue.design_id));
+  const coverPieces = openKey || searching || view !== "albums" ? [] : shownAlbums.flatMap((item) => {
+    const group = pieces.filter((piece) => albumKey(piece) === item.key && (kind === "all" || piece.design.item_type === kind));
+    // Varias candidatas, por si la preferida no tiene foto.
+    // Solo las que tienen foto: pedir las demás sería descargar para nada.
+    return coverCandidates(group.filter((piece) => piece.issues.some((issue) => imageIssueIds.has(issue.id)))).slice(0, 2);
+  });
+  const wanted = designsOf(openKey ? albumPieces : searching ? found.slice(0, SEARCH_LIMIT) : coverPieces);
+  const wantedKey = wanted.join("|");
+  useEffect(() => { requestMedia(wantedKey ? wantedKey.split("|") : []); }, [wantedKey, requestMedia]);
+
+  const entryPhotos = (entryId: string) => own.photos.filter((photo) => photo.entry_id === entryId);
+  const piecePhotos = (piece: AlbumPiece) => piece.entries.flatMap((entry) => entryPhotos(entry.id));
+  const ownPhotos = (pieceId: string) => own.photos.filter((photo) => photo.own_piece_id === pieceId);
+  const firstPhoto = (photos: UserPhoto[]) => photos.find((photo) => photo.side === "obverse") ?? photos[0];
+
+  const detailPiece = route.detail ? pieces.find((piece) => piece.design.id === route.detail) ?? null : null;
+  const editorPiece = route.editor ? pieces.find((piece) => piece.design.id === route.editor!.pieceId) ?? null : null;
+  const editorEntry = editorPiece?.entries.find((entry) => entry.id === route.editor?.entryId) ?? null;
+  const ownPiece = route.own?.pieceId ? own.pieces.find((piece) => piece.id === route.own!.pieceId) ?? null : null;
+
+  // Si tu pieza de portada no tiene foto de catálogo, la portada usa la tuya.
+  const coverPhotos = new Map(openKey || searching || view !== "albums" ? [] : shownAlbums.filter((item) => item.owned > 0).flatMap((item) => {
+    const owned = pieces.filter((piece) => albumKey(piece) === item.key && piece.entries.length > 0 && (kind === "all" || piece.design.item_type === kind));
+    const hasCatalogImage = (piece: AlbumPiece) => piece.issues.some((issue) => imageIssueIds.has(issue.id));
+    const best = coverCandidates(owned).find((piece) => hasCatalogImage(piece) || piecePhotos(piece).length > 0);
+    const photo = best && !hasCatalogImage(best) ? firstPhoto(piecePhotos(best)) : undefined;
+    return best && photo ? [[item.key, { photo, itemType: best.design.item_type }] as const] : [];
+  }));
+  const slotPhotos = [
+    ...[...coverPhotos.values()].map((cover) => cover.photo),
+    ...(openKey ? albumPieces : found.slice(0, SEARCH_LIMIT)).filter((piece) => !piece.images.obverse).map((piece) => firstPhoto(piecePhotos(piece))),
+    ...(ownGroup?.pieces ?? foundOwn).map((piece) => firstPhoto(ownPhotos(piece.id))),
+    ...shownGroups.map((group) => firstPhoto(group.pieces.flatMap((piece) => ownPhotos(piece.id)))),
+  ].filter((photo): photo is UserPhoto => Boolean(photo));
+  const thumbnail = usePhotoUrls(slotPhotos, "thumbnail");
+  const openPhotos = detailPiece ? piecePhotos(detailPiece) : editorEntry ? entryPhotos(editorEntry.id) : ownPiece ? ownPhotos(ownPiece.id) : [];
+  const fullUrl = usePhotoUrls(openPhotos, "full");
+  const signed = (photos: UserPhoto[]) => photos.map((photo) => ({ ...photo, url: fullUrl(photo) }));
+  const thumbImage = (photo: UserPhoto | undefined) => { const url = thumbnail(photo); return url ? ownPhotoImage(url) : null; };
+
+  // La casilla enseña el anverso del catálogo; una foto propia solo cubre el hueco si falta.
+  const slotImage = (piece: AlbumPiece) => piece.images.obverse ?? thumbImage(firstPhoto(piecePhotos(piece))) ?? piece.images.reverse;
+
+  function open(album: string | null) {
+    setChosen(null);
+    setQuery("");
+    go({ view: route.view, album, detail: null, editor: null, own: null });
+    window.scrollTo(0, 0);
   }
 
-  async function save(values: { quantity: number; specificYear: number | null; conditionGrade: number | null; notes: string | null }) {
-    if (!selected) return;
-    if (selected.entry) await updateCollectionEntry(selected.entry.id, values);
-    else await createCollectionEntry({ designId: selected.pieceId, ...values });
-    setSelected(null);
+  // La ficha ya está guardada cuando se suben las fotos: si fallan, se avisa sin repetir el alta.
+  async function finishSave(subject: PhotoSubject, changes: PhotoChanges, current: UserPhoto[]) {
+    let photoError: string | null = null;
+    try {
+      await savePhotos(session!.user.id, subject, changes, current);
+    } catch (cause) {
+      photoError = `Se ha guardado la pieza, pero no todas las fotos. ${cause instanceof Error ? cause.message : ""}`;
+    }
     await refresh();
+    setError(photoError);
+  }
+
+  async function save(values: { quantity: number; specificYear: number | null; conditionGrade: number | null; notes: string | null }, changes: PhotoChanges) {
+    if (!route.editor) return;
+    let entryId = editorEntry?.id;
+    if (entryId) await updateCollectionEntry(entryId, values);
+    else entryId = (await createCollectionEntry({ designId: route.editor.pieceId, ...values })).id;
+    await finishSave({ entry_id: entryId }, changes, entryPhotos(entryId));
+    back();
   }
 
   async function remove(entry: CollectionEntry) {
-    await deleteCollectionEntry(entry.id);
-    setSelected(null);
+    await deleteEntryWithPhotos(entry.id);
+    patchEntry(entry.id, null);
     await refresh();
+    back();
   }
 
-  const selectedPiece = selected ? pieces.find((piece) => piece.design.id === selected.pieceId) ?? null : null;
-  const detailPiece = detailId ? pieces.find((piece) => piece.design.id === detailId) ?? null : null;
-  if (loading) return <p className="loading-state">Cargando catálogo y colección…</p>;
-  if (error && pieces.length === 0) return <div className="empty-state"><h2>No se pudo cargar el álbum</h2><p>{error}</p></div>;
+  async function attempt(action: () => Promise<void>) {
+    try {
+      await action();
+      setError(null);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "No se pudo guardar.");
+    }
+  }
+
+  /** Un toque basta: una unidad y sin detalles, que se pueden añadir después. */
+  async function mark(piece: AlbumPiece) {
+    const designId = piece.design.id;
+    if (marking.has(designId)) return;
+    setMarking((current) => new Set(current).add(designId));
+    await attempt(async () => {
+      const entry = await createCollectionEntry({ designId, quantity: 1, specificYear: null, conditionGrade: null, notes: null });
+      patchEntry(entry.id, entry);
+      setMarked({ entryId: entry.id, label: getPieceFaceValues(piece)[0] ?? piece.currency.name });
+    });
+    setMarking((current) => new Set([...current].filter((id) => id !== designId)));
+  }
+
+  const unmark = (entryId: string) => attempt(async () => {
+    await deleteEntryWithPhotos(entryId);
+    patchEntry(entryId, null);
+    setMarked(null);
+  });
+
+  const setQuantity = (entry: CollectionEntry, quantity: number) => attempt(async () => {
+    await updateCollectionEntry(entry.id, { quantity, specificYear: entry.specific_year, conditionGrade: entry.condition_grade, notes: entry.notes });
+    patchEntry(entry.id, { ...entry, quantity });
+  });
+
+  async function saveOwn(values: OwnPieceValues, changes: PhotoChanges, addAnother: boolean) {
+    let id = ownPiece?.id;
+    if (id) await updateOwnPiece(id, values);
+    else id = await createOwnPiece(values);
+    await finishSave({ own_piece_id: id }, changes, ownPhotos(id));
+    if (addAnother) setAnother((current) => ({ count: (current?.count ?? 0) + 1, country: values.country_name, itemType: values.item_type }));
+    else back();
+  }
+
+  /** La pieza del formulario es una del catálogo: se marca como tuya, con sus fotos, y se abre su ficha. */
+  async function pickCatalog(piece: AlbumPiece, changes: PhotoChanges, details: { quantity: number; conditionGrade: number | null; notes: string | null }) {
+    if (!piece.entries.length) {
+      const entry = await createCollectionEntry({ designId: piece.design.id, specificYear: null, ...details });
+      patchEntry(entry.id, entry);
+      await finishSave({ entry_id: entry.id }, changes, []);
+    }
+    go({ view: route.view, album: albumKey(piece), detail: piece.design.id, editor: null, own: null }, true);
+  }
+
+  async function removeOwn(piece: OwnPiece) {
+    await deleteOwnPiece(piece.id, ownPhotos(piece.id));
+    await refresh();
+    back();
+  }
+
+  function show(next: View, country: string | null = null) {
+    setQuery("");
+    setFocusCountry(country);
+    go({ ...route, view: next });
+    window.scrollTo(0, 0);
+  }
+
+  if (loading) return <p className="loading-state">Abriendo tu álbum…</p>;
+  if (error && pieces.length === 0 && own.pieces.length === 0) return <div className="empty-state"><h2>No se pudo cargar el álbum</h2><p>{error}</p></div>;
+
+  const catalogSlot = (piece: AlbumPiece, number: number, caption: string) => (
+    <Slot
+      key={piece.design.id}
+      number={number}
+      label={getPieceFaceValues(piece)[0] ?? piece.currency.name}
+      name={pieceName(piece.design.description)}
+      caption={caption}
+      owned={piece.entries.length > 0}
+      quantity={piece.entries.reduce((sum, entry) => sum + entry.quantity, 0)}
+      itemType={piece.design.item_type}
+      image={slotImage(piece)}
+      onOpen={() => go({ ...route, detail: piece.design.id })}
+      onMark={piece.entries.length ? undefined : () => void mark(piece)}
+      marking={marking.has(piece.design.id)}
+    />
+  );
+  const ownSlot = (piece: OwnPiece, number: number, caption: string) => (
+    <Slot
+      key={piece.id}
+      number={number}
+      label={piece.denomination}
+      caption={caption}
+      owned
+      quantity={piece.quantity}
+      itemType={piece.item_type}
+      image={thumbImage(firstPhoto(ownPhotos(piece.id)))}
+      onOpen={() => { setAnother(null); go({ ...route, own: { pieceId: piece.id } }); }}
+    />
+  );
+
+  const catalogSheets: Sheet[] = paginateAlbum(albumPieces, mode, SECTION_SIZE).map((page) => ({
+    id: `${page.title}-${page.slots[0]!.number}`,
+    title: page.title,
+    slots: page.slots.map(({ piece, number }) => catalogSlot(piece, number, getIssuePeriod(piece) ?? "")),
+  }));
+  const ownSheets: Sheet[] = (["coin", "banknote"] as const).flatMap((itemType) => {
+    const items = (ownGroup?.pieces ?? []).map((piece, index) => ({ piece, number: index + 1 }))
+      .filter(({ piece }) => piece.item_type === itemType && (mode !== "repeated" || piece.quantity > 1))
+      .sort((a, b) => (writtenValue(a.piece.denomination) || 0) - (writtenValue(b.piece.denomination) || 0));
+    return items.length ? [{ id: itemType, title: kindName(itemType), slots: items.map(({ piece, number }) => ownSlot(piece, number, piece.year ? String(piece.year) : "")) }] : [];
+  });
+
+  const addButton = own.available ? <button type="button" className="chip add-chip" onClick={() => { setAnother(null); go({ ...route, own: { pieceId: null } }); }}>+ Añadir pieza</button> : null;
+  const kindChips = <div className="chip-row" role="group" aria-label="Monedas o billetes">
+    {KINDS.map(([value, label]) => <button key={value} type="button" className="chip" aria-pressed={kind === value} onClick={() => setKind(value)}>{label}</button>)}
+    {addButton}
+  </div>;
 
   return <>
-    <div className="view-heading album-heading">
-      <span className="eyebrow">Colección privada</span><h1>Mi álbum</h1>
-      <p>Cada ficha representa un diseño visual. Los años de emisión se conservan como información histórica, sin duplicar piezas.</p>
+    <CollectionValue pieces={pieces} ownPieces={own.pieces} />
+    <div className="album-bar">
+      {openKey ? <button type="button" className="album-back" onClick={back}>‹ Volver</button> : null}
+      <div className="album-title">
+        <h1>{openKey ? ownGroup?.name ?? album?.issuer ?? "Álbum" : view === "countries" ? "Países y monedas" : view === "globe" ? "Tu colección en el mundo" : "Mis álbumes"}</h1>
+        {ownGroup ? <p className="album-kicker">Añadidas por ti · {ownGroup.pieces.length}</p> : album ? <p className="album-kicker">{album.currency} · tienes {album.owned} de {album.total}</p> : null}
+      </div>
+      {openKey || view === "globe" ? null : <input type="search" enterKeyHint="search" aria-label="Buscar país, moneda o billete" placeholder={view === "countries" ? "Buscar país o moneda…" : "Buscar país o pieza…"} value={query} onChange={(event) => setQuery(event.target.value)} />}
+      {album ? <span className="progress-track"><span style={{ width: `${album.owned / album.total * 100}%` }} /></span> : null}
     </div>
-    <section className="progress-list" aria-label="Progreso por emisor y moneda">
-      {progress.map((item) => <div className="progress-item" key={item.issuer + item.currency}>
-        <div><strong>{item.issuer}</strong><span>{item.currency}</span></div>
-        <b>{item.owned} / {item.total}</b>
-        <div className="progress-track"><span style={{ width: `${item.total ? item.owned / item.total * 100 : 0}%` }} /></div>
-      </div>)}
-    </section>
-    <section className="album-toolbar" aria-label="Filtros del álbum">
-      <input aria-label="Buscar en el álbum" placeholder="Buscar país, moneda o denominación…" value={query} onChange={(event) => setQuery(event.target.value)} />
-      <select aria-label="País o emisor" value={preferences.issuerId} onChange={(event) => void changePreferences({ ...preferences, issuerId: event.target.value })}>
-        <option value="">Todos los países y emisores</option>{issuers.map((issuer) => <option key={issuer.id} value={issuer.id}>{issuer.name}</option>)}
-      </select>
-      <select aria-label="Moneda" value={preferences.currencyId} onChange={(event) => void changePreferences({ ...preferences, currencyId: event.target.value })}>
-        <option value="">Todas las monedas</option>{currencies.map((currency) => <option key={currency.id} value={currency.id}>{currency.name}</option>)}
-      </select>
-      <select aria-label="Tipo de pieza" value={preferences.itemType} onChange={(event) => void changePreferences({ ...preferences, itemType: event.target.value as AlbumPreferences["itemType"] })}>
-        <option value="all">Monedas y billetes</option><option value="coin">Monedas</option><option value="banknote">Billetes</option>
-      </select>
-      <select aria-label="Estado de posesión" value={preferences.ownership} onChange={(event) => void changePreferences({ ...preferences, ownership: event.target.value as AlbumPreferences["ownership"] })}>
-        <option value="all">Todas las piezas</option><option value="owned">Conseguidas</option><option value="missing">Pendientes</option>
-      </select>
-      <div className="layout-switch"><button type="button" aria-pressed={preferences.layout === "grid"} onClick={() => void changePreferences({ ...preferences, layout: "grid" })}>Cuadrícula</button><button type="button" aria-pressed={preferences.layout === "list"} onClick={() => void changePreferences({ ...preferences, layout: "list" })}>Lista</button></div>
-    </section>
     {error ? <p className="form-error" role="alert">{error}</p> : null}
-    <div className="album-results-heading"><strong>{visible.length} diseños</strong><span>Denominación y cronología ascendente</span></div>
-    {visible.length === 0 ? <div className="empty-state"><h2>{pieces.length ? "No hay piezas que coincidan" : "Catálogo vacío"}</h2><p>{pieces.length ? "Prueba a cambiar los filtros." : "Todavía no hay registros disponibles en el catálogo."}</p></div> :
-      groupAlbumPieces(visible).map((group) => <section key={group.title} aria-label={group.title}>
-        <div className="album-results-heading"><h2>{group.title}</h2><span>{group.pieces.length} diseños</span></div>
-        <div className={preferences.layout === "grid" ? "album-grid" : "album-list"}>
-          {group.pieces.map((piece) => {
-            const owned = piece.entries.length > 0;
-            const values = getPieceFaceValues(piece);
-            const period = getIssuePeriod(piece);
-            return <article className={`coin-card ${owned ? "is-owned" : "is-missing"}`} key={piece.design.id}>
-              <ItemArtwork itemType={piece.design.item_type} denomination={values[0] ?? "—"} owned={owned} images={piece.images} />
-              <div className="piece-content">
-                <div className="coin-card-top"><span>{piece.design.item_type === "coin" ? "Moneda" : "Billete"}</span><span>{piece.issuer.name}</span></div>
-                <h2>{values[0] ?? piece.currency.name}</h2>
-                <p className="piece-description">{piece.design.description || piece.currency.name}</p>
-                <div className="piece-facts">
-                  <span>{piece.currency.name}{piece.currency.iso4217_code ? ` · ${piece.currency.iso4217_code}` : ""}</span>
-                  {period ? <span>Emisiones: {period}</span> : null}
-                </div>
-                <div className="piece-actions">
-                  {owned
-                    ? piece.entries.map((entry) => <div className="entry-row" key={entry.id}><span>{entry.quantity === 1 ? "1 ejemplar" : `${entry.quantity} ejemplares`}</span><button type="button" className="text-button" onClick={() => setSelected({ pieceId: piece.design.id, entry })}>Editar</button></div>)
-                    : <button type="button" className="card-action" onClick={() => setSelected({ pieceId: piece.design.id, entry: null })}>La tengo</button>}
-                  <button type="button" className="card-action is-secondary" aria-label={`Ver ficha: ${values[0] ?? piece.currency.name}${period ? `, ${period}` : ""}`} onClick={() => setDetailId(piece.design.id)}>Ver ficha</button>
-                </div>
-              </div>
-            </article>;
-          })}
+
+    {openKey ? <>
+      <div className="chip-row" role="group" aria-label="Qué huecos ver">
+        {MODES.filter(([value]) => !ownGroup || value === "all" || value === "repeated").map(([value, label]) => <button key={value} type="button" className="chip" aria-pressed={mode === value} onClick={() => setMode(value)}>{label}</button>)}
+        {ownGroup ? addButton : null}
+      </div>
+      {ownGroup
+        ? <AlbumList sheets={ownSheets} empty="No tienes ninguna repetida." />
+        : <AlbumList sheets={catalogSheets} empty={mode === "owned" ? "Aún no tienes ninguna de este álbum." : mode === "missing" ? "No te falta ninguna. ¡Álbum completo!" : mode === "repeated" ? "No tienes ninguna repetida." : "Este álbum está vacío."} />}
+    </> : <>
+      <nav className="view-tabs" aria-label="Formas de ver la colección">
+        {VIEWS.map(([value, label]) => <button key={value} type="button" aria-current={view === value ? "page" : undefined} onClick={() => show(value)}>{label}</button>)}
+      </nav>
+      {view === "countries" ? <CountriesView pieces={pieces} held={held} query={query} focus={focusCountry} onOpenAlbum={open} />
+        : view === "globe" ? <Suspense fallback={<p className="loading-state">Cargando el globo…</p>}><GlobeView held={held} onShowCountry={(code) => show("countries", code)} /></Suspense>
+        : <>
+      {kindChips}
+      {[
+        { title: "En tu colección", albums: shownAlbums.filter((item) => item.owned > 0), groups: shownGroups },
+        { title: "Por empezar", albums: shownAlbums.filter((item) => item.owned === 0), groups: [] },
+      ].filter((section) => section.albums.length + section.groups.length > 0).map((section) => <section key={section.title} aria-label={section.title}>
+        <h2 className="cover-heading">{section.title}</h2>
+        <div className="cover-grid">
+        {section.albums.map((item) => {
+          const own = coverPhotos.get(item.key);
+          const image = (own ? thumbImage(own.photo) : null) ?? item.image;
+          const type = own?.itemType ?? item.coverType;
+          return <button type="button" className="cover" key={item.key} aria-label={`${item.issuer}, ${item.currency}: tienes ${item.owned} de ${item.total}`} onClick={() => open(item.key)}>
+          <span className={`cover-coin is-${type}${item.owned ? "" : " is-missing"}`}>{image ? <SideArtwork side="obverse" image={image} itemType={type} denomination={item.issuer} /> : null}</span>
+          <strong>{item.issuer}</strong><span>{item.currency}</span>
+          <b>{item.owned} / {item.total}</b>
+          <span className="progress-track"><span style={{ width: `${item.owned / item.total * 100}%` }} /></span>
+        </button>;
+        })}
+        {section.groups.map((group) => {
+          const ranked = [...group.pieces].sort((a, b) => Number(writtenValue(a.denomination) !== 1) - Number(writtenValue(b.denomination) !== 1) || (writtenValue(b.denomination) || 0) - (writtenValue(a.denomination) || 0) || Number(a.item_type !== "coin") - Number(b.item_type !== "coin"));
+          const pictured = ranked.find((piece) => ownPhotos(piece.id).length > 0) ?? ranked[0]!;
+          const image = thumbImage(firstPhoto(ownPhotos(pictured.id)));
+          return <button type="button" className="cover" key={group.key} aria-label={`${group.name}: ${group.pieces.length} añadidas por ti`} onClick={() => open(OWN_PREFIX + group.key)}>
+            <span className={`cover-coin is-${pictured.item_type}`}>{image ? <SideArtwork side="obverse" image={image} itemType={pictured.item_type} denomination={group.name} /> : null}</span>
+            <strong>{group.name}</strong><span>Añadidas por ti</span>
+            <b>{group.pieces.length}</b>
+          </button>;
+        })}
         </div>
       </section>)}
-    {detailPiece ? <PieceDetail piece={detailPiece} onClose={() => setDetailId(null)} /> : null}
-    {selected && selectedPiece ? <div className="editor-overlay"><CollectionEntryEditor piece={selectedPiece} entry={selected.entry} onSave={save} onDelete={selected.entry ? () => remove(selected.entry as CollectionEntry) : undefined} onCancel={() => setSelected(null)} /></div> : null}
+      {searching && found.length + foundOwn.length > 0 ? <div className="album-list search-book">
+        <section className="album-sheet">
+          <h2>Piezas</h2>
+          <div className="slot-grid">
+            {found.slice(0, SEARCH_LIMIT).map((piece, index) => catalogSlot(piece, index + 1, piece.issuer.name))}
+            {foundOwn.slice(0, SEARCH_LIMIT).map((piece, index) => ownSlot(piece, index + 1, piece.country_name))}
+          </div>
+          {found.length > SEARCH_LIMIT || foundOwn.length > SEARCH_LIMIT ? <p className="sheet-note">Hay más. Escribe algo más para acotar.</p> : null}
+        </section>
+      </div> : null}
+      {!shownAlbums.length && !shownGroups.length && !found.length && !foundOwn.length ? <div className="empty-state"><h2>{needle ? "Sin resultados" : "Todavía no hay nada aquí"}</h2><p>{needle ? "Prueba con otro nombre." : "Cambia de Monedas a Billetes o añade tu primera pieza."}</p></div> : null}
+      </>}
+    </>}
+
+    {marked && !detailPiece ? <div className="toast" role="status"><span>Marcada: {marked.label}</span><button type="button" onClick={() => void unmark(marked.entryId)}>Deshacer</button></div> : null}
+    {detailPiece && !route.editor ? <PieceDetail key={detailPiece.design.id} piece={detailPiece} photos={signed(piecePhotos(detailPiece))} onClose={back} busy={marking.has(detailPiece.design.id)} error={error} onMark={() => void mark(detailPiece)} onRemove={(entry) => void unmark(entry.id)} onQuantity={(entry, quantity) => void setQuantity(entry, quantity)} onEdit={(entry) => go({ ...route, editor: { pieceId: detailPiece.design.id, entryId: entry?.id ?? null } })} /> : null}
+    {route.own ? <div className="editor-overlay"><OwnPieceEditor key={another?.count ?? 0} piece={ownPiece} initial={another ?? (ownGroup ? { country: ownGroup.name, itemType: ownGroup.pieces[0]!.item_type } : undefined)} photos={ownPiece ? signed(ownPhotos(ownPiece.id)) : []} countries={countries} askCurrency={own.currencies} catalog={pieces} ownPieces={own.pieces} onShowCatalog={requestMedia} onPickCatalog={pickCatalog} onSave={saveOwn} onDelete={ownPiece ? () => removeOwn(ownPiece) : undefined} onCancel={back} /></div> : null}
+    {route.editor && editorPiece ? <div className="editor-overlay"><CollectionEntryEditor piece={editorPiece} entry={editorEntry} photos={own.available ? signed(editorEntry ? entryPhotos(editorEntry.id) : []) : null} onSave={save} onDelete={editorEntry ? () => remove(editorEntry) : undefined} onCancel={back} /></div> : null}
   </>;
 }

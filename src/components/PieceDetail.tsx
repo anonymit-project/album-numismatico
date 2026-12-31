@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import type { AlbumPiece, AlbumSide } from "../data/album";
+import type { AlbumPiece, AlbumSide, CollectionEntry } from "../data/album";
 import { getIssuePeriod, getPieceFaceValues } from "../data/album";
-import { IMAGE_KIND_LABELS, SIDE_LABELS, SideArtwork } from "./ItemArtwork";
+import { IMAGE_KIND_LABELS, SIDE_LABELS, SideArtwork, ownPhotoImage } from "./ItemArtwork";
+import type { UserPhoto } from "../data/ownPieces";
 
 const UNDOCUMENTED = "Sin documentar";
 /** Por debajo de este tamaño la imagen se ve borrosa al ampliarla en la ficha. */
@@ -42,8 +43,23 @@ function DetailSide({ piece, side, denomination }: { piece: AlbumPiece; side: Al
   );
 }
 
-export function PieceDetail({ piece, onClose }: { piece: AlbumPiece; onClose: () => void }) {
+type PieceDetailProps = {
+  piece: AlbumPiece;
+  photos: UserPhoto[];
+  busy: boolean;
+  error: string | null;
+  onClose: () => void;
+  onMark: () => void;
+  onRemove: (entry: CollectionEntry) => void;
+  onQuantity: (entry: CollectionEntry, quantity: number) => void;
+  onEdit: (entry: CollectionEntry) => void;
+};
+
+export function PieceDetail({ piece, photos, busy, error, onClose, onMark, onRemove, onQuantity, onEdit }: PieceDetailProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [confirming, setConfirming] = useState<string | null>(null);
+  // Solo se pide confirmación si al quitarla se perdería algo que escribiste o fotografiaste.
+  const hasDetails = (entry: CollectionEntry) => Boolean(entry.notes || entry.condition_grade || entry.specific_year || photos.some((photo) => photo.entry_id === entry.id));
   useEffect(() => {
     const dialog = dialogRef.current;
     if (dialog && !dialog.open) dialog.showModal();
@@ -65,13 +81,45 @@ export function PieceDetail({ piece, onClose }: { piece: AlbumPiece; onClose: ()
           <span className="eyebrow">{piece.issuer.name} · {piece.currency.name}</span>
           <h2 id="piece-detail-title">{denomination}</h2>
           <p>{piece.design.description}</p>
+          {piece.sourceUrl && !piece.images.obverse ? <p><a href={piece.sourceUrl} target="_blank" rel="noreferrer">Ver la ficha de origen</a></p> : null}
         </div>
         <button type="button" className="piece-detail-close" onClick={() => dialogRef.current?.close()}>Cerrar</button>
       </header>
+      <div className="piece-detail-actions">
+        {piece.entries.length === 0 ? <button type="button" className="card-action mark-action" disabled={busy} onClick={onMark}>✓ La tengo</button> : null}
+        {piece.entries.map((entry) => (
+          <div className="owned-row" key={entry.id}>
+            <strong>✓ En tu colección</strong>
+            <div className="stepper" role="group" aria-label="Cantidad">
+              <button type="button" aria-label="Una menos" disabled={entry.quantity <= 1} onClick={() => onQuantity(entry, entry.quantity - 1)}>−</button>
+              <output>{entry.quantity}</output>
+              <button type="button" aria-label="Una más" onClick={() => onQuantity(entry, entry.quantity + 1)}>+</button>
+            </div>
+            <button type="button" className="card-action is-secondary" onClick={() => onEdit(entry)}>Detalles y fotos</button>
+            <button type="button" className="card-action is-secondary" onClick={() => hasDetails(entry) && confirming !== entry.id ? setConfirming(entry.id) : onRemove(entry)}>
+              {confirming === entry.id ? "¿Seguro? Se borran detalles y fotos" : "Quitar"}
+            </button>
+          </div>
+        ))}
+        {error ? <p className="form-error" role="alert">{error}</p> : null}
+      </div>
       <div className={`piece-detail-sides ${isBanknote ? "is-banknote" : ""}`}>
         <DetailSide piece={piece} side="obverse" denomination={denomination} />
         <DetailSide piece={piece} side="reverse" denomination={denomination} />
       </div>
+      {photos.length ? (
+        <section className="piece-detail-own">
+          <h3>Tus fotos</h3>
+          <div>
+            {photos.map((photo) => (
+              <figure key={photo.id}>
+                <SideArtwork side={photo.side} image={photo.url ? ownPhotoImage(photo.url) : null} itemType={piece.design.item_type} denomination={denomination} />
+                <figcaption>{SIDE_LABELS[photo.side]}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      ) : null}
       <dl className="piece-detail-facts">
         <div><dt>Emisiones</dt><dd>{getIssuePeriod(piece) ?? UNDOCUMENTED}</dd></div>
         <div><dt>{isBanknote ? "Material" : "Metal"}</dt><dd>{distinctValues(piece.issues.map((issue) => issue.metal))}</dd></div>

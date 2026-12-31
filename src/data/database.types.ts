@@ -51,6 +51,16 @@ export type Database = {
         { id?: string; owner_id?: string; catalog_design_id: string; catalog_issue_id?: string | null; quantity?: number; specific_year?: number | null; condition_grade?: number | null; notes?: string | null },
         Partial<{ catalog_design_id: string; catalog_issue_id: string | null; quantity: number; specific_year: number | null; condition_grade: number | null; notes: string | null }>
       >;
+      user_own_piece: Table<
+        { id: string; owner_id: string; item_type: "coin" | "banknote"; country_name: string; denomination: string; year: number | null; quantity: number; condition_grade: number | null; notes: string | null; created_at: string; currency_code?: string | null },
+        { id?: string; owner_id?: string; item_type: "coin" | "banknote"; country_name: string; denomination: string; year?: number | null; quantity?: number; condition_grade?: number | null; notes?: string | null; currency_code?: string | null },
+        Partial<{ item_type: "coin" | "banknote"; country_name: string; denomination: string; year: number | null; quantity: number; condition_grade: number | null; notes: string | null; currency_code: string | null }>
+      >;
+      user_photo: Table<
+        { id: string; owner_id: string; own_piece_id: string | null; entry_id: string | null; side: "obverse" | "reverse"; storage_path: string; created_at: string },
+        { id?: string; owner_id?: string; own_piece_id?: string | null; entry_id?: string | null; side: "obverse" | "reverse"; storage_path: string },
+        Partial<{ storage_path: string }>
+      >;
       user_preferences: Table<
         { owner_id: string; album_issuer_filter: string | null; album_item_type_filter: string | null; album_order: string | null; active_filters: Json },
         { owner_id?: string; album_issuer_filter?: string | null; album_item_type_filter?: string | null; album_order?: string | null; active_filters?: Json },
