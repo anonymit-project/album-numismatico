@@ -528,10 +528,15 @@ export type AlbumPage = { title: string; slots: { piece: AlbumPiece; number: num
 /** Numera cada hueco dentro de su álbum y reparte los grupos en hojas, sin mezclar grupos en una hoja. */
 export function paginateAlbum(pieces: AlbumPiece[], mode: AlbumMode, size: number): AlbumPage[] {
   let number = 0;
-  return groupAlbumPieces(pieces).flatMap((group) => {
+  const kinds = ([["coin", "Monedas"], ["banknote", "Billetes"]] as const)
+    .map(([itemType, title]) => ({ title, pieces: pieces.filter((piece) => (piece.design.item_type === "banknote") === (itemType === "banknote")) }))
+    .filter((kind) => kind.pieces.length > 0);
+  // Primero todas las monedas y después los billetes: una hoja nunca los mezcla.
+  return kinds.flatMap((kind) => groupAlbumPieces(kind.pieces).flatMap((group) => {
+    const title = kinds.length === 1 ? group.title : group.title === "Conmemorativas" ? `${kind.title} conmemorativos`.replace("Monedas conmemorativos", "Monedas conmemorativas") : kind.title;
     const slots = group.pieces.map((piece) => ({ piece, number: ++number })).filter((slot) => matchesMode(slot.piece, mode));
-    return Array.from({ length: Math.ceil(slots.length / size) }, (_, index) => ({ title: group.title, slots: slots.slice(index * size, (index + 1) * size) }));
-  });
+    return Array.from({ length: Math.ceil(slots.length / size) }, (_, index) => ({ title, slots: slots.slice(index * size, (index + 1) * size) }));
+  }));
 }
 
 export async function createCollectionEntry(input: {

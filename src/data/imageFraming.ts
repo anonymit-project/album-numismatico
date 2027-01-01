@@ -236,3 +236,13 @@ export function getCoinFraming(url: string): ImageFraming | null {
     top: percent((visible - box.h) / 2 - box.y),
   };
 }
+
+/** Recorte de una cara dentro de un fichero que trae más cosas: «…jpg#box=x,y,ancho,alto», en fracciones del original. */
+export type ImageCrop = { x: number; y: number; w: number; h: number };
+
+export function getImageCrop(url: string): ImageCrop | null {
+  const match = /#box=([\d.]+),([\d.]+),([\d.]+),([\d.]+)$/.exec(url);
+  if (!match) return null;
+  const [x, y, w, h] = match.slice(1).map(Number) as [number, number, number, number];
+  return w > 0 && h > 0 && x + w <= 1.001 && y + h <= 1.001 ? { x, y, w, h } : null;
+}

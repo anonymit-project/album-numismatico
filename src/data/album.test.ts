@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { calculateProgress, fetchAllRows, filterAlbumPieces, getCatalogImageKind, getCatalogImageScope, getCatalogImageSideId, getPieceFaceValues, isImageIssueCompatible, isCatalogImageDisplayable, isCommonSideGenerationCompatible, sortAlbumPieces, groupAlbumPieces, mergeSameFacePieces, listAlbums, paginateAlbum, inBatches, coverCandidates, writtenValue, pieceName, matchesMode } from "./album";
 import type { AlbumPiece } from "./album";
-import { getCoinFraming } from "./imageFraming";
+import { getCoinFraming, getImageCrop } from "./imageFraming";
 
 function piece({
   id,
@@ -275,6 +275,23 @@ describe("owned mode", () => {
   it("keeps only the pieces in the collection", () => {
     const pieces = [piece({ id: "have", owned: true }), piece({ id: "lack" })];
     expect(pieces.filter((item) => matchesMode(item, "owned")).map((item) => item.design.id)).toEqual(["have"]);
+  });
+});
+
+describe("album order", () => {
+  it("puts every coin before the banknotes, on separate sheets", () => {
+    const note = piece({ id: "note" });
+    note.design = { ...note.design, item_type: "banknote" };
+    const pages = paginateAlbum([note, piece({ id: "coin" })], "all", 12);
+    expect(pages.map((page) => [page.title, page.slots.map((slot) => slot.piece.design.id)])).toEqual([["Monedas", ["coin"]], ["Billetes", ["note"]]]);
+  });
+});
+
+describe("one face of a two-face photograph", () => {
+  it("reads the box from the address", () => {
+    expect(getImageCrop("https://x.test/a.jpg#box=0,0.5,1,0.5")).toEqual({ x: 0, y: 0.5, w: 1, h: 0.5 });
+    expect(getImageCrop("https://x.test/a.jpg#anverso")).toBeNull();
+    expect(getImageCrop("https://x.test/a.jpg#box=0.6,0,0.5,1")).toBeNull();
   });
 });
 

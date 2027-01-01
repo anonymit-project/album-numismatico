@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { getCoinFraming } from "../data/imageFraming";
+import type { ReactNode } from "react";
+import { getCoinFraming, getImageCrop } from "../data/imageFraming";
+import type { ImageCrop } from "../data/imageFraming";
 import type { AlbumSide, CatalogImageKind, CatalogSideImage } from "../data/album";
 
 export type DisplayImage = Omit<CatalogSideImage, "kind"> & { kind: CatalogImageKind | "own_photo" };
@@ -38,28 +40,40 @@ export function SideArtwork({ side, image, itemType, denomination, onResolution 
       </div>
     );
   }
-  const framing = itemType === "coin" ? getCoinFraming(image.url) : null;
-  const ratio = itemType === "banknote" && shape?.url === image.url ? shape.ratio : null;
+  const crop = getImageCrop(image.url);
+  const framing = !crop && itemType === "coin" ? getCoinFraming(image.url) : null;
+  // Proporción de lo que se enseña: la del fichero entero o la del recorte.
+  const shown = shape?.url === image.url ? shape.ratio : null;
+  const ratio = itemType === "banknote" ? shown : null;
   return (
     <div
       className={`artwork-image-frame ${image.kind === "own_photo" ? "is-own-photo" : ""} ${ratio === null ? "" : ratio < 1 ? "is-portrait" : ratio < 1.85 ? "is-tall" : "is-wide"}`}
       style={ratio === null ? undefined : { aspectRatio: ratio }}
     >
+      <Crop crop={crop} ratio={shown} slot={itemType === "banknote" ? 1.85 : 1}>
       <img
         src={image.url}
-        style={framing ?? undefined}
+        style={crop ? { width: `${100 / crop.w}%`, height: `${100 / crop.h}%`, left: `${-100 * crop.x / crop.w}%`, top: `${-100 * crop.y / crop.h}%`, objectFit: "fill", visibility: shown === null ? "hidden" : undefined } : framing ?? undefined}
         alt={`${label} de ${denomination}`}
         loading="lazy"
         decoding="async"
         onError={() => setFailedUrl(image.url)}
         onLoad={(event) => {
           const { naturalWidth: width, naturalHeight: height } = event.currentTarget;
-          if (width && height) setShape({ url: image.url, ratio: width / height });
+          if (width && height) setShape({ url: image.url, ratio: width * (crop?.w ?? 1) / (height * (crop?.h ?? 1)) });
           onResolution?.(Math.min(width, height));
         }}
       />
+      </Crop>
     </div>
   );
+}
+
+/** Ventana sobre la cara recortada: llena el hueco, salvo las verticales, que se ven enteras. */
+function Crop({ crop, ratio, slot, children }: { crop: ImageCrop | null; ratio: number | null; slot: number; children: ReactNode }) {
+  if (!crop) return children;
+  const fill = ratio === null || (ratio >= 1 && ratio < slot) ? "is-by-width" : "is-by-height";
+  return <div className={`artwork-crop ${fill}`} style={{ aspectRatio: ratio ?? slot }}>{children}</div>;
 }
 
 type ItemArtworkProps = {
