@@ -79,7 +79,7 @@ h1, h2, h3, p, figure { margin: 0; }
 .cover-coin .artwork-side-pending-art span { display: none; }
 .cover-coin.is-banknote { width: 100%; max-width: 170px; border-radius: 4px; }
 .cover-coin.is-banknote .artwork-image-frame, .cover-coin.is-banknote .artwork-side-pending-art { width: 100%; height: auto; aspect-ratio: 1.85; border-radius: 3px; }
-.cover-coin.is-banknote img { object-fit: cover; }
+.cover-coin.is-banknote img { object-fit: contain; }
 .cover .progress-track { width: 70%; margin-top: 8px; }
 
 /* Hojas y huecos */
@@ -120,7 +120,7 @@ h1, h2, h3, p, figure { margin: 0; }
 .artwork-image-frame.is-own-photo { border-radius: 6px; }
 .slot-hole .artwork-image-frame.is-own-photo { border-radius: 50%; }
 .slot.is-banknote .slot-hole .artwork-image-frame.is-own-photo { border-radius: 3px; }
-.slot.is-banknote .artwork-image-frame img { object-fit: cover; }
+.slot.is-banknote .artwork-image-frame img { object-fit: contain; }
 .artwork-side-pending-art { display: grid; aspect-ratio: 1; place-items: center; border: 1px dashed #d8bc7766; border-radius: 50%; color: var(--muted); font-size: 11px; text-align: center; }
 .artwork-side-pending-art.is-banknote { aspect-ratio: 1.85; border-radius: 4px; }
 
@@ -288,7 +288,7 @@ h1, h2, h3, p, figure { margin: 0; }
 /* En álbum y portada todos los billetes ocupan la misma medida; la foto se ve entera dentro. La ficha usa la proporción real. */
 .slot.is-banknote .slot-hole .artwork-image-frame, .cover-coin.is-banknote .artwork-image-frame { width: 100%; height: auto; aspect-ratio: 1.85 !important; }
 /* Los apaisados llenan el hueco (se recorta un borde si hace falta); los verticales se ven enteros. */
-.slot.is-banknote .artwork-image-frame img, .cover-coin.is-banknote img { object-fit: cover; }
+.slot.is-banknote .artwork-image-frame img, .cover-coin.is-banknote img { object-fit: contain; }
 .slot.is-banknote .artwork-image-frame.is-portrait img, .cover-coin.is-banknote .is-portrait img { object-fit: contain; }
 .piece-detail-side.is-banknote .artwork-image-frame.is-portrait, .piece-detail-own .artwork-image-frame.is-portrait { max-width: 260px; }
 /* Una sola cara de una foto que trae las dos. */

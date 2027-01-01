@@ -69,10 +69,11 @@ export function SideArtwork({ side, image, itemType, denomination, onResolution 
   );
 }
 
-/** Ventana sobre la cara recortada: llena el hueco, salvo las verticales, que se ven enteras. */
+/** Ventana sobre la cara recortada: los billetes caben enteros en el hueco; las monedas lo llenan. */
 function Crop({ crop, ratio, slot, children }: { crop: ImageCrop | null; ratio: number | null; slot: number; children: ReactNode }) {
   if (!crop) return children;
-  const fill = ratio === null || (ratio >= 1 && ratio < slot) ? "is-by-width" : "is-by-height";
+  const wide = ratio !== null && ratio >= slot;
+  const fill = ratio === null || (slot > 1 ? wide : ratio >= 1 && ratio < slot) ? "is-by-width" : "is-by-height";
   return <div className={`artwork-crop ${fill}`} style={{ aspectRatio: ratio ?? slot }}>{children}</div>;
 }
 
